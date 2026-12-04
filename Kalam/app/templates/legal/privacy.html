@@ -1,0 +1,25 @@
+{% extends "legal/base_legal.html" %}
+{% block legal %}
+<p>This notice explains what personal data Kalam handles and why, in line with India's Digital Personal Data Protection Act, 2023. We keep as little as we need.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>Account:</b> your name and email; a scrambled (hashed) password and recovery code, never the plain text. If you use Google sign-in, Google tells us your name, email and an account ID.</li>
+<li><b>Research:</b> the ideas, cities and customer descriptions you enter, and the reports produced.</li>
+<li><b>Security logs:</b> sign-in times, IP addresses and browser type, to protect accounts and stop abuse.</li>
+<li><b>Messages and ratings</b> you send through the contact form or report feedback.</li>
+</ul>
+<h2>What we don't do</h2>
+<p>No payment details, no email marketing, no selling or renting your data, no advertising trackers.</p>
+<h2>Who processes data for us</h2>
+<ul>
+<li><b>Anthropic (Claude):</b> your research inputs and the web content found are sent to Claude to write the report.</li>
+<li><b>SerpApi:</b> search queries (business type and city) are sent to fetch public search and Google Maps results. Your name and email are not sent.</li>
+<li><b>Google:</b> only if you choose Google sign-in.</li>
+</ul>
+<h2>Cookies</h2>
+<p>Kalam uses only essential cookies: one to keep you signed in, one to protect forms from forgery, and a short-lived one during Google sign-in. No analytics or advertising cookies.</p>
+<h2>How long we keep it</h2>
+<p>Reports stay until you delete them. Security logs are kept for up to 12 months. Database backups roll over every 7 days.</p>
+<h2>Your rights</h2>
+<p>You can see, correct and delete your reports at any time from your workspace. To get a copy of your data, correct your account, withdraw consent or delete your account, <a href="/contact">message us</a>. We'll respond within 30 days. You can also raise a grievance with us the same way, and escalate to the Data Protection Board of India.</p>
+{% endblock %}

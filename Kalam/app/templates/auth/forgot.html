@@ -1,0 +1,20 @@
+{% extends "public/base.html" %}
+{% block title %}Reset your password · Kalam{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-card">
+    <h1>Reset your password</h1>
+    <p class="muted">Enter your email, the recovery code you saved when you signed up, and a new password.</p>
+    {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/forgot" novalidate>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required value="{{ email or '' }}"></div>
+      <div class="field"><label for="code">Recovery code</label><input id="code" name="code" type="text" autocomplete="off" required placeholder="ABCD-EFGH-JKLM-NPQR" class="mono"></div>
+      <div class="field"><label for="password">New password</label><input id="password" name="password" type="password" autocomplete="new-password" required data-meter="pwMeter">
+        <div class="meter"><i id="pwMeter"></i></div><div class="hint" id="pwMeterText">At least 10 characters, with a number or symbol.</div></div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Reset password</button>
+    </form>
+    <p class="small muted mt16 mb0">Lost your code too? <a href="/contact?q=I%20lost%20my%20recovery%20code">Message us</a> and the admin will help.</p>
+  </div>
+</div>
+{% endblock %}

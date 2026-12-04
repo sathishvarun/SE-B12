@@ -1,0 +1,19 @@
+{% extends "public/base.html" %}
+{% block title %}Save your recovery code · Kalam{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-card">
+    {% if fresh %}<span class="chip chip-saffron mb16">Account created</span>{% endif %}
+    {% if reset %}<span class="chip chip-saffron mb16">Password changed</span>{% endif %}
+    <h1>Save your recovery code</h1>
+    <p class="muted">Kalam doesn't send emails. If you ever forget your password, this code is how you get back in. It's shown only once.</p>
+    <div class="code-box" id="recCode">{{ code }}</div>
+    <div class="row mt16">
+      <button class="btn btn-sm" type="button" data-copy="#recCode">Copy code</button>
+      <span class="small faint">Keep it in your password manager or notes.</span>
+    </div>
+    <div class="alert alert-info mt24">Each code works once. After you use it, you'll get a new one.</div>
+    <a class="btn btn-primary btn-block btn-lg" href="{{ '/login' if reset else '/app/new?welcome=1' }}">{{ 'Sign in with your new password' if reset else "I've saved it, continue" }}</a>
+  </div>
+</div>
+{% endblock %}

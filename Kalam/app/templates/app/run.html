@@ -1,0 +1,28 @@
+{% extends "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Agents at work{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="small faint">Research in progress</div><h1 style="color:#6D1131">{{ run.idea }}</h1><p>{{ run.market_a }}{% if run.customer %} · {{ run.customer }}{% endif %}</p></div>
+  {% if run.status in ['queued','running'] %}
+  <form method="post" action="/app/runs/{{ run.id }}/stop" id="stopForm"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="btn btn-danger btn-sm" type="submit" data-confirm="Stop the research? Work done so far will be lost.">{{ icon('stop') }} Stop</button></form>
+  {% endif %}
+</div>
+{% if run.simulated %}<div class="alert alert-info">Demo mode: the agents use sample data until the API keys are added.</div>{% endif %}
+<div class="donecard" id="doneBox" hidden><span style="font-size:28px">✓</span><div><b>Your report is ready</b><div class="small" style="color:#F2D7A0">All 6 sections, with sources.</div></div><a class="btn btn-gold btn-lg" href="/app/reports/{{ run.id }}">Open the report</a>{% if compare_with %}<a class="btn btn-out btn-lg" href="/app/compare/{{ compare_with }}/{{ run.id }}">Compare cities</a>{% endif %}</div>
+<div class="alert alert-error" id="failBox" {% if run.status != 'failed' %}hidden{% endif %}>{{ run.error or "The research couldn't be finished." }} <a href="/app/new">Try again</a></div>
+<div class="tracker" id="tracker" data-run="{{ run.id }}" data-status="{{ run.status }}">
+  {% for a in agents %}
+  <div class="tk {{ 'mgr' if loop.first }}" data-agent="{{ a.name }}">
+    <div class="c">{{ a.ini }}</div><b>{{ a.name }}</b>
+    <div class="st">Waiting</div>
+    <div class="found">{{ a.does }}</div>
+    <div class="prog"><i></i></div>
+  </div>
+  {% endfor %}
+</div>
+<div class="row between mb8"><h3 class="mb0">What the agents are doing</h3><span class="small faint"><span id="liveTag">{% if run.status in ['queued','running'] %}<span class="pulse"></span> Live · {% endif %}</span><span id="elapsed">0:00</span> · <span id="statSearch">{{ run.searches }}</span> searches</span></div>
+<div class="feed" id="timeline" aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/run.js?v=4" defer></script>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "public/base.html" %}
+{% block title %}{{ title }} · Kalam{% endblock %}
+{% block content %}
+<div class="narrow legal" style="padding-top:56px;padding-bottom:72px">
+  <span class="chip">Last updated 4 December 2026</span>
+  <h1 class="mt16">{{ title }}</h1>
+  <nav class="legal-nav" aria-label="Legal pages">{% for slug, name in pages.items() %}<a class="chip {{ 'chip-saffron' if name == title }}" href="/legal/{{ slug }}">{{ name }}</a>{% endfor %}</nav>
+  {% block legal %}{% endblock %}
+  <hr><p class="small">Questions about this page? <a href="/contact">Send us a message</a>. Kalam is operated by {{ config.OPERATOR_NAME }}, {{ config.OPERATOR_CITY }}.</p>
+</div>
+{% endblock %}

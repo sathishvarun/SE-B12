@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-*
+data/backups/
+data/exports/
+.pytest_cache/
+.DS_Store
+data/logs/
+data/reports/
+data/old-unused-files/
+data/*.tgz
+*.tmpnew

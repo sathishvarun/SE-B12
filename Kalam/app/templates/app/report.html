@@ -1,0 +1,112 @@
+{% extends "public/base.html" if public_sample else "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}{{ r.title }}{% endblock %}
+{% block content %}
+<div class="{{ 'wrap' if public_sample }}" {% if public_sample %}style="padding-top:28px;padding-bottom:60px"{% endif %}>
+{% if shared %}<div class="alert alert-info">A Kalam competitor report shared with you (read-only). <a href="/signup">Sign up free</a> to research your own idea.</div>
+{% elif public_sample %}<div class="alert alert-info">This is a sample report with illustrative competitor names and links. <a href="/signup">Sign up</a> to research your own idea.</div>
+{% elif run.is_sample %}<div class="alert alert-info">Sample report with illustrative data. <a href="/app/new">Start a new research</a> for real, sourced results.</div>{% endif %}
+{% if run.simulated %}<div class="alert alert-info">Demo mode: sample data, not real research.</div>{% endif %}
+
+<div class="rhead">
+  <h1>{{ r.title }}</h1>
+  <div class="facts"><span>Idea: {{ r.idea }}</span><span>City: {{ r.city }}</span>{% if r.target_customer %}<span>Customer: {{ r.target_customer }}</span>{% endif %}{% if run.created_at %}<span>{{ run.created_at.strftime('%d %b %Y') }}</span>{% endif %}</div>
+  {% if not public_sample %}<div class="acts">
+    <a class="btn btn-gold" href="/app/reports/{{ run.id }}/report.pdf">{{ icon('download') }} Download PDF</a>
+    <a class="btn btn-out" href="/app/reports/{{ run.id }}/download.md">{{ icon('download') }} Download Markdown</a>
+    <a class="btn btn-out" href="/app/runs/{{ run.id }}?live=1">{{ icon('eye') }} See how the agents worked</a>
+  </div>{% endif %}
+</div>
+
+{% if not public_sample %}
+{% if err %}<div class="alert alert-error">{{ err }}</div>{% endif %}
+<div class="rtools">
+  <div class="rtool" id="share">
+    <h4>Share this report</h4>
+    {% if share_url %}
+      <p class="small muted">Anyone with this link can read the report. No login needed.</p>
+      <div class="copyrow"><input type="text" readonly value="{{ share_url }}" id="shareUrl" aria-label="Share link"><button class="btn btn-gold btn-sm" type="button" data-copy="#shareUrl">Copy</button></div>
+      <form method="post" action="/app/reports/{{ run.id }}/unshare" class="mt8"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-ghost btn-sm" type="submit">Turn off link</button></form>
+    {% else %}
+      <p class="small muted">Create a read-only link to send to a partner or investor.</p>
+      <form method="post" action="/app/reports/{{ run.id }}/share"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-out btn-sm" type="submit">{{ icon('link') }} Create share link</button></form>
+    {% endif %}
+  </div>
+  <div class="rtool">
+    <h4>Compare with another city</h4>
+    {% if partner %}
+      <p class="small muted">Already researched in {{ partner.market_a }}.</p>
+      <a class="btn btn-gold btn-sm" href="/app/compare/{{ run.id }}/{{ partner.id }}">Compare {{ run.market_a }} vs {{ partner.market_a }}</a>
+    {% else %}
+      <p class="small muted">The agents research the same idea in a second city, then you see both side by side.</p>
+      <form method="post" action="/app/reports/{{ run.id }}/another-city" class="copyrow"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <select name="city" aria-label="Second city">{% for c in cities if c|lower != run.market_a|lower %}<option>{{ c }}</option>{% endfor %}</select>
+        <button class="btn btn-out btn-sm" type="submit">Research</button></form>
+    {% endif %}
+  </div>
+  <div class="rtool">
+    <h4>Re-run this report</h4>
+    <p class="small muted">Same idea and city, with fresh search results. Uses one of today's runs.</p>
+    <form method="post" action="/app/reports/{{ run.id }}/rerun"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-out btn-sm" type="submit" data-confirm="Run this research again with fresh results?">{{ icon('refresh') }} Re-run</button></form>
+  </div>
+</div>
+{% endif %}
+
+<nav class="jump" aria-label="Report sections">
+  <a href="#competitors">1. Competitors</a><a href="#complaints">2. Complaints</a><a href="#gap">3. Market gap</a><a href="#positioning">4. Positioning</a><a href="#plan">5. 30-day plan</a><a href="#sources">6. Sources</a>
+</nav>
+
+<section class="sec" id="competitors">
+  <h2><span class="n">1</span>Key competitors</h2>
+  <div class="by">Found by the Market Researcher. Click a [number] to see where the price came from.</div>
+  <div class="comp">{% for c in r.competitors %}
+    <div class="cc">
+      <div class="nm">{{ c.name }}</div>
+      <div class="pr">{{ c.price }}</div>
+      <dl><dt>Sells on</dt><dd>{{ c.channel }}</dd><dt>Strength</dt><dd>{{ c.strength }}</dd><dt>Weakness</dt><dd>{{ c.weakness }}</dd>{% if c.rating %}<dt>Google</dt><dd>{{ c.rating }} ★</dd>{% endif %}</dl>
+      <div class="src"><span class="faint">Source</span>{% for i in c.source_ids %}<a href="#src-{{ i }}">[{{ i }}]</a>{% endfor %}<span class="conf conf-{{ c.confidence }}">{{ {'high':'2+ sources','medium':'1 source','low':'no link'}[c.confidence] }}</span></div>
+    </div>{% endfor %}
+  </div>
+  {% if r.price_low is not none %}<p class="pband">Prices in {{ r.city }} range from <b>Rs {{ '{:,.0f}'.format(r.price_low) }}</b> to <b>Rs {{ '{:,.0f}'.format(r.price_high) }}</b>.</p>{% endif %}
+</section>
+
+<section class="sec" id="complaints">
+  <h2><span class="n">2</span>What customers complain about</h2>
+  <div class="by">Found by the Review Analyst in Google reviews. These are the pain points you can solve better.</div>
+  {% set top = (r.complaints|map(attribute='mentions')|select|max) if r.complaints|map(attribute='mentions')|select|list else 1 %}
+  {% for c in r.complaints %}
+  <div class="complaint"><div><b>"{{ c.text }}"</b><div class="small faint mt8">{{ c.competitors|join(', ') }} {% for i in c.source_ids %}<a href="#src-{{ i }}">[{{ i }}]</a>{% endfor %}</div></div>
+    <div><div class="small muted mb8">{{ c.mentions ~ ' reviews' if c.mentions else 'Several reviews' }}</div><div class="bar2"><i style="width:{{ ((100 * (c.mentions or 0) / top)|round|int) if top else 0 }}%"></i></div></div></div>
+  {% endfor %}
+  {% if r.praises %}<p class="small mt16 mb0"><b style="color:#6D1131">What customers like:</b> {% for p in r.praises %}<span class="chip chip-saffron">{{ p }}</span> {% endfor %}</p>{% endif %}
+</section>
+
+<section class="sec" id="gap">
+  <h2><span class="n">3</span>Market gap</h2>
+  <div class="by">From the Strategy Analyst: the one opportunity nobody is serving well today.</div>
+  <p class="bigquote">{{ r.market_gap }}</p>
+</section>
+
+<section class="sec" id="positioning">
+  <h2><span class="n">4</span>Recommended positioning</h2>
+  <div class="by">From the Strategy Analyst: a clear one-line offer with a price.</div>
+  <div class="offer">"{{ r.positioning }}"</div>
+</section>
+
+<section class="sec" id="plan">
+  <h2><span class="n">5</span>30-day launch plan</h2>
+  <div class="by">From the Report Writer: practical first steps, week by week.</div>
+  <div class="weeks">{% for w in r.launch_plan %}<div class="wk3"><span class="n">W{{ w.week }}</span><h4>{{ w.focus }}</h4><ul>{% for a in w.actions %}<li>{{ a }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+</section>
+
+<section class="sec" id="sources">
+  <h2><span class="n">6</span>Sources</h2>
+  <div class="by">Every price and claim links back to the page it came from, so you can check it.</div>
+  <ol class="srclist">{% for s in r.sources %}<li id="src-{{ s.id }}"><span class="id">{{ s.id }}</span><div>{{ s.title }}<br><a href="{{ s.url|safe_url }}" target="_blank" rel="noopener noreferrer nofollow">{{ s.url }}</a></div></li>{% endfor %}</ol>
+</section>
+
+{% if not public_sample %}
+<form method="post" action="/app/reports/{{ run.id }}/delete" class="row mt24"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-ghost btn-sm" type="submit" data-confirm="Delete this report for good?">{{ icon('trash') }} Delete this report</button></form>
+{% endif %}
+</div>
+{% endblock %}

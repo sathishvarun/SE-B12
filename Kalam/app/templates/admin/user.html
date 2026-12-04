@@ -1,0 +1,28 @@
+{% extends "app/base.html" %}
+{% block title %}{{ u.email }}{% endblock %}
+{% block content %}
+{% set msgs = {'block':'User blocked and signed out.','unblock':'User unblocked.','unlock':'Sign-in lock removed.','set_limit':'Daily limit saved.','self':"You can't block your own admin account."} %}
+{% if msg in msgs %}<div class="alert {{ 'alert-error' if msg == 'self' else 'alert-ok' }}">{{ msgs[msg] }}</div>{% endif %}
+<a class="small" href="/admin/users">← All users</a>
+<div class="page-head mt8"><div><h1 style="color:#6D1131">{{ u.name or u.email }}</h1><p>{{ u.email }} · joined {{ u.created_at.strftime('%d %b %Y') }} · signed up with {{ 'Google' if u.google_sub else 'email' }}</p></div>
+<span class="chip {{ 'chip-copper' if u.status == 'paused' else 'chip-saffron' }}">{{ 'Blocked' if u.status == 'paused' else 'Active' }}</span></div>
+<div class="grid g3">
+  <div class="box2"><h3>Access</h3><div class="stack mt16">
+    {% if u.status == 'paused' %}
+      <form method="post" action="/admin/users/{{ u.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="unblock"><button class="btn btn-primary btn-sm btn-block" type="submit">Unblock user</button></form>
+    {% else %}
+      <form method="post" action="/admin/users/{{ u.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="block"><button class="btn btn-danger btn-sm btn-block" type="submit" data-confirm="Block this user? They'll be signed out.">Block user</button></form>
+    {% endif %}
+    {% if locked %}<form method="post" action="/admin/users/{{ u.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="unlock"><button class="btn btn-sm btn-block" type="submit">Remove sign-in lock</button></form>{% endif %}
+  </div></div>
+  <div class="box2"><h3>Password</h3><p class="small muted">Forgot their password and lost their recovery code? Give them a temporary one.</p>
+    <form method="post" action="/admin/users/{{ u.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="reset_password"><button class="btn btn-sm" type="submit" data-confirm="Create a temporary password for this user?">Reset password</button></form></div>
+  <form class="box2" method="post" action="/admin/users/{{ u.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="set_limit">
+    <h3>Research runs per day</h3><p class="small faint">Leave empty to use the default ({{ settings.daily_limit }}).</p>
+    <div class="field"><input type="number" name="daily_limit" min="0" max="100" value="{{ u.daily_limit if u.daily_limit is not none else '' }}" aria-label="Daily limit"></div>
+    <button class="btn btn-sm" type="submit">Save</button></form>
+</div>
+<h3 class="mt32">Their reports</h3>
+{% set rows = [] %}{% for r in runs %}{% set _ = rows.append((r, u.email)) %}{% endfor %}{% set back = '/admin/users/' ~ u.id %}
+{% if rows %}{% include "admin/_rows.html" %}{% else %}<p class="muted small">No reports yet.</p>{% endif %}
+{% endblock %}

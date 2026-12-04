@@ -1,0 +1,26 @@
+{% extends "app/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+{% set msgs = {'saved':('ok','Saved.'),'wrong_password':('error',"Your current password isn't right."),'weak_password':('error','Pick a stronger password: at least 10 characters, not a common one, with a number or symbol.'),'password_changed':('ok','Password changed. Other devices were signed out.')} %}
+{% if msg in msgs %}<div class="alert alert-{{ msgs[msg][0] }}">{{ msgs[msg][1] }}</div>{% endif %}
+<div class="page-head"><div><h1 style="color:#6D1131">Profile</h1><p>{{ user.email }}{% if user.google_sub %} · Signed up with Google{% endif %}</p></div></div>
+<div class="grid g3">
+  <form class="box2" method="post" action="/app/profile"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <h3>Your name</h3>
+    <div class="field mt16"><input id="name" name="name" type="text" maxlength="120" value="{{ user.name }}" aria-label="Name"></div>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+  <form class="box2" method="post" action="/app/profile/password"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <h3>{{ 'Change password' if user.password_hash else 'Set a password' }}</h3>
+    {% if user.password_hash %}<div class="field mt16"><label for="current">Current password</label><input id="current" name="current" type="password" autocomplete="current-password" required></div>{% endif %}
+    <div class="field"><label for="new">New password</label><input id="new" name="new" type="password" autocomplete="new-password" required data-meter="pwMeter"><div class="meter"><i id="pwMeter"></i></div><div class="hint" id="pwMeterText">At least 10 characters.</div></div>
+    <button class="btn btn-primary" type="submit">Update password</button>
+  </form>
+  <form class="box2" method="post" action="/app/profile/recovery"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <h3>Recovery code</h3>
+    <p class="small muted">If you forget your password, this code lets you set a new one. Lost it? Make a new one here.</p>
+    {% if user.password_hash %}<div class="field"><label for="rpw">Confirm your password</label><input id="rpw" name="password" type="password" autocomplete="current-password" required></div>{% endif %}
+    <button class="btn" type="submit">Make a new recovery code</button>
+  </form>
+</div>
+{% endblock %}

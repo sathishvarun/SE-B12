@@ -1,0 +1,12 @@
+{% extends "app/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1 style="color:#6D1131">Users</h1><p>{{ rows|length }} accounts. Click a name to block, unblock or reset a password.</p></div>
+<form method="get" action="/admin/users" class="row"><input type="search" name="q" value="{{ q }}" placeholder="Search name or email" style="width:240px"><button class="btn btn-sm" type="submit">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Signed up with</th><th>Role</th><th>Status</th><th class="num">Reports</th><th>Joined</th><th>Last sign-in</th></tr></thead><tbody>
+{% for u in rows %}<tr><td><a href="/admin/users/{{ u.id }}"><b style="font-weight:600">{{ u.name or '-' }}</b></a></td><td class="small">{{ u.email }}</td><td class="small">{{ 'Google' if u.google_sub else 'Email' }}</td>
+<td>{% if u.is_admin %}<span class="chip chip-saffron">Admin</span>{% else %}<span class="chip">User</span>{% endif %}</td>
+<td><span class="chip {{ 'chip-copper' if u.status == 'paused' }}">{{ 'Blocked' if u.status == 'paused' else 'Active' }}</span></td><td class="num">{{ counts.get(u.id, 0) }}</td>
+<td class="small">{{ u.created_at.strftime('%d %b %Y') }}</td><td class="small">{{ u.last_login_at.strftime('%d %b, %H:%M') if u.last_login_at else '-' }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

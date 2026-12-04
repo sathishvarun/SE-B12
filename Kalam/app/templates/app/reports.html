@@ -1,0 +1,27 @@
+{% extends "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}My reports{% endblock %}
+{% block content %}
+{% if request.query_params.get('msg') == 'deleted' %}<div class="alert alert-ok">Report deleted.</div>{% endif %}
+{% if request.query_params.get('msg') == 'pick_two' %}<div class="alert alert-error">Pick two different reports to compare.</div>{% endif %}
+<div class="page-head"><div><h1 style="color:#6D1131">My reports</h1><p>Every research you've run. Open one to read it or download it.</p></div><a class="btn btn-primary" href="/app/new">{{ icon('plus') }} New research</a></div>
+{% if ready|length >= 2 %}
+<form class="cmp-pick" method="get" action="/app/compare">
+  <b>{{ icon('compare', 18) }} Compare two reports</b>
+  <select name="a" aria-label="First report">{% for r in ready %}<option value="{{ r.id }}">{{ r.market_a }} · {{ r.idea[:40] }}</option>{% endfor %}</select>
+  <span class="faint">vs</span>
+  <select name="b" aria-label="Second report">{% for r in ready %}<option value="{{ r.id }}" {{ 'selected' if loop.index == 2 }}>{{ r.market_a }} · {{ r.idea[:40] }}</option>{% endfor %}</select>
+  <button class="btn btn-gold btn-sm" type="submit">Compare</button>
+</form>
+{% endif %}
+{% if runs %}<div class="rep-list">
+{% for run in runs %}
+  {% set ready = run.status == 'done' %}
+  <a class="rep" href="{{ '/app/reports/' ~ run.id if ready else '/app/runs/' ~ run.id }}">
+    <span class="ic">{{ icon('file') }}</span>
+    <div><div class="t">{{ run.idea }}</div><div class="m">{{ run.market_a }} · {{ run.created_at.strftime('%d %b %Y, %H:%M') }} UTC{% if run.is_sample %} · Sample{% endif %}</div></div>
+    <span class="chip {{ 'chip-saffron' if ready else 'chip-copper' if run.status in ['failed','cancelled'] else '' }}">{{ {'done':'Ready','running':'Agents at work','queued':'Starting','failed':'Failed','cancelled':'Stopped'}[run.status] }}</span>
+  </a>
+{% endfor %}</div>
+{% else %}<div class="empty"><h3>No reports yet</h3><p>Your first research takes about 5 minutes.</p><a class="btn btn-primary" href="/app/new">Start research</a></div>{% endif %}
+{% endblock %}

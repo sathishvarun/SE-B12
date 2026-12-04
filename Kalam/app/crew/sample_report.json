@@ -1,0 +1,32 @@
+{
+  "title": "Competitor Report: Healthy Millet Meal Boxes, Coimbatore",
+  "idea": "Healthy millet meal boxes delivered for lunch",
+  "city": "Coimbatore",
+  "target_customer": "Office workers aged 25 to 40",
+  "competitors": [
+    {"name": "GreenBowl Kitchen", "price": "Rs 180 per meal", "price_value": 180, "channel": "Swiggy, Zomato", "strength": "Strong branding and photos", "weakness": "Same menu every day", "rating": 4.1, "source_ids": [1, 2]},
+    {"name": "MilletMan Meals", "price": "Rs 150 per meal", "price_value": 150, "channel": "WhatsApp orders", "strength": "Lowest price in town", "weakness": "Late delivery at peak hours", "rating": 3.8, "source_ids": [3]},
+    {"name": "FitPlate Express", "price": "Rs 240 per meal", "price_value": 240, "channel": "Own app", "strength": "Calorie tracking in the app", "weakness": "Expensive for daily use", "rating": 4.3, "source_ids": [4, 5]}
+  ],
+  "complaints": [
+    {"text": "Same menu every day, gets boring within a week", "competitors": ["GreenBowl Kitchen", "MilletMan Meals"], "mentions": 27, "source_ids": [2, 3]},
+    {"text": "No monthly subscription, have to order every day", "competitors": ["GreenBowl Kitchen", "MilletMan Meals", "FitPlate Express"], "mentions": 14, "source_ids": [2, 5]},
+    {"text": "Lunch arrives after 1:30 pm on busy days", "competitors": ["MilletMan Meals"], "mentions": 11, "source_ids": [3]}
+  ],
+  "praises": ["Taste of the ragi and kambu dishes", "Neat, leak-proof packing"],
+  "market_gap": "No one offers a rotating weekly millet menu with a monthly office subscription under Rs 200 per meal.",
+  "positioning": "Fresh millet lunch, new menu every day, Rs 3,999 per month.",
+  "launch_plan": [
+    {"week": 1, "focus": "Office tie-ups", "actions": ["Tie up with 3 IT parks", "Offer a 3-day free tasting for 20 staff each"]},
+    {"week": 2, "focus": "Menu and delivery", "actions": ["Fix a 20-dish rotating menu", "Test a 12:45 pm delivery slot"]},
+    {"week": 3, "focus": "First subscribers", "actions": ["Convert tasting users with a launch price", "Set up WhatsApp ordering and feedback"]},
+    {"week": 4, "focus": "Proof", "actions": ["Collect 50 Google reviews", "Share one office case study"]}
+  ],
+  "sources": [
+    {"id": 1, "title": "GreenBowl Kitchen listing (illustrative)", "url": "https://example.com/greenbowl"},
+    {"id": 2, "title": "GreenBowl Kitchen reviews (illustrative)", "url": "https://example.com/greenbowl-reviews"},
+    {"id": 3, "title": "MilletMan Meals WhatsApp catalogue (illustrative)", "url": "https://example.com/milletman"},
+    {"id": 4, "title": "FitPlate Express app pricing (illustrative)", "url": "https://example.com/fitplate"},
+    {"id": 5, "title": "FitPlate Express reviews (illustrative)", "url": "https://example.com/fitplate-reviews"}
+  ]
+}

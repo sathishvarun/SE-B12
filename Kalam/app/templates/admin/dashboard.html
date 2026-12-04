@@ -1,0 +1,27 @@
+{% extends "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1 style="color:#6D1131">Dashboard</h1><p>Everything happening on Kalam today (India time).</p></div></div>
+{% if not keys_ready %}<div class="alert alert-error">The Claude or SerpApi key is missing in .env, so users can't run research yet. Add both keys, restart, then check them in <a href="/admin/settings?check=1">Settings</a>.</div>{% endif %}
+{% if settings.kill_switch %}<div class="alert alert-error">New research is paused for everyone. <a href="/admin/settings">Turn it back on in Settings</a>.</div>{% endif %}
+<div class="kpis">{% for label, value, note in stats %}<div class="kpi"><span>{{ label }}</span><b>{{ value }}</b><small>{{ note }}</small></div>{% endfor %}</div>
+<h3>What you can do here</h3>
+<div class="does">
+  <a href="/admin/users"><b>{{ icon('users') }} Users</b><span>See everyone, block or unblock, reset a password</span></a>
+  <a href="/admin/reports"><b>{{ icon('file') }} All reports</b><span>Open any report, stop one that's stuck</span></a>
+  <a href="/admin/settings?check=1"><b>{{ icon('settings') }} Settings</b><span>Check the API keys, limits and AI model</span></a>
+  <a href="/app/new"><b>{{ icon('plus') }} Try it yourself</b><span>Run a research as a normal user would</span></a>
+</div>
+{% if running %}<h3>Running now</h3>{% set rows = running %}{% set back = '/admin' %}{% include "admin/_rows.html" %}<div class="mb24"></div>{% endif %}
+<div class="stack">
+  <div><h3>Latest reports</h3>{% set rows = recent %}{% set back = '/admin' %}{% if rows %}{% include "admin/_rows.html" %}{% else %}<div class="empty"><p class="mb0">No research yet.</p></div>{% endif %}</div>
+  <div id="messages" class="mt24"><h3>Messages from the contact form</h3>
+    {% for m in messages %}<div class="box2 mb8" {% if not m.read %}style="border-left:4px solid #F2B705"{% endif %}>
+      <div class="row between"><b>{{ m.name }}</b><span class="small faint">{{ m.at.strftime('%d %b, %H:%M') }}</span></div>
+      <div class="small faint">{{ m.email }} · {{ m.topic }}</div><p class="small mt8 mb8" style="white-space:pre-wrap">{{ m.message }}</p>
+      {% if not m.read %}<form method="post" action="/admin/messages/{{ m.id }}/read"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-ghost btn-sm" type="submit">Mark as read</button></form>{% endif %}
+    </div>{% else %}<div class="empty"><p class="mb0">No messages yet.</p></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

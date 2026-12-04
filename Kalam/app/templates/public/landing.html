@@ -1,0 +1,70 @@
+{% extends "public/base.html" %}
+{% block title %}Kalam · Know your competitors before you launch{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap inner">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span> Free · 5 AI agents · for Tamil Nadu founders</span>
+      <h1>Know your competitors<br><em>before you launch.</em></h1>
+      <p class="lead">Type your business idea and city. A team of AI agents finds your real competitors, their prices and what their customers complain about, then writes you a report with a 30-day launch plan. Every number has a source.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="{{ '/app/new' if user else '/signup' }}">Start free research</a>
+        <a class="btn btn-lg" href="/sample">See a sample report</a>
+      </div>
+      <p class="small faint mt16 mb0">Takes about 5 minutes. No payment.</p>
+    </div>
+    <div class="hero-card" aria-label="Example of the agents working">
+      <div class="row between mb8"><span class="small muted">Agents at work</span><span class="chip chip-saffron"><span class="pulse"></span> Live</span></div>
+      <div class="floor-mini">
+        <div class="msg"><span class="who m">Manager</span><span>Market Researcher, find millet lunch competitors in Coimbatore with prices.</span></div>
+        <div class="msg"><span class="who">Market Researcher</span><span>Found 3. Rs 150 to Rs 240 a meal, each with a source link.</span></div>
+        <div class="msg"><span class="who">Review Analyst</span><span>Top complaint, 27 reviews: "same menu every day".</span></div>
+        <div class="msg"><span class="who">Strategy Analyst</span><span>Gap: rotating menu on a monthly office plan under Rs 200.</span></div>
+        <div class="msg"><span class="who">Report Writer</span><span>Report ready with all 6 sections.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Three steps, about five minutes</h2>
+    <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+      <div class="step"><div class="n">01</div><h4>Fill a short form</h4><p class="small muted mb0">Business idea, city, target customer and any competitors you already know.</p></div>
+      <div class="step"><div class="n">02</div><h4>Watch the agents work</h4><p class="small muted mb0">The Manager gives each task to one agent, checks the result and passes it on. You see every step live.</p></div>
+      <div class="step"><div class="n">03</div><h4>Get your report</h4><p class="small muted mb0">Competitors, complaints, market gap, positioning, a 30-day plan and sources. Download it as PDF or Markdown.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="kicker">The team</div>
+    <h2>One Manager and four specialist agents</h2>
+    <div class="roster" style="grid-template-columns:repeat(5,1fr)">
+      <div class="agent-card lead"><div class="av">M</div><h4>Manager</h4><p>Gives each task to the right agent and checks the work.</p></div>
+      <div class="agent-card"><div class="av">MR</div><h4>Market Researcher</h4><p>Finds 3 to 5 real competitors, prices and where they sell.</p></div>
+      <div class="agent-card"><div class="av">RA</div><h4>Review Analyst</h4><p>Reads Google reviews to find what customers like and hate.</p></div>
+      <div class="agent-card"><div class="av">SA</div><h4>Strategy Analyst</h4><p>Finds the market gap and suggests a price and positioning.</p></div>
+      <div class="agent-card"><div class="av">RW</div><h4>Report Writer</h4><p>Writes the final report with every source.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="kicker">What's in your report</div>
+    <h2>Six sections, every number sourced</h2>
+    <div class="diff">
+      <div class="card"><h3>1. Key competitors</h3><p class="muted mb0">Who is already selling, at what price, on which platform, their strength and weakness.</p></div>
+      <div class="card"><h3>2. Customer complaints</h3><p class="muted mb0">The pain points you can solve better than them.</p></div>
+      <div class="card"><h3>3. Market gap</h3><p class="muted mb0">The one opportunity nobody is serving well today.</p></div>
+      <div class="card"><h3>4. Positioning</h3><p class="muted mb0">A clear one-line offer with a price.</p></div>
+      <div class="card"><h3>5. 30-day launch plan</h3><p class="muted mb0">Practical first steps, week by week.</p></div>
+      <div class="card"><h3>6. Sources</h3><p class="muted mb0">Every price links to the page it came from, so you can check it.</p></div>
+    </div>
+    <div class="row mt32"><a class="btn btn-primary btn-lg" href="{{ '/app/new' if user else '/signup' }}">Start free research</a><a class="btn btn-ghost btn-lg" href="/contact">Ask a question</a></div>
+  </div>
+</section>
+{% endblock %}

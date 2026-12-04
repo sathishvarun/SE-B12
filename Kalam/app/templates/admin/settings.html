@@ -1,0 +1,39 @@
+{% extends "app/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+{% set m = {'saved':('ok','Settings saved. They apply straight away.'),'bad_model':('error',"That model name doesn't look right. It should start with claude-."),'backup':('ok','Backup saved.')} %}
+{% if msg in m %}<div class="alert alert-{{ m[msg][0] }}">{{ m[msg][1] }}</div>{% endif %}
+<div class="page-head"><div><h1 style="color:#6D1131">Settings</h1><p>API keys, limits and the AI model.</p></div><a class="btn btn-primary btn-sm" href="/admin/settings?check=1">Check the API keys</a></div>
+<div class="grid g2">
+  <div class="box2"><h3>API keys</h3><p class="small faint">Keys live in the .env file on the server. They're never shown here.</p>
+    <dl class="kv mt16" style="grid-template-columns:150px 1fr">
+      <dt>Claude</dt><dd>{% if not anthropic_set %}<span class="bad-dot">● Not added</span>{% elif claude is none %}<span class="faint">Added · press "Check the API keys"</span>{% elif claude.ok %}<span class="ok-dot">● {{ claude.detail }}</span>{% else %}<span class="bad-dot">● {{ claude.detail }}</span>{% endif %}</dd>
+      <dt>SerpApi</dt><dd>{% if not serp_set %}<span class="bad-dot">● Not added</span>{% elif serp is none %}<span class="faint">Added · press "Check the API keys"</span>{% elif serp.ok %}<span class="ok-dot">● Working · {{ serp.detail }}</span>{% else %}<span class="bad-dot">● {{ serp.detail }}</span>{% endif %}</dd>
+      <dt>Demo mode</dt><dd>{{ 'On: research uses sample data' if simulate else 'Off' }}</dd>
+    </dl></div>
+  <form class="box2" method="post" action="/admin/settings"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <h3>Limits and AI model</h3>
+    <div class="grid g2 mt16">
+      <div class="field"><label for="dl">Research runs per user per day</label><input id="dl" type="number" name="daily_limit" min="0" max="100" value="{{ s.daily_limit }}"></div>
+      <div class="field"><label for="ms">Max web searches per research</label><input id="ms" type="number" name="max_searches_per_run" min="5" max="200" value="{{ s.max_searches_per_run }}"></div>
+    </div>
+    <div class="grid g2">
+      <div class="field"><label for="model">Manager model</label><input id="model" type="text" name="model" value="{{ s.model }}" class="mono"></div>
+      <div class="field"><label for="wm">Agents model (cheaper is fine)</label><input id="wm" type="text" name="worker_model" value="{{ s.worker_model }}" class="mono"></div>
+    </div>
+    <p class="hint mb16">A smaller model for the 4 agents keeps the Claude cost of each research low.</p>
+    <div class="field"><label for="sc">SerpApi cost per search (USD, from your SerpApi plan)</label><input id="sc" type="number" step="0.001" min="0" max="1" name="serpapi_cost_per_search" value="{{ s.serpapi_cost_per_search }}"><div class="hint">Developer plan: $75 for 5,000 searches = 0.015. Used for the cost table in All reports.</div></div>
+    <label class="switch mb8"><input type="checkbox" name="signup_open" value="1" {% if s.signup_open %}checked{% endif %}> Allow new sign-ups</label>
+    <label class="switch mb8"><input type="checkbox" name="kill_switch" value="1" {% if s.kill_switch %}checked{% endif %}> Pause all new research</label>
+    <div class="field"><label for="mm">Message shown while paused (optional)</label><input id="mm" type="text" name="maintenance_message" maxlength="300" value="{{ s.maintenance_message }}"></div>
+    <button class="btn btn-primary" type="submit">Save settings</button>
+  </form>
+</div>
+<div class="grid g2 mt24">
+  <div class="box2"><div class="row between"><h3 class="mb0">Backups</h3><form method="post" action="/admin/settings/backup"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-sm" type="submit">Back up now</button></form></div>
+    <p class="small faint mt8">Automatic every 24 hours; the last 7 are kept in data/backups. Last: {{ s.last_backup or 'never' }}.</p>
+    {% if backups %}<ul class="small muted">{% for b in backups %}<li class="mono">{{ b.name }}</li>{% endfor %}</ul>{% endif %}</div>
+  <div class="box2"><h3>Recent activity</h3>
+    {% for l in logs %}<div class="row between small mt8"><span><b>{{ l.action }}</b> <span class="faint">{{ l.actor }}</span></span><span class="faint">{{ l.at.strftime('%d %b, %H:%M') }}</span></div>{% else %}<p class="muted small">Nothing yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

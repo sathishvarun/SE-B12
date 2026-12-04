@@ -1,0 +1,21 @@
+{% extends "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}Compare cities{% endblock %}
+{% block content %}
+{% set L, R = pair[0], pair[1] %}
+<div class="page-head"><div><div class="small faint">Compare cities</div><h1 style="color:#6D1131">{{ L[0].market_a }} vs {{ R[0].market_a }}</h1><p>{{ L[0].idea }}</p></div><a class="btn btn-out" href="/app/reports">Back to My reports</a></div>
+<div class="cmp">
+  <div class="cmp-row cmp-head"><div></div>{% for run, r in pair %}<div><b>{{ run.market_a }}</b><div class="small faint">{{ run.created_at.strftime('%d %b %Y') }} · <a href="/app/reports/{{ run.id }}">Open report</a></div></div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Competitors found</div>{% for run, r in pair %}<div class="big">{{ r.competitors|length }}</div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Price range</div>{% for run, r in pair %}<div>{% if r.price_low is not none %}<b>Rs {{ '{:,.0f}'.format(r.price_low) }} – Rs {{ '{:,.0f}'.format(r.price_high) }}</b>{% else %}<span class="faint">Not enough prices</span>{% endif %}</div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Key competitors</div>{% for run, r in pair %}<div><ul class="plain">{% for c in r.competitors %}<li><b>{{ c.name }}</b> <span class="muted">{{ c.price }}</span></li>{% endfor %}</ul></div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Top complaints</div>{% for run, r in pair %}<div><ul class="plain">{% for c in r.complaints[:3] %}<li>"{{ c.text }}"</li>{% else %}<li class="faint">None found</li>{% endfor %}</ul></div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Market gap</div>{% for run, r in pair %}<div>{{ r.market_gap }}</div>{% endfor %}</div>
+  <div class="cmp-row"><div class="lab">Positioning</div>{% for run, r in pair %}<div class="offer-sm">"{{ r.positioning }}"</div>{% endfor %}</div>
+</div>
+{% set a, b = L[1], R[1] %}
+{% set notes = [] %}
+{% if a.price_low is not none and b.price_low is not none and a.price_low != b.price_low %}{% set _ = notes.append('Entry prices start lower in ' ~ (L[0].market_a if a.price_low < b.price_low else R[0].market_a) ~ '.') %}{% endif %}
+{% if a.competitors|length != b.competitors|length %}{% set _ = notes.append((L[0].market_a if a.competitors|length < b.competitors|length else R[0].market_a) ~ ' has fewer competitors found, so it may be easier to enter.') %}{% endif %}
+{% if notes %}<div class="alert alert-info mt16"><b>Quick read:</b> {{ notes|join(' ') }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "app/base.html" %}
+{% block title %}All reports{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1 style="color:#6D1131">All reports</h1><p>Every research run by every user. Open any report, or stop one that's stuck.</p></div>
+<div class="filters">{% for s, l in [('','All'),('running','Running'),('done','Ready'),('failed','Failed'),('cancelled','Stopped')] %}<a class="{{ 'on' if status == s }}" href="/admin/reports{{ '?status=' ~ s if s }}">{{ l }}</a>{% endfor %}</div></div>
+<div class="costs">
+{% for c in costs %}<div class="costc"><div class="small faint">{{ c.label }}</div><div class="v">${{ '%.2f'|format(c.total) }}</div>
+<div class="small">Claude ${{ '%.2f'|format(c.claude) }} · SerpApi ${{ '%.2f'|format(c.serp) }} ({{ c.searches }} searches)</div>
+<div class="small muted">{{ c.reports }} reports · ${{ '%.2f'|format(c.avg) }} per report</div></div>{% endfor %}
+</div>
+{% set back = '/admin/reports' %}
+{% if rows %}{% include "admin/_rows.html" %}{% else %}<div class="empty"><p class="mb0">No reports here.</p></div>{% endif %}
+{% endblock %}

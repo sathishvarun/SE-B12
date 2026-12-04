@@ -1,0 +1,45 @@
+{% from "partials/icons.html" import icon, logo_mark %}<!doctype html>
+<html lang="en">
+<head>
+{% include "partials/head.html" %}
+<title>{% block title %}Kalam{% endblock %}</title>
+</head>
+<body>
+{% if settings.maintenance_message %}<div class="banner">{{ settings.maintenance_message }}</div>{% endif %}
+<header class="pub-nav">
+  <div class="inner">
+    <a class="logo" href="/">{{ logo_mark() }}Kalam</a>
+    <nav class="links" aria-label="Main">
+      <a class="hide-sm" href="/#how">How it works</a>
+      <a class="hide-sm" href="/#team">The team</a>
+      <a class="hide-sm" href="/sample">Sample report</a>
+      {% if user %}
+        <a class="btn btn-primary btn-sm" href="{{ '/admin' if user.is_admin else '/app/new' }}">Open Kalam</a>
+      {% else %}
+        <a href="/login">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/signup">Try it free</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div class="wrap cols">
+    <div>
+      <a class="logo" href="/">{{ logo_mark() }}Kalam</a>
+      <p class="mt8 mb0">Market-entry research by a team of AI agents.<br>Made in {{ config.OPERATOR_CITY }}.</p>
+    </div>
+    <div class="links">
+      <a href="/sample">Sample report</a>
+      <a href="/contact">Contact</a>
+      <a href="/legal/terms">Terms</a>
+      <a href="/legal/privacy">Privacy</a>
+      <a href="/legal/ai">AI disclaimer</a>
+      <a href="/legal/acceptable-use">Acceptable use</a>
+    </div>
+  </div>
+</footer>
+<script src="/static/js/app.js?v=4" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

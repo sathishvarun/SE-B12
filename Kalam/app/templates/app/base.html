@@ -1,0 +1,43 @@
+{% from "partials/icons.html" import icon, logo_mark %}<!doctype html>
+<html lang="en">
+<head>
+{% include "partials/head.html" %}
+<title>{% block title %}Kalam{% endblock %} · Kalam</title>
+</head>
+<body>
+{% set area = 'admin' if path.startswith('/admin') else 'app' %}
+{% if settings.kill_switch and settings.maintenance_message %}<div class="banner">{{ settings.maintenance_message }}</div>{% endif %}
+<header class="kbar">
+  <div class="kbar-in">
+    <a class="logo" href="{{ '/admin' if area == 'admin' else '/app/new' }}">{{ logo_mark() }}Kalam{% if area == 'admin' %}<span class="tag">Admin</span>{% endif %}</a>
+    <button class="icon-btn navtoggle" type="button" id="menuBtn" aria-label="Open menu">{{ icon('menu') }}</button>
+    {% macro nl(href, label, ic, exact=False) -%}
+      {%- set on = (path == href) if exact else (path == href or path.startswith(href + '/')) -%}
+      <a href="{{ href }}" class="{{ 'on' if on }}" {% if on %}aria-current="page"{% endif %}>{{ icon(ic) }}<span>{{ label }}</span></a>
+    {%- endmacro %}
+    <nav class="menu" aria-label="Main">
+      {% if area == 'admin' %}
+        {{ nl('/admin', 'Dashboard', 'home', exact=True) }}
+        {{ nl('/admin/users', 'Users', 'users') }}
+        {{ nl('/admin/reports', 'All reports', 'file') }}
+        {{ nl('/admin/settings', 'Settings', 'settings') }}
+      {% else %}
+        {{ nl('/app/new', 'New research', 'plus') }}
+        {% set on_rep = path.startswith('/app/reports') or path.startswith('/app/runs') or path.startswith('/app/compare') %}
+        <a href="/app/reports" class="{{ 'on' if on_rep }}">{{ icon('file') }}<span>My reports</span></a>
+        {{ nl('/app/profile', 'Profile', 'user') }}
+      {% endif %}
+    </nav>
+    <div class="who">
+      {% if user.is_admin %}<a class="switch-link" href="{{ '/app/new' if area == 'admin' else '/admin' }}">{{ 'User view' if area == 'admin' else 'Admin' }}</a>{% endif %}
+      <span class="avatar" title="{{ user.email }}">{{ user.first_name[:1]|upper }}</span>
+      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-sm btn-out" type="submit">{{ icon('logout') }}<span>Sign out</span></button></form>
+    </div>
+  </div>
+</header>
+<main class="wide" id="main">{% block content %}{% endblock %}</main>
+<footer class="app-foot"><a href="/legal/terms">Terms</a><a href="/legal/privacy">Privacy</a><a href="/legal/ai">AI disclaimer</a><a href="/contact">Contact</a></footer>
+<script src="/static/js/app.js?v=4" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

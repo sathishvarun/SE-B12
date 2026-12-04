@@ -1,0 +1,32 @@
+{% extends "app/base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block title %}New research{% endblock %}
+{% block content %}
+{% if welcome %}<div class="alert alert-ok">Welcome, {{ user.first_name }}! A sample report is already in <a href="/app/reports">My reports</a> so you can see what you'll get.</div>{% endif %}
+<div class="newgrid">
+  <form class="formcard" method="post" action="/app/new" id="brief">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h1 class="lead-title">Research your competitors</h1>
+    <p class="muted">Tell us your business idea. Our AI agents find your real competitors, their prices and what their customers complain about, then write you a report with a launch plan.</p>
+    {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+    <div class="field mt16"><label for="idea"><span class="num">1</span>Business idea</label><input id="idea" name="idea" type="text" required maxlength="300" value="{{ form.idea or '' }}" placeholder="Healthy millet meal boxes delivered for lunch"></div>
+    <div class="field"><label for="city"><span class="num">2</span>City</label><input id="city" name="city" type="text" required maxlength="80" value="{{ form.city or '' }}" placeholder="Coimbatore" list="cities"></div>
+    <datalist id="cities">{% for c in cities %}<option value="{{ c }}">{% endfor %}</datalist>
+    <div class="field"><label for="customer"><span class="num">3</span>Target customer</label><input id="customer" name="customer" type="text" maxlength="200" value="{{ form.customer or '' }}" placeholder="Office workers, age 25 to 40"></div>
+    <div class="field"><label for="known"><span class="num">4</span>Known competitors <span class="faint">(optional)</span></label><input id="known" name="known" type="text" maxlength="400" value="{{ form.known or '' }}" placeholder="Leave blank and the agents will find them"></div>
+    <button class="btn btn-primary btn-lg btn-block" type="submit" id="goBtn">{{ icon('send') }} Start research</button>
+    <p class="hint">Takes about 3 to 5 minutes. You can watch the agents work.</p>
+  </form>
+  <div class="team">
+    <h3>Your research team</h3>
+    <p class="sub">The Manager gives each job to one agent, checks the result, then passes it to the next.</p>
+    <div class="chain">
+      {% for a in agents %}
+        <div class="a {{ 'm' if loop.first }}"><span class="c">{{ a.ini }}</span><div><b>{{ a.name }}</b><small>{{ a.does }}</small></div></div>
+        {% if not loop.last %}<div class="down">▼</div>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="quota2"><span>Research runs left today</span><b>{{ [limit - used, 0]|max }} / {{ limit }}</b></div>
+  </div>
+</div>
+{% endblock %}

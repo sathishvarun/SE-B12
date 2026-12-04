@@ -1,0 +1,9 @@
+<div class="table-wrap"><table><thead><tr><th>When (UTC)</th><th>User</th><th>Business idea</th><th>City</th><th>Status</th><th class="num">Searches</th><th class="num">Claude</th><th class="num">SerpApi</th><th></th></tr></thead><tbody>
+{% for r, email in rows %}<tr>
+<td class="small">{{ r.created_at.strftime('%d %b, %H:%M') }}</td><td class="small">{{ email }}</td>
+<td>{% if r.status == 'done' %}<a href="/app/reports/{{ r.id }}">{{ r.idea[:56] }}</a>{% else %}<a href="/app/runs/{{ r.id }}">{{ r.idea[:56] }}</a>{% endif %}{% if r.error %}<div class="small copper">{{ r.error[:100] }}</div>{% endif %}</td>
+<td class="small">{{ r.market_a }}</td>
+<td><span class="chip {{ 'chip-saffron' if r.status == 'done' else 'chip-copper' if r.status in ['failed','cancelled'] }}">{{ {'done':'Ready','running':'Running','queued':'Starting','failed':'Failed','cancelled':'Stopped'}[r.status] }}</span>{% if r.simulated %} <span class="chip">demo</span>{% endif %}</td>
+<td class="num">{{ r.searches }}</td><td class="num">${{ '%.3f'|format(r.cost_usd) }}</td><td class="num">${{ '%.3f'|format(r.searches * (settings.serpapi_cost_per_search or 0)) }}</td>
+<td>{% if r.status in ['queued','running'] %}<form method="post" action="/app/runs/{{ r.id }}/stop?back={{ back or '/admin' }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-danger btn-sm" type="submit" data-confirm="Stop this research?">Stop</button></form>{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>

@@ -1,0 +1,5 @@
+{% extends "public/base.html" %}
+{% block title %}{{ title }} · Kalam{% endblock %}
+{% block content %}
+<div class="auth"><div class="auth-card"><h1>{{ title }}</h1><p class="muted">{{ message }}</p><div class="row"><a class="btn btn-primary" href="/" data-back>Go back</a><a class="btn btn-ghost" href="{{ '/app' if user else '/' }}">Home</a></div></div></div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "public/base.html" %}
+{% block title %}Contact · Kalam{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-card" style="max-width:520px">
+    {% if sent %}
+      <span class="chip chip-saffron mb16">Message received</span>
+      <h1>Thank you</h1>
+      <p class="muted">Your message is with the team. If you're signed in, the reply appears under the bell icon in your workspace; otherwise we'll reply to the email you gave.</p>
+      <a class="btn btn-primary btn-block" href="{{ '/app' if user else '/' }}">Back to Kalam</a>
+    {% else %}
+      <h1>Talk to us</h1>
+      <p class="muted">Questions, a demo for your team, a problem or an idea. We read every message.</p>
+      {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" action="/contact" novalidate>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="grid g2">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required maxlength="120" value="{{ form.name or '' }}"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required value="{{ form.email or '' }}"></div>
+        </div>
+        <div class="field"><label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            {% for v, l in [('question','A question'),('demo','A demo for my team'),('problem','Something is not working'),('feedback','Feedback or an idea')] %}
+            <option value="{{ v }}" {% if form.topic == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required maxlength="3000">{{ form.message or '' }}</textarea></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Send message</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
