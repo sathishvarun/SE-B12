@@ -1,33 +1,49 @@
-# InsightForge – Self-Correcting Agentic Data Analyst
+# InsightForge – SaaS-style Agentic Data Analyst
 
-**Unique concept:** InsightForge is a polished, production-minded Streamlit application that implements a true agentic self-correcting analysis loop (Planner → Coder → Executor → Reviewer).
+Proper multi-user product structure (not a single-page demo).
 
-Unlike generic data chatbots, it specialises in **hidden opportunity mining**: it finds root causes of performance drops or spikes, cross-category patterns, regional anomalies, and then generates prioritised, actionable recommendations with estimated impact. The Reviewer agent forces self-correction until the analysis is solid.
+## What this is
+- Login screen
+- Role-based access (Admin vs User)
+- Sidebar menus
+- Dashboard, Analyze, History pages
+- Admin panel
+- Modern professional colour system (indigo primary, clean light background)
 
-Built for intermediate/advanced learners and real business use (retail, services, marketing data). Professional UI, logging, safe code execution, and clear agent conversation trail.
+## Colour concept
+- Primary: Indigo `#4F46E5`
+- Background: Soft `#F8FAFC`
+- Cards: White with subtle borders
+- Sidebar: Deep slate `#0F172A`
+- Text: `#0F172A`
 
-## Run locally (VS Code / Mac / Windows)
+## Run locally (VS Code / Mac)
+1. Copy `.env.example` to `.env` and add your OpenAI key.
+2. 
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-1. Clone the repo and go into the folder:
-   ```bash
-   git clone https://github.com/sathishvarun/SE-B12.git
-   cd SE-B12/InsightForge
-   ```
-2. Create virtual environment and install:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate          # Mac/Linux
-   # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-3. Run:
-   ```bash
-   streamlit run app.py
-   ```
-4. Enter your OpenAI API key in the sidebar.
+## Demo logins
+- Admin: `admin` / `admin123`
+- User: `user` / `user123`
 
-## Deploy live
+## Structure
+```
+InsightForge/
+├── app.py                 # Login + home
+├── pages/
+│   ├── 1_Dashboard.py
+│   ├── 2_Analyze.py
+│   ├── 3_History.py
+│   └── 4_Admin.py
+├── .streamlit/config.toml
+├── .env.example
+├── requirements.txt
+└── README.md
+```
 
-Use Streamlit Community Cloud pointing to this folder path, or any hosting that supports Streamlit.
-
-**Colour concept:** Deep navy + Teal accents, professional SaaS look.
+Next steps you can ask for: real database auth, full agent loop wired in, billing, better charts, dark mode, etc.
