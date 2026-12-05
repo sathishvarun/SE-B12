@@ -5,6 +5,7 @@ Demo projects by **[Sathish Sakthivel](https://github.com/sathishvarun)** — se
 👉 **Full profile, featured projects and descriptions:** [github.com/sathishvarun](https://github.com/sathishvarun)
 
 ## 🚀 Live apps
+- **Kural** (LangChain multi-agent grievance desk for cities and panchayats) — [code](Kural)
 - **Kanakku** (AutoGen multi-agent accounts for shop owners: shop + home books) — https://kanakku.sathishsakthivel.tech · [code](Kanakku)
 - **Kalam** (CrewAI competitor research for Tamil Nadu founders) — https://kalam.sathishsakthivel.tech · [code](Kalam)
 - **Virundhu** (review intelligence for Tamil Nadu restaurants) — https://virundhu.sathishsakthivel.tech · [code](Virundhu)
@@ -12,6 +13,7 @@ Demo projects by **[Sathish Sakthivel](https://github.com/sathishvarun)** — se
 - **AI Customer Support Desk** (3-agent AutoGen) — https://support.sathishsakthivel.tech · [code](Week5/support-desk-project)
 
 ## ⭐ Newest project
+- **Kural — every complaint, sorted before anyone reads it** (LangChain LCEL + OpenAI + FastAPI + SQLite + RAG): a Main Agent hands work to six sub-agents (Intake, Ward Routing, Triage, Reply, Escalation, Insight), each with three child agents. Citizens report by typing or by voice in English, Tamil or Hindi, with mobile number, town, ward and location; ward teams see only their wards, admin sees all five zones and 100 wards; late items escalate ward → zone → city automatically. Quick help answers only from the site's own knowledge base, plus a narrated product tour in three languages. [code & concepts](Kural)
 - **Kanakku — every கணக்கு, shop and home** (Microsoft AutoGen SelectorGroupChat + OpenAI + FastAPI + RAG + Docker/Traefik): a main agent leads sub-agent teams — a self-correcting data analyst (Planner, Coder, sandboxed Executor, Reviewer) and a money team (Importer, Categoriser, Expense, Income, Cash Book, Credit, Loan and Savings agents). PhonePe/GPay/Paytm/bank statement imports with duplicate removal, petty cash, credit book, loans and EMI maths, gold loans, chit funds, bills, a RAG chat over each user's own books, and an admin console with cost and privacy controls. [code & concepts](Kanakku) · [live](https://kanakku.sathishsakthivel.tech)
 - **Kalam — know your competitors before you launch** (CrewAI hierarchical crew + Claude + SerpApi + FastAPI + Docker/Traefik): a Manager agent briefs four agents (Market Researcher, Review Analyst, Strategy Analyst, Report Writer), checks their work with guardrails and sends weak work back; the founder watches them live and gets a 6-section report where every price has a source. Share links, two-city comparison, fresh re-runs, PDF/Markdown download, and an admin view of Claude + SerpApi cost per report. [code & concepts](Kalam) · [live](https://kalam.sathishsakthivel.tech)
 - **Virundhu — every guest, heard** (FastAPI + PostgreSQL + Redis/ARQ + LangChain + React 19 + Docker/Traefik): Google, QR, Zomato and Swiggy reviews in one inbox, read in Tamil, Tanglish and English, instant food-safety alerts, reply drafts, Quick help chat with hand-over to a person, admin console with billing and audit. [code & concepts](Virundhu) · [live](https://virundhu.sathishsakthivel.tech)
@@ -26,6 +28,7 @@ Demo projects by **[Sathish Sakthivel](https://github.com/sathishvarun)** — se
 | [Week 4](Week4) | n8n agents & CrewAI | [Telegram agents](Week4/Day1), [n8n agent workflows](Week4/Day2), [Travel planner](Week4/Day3), [Newsletter crew](Week4/Day4), [Support crew](Week4/Day5/support-agent) |
 | [Week 5](Week5) | AutoGen multi-agent | [HR agent](Week5/Day1/hr-agent), [Weather agent](Week5/Day2/weather-news-agent), [Support hub](Week5/Day3/autogen-support-hub), [Support desk](Week5/support-desk-project), [AI Help Desk](Week5/smart-helpdesk-agents) |
 | [Week 6](Week6) | Fine-tuning & distillation | [Marketing AI Assistant (LoRA + RAG)](Week6/Day1-Day2/Marketing_AI_Assistant), [SLM distillation](Week6/Day3-Day4/slm-distillation) |
+| [Kural](Kural) | LangChain multi-agent SaaS | [Civic grievance desk: agent hierarchy, voice complaints, wards and zones, RAG help](Kural) |
 | [Kanakku](Kanakku) | AutoGen multi-agent SaaS | [Shop + home accounts: agent teams, UPI imports, loans, chits, RAG chat, admin](Kanakku) |
 | [Kalam](Kalam) | CrewAI multi-agent app | [Hierarchical crew: Manager + 4 agents, live tracker, sourced reports, admin costs](Kalam) |
 | [Virundhu](Virundhu) | Full-stack SaaS | [Restaurant review intelligence: AI reading, alerts, billing, admin](Virundhu) |

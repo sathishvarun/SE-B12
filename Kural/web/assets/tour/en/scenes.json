@@ -1,0 +1,97 @@
+[
+ {
+  "file": "00-title.jpg",
+  "name": "title",
+  "secs": 4.0
+ },
+ {
+  "file": "01-home.jpg",
+  "name": "home",
+  "secs": 5.5
+ },
+ {
+  "file": "02-report.jpg",
+  "name": "report",
+  "secs": 6.0
+ },
+ {
+  "file": "03-voice.jpg",
+  "name": "voice",
+  "secs": 6.0
+ },
+ {
+  "file": "04-receipt.jpg",
+  "name": "receipt",
+  "secs": 5.5
+ },
+ {
+  "file": "05-track.jpg",
+  "name": "track",
+  "secs": 5.5
+ },
+ {
+  "file": "06-pulse.jpg",
+  "name": "pulse",
+  "secs": 6.0
+ },
+ {
+  "file": "07-ward.jpg",
+  "name": "ward",
+  "secs": 5.0
+ },
+ {
+  "file": "08-urgent.jpg",
+  "name": "urgent",
+  "secs": 5.5
+ },
+ {
+  "file": "09-issue.jpg",
+  "name": "issue",
+  "secs": 6.5
+ },
+ {
+  "file": "10-close.jpg",
+  "name": "close",
+  "secs": 5.5
+ },
+ {
+  "file": "11-agents.jpg",
+  "name": "agents",
+  "secs": 6.5
+ },
+ {
+  "file": "12-runs.jpg",
+  "name": "runs",
+  "secs": 6.0
+ },
+ {
+  "file": "13-brief.jpg",
+  "name": "brief",
+  "secs": 5.5
+ },
+ {
+  "file": "14-sla.jpg",
+  "name": "sla",
+  "secs": 5.0
+ },
+ {
+  "file": "15-city.jpg",
+  "name": "city",
+  "secs": 6.0
+ },
+ {
+  "file": "16-team.jpg",
+  "name": "team",
+  "secs": 5.5
+ },
+ {
+  "file": "17-help.jpg",
+  "name": "help",
+  "secs": 6.0
+ },
+ {
+  "file": "18-end.jpg",
+  "name": "end",
+  "secs": 4.5
+ }
+]

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kural — AI grievance desk for cities</title>
+<meta name="description" content="Kural reads citizen petitions in English, Tamil and Tanglish, sends each to the right department, flags the urgent ones and writes the weekly brief.">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=6">
+<link rel="stylesheet" href="/assets/app.css?v=6">
+</head>
+<body>
+<div id="root" aria-live="polite"></div>
+<div id="toast" role="status"></div>
+<button id="helpFab" class="help-fab" aria-label="Quick help" hidden>Help</button>
+<section id="helpPanel" class="help-panel" hidden aria-label="Quick help">
+  <header><strong>Quick help</strong><button class="x" data-action="help-close" aria-label="Close">×</button></header>
+  <div id="helpLog" class="help-log"><p class="bot">Vanakkam! Ask how to report or track an issue, deadlines, wards, or how Kural's AI agents work.</p></div>
+  <form id="helpForm"><input name="q" maxlength="300" placeholder="Type your question" autocomplete="off" aria-label="Your question"><button>Ask</button></form>
+</section>
+<script src="/assets/app.js?v=6"></script>
+</body>
+</html>

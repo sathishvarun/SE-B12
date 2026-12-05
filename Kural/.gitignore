@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+data/*.db-*
+data/admin-login.txt
+backups/
+docs/screens/*.tmp
+.pytest_cache/
+web/assets/tour/*/parts/
+docs/screens/
