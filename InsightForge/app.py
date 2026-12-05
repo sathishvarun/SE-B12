@@ -8,7 +8,7 @@ load_dotenv()
 
 st.set_page_config(
     page_title="InsightForge",
-    page_icon="✦",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -74,10 +74,9 @@ authenticator = stauth.Authenticate(
     cookie_config['name'],
     cookie_config['key'],
     cookie_config['expiry_days'],
-    auto_hash=False  # we already hashed
+    auto_hash=False
 )
 
-# Login (new API style)
 try:
     authenticator.login(location='main')
 except Exception as e:
@@ -99,7 +98,7 @@ if st.session_state.get("authentication_status"):
         st.markdown("---")
         st.page_link("app.py", label="Home", icon="🏠")
         st.page_link("pages/1_Dashboard.py", label="Dashboard", icon="📊")
-        st.page_link("pages/2_Analyze.py", label="Analyze Data", icon="✦")
+        st.page_link("pages/2_Analyze.py", label="Analyze Data", icon="✨")
         st.page_link("pages/3_History.py", label="My Analyses", icon="📁")
         if role == "admin":
             st.markdown("---")
@@ -122,6 +121,6 @@ if st.session_state.get("authentication_status"):
 elif st.session_state.get("authentication_status") is False:
     st.error('Username or password is incorrect')
 elif st.session_state.get("authentication_status") is None:
-    st.markdown('<div class="main-header">✦ InsightForge</div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header">✨ InsightForge</div>', unsafe_allow_html=True)
     st.markdown('<div class="sub-header">Self-correcting agentic analyst for business data</div>', unsafe_allow_html=True)
     st.info("Demo credentials: **admin / admin123** or **user / user123**")
