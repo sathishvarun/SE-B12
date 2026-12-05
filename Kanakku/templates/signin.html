@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Kanakku</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/kanakku.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <a class="brand" href="/"><img src="/static/img/logo.svg" alt=""> Kanakku</a>
+    <div>
+      <h2>Numbers you can check, in the language you think in.</h2>
+      <ul>
+        <li>Upload a CSV or Excel export</li>
+        <li>Ask in Tamil or English</li>
+        <li>See every step, checked by the Reviewer</li>
+      </ul>
+    </div>
+    <p class="hint">Free during the demo. No card, no payments.</p>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-card">
+      <a class="brand" href="/"><img src="/static/img/logo.svg" alt=""> Kanakku</a>
+      <h1 id="title">Welcome back</h1>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabIn" class="on" role="tab">Sign in</button>
+        <button type="button" id="tabUp" role="tab">Create account</button>
+      </div>
+      <div id="msg" class="msg err hidden" role="alert"></div>
+
+      <a class="btn google hidden" id="googleBtn" href="/auth/google">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.5 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.4 0-11.7-4-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+        Continue with Google
+      </a>
+      <div class="or hidden" id="orLine">or use email</div>
+
+      <form id="inForm" novalidate>
+        <label for="inEmail">Email</label>
+        <input id="inEmail" type="email" autocomplete="username" required>
+        <label for="inPw">Password</label>
+        <input id="inPw" type="password" autocomplete="current-password" required>
+        <p class="hint"><a href="#" id="forgotLink">Forgot password?</a></p>
+        <button class="btn brick" type="submit" id="inBtn">Sign in</button>
+      </form>
+
+      <form id="fpForm" class="hidden" novalidate>
+        <p>If you joined with Google, just use <b>Continue with Google</b>. Otherwise send this request: the admin will set a temporary password and reply to you.</p>
+        <label for="fpEmail">Your account email</label>
+        <input id="fpEmail" type="email" autocomplete="email" required>
+        <label for="fpNote">Phone or note for the admin <span class="hint">(optional)</span></label>
+        <input id="fpNote" type="text" maxlength="200">
+        <button class="btn brick" type="submit" id="fpBtn">Send request</button>
+        <button class="btn ghost" type="button" id="fpBack">Back to sign in</button>
+      </form>
+
+      <form id="upForm" class="hidden" novalidate>
+        <label for="upName">Your name</label>
+        <input id="upName" type="text" autocomplete="name" required maxlength="80">
+        <label for="upBiz">Business name <span class="hint">(optional)</span></label>
+        <input id="upBiz" type="text" autocomplete="organization" maxlength="120">
+        <label for="upCity">City <span class="hint">(optional)</span></label>
+        <input id="upCity" type="text" autocomplete="address-level2" maxlength="80">
+        <label for="upEmail">Email</label>
+        <input id="upEmail" type="email" autocomplete="email" required>
+        <label for="upPw">Password</label>
+        <input id="upPw" type="password" autocomplete="new-password" required>
+        <p class="hint">At least 10 characters with a number. Not your name or business name.</p>
+        <label class="check"><input type="checkbox" id="upConsent"> <span>I agree to the <a href="/terms" target="_blank">Terms of Use</a> and the <a href="/privacy" target="_blank">Privacy Policy</a>, and I consent to my data being processed as described there.</span></label>
+        <button class="btn brick" type="submit" id="upBtn">Create my account</button>
+      </form>
+
+      <div class="demo-box" id="demo">
+        <b>Just looking?</b>
+        <p class="hint">Open the demo shop with sample sales and pharmacy stock files already loaded.</p>
+        <button class="btn ghost small" type="button" id="demoBtn">Open the demo shop</button>
+      </div>
+      <p class="hint mt">Buying for your business? <a href="/#sales">Contact sales</a></p>
+    </div>
+  </main>
+</div>
+<script src="/static/js/signin.js"></script>
+</body>
+</html>

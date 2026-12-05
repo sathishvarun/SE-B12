@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kanakku">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#5B4632"/>
+  <rect x="13" y="16" width="30" height="7" rx="3.5" fill="#C8792C"/>
+  <rect x="13" y="28.5" width="22" height="7" rx="3.5" fill="#F4D9A0"/>
+  <rect x="13" y="41" width="14" height="7" rx="3.5" fill="#F4D9A0"/>
+  <path d="M34 45 l5 5 l11 -13" fill="none" stroke="#39C95A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

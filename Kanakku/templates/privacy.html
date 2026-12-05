@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Kanakku</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/kanakku.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/"><img src="/static/img/logo.svg" alt=""> Kanakku</a>
+  <nav class="head-actions"><a class="btn small" href="/signin">Sign in</a></nav>
+</header>
+<main class="doc">
+
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: 5 December 2026</p>
+<p>Kanakku ("we", "us") is a product of SK Mini Mart, Coimbatore. This policy explains what personal data we collect, why, how long we keep it and your rights under India's Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025. We are the <b>Data Fiduciary</b> for your account data. For the business files you upload, you decide what goes in them and we process them only to answer your questions.</p>
+
+<h2>1. What we collect and why</h2>
+<table>
+<thead><tr><th>Data</th><th>Why we need it</th><th>How long we keep it</th></tr></thead>
+<tbody>
+<tr><td>Name, email, business name, city</td><td>To create and run your account</td><td>Until you delete your account</td></tr>
+<tr><td>Password (stored only as a one-way bcrypt hash)</td><td>To let you sign in</td><td>Until you delete your account</td></tr>
+<tr><td>Google account ID and email (if you use Google sign-in)</td><td>To sign you in with Google. We ask only for your basic profile and email.</td><td>Until you delete your account</td></tr>
+<tr><td>Files you upload (CSV / Excel)</td><td>To answer your questions</td><td>Deleted automatically after 30 days, or earlier when you delete them</td></tr>
+<tr><td>Your questions, answers and the agents' steps</td><td>To show your History and fix problems</td><td>Deleted automatically after 30 days, or earlier when you delete them</td></tr>
+<tr><td>My money: transactions you import from PhonePe, Google Pay, Paytm or bank statements (date, time, amount, in/out, payee or payer name, app, UPI reference, category, your notes)</td><td>To show your spending and income, budgets, regular payments and money reports</td><td>Until you delete them (one, one statement, or all), and at most 400 days</td></tr>
+<tr><td>Your other books: petty cash entries, credit book (names and phone numbers of your customers and suppliers, amounts, due dates), loans, gold loans and hand loans (lender or person, amounts, rates, dates, grams pledged), chit funds and bills</td><td>To keep your accounts, show what is due and write your monthly report</td><td>Until you delete them or your account</td></tr>
+<tr><td>Statement files and PDF passwords</td><td>To read the transactions once</td><td>Not stored. The file and any password are used in memory and discarded straight away</td></tr>
+<tr><td>Your budgets and category rules</td><td>To check budgets and sort future payments the way you want</td><td>Until you delete them or your account</td></tr>
+<tr><td>Contact sales requests (name, phone, email, business, city, message)</td><td>To call or email you back about Kanakku</td><td>Up to 2 years, or until you ask us to delete them</td></tr>
+<tr><td>Help messages</td><td>To reply to you</td><td>Until you delete your account</td></tr>
+<tr><td>Sign-in records, IP address, security events</td><td>To protect accounts from misuse and attacks</td><td>180 days</td></tr>
+<tr><td>A session cookie and a security (CSRF) cookie</td><td>To keep you signed in and stop forged requests</td><td>Session: up to 14 days. No advertising or tracking cookies are used.</td></tr>
+</tbody>
+</table>
+
+<h2>2. How the AI is used</h2>
+<p>Answers are produced by agents that use the OpenAI API (the models behind ChatGPT). For each question we send OpenAI only: your question, the column names and types of the chosen file, and <b>5 sample rows in which phone numbers, email addresses and long numbers are masked</b>. Your full file is never sent. The calculation runs on our own server in a locked sandbox. Under OpenAI's API terms, data sent through the API is not used to train their models by default. We do not use your data to train any AI model.</p>
+
+<h2>2a. My money and the AI</h2>
+<p>All money totals are calculated by our own code. The AI agents (Money Manager, Expense Tracker, Income Tracker, Savings Optimiser and Categoriser) receive only: monthly totals per category and app, names of <b>businesses</b> you paid (with phone numbers, UPI IDs and long numbers removed) so they can be sorted, and, when you ask a money question, column names plus 5 sample rows in which people's names are replaced by "[person]". <b>Names of people you pay or receive money from, your customers' and suppliers' names and phone numbers, account numbers and your full transaction list are never sent.</b> For the monthly report the agents receive only totals from each book (for example "customers owe ₹16,850"). You can turn AI sorting off under Budgets and bills. The Kanakku admin sees only totals (how many imports, how many transactions), never your transactions, payees, questions or reports. Money reports are general information, not financial, tax or investment advice.</p>
+
+<h2>3. Who we share data with (sub-processors)</h2>
+<ul>
+<li><b>OpenAI</b> (USA): AI processing of the limited sample described above.</li>
+<li><b>Google LLC</b>: only if you choose Google sign-in. Our use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements.</li>
+<li><b>Our email provider</b> (Google Workspace): to send the Kanakku team an alert when you contact sales or ask for help.</li>
+<li><b>Our hosting provider</b> (a server in a data centre) that stores the app and database.</li>
+</ul>
+<p>We do not sell your data or share it for advertising.</p>
+
+<h2>4. Your consent and how to withdraw it</h2>
+<p>You give consent by ticking the box when you create an account. You can withdraw it just as easily: delete your account from <b>My account → Delete my account</b>. Everything linked to you is deleted immediately, except security records we must keep for 180 days.</p>
+
+<h2>5. Your rights</h2>
+<ul>
+<li><b>Access:</b> download all your data from My account → Download my data.</li>
+<li><b>Correction:</b> edit your profile in My account, or ask us.</li>
+<li><b>Erasure:</b> delete files, questions or your whole account at any time.</li>
+<li><b>Nomination:</b> you may name a person to exercise these rights if you die or become unable to. Write to the Grievance Officer.</li>
+<li><b>Grievance:</b> write to us. We acknowledge within 24 hours and resolve within 15 days. If you aren't satisfied, you can complain to the Data Protection Board of India.</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>Passwords are hashed, connections use HTTPS, each account sees only its own data and code written by the agents runs in an isolated sandbox. See our <a href="/security">Security page</a>. If a personal-data breach happens, we will inform affected users and the Data Protection Board as the law requires.</p>
+
+<h2>7. Personal data inside your files</h2>
+<p>If your files contain details of your own customers (for example phone numbers in a sales export), you are responsible for having a lawful reason to hold them. Please upload only the columns you need. We process that data only to answer your questions and delete it on the schedule above.</p>
+
+<h2>8. Children</h2>
+<p>Kanakku is for businesses. You must be 18 or older to use it. We do not knowingly collect children's data.</p>
+
+<h2>9. Users outside India</h2>
+<p>Our service is run from India and governed by Indian law. If you use it from another country, your data is processed in India and with the sub-processors listed above.</p>
+
+<h2>10. Changes</h2>
+<p>If we change this policy in a way that matters, we will show a notice in the app before the change applies.</p>
+
+<h2>11. Contact</h2>
+<p><b>Grievance Officer, Kanakku (SK Mini Mart)</b><br>No 18, Ambigai Nagar, Ganapathy, Coimbatore, Tamil Nadu, India<br>
+Email: <a href="mailto:info@skminimart.com">info@skminimart.com</a> · Phone: +91 95001 30111</p>
+</main>
+<footer class="site-foot">
+  <div><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/security">Security</a></div>
+  <div>© 2026 Kanakku, a product of SK Mini Mart · Coimbatore, Tamil Nadu</div>
+</footer>
+</body>
+</html>

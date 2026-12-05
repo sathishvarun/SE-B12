@@ -1,0 +1,13 @@
+# Live server: Kanakku behind Caddy, which gets and renews the free Let's Encrypt SSL certificate automatically.
+# 1. Point an A record for kanakku.<your-domain> to the server's IP.
+# 2. Put the live settings in .env (APP_ENV=production, APP_URL=https://kanakku.<your-domain>, keys, admin password).
+# 3. docker compose up -d --build
+services:
+  kanakku:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    expose:
+      - "8000"

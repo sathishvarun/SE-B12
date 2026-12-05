@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanakku</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/kanakku.css">
+</head>
+<body>
+<div class="topbar">
+  <button type="button" id="menuBtn" aria-label="Open menu">☰</button>
+  <span class="brand"><img src="/static/img/logo.svg" alt=""> Kanakku</span>
+  <button type="button" id="topOut" class="top-out">Sign out</button>
+</div>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Main menu">
+    <a class="brand" href="/app"><img src="/static/img/logo.svg" alt=""> Kanakku</a>
+    <button class="nav-btn" data-view="home"><span class="dot"></span>Home</button>
+    <button class="nav-btn" data-view="ask"><span class="dot"></span>Ask Kanakku</button>
+    <div class="nav-group">🏪 Shop books</div>
+    <button class="nav-btn" data-view="upload"><span class="dot"></span>Sales and stock data</button>
+    <button class="nav-btn book-cash" data-view="cash"><span class="dot"></span>Petty cash</button>
+    <button class="nav-btn book-credit" data-view="credit"><span class="dot"></span>Credit book</button>
+    <div class="nav-group">🏠 Home books</div>
+    <div id="moneyNav">
+      <button class="nav-btn" data-view="money"><span class="dot"></span>My money (UPI and bank)</button>
+      <button class="nav-btn" data-view="money-import"><span class="dot"></span>Import statements</button>
+      <button class="nav-btn" data-view="money-tx"><span class="dot"></span>Transactions</button>
+    </div>
+    <button class="nav-btn book-loans" data-view="loans"><span class="dot"></span>Loans, EMIs and கைமாத்து</button>
+    <button class="nav-btn book-chits" data-view="chits"><span class="dot"></span>Chit funds (சீட்டு)</button>
+    <button class="nav-btn" data-view="money-budgets"><span class="dot"></span>Bills and budgets</button>
+    <div class="nav-group">Reports</div>
+    <button class="nav-btn" data-view="reports"><span class="dot"></span>Monthly report</button>
+    <button class="nav-btn" data-view="history"><span class="dot"></span>History</button>
+    <div class="nav-group">You</div>
+    <button class="nav-btn" data-view="account"><span class="dot"></span>My account</button>
+    <div id="adminNav" class="hidden">
+      <div class="nav-group">Admin · daily</div>
+      <button class="nav-btn" data-view="a-today"><span class="dot"></span>Today</button>
+      <button class="nav-btn" data-view="a-users"><span class="dot"></span>Users</button>
+      <button class="nav-btn" data-view="a-leads"><span class="dot"></span>Sales leads <span class="count hidden" id="leadCount"></span></button>
+      <button class="nav-btn" data-view="a-help"><span class="dot"></span>Help requests <span class="count hidden" id="helpCount"></span></button>
+      <div class="nav-group">Admin · watch</div>
+      <button class="nav-btn" data-view="a-runs"><span class="dot"></span>Agent runs</button>
+      <button class="nav-btn" data-view="a-money"><span class="dot"></span>Books and money usage</button>
+      <button class="nav-btn" data-view="a-cost"><span class="dot"></span>AI cost</button>
+      <button class="nav-btn" data-view="a-security"><span class="dot"></span>Security log</button>
+      <div class="nav-group">Admin · setup</div>
+      <button class="nav-btn" data-view="a-settings"><span class="dot"></span>Settings</button>
+      <button class="nav-btn" data-view="a-audit"><span class="dot"></span>Admin activity</button>
+    </div>
+    <div class="side-foot">
+      <div class="who-am-i" id="whoami"></div>
+      <button class="nav-btn" id="signOut"><span class="dot"></span>Sign out</button>
+    </div>
+  </nav>
+  <main class="main" id="view" tabindex="-1"></main>
+</div>
+
+<button class="btn brick help-fab" id="helpFab" type="button">Ask Kanakku</button>
+<section class="help-panel hidden" id="helpPanel" aria-label="Quick help">
+  <div class="help-head"><b>Ask Kanakku chat</b><button type="button" id="helpClose" aria-label="Close">×</button></div>
+  <div class="help-actions"><button type="button" class="btn small ghost" id="hSales">Contact sales</button><button type="button" class="btn small ghost" id="hAdmin">Message the admin</button></div>
+  <div class="help-log" id="helpLog"><div class="bubble bot">Hi! Ask me about your own money, like "How much did I spend this month?", "Who owes me?" or "When is my next EMI?", or how to use Kanakku. தமிழிலும் கேட்கலாம்.</div></div>
+  <form class="help-form" id="helpForm"><input id="helpInput" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn small" type="submit">Send</button></form>
+</section>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

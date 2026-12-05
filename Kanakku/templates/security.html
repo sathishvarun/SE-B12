@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security — Kanakku</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/kanakku.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/"><img src="/static/img/logo.svg" alt=""> Kanakku</a>
+  <nav class="head-actions"><a class="btn small" href="/signin">Sign in</a></nav>
+</header>
+<main class="doc">
+
+<h1>How we keep your data safe</h1>
+<p class="updated">Last updated: 5 December 2026</p>
+<p>Kanakku runs code that AI writes, so security is designed in from the start. Here is what protects you, in plain words.</p>
+
+<h2>The code sandbox</h2>
+<ul>
+<li><b>Checked before it runs:</b> every line written by the Coder agent is inspected. File access, network access, system commands and hidden "dunder" tricks are refused before anything runs.</li>
+<li><b>Run in a separate, locked process:</b> it has no internet, cannot open other files, has a time limit and a memory limit, and can use only pandas, numpy and a few safe maths modules.</li>
+<li><b>Only your file:</b> each run gets a private copy of the one file you chose, in a temporary folder that is wiped straight after.</li>
+<li>Every blocked attempt is written to the admin's security log.</li>
+</ul>
+
+<h2>What the AI sees</h2>
+<ul>
+<li>Only column names and 5 sample rows, with phone numbers, emails and long numbers masked.</li>
+<li>Text inside your cells is treated as data. If a cell says "ignore your instructions", the agents are told to ignore it, and the sandbox would block any harmful code anyway.</li>
+</ul>
+
+<h2>Your account</h2>
+<ul>
+<li>Passwords are stored as bcrypt hashes, never in readable form. Weak and common passwords are refused.</li>
+<li>Five wrong passwords lock the account for 15 minutes. Sign-in, sign-up and uploads are rate-limited.</li>
+<li>Your session lives in an HttpOnly cookie (one that page scripts can't read). Every change you make carries an anti-forgery token.</li>
+<li>Every query is limited to your own account: other users can never see your files, questions or answers.</li>
+<li>You can sign out on all devices, download your data, or delete everything at any time.</li>
+</ul>
+
+<h2>My money</h2>
+<ul>
+<li>Statement files and PDF passwords are used once in memory and never stored.</li>
+<li>People's names, account numbers and your full transaction list never go to the AI.</li>
+<li>The admin sees only totals, never your transactions, payees, questions or money reports.</li>
+<li>Delete one transaction, one statement's transactions, or everything, at any time.</li>
+</ul>
+
+<h2>Uploads</h2>
+<ul>
+<li>Only .csv and .xlsx files are accepted, with size and row limits. Excel files with macros, "zip bomb" files and fake Excel files are refused.</li>
+<li>Files are stored under random names and deleted automatically after 30 days.</li>
+<li>Excel downloads are protected against formula injection: a cell that starts with = + - or @ is saved as plain text.</li>
+</ul>
+
+<h2>The website</h2>
+<ul>
+<li>HTTPS only, with strict security headers: Content-Security-Policy, HSTS, no framing, no content sniffing and a strict referrer policy.</li>
+<li>No third-party trackers, ads or analytics scripts.</li>
+<li>Admin pages are checked on the server, not just hidden in the menu. Every admin action is recorded.</li>
+</ul>
+
+<h2>Report a problem</h2>
+<p>Found a security issue? Please write to <a href="mailto:info@skminimart.com">info@skminimart.com</a> with "Security" in the subject. We reply within 24 hours.</p>
+</main>
+<footer class="site-foot">
+  <div><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/security">Security</a></div>
+  <div>© 2026 Kanakku, a product of SK Mini Mart · Coimbatore, Tamil Nadu</div>
+</footer>
+</body>
+</html>

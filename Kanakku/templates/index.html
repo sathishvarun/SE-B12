@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanakku — ask your business data a question</title>
+<meta name="description" content="Upload your sales or stock file, ask a question in Tamil or English, and get numbers that are checked before you see them.">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/kanakku.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/"><img src="/static/img/logo.svg" alt=""> Kanakku <small>கணக்கு</small></a>
+  <nav class="head-actions">
+    <a class="btn ghost small" href="/signin">Sign in</a>
+    <a class="btn ghost small" href="#sales">Contact sales</a>
+    <a class="btn brick small" href="/signin#create">Start free</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="eyebrow">For shops and small businesses in Tamil Nadu</span>
+    <h1>Ask your accounts a question. Get <em>numbers you can check.</em></h1>
+    <p class="lede">Upload the sales or stock file from Tally, Marg, GoFrugal or Excel. Ask in plain words. A small team of agents plans the work, writes the maths, runs it and checks it before you see the answer.</p>
+    <p class="tamil-line">உங்கள் கணக்கு, உங்கள் மொழியில். தமிழிலும் கேட்கலாம்.</p>
+    <div class="cta-row">
+      <a class="btn brick" href="/signin#create">Create a free account</a>
+      <a class="btn ghost" href="/signin#demo">Try the demo shop</a>
+    </div>
+  </div>
+  <div class="ledger" aria-label="Example: a question being answered">
+    <div class="ledger-top"><span>Sri Murugan Stores · sales.csv</span><b>712 rows</b></div>
+    <div class="ledger-body">
+      <div class="ledger-q" id="demoQ"><span id="demoText"></span><span class="caret"></span></div>
+      <div class="agent-row" id="demoAgents">
+        <span class="agent-chip">Manager</span><span class="agent-chip">Planner</span><span class="agent-chip">Coder</span>
+        <span class="agent-chip">Executor</span><span class="agent-chip">Reviewer</span>
+      </div>
+      <div class="ledger-answer">
+        <span class="big-num" id="demoNum">₹0</span>
+        <span id="demoLabel" class="hint">waiting for the question…</span>
+        <span class="stamp" id="demoStamp">CHECKED ✔</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2 class="reveal">Five agents, one answer you can trust</h2>
+    <p class="reveal">Every handover goes through the Manager. If the code breaks or the numbers look wrong, the work goes back and gets fixed before it reaches you.</p>
+    <div class="steps4">
+      <div class="step4 reveal"><span class="who">Manager</span><p>Takes your question and hands each job to the right agent.</p></div>
+      <div class="step4 reveal"><span class="who">Planner</span><p>Breaks the question into short steps using your real column names.</p></div>
+      <div class="step4 reveal"><span class="who">Coder</span><p>Writes the calculation in Python.</p></div>
+      <div class="step4 reveal"><span class="who">Executor</span><p>Runs it in a locked room: no internet, no other files, strict time limits.</p></div>
+      <div class="step4 reveal"><span class="who">Reviewer</span><p>Checks the result against your question. Wrong? It goes back to be fixed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="reveal">Questions people actually ask</h2>
+    <div class="who-grid">
+      <div class="who-card reveal"><h3>Kirana and supermarkets</h3><q>Which 5 items sold the most last month?</q></div>
+      <div class="who-card reveal"><h3>Pharmacies</h3><q>அடுத்த 60 நாளில் காலாவதியாகும் மருந்துகளின் மதிப்பு என்ன?</q></div>
+      <div class="who-card reveal"><h3>Textile and garment units</h3><q>Which buyers owe more than ₹50,000?</q></div>
+      <div class="who-card reveal"><h3>Restaurants and bakeries</h3><q>What share of sales came by UPI each month?</q></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2 class="reveal">My money: every UPI payment in one place</h2>
+    <p class="reveal">Import your PhonePe, Google Pay, Paytm and bank statements. Kanakku merges them, removes duplicates, sorts every payment and shows where your money went. The Money Manager and its team (Expense Tracker, Income Tracker, Savings Optimiser) then tell you how to save.</p>
+    <div class="steps4">
+      <div class="step4 reveal"><span class="who">Import</span><p>PDF, Excel or CSV statements. The file isn't kept.</p></div>
+      <div class="step4 reveal"><span class="who">Merge</span><p>The same payment in GPay and your bank is counted once.</p></div>
+      <div class="step4 reveal"><span class="who">Sort</span><p>Food, fuel, EMI, bills, people. Fix one and it remembers.</p></div>
+      <div class="step4 reveal"><span class="who">Budget</span><p>Monthly limits with alerts at 80% and 100%.</p></div>
+      <div class="step4 reveal"><span class="who">Save</span><p>A monthly report with practical, rupee-specific tips.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="privacy-promise">
+  <div class="wrap">
+    <h2 class="reveal">Your file stays with us, not with the AI</h2>
+    <div class="promise">
+      <div class="reveal"><h3>Only a small sample is sent</h3><p>The AI sees column names and 5 sample rows. Phone numbers and emails in those rows are masked first.</p></div>
+      <div class="reveal"><h3>Deleted on a timer</h3><p>Uploaded files are deleted automatically after 30 days. You can delete them any time, or your whole account in one step.</p></div>
+      <div class="reveal"><h3>Only you can see it</h3><p>Your files and questions are visible to your account only. Read the <a href="/security">security page</a> for details.</p></div>
+    </div>
+    <p class="cta-row reveal"><a class="btn brick" href="/signin#create">Ask your first question</a></p>
+  </div>
+</section>
+<section class="band dark" id="sales">
+  <div class="wrap sales-box">
+    <div>
+      <h2 class="reveal">Talk to sales</h2>
+      <p class="reveal">Want Kanakku for your shop, pharmacy, factory or chain? We'll show it with your own data and set it up for you.</p>
+      <div class="sales-ways">
+        <a class="sales-way" id="sPhone" href="#"><span class="ic">☎</span><span><b id="sPhoneT">Call</b>Mon–Sat, 9 am to 7 pm</span></a>
+        <a class="sales-way" id="sWa" href="#" target="_blank" rel="noopener"><span class="ic">W</span><span><b>WhatsApp us</b>Usually reply within an hour</span></a>
+        <a class="sales-way" id="sMail" href="#"><span class="ic">@</span><span><b id="sMailT">Email</b>We reply within a day</span></a>
+      </div>
+    </div>
+    <form class="sales-form" id="salesForm" novalidate>
+      <h3>Request a call back</h3>
+      <div class="two"><div><label for="sfName">Your name</label><input id="sfName" type="text" maxlength="80" autocomplete="name"></div>
+      <div><label for="sfPhone">Phone</label><input id="sfPhone" type="text" maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"></div></div>
+      <div class="two"><div><label for="sfEmail">Email</label><input id="sfEmail" type="email" maxlength="200" autocomplete="email"></div>
+      <div><label for="sfBiz">Business</label><input id="sfBiz" type="text" maxlength="120" autocomplete="organization"></div></div>
+      <label for="sfCity">City</label><input id="sfCity" type="text" maxlength="80">
+      <label for="sfMsg">What do you need?</label><textarea id="sfMsg" maxlength="1000" placeholder="We have 2 shops and use Tally…"></textarea>
+      <div id="sfOut"></div>
+      <button class="btn brick mt" type="submit" id="sfBtn">Request a call back</button>
+      <p class="hint">We use these details only to contact you. See our <a href="/privacy">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/security">Security</a></div>
+  <div>© 2026 Kanakku, a product of SK Mini Mart · Coimbatore, Tamil Nadu</div>
+</footer>
+<script src="/static/js/site.js"></script>
+</body>
+</html>

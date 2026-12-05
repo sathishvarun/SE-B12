@@ -1,0 +1,8 @@
+.env
+data/
+backups/
+.venv/
+__pycache__/
+tools/qa/shots/
+demo/
+.git/
