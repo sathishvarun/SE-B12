@@ -92,6 +92,4 @@ def production_problems() -> list[str]:
         p.append("ADMIN_PASSWORD must be at least 12 characters")
     if LLM_MODE != "openai":
         p.append("KANAKKU_LLM must be 'openai' in production")
-    if not OPENAI_API_KEY:
-        p.append("OPENAI_API_KEY is empty")
     return p

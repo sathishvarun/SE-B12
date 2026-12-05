@@ -39,7 +39,7 @@ if ! grep -q "^OPENAI_API_KEY=.\+" .env; then
     printf '    Paste your OPENAI_API_KEY (hidden) and press Enter: '; read -rs V </dev/tty; echo
     [ -n "$V" ] && set_kv OPENAI_API_KEY "$V"
   fi
-  grep -q "^OPENAI_API_KEY=.\+" .env || { echo "    OPENAI_API_KEY is empty. Add it in $APP/.env and run this again."; exit 1; }
+  grep -q "^OPENAI_API_KEY=.\+" .env || echo "    OPENAI_API_KEY is empty: the site runs, AI answers start once you run  bash $APP/deploy/vps/set-key.sh"
 fi
 chmod 600 .env
 
