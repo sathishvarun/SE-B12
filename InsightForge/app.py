@@ -1,9 +1,8 @@
 import streamlit as st
-import yaml
-from yaml.loader import SafeLoader
-import streamlit_authenticator as stauth
 from dotenv import load_dotenv
 import os
+import streamlit_authenticator as stauth
+from streamlit_authenticator.utilities.hasher import Hasher
 
 load_dotenv()
 
@@ -46,49 +45,49 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Simple in-memory config for demo (replace with real DB later)
-config = {
-    'credentials': {
-        'usernames': {
-            'admin': {
-                'email': 'admin@insightforge.app',
-                'name': 'Admin User',
-                'password': stauth.Hasher(['admin123']).generate()[0],
-                'role': 'admin'
-            },
-            'user': {
-                'email': 'user@insightforge.app',
-                'name': 'Demo User',
-                'password': stauth.Hasher(['user123']).generate()[0],
-                'role': 'user'
-            }
+# Credentials with pre-hashed passwords (compatible with streamlit-authenticator 0.4.x)
+credentials = {
+    'usernames': {
+        'admin': {
+            'email': 'admin@insightforge.app',
+            'name': 'Admin User',
+            'password': Hasher.hash('admin123'),
+            'role': 'admin'
+        },
+        'user': {
+            'email': 'user@insightforge.app',
+            'name': 'Demo User',
+            'password': Hasher.hash('user123'),
+            'role': 'user'
         }
-    },
-    'cookie': {
-        'expiry_days': 30,
-        'key': os.getenv('SECRET_KEY', 'insightforge-demo-key'),
-        'name': 'insightforge_auth'
     }
 }
 
+cookie_config = {
+    'expiry_days': 30,
+    'key': os.getenv('SECRET_KEY', 'insightforge-demo-key-change-me'),
+    'name': 'insightforge_auth'
+}
+
 authenticator = stauth.Authenticate(
-    config['credentials'],
-    config['cookie']['name'],
-    config['cookie']['key'],
-    config['cookie']['expiry_days']
+    credentials,
+    cookie_config['name'],
+    cookie_config['key'],
+    cookie_config['expiry_days'],
+    auto_hash=False  # we already hashed
 )
 
-# Login
-name, authentication_status, username = authenticator.login('Login', 'main')
+# Login (new API style)
+try:
+    authenticator.login(location='main')
+except Exception as e:
+    st.error(f"Login error: {e}")
 
-if authentication_status == False:
-    st.error('Username or password is incorrect')
-elif authentication_status == None:
-    st.markdown('<div class="main-header">✦ InsightForge</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sub-header">Self-correcting agentic analyst for business data</div>', unsafe_allow_html=True)
-    st.info("Demo credentials: **admin / admin123** or **user / user123**")
-elif authentication_status:
-    role = config['credentials']['usernames'][username]['role']
+if st.session_state.get("authentication_status"):
+    username = st.session_state.get("username")
+    name = st.session_state.get("name")
+    role = credentials['usernames'][username].get('role', 'user')
+
     st.session_state['role'] = role
     st.session_state['name'] = name
     st.session_state['username'] = username
@@ -119,3 +118,10 @@ elif authentication_status:
 
     st.markdown("---")
     st.success(f"You are logged in as **{role}**. Use the sidebar to navigate.")
+
+elif st.session_state.get("authentication_status") is False:
+    st.error('Username or password is incorrect')
+elif st.session_state.get("authentication_status") is None:
+    st.markdown('<div class="main-header">✦ InsightForge</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sub-header">Self-correcting agentic analyst for business data</div>', unsafe_allow_html=True)
+    st.info("Demo credentials: **admin / admin123** or **user / user123**")
