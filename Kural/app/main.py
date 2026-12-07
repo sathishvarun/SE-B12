@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import agents, analytics, chains, config, db, kb, master, security, voice
+from . import agents, analytics, chains, config, db, kb, master, photos, security, voice
 
 config.check_production()
 app = FastAPI(title="Kural", docs_url=None, redoc_url=None, openapi_url=None)
@@ -59,13 +59,13 @@ if config.APP_ENV != "test":
 async def headers(request: Request, call_next):
     resp = await call_next(request)
     resp.headers["Content-Security-Policy"] = (
-        "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
+        "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; "
         "media-src 'self'; connect-src 'self'; "
         "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
     resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    resp.headers["Permissions-Policy"] = "camera=(), microphone=(self), geolocation=(self)"
+    resp.headers["Permissions-Policy"] = "camera=(self), microphone=(self), geolocation=(self)"
     if config.APP_URL.startswith("https"):
         resp.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     if request.url.path.startswith("/api/"):
@@ -222,6 +222,13 @@ def user_out(con, u) -> dict:
 
 
 # ------------------------------------------------------------------ public portal
+@app.get("/healthz")
+def healthz():
+    with db.tx() as con:
+        con.execute("SELECT 1").fetchone()
+    return {"ok": True}
+
+
 @app.get("/api/config")
 def get_config():
     return {"mode": config.mode(), "model": config.OPENAI_MODEL if config.mode() == "live" else "Demo engine",
@@ -262,11 +269,12 @@ def lodge(body: CitizenIn, request: Request):
                            "contact": body.mobile, "source": "citizen", "town": body.town.strip(),
                            "lat": body.lat, "lng": body.lng}], "citizen", None)
     with db.tx() as con:
-        p = con.execute("SELECT ext_id, department, urgency, sla_due, status FROM petitions WHERE id=?",
+        p = con.execute("SELECT p.ext_id, p.department, p.urgency, p.sla_due, p.status, d.ext_id same_as, d.me_too "
+                        "FROM petitions p LEFT JOIN petitions d ON d.id=p.duplicate_of WHERE p.id=?",
                         (res["saved"][0],)).fetchone()
         db.log(con, "citizen_grievance", ext, ip=ip(request))
     return {"ext_id": p["ext_id"], "department": chains.DEPT_LABEL.get(p["department"] or "other"),
-            "urgency": p["urgency"], "due": p["sla_due"], "status": p["status"]}
+            "urgency": p["urgency"], "due": p["sla_due"], "status": p["status"], "same_as": p["same_as"], "others": p["me_too"]}
 
 
 def _voice_intake(data: bytes, ctype: str, ext: str, lang: str, browser_text: str, row: dict, kind: str):
@@ -290,7 +298,8 @@ def _voice_intake(data: bytes, ctype: str, ext: str, lang: str, browser_text: st
             con.execute("UPDATE petitions SET status='needs_review', department=NULL, urgency=NULL, summary=NULL "
                         "WHERE id=?", (pid,))
         db.event(con, pid, "Intake Agent", "voice received", how)
-        p = con.execute("SELECT ext_id, department, urgency, sla_due, status, text_redacted FROM petitions WHERE id=?",
+        p = con.execute("SELECT p.ext_id, p.department, p.urgency, p.sla_due, p.status, p.text_redacted, d.ext_id same_as, d.me_too "
+                        "FROM petitions p LEFT JOIN petitions d ON d.id=p.duplicate_of WHERE p.id=?",
                         (pid,)).fetchone()
     return p
 
@@ -320,7 +329,8 @@ async def lodge_voice(request: Request, audio: UploadFile = File(...), name: str
     with db.tx() as con:
         db.log(con, "citizen_voice_grievance", ext, ip=ip(request))
     return {"ext_id": p["ext_id"], "department": chains.DEPT_LABEL.get(p["department"] or "other"),
-            "urgency": p["urgency"], "due": p["sla_due"], "status": p["status"], "heard": p["text_redacted"]}
+            "urgency": p["urgency"], "due": p["sla_due"], "status": p["status"], "heard": p["text_redacted"],
+            "same_as": p["same_as"], "others": p["me_too"]}
 
 
 @app.post("/api/voice/call")
@@ -359,11 +369,79 @@ def track(body: TrackIn, request: Request):
         p = _citizen_petition(con, body.ext_id, body.last4)
         ev = [dict(r) for r in con.execute("SELECT actor, action, created_at FROM petition_events WHERE petition_id=? "
                                            "ORDER BY id", (p["id"],))]
+        dup_ext = _ext_of(con, p["duplicate_of"])
     return {"ext_id": p["ext_id"], "date": p["date"], "ward": p["ward"], "zone": p["zone"],
             "department": chains.DEPT_LABEL.get(p["department"] or "other"), "urgency": p["urgency"],
             "status": p["status"], "level": p["level"], "due": p["sla_due"], "summary": p["summary"],
             "reply": p["reply_local"] or p["reply_en"], "resolution_note": p["resolution_note"],
-            "resolved_at": p["resolved_at"], "rating": p["rating"], "events": ev}
+            "resolved_at": p["resolved_at"], "rating": p["rating"], "events": ev,
+            "me_too": p["me_too"] or 0, "duplicate_of": dup_ext,
+            "has_before": bool(p["photo_before"]), "has_after": bool(p["photo_after"])}
+
+
+def _ext_of(con, pid):
+    if not pid:
+        return None
+    r = con.execute("SELECT ext_id FROM petitions WHERE id=?", (pid,)).fetchone()
+    return r["ext_id"] if r else None
+
+
+class PhotoViewIn(TrackIn):
+    kind: str = Field(pattern="^(before|after)$")
+
+
+@app.post("/api/public/photo")
+async def citizen_photo(request: Request, photo: UploadFile = File(...), ext_id: str = Form(..., max_length=40),
+                        last4: str = Form(..., pattern=r"^\d{4}$")):
+    """The citizen adds a 'before' photo to their own report (tracking number + last 4 digits of mobile)."""
+    security.rate_limit(request, "photo", 10, 3600)
+    data = await photo.read(photos.MAX_BYTES + 1)
+    with db.tx() as con:
+        p = _citizen_petition(con, ext_id, last4)
+        if p["photo_before"]:
+            raise HTTPException(400, "A photo is already attached to this report.")
+        if p["status"] == "resolved":
+            raise HTTPException(400, "This report is already closed.")
+    try:
+        name = photos.save(data, p["id"], "before")
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from None
+    with db.tx() as con:
+        con.execute("UPDATE petitions SET photo_before=?, updated_at=? WHERE id=?", (name, db.now(), p["id"]))
+        db.event(con, p["id"], "Citizen", "photo added", "before photo")
+    return {"ok": True}
+
+
+@app.post("/api/public/photo-view")
+def citizen_photo_view(body: PhotoViewIn, request: Request):
+    security.rate_limit(request, "track", 30, 600)
+    with db.tx() as con:
+        p = _citizen_petition(con, body.ext_id, body.last4)
+    f = photos.path_of(p["photo_" + body.kind])
+    if not f:
+        raise HTTPException(404, "No photo yet.")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/public/ward-scores")
+def ward_scores():
+    """Public ward report card: counts and speed only, no personal details."""
+    with db.tx() as con:
+        rows = [dict(r) for r in con.execute(
+            "SELECT w.id, w.number, w.area, z.name zone, z.name_ta zone_ta, COUNT(p.id) total, "
+            "SUM(p.status='resolved') resolved, SUM(p.status!='resolved' AND p.sla_due < date('now')) overdue, "
+            "SUM(p.status='resolved' AND p.resolved_at <= p.sla_due || 'T23:59:59') on_time, "
+            "ROUND(AVG(CASE WHEN p.status='resolved' THEN julianday(p.resolved_at) - julianday(p.date) END),1) days, "
+            "ROUND(AVG(p.rating),1) rating FROM wards w JOIN zones z ON z.id=w.zone_id "
+            "LEFT JOIN petitions p ON p.ward_id=w.id AND p.duplicate_of IS NULL GROUP BY w.id HAVING total > 0")]
+    for r in rows:
+        res = r["resolved"] or 0
+        close = res / r["total"]
+        ontime = (r["on_time"] or 0) / res if res else 0
+        rate = (r["rating"] or 3) / 5
+        r["score"] = round(100 * (0.5 * close + 0.3 * ontime + 0.2 * rate))
+    rows.sort(key=lambda r: -r["score"])
+    return {"wards": rows}
 
 
 @app.post("/api/public/feedback")
@@ -518,6 +596,7 @@ VIEWS = {
     "resolved": "p.status='resolved'", "needs_review": "p.status='needs_review'", "citizen": "p.source IN ('citizen','phone')",
     "voice": "p.channel IN ('voice','phone') AND p.audio_path IS NOT NULL",
     "in_progress": "p.status IN ('assigned','in_progress')",
+    "duplicates": "p.duplicate_of IS NOT NULL", "with_photo": "p.photo_before IS NOT NULL",
 }
 
 
@@ -557,7 +636,11 @@ def petition_detail(pid: int, u=Depends(security.current_user)):
         ev = [dict(r) for r in con.execute("SELECT * FROM petition_events WHERE petition_id=? ORDER BY id", (pid,))]
         staff = [dict(r) for r in con.execute("SELECT name, phone, department FROM field_staff WHERE ward_id=?",
                                               (p["ward_id"],))]
-    return {"petition": dict(p), "events": ev, "staff": staff}
+        parent = con.execute("SELECT id, ext_id, status FROM petitions WHERE id=?", (p["duplicate_of"],)).fetchone() \
+            if p["duplicate_of"] else None
+        same = [dict(r) for r in con.execute("SELECT id, ext_id, date, status FROM petitions WHERE duplicate_of=? ORDER BY id",
+                                             (pid,))]
+    return {"petition": dict(p), "events": ev, "staff": staff, "parent": dict(parent) if parent else None, "same": same}
 
 
 @app.get("/api/petitions/{pid}/audio")
@@ -569,6 +652,34 @@ def petition_audio(pid: int, u=Depends(security.current_user)):
     if not f:
         raise HTTPException(404, "No recording for this report.")
     return FileResponse(f, media_type="audio/" + f.suffix.lstrip(".").replace("m4a", "mp4"))
+
+
+@app.post("/api/petitions/{pid}/photo")
+async def staff_photo(pid: int, photo: UploadFile = File(...), kind: str = Form("after", pattern="^(before|after)$"),
+                      u=Depends(security.current_user)):
+    data = await photo.read(photos.MAX_BYTES + 1)
+    with db.tx() as con:
+        get_petition(con, u, pid)
+    try:
+        name = photos.save(data, pid, kind)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from None
+    with db.tx() as con:
+        con.execute(f"UPDATE petitions SET photo_{kind}=?, updated_at=? WHERE id=?", (name, db.now(), pid))
+        db.event(con, pid, u["name"], "photo added", f"{kind} photo")
+    return {"ok": True}
+
+
+@app.get("/api/petitions/{pid}/photo/{kind}")
+def staff_photo_view(pid: int, kind: str, u=Depends(security.current_user)):
+    if kind not in ("before", "after"):
+        raise HTTPException(404, "No photo.")
+    with db.tx() as con:
+        p = get_petition(con, u, pid)
+    f = photos.path_of(p["photo_" + kind])
+    if not f:
+        raise HTTPException(404, "No photo yet.")
+    return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
 
 
 @app.patch("/api/petitions/{pid}")
@@ -607,6 +718,13 @@ def update_petition(pid: int, body: UpdateIn, u=Depends(security.current_user)):
         sets.append("updated_at=?"); args.append(db.now())
         con.execute(f"UPDATE petitions SET {', '.join(sets)} WHERE id=?", args + [pid])
         db.event(con, pid, u["name"], "updated", "; ".join(notes) or "note added")
+        if body.status == "resolved":
+            note = (body.resolution_note or p["resolution_note"] or "").strip()
+            kids = [r["id"] for r in con.execute("SELECT id FROM petitions WHERE duplicate_of=? AND status!='resolved'", (pid,))]
+            for k in kids:
+                con.execute("UPDATE petitions SET status='resolved', resolution_note=?, resolved_at=?, updated_at=? WHERE id=?",
+                            (note, db.now(), db.now(), k))
+                db.event(con, k, "Duplicate Finder", "closed with the first report", f"{p['ext_id']} fixed: {note}")
     return {"ok": True}
 
 

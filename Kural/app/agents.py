@@ -5,7 +5,8 @@
    Intake Agent     Ward Routing Agent     Triage Agent (LLM)     Reply Agent     Escalation Agent     Insight Agent
    ├ Format Checker ├ Ward Matcher         ├ Department Classifier ├ English Writer ├ SLA Watcher      ├ Hotspot Finder
    ├ Privacy Guard  ├ Officer Assigner     ├ Urgency Assessor      ├ Tamil Writer   ├ Escalator        ├ Brief Writer (LLM)
-   └ Language Det.  └ SLA Setter           └ Location Extractor    └ Tone Checker   └ Critical Alert   └ Stats Publisher
+   └ Language Det.  └ SLA Setter           ├ Location Extractor    └ Tone Checker   └ Critical Alert   └ Stats Publisher
+                                           └ Duplicate Finder
 
 The Triage Agent makes ONE structured LLM call per petition (cheap); its child agents then check and correct
 each field (allowed values, safety override for danger words, location fallback). Every step is recorded in
@@ -37,6 +38,7 @@ AGENTS = [
     ("department_classifier", "Department Classifier", "துறை வகைப்படுத்தி", "triage", "Keeps the department inside the allowed list.", False),
     ("urgency_assessor", "Urgency Assessor", "அவசர நிலை மதிப்பீட்டாளர்", "triage", "Safety override: danger words (live wire, sewage in homes, dengue...) always become critical.", False),
     ("location_extractor", "Location Extractor", "இடம் கண்டறிதல்", "triage", "Fills street / landmark when the AI left it empty.", False),
+    ("duplicate_finder", "Duplicate Finder", "ஒரே புகார் கண்டறிதல்", "triage", "Spots the same problem reported again in the same ward and links it to the first open report, so the crew fixes it once.", False),
     ("reply", "Reply Agent", "பதில் முகவர்", "main", "Prepares the acknowledgement the officer sends back.", False),
     ("english_writer", "English Writer", "ஆங்கில பதில்", "reply", "Checks the English reply exists and is short.", False),
     ("tamil_writer", "Tamil Writer", "தமிழ் பதில்", "reply", "Makes sure Tamil and Tanglish petitioners get a Tamil reply.", False),
@@ -125,6 +127,28 @@ def clean_reply(text: str) -> tuple[str, bool]:
 
 
 # ------------------------------------------------------------------ main agent: intake + triage pipeline
+STOP = {"the", "and", "for", "near", "not", "has", "have", "been", "this", "that", "with", "our", "from", "since",
+        "days", "day", "please", "sir", "madam", "there", "are", "was", "very", "street", "road", "area", "ward"}
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z\u0B80-\u0BFF]{3,}", (text or "").lower()) if w not in STOP}
+
+
+def find_duplicate(text: str, place: str, candidates) -> int | None:
+    """Same ward + same category + open, and either the same place or mostly the same words."""
+    a, pl = _words(text), (place or "").strip().lower()
+    best, score = None, 0.0
+    for c in candidates:
+        b = _words(c["text_redacted"])
+        sim = len(a & b) / len(a | b) if a and b else 0.0
+        same_place = bool(pl) and pl == (c["location_hint"] or "").strip().lower()
+        val = sim + (0.4 if same_place else 0)
+        if (sim >= 0.34 or (same_place and sim >= 0.15)) and val > score:
+            best, score = c["id"], val
+    return best
+
+
 def process(rows: list[dict], kind: str, user: dict | None, batch_id=None, progress=None, demo: bool = False) -> dict:
     """rows: dicts with ext_id, date, channel, ward_raw, petition_text, petitioner, contact, source.
     Inserts tagged petitions and returns counts. user=None means the public portal."""
@@ -226,6 +250,23 @@ def process(rows: list[dict], kind: str, user: dict | None, batch_id=None, progr
         n = sum(1 for x in tags if x)
         return n, n, filled, f"fill missing places ({filled} filled)"
     tr.child("triage", "location_extractor", _loc)
+
+    def _dup():
+        linked = 0
+        with db.tx() as con:
+            for r, tag in zip(kept, tags):
+                if not tag or not r.get("ward_id"):
+                    continue
+                cand = con.execute(
+                    "SELECT id, text_redacted, location_hint FROM petitions WHERE ward_id=? AND department=? "
+                    "AND status NOT IN ('resolved','needs_review') AND duplicate_of IS NULL AND date >= date(?, '-14 day') "
+                    "ORDER BY id DESC LIMIT 60", (r["ward_id"], tag.department, r["date"])).fetchall()
+                best = find_duplicate(r["text_redacted"], tag.location_hint, cand)
+                if best:
+                    r["dup_of"], linked = best, linked + 1
+        n = sum(1 for x in tags if x)
+        return n, n, linked, f"same problem already open in the ward ({linked} linked)"
+    tr.child("triage", "duplicate_finder", _dup)
     tr.handover("triage", "main", f"{sum(1 for x in tags if x)} tagged, {sum(1 for x in tags if x is None)} need review")
 
     # 4. Routing again: officer + SLA ---------------------------------------
@@ -281,7 +322,7 @@ def process(rows: list[dict], kind: str, user: dict | None, batch_id=None, progr
                 "INSERT INTO petitions(batch_id,ext_id,source,date,channel,ward_id,ward_raw,petitioner,contact,"
                 "text_redacted,masked_items,department,urgency,tone,language,location_hint,summary,reply_en,"
                 "reply_local,sla_due,status,officer_id,override_note,attempts,created_at,updated_at,town,lat,lng,"
-                "audio_path,voice_lang) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "audio_path,voice_lang,duplicate_of) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (batch_id, r["ext_id"], r.get("source", "bulk"), r["date"], r["channel"], r.get("ward_id"),
                  r["ward_raw"][:60], (r.get("petitioner") or "")[:80], (r.get("contact") or "")[:20],
                  r["text_redacted"], r["masked"],
@@ -289,11 +330,16 @@ def process(rows: list[dict], kind: str, user: dict | None, batch_id=None, progr
                     tag.reply_en, tag.reply_local) if tag else (None,) * 8),
                  sla, "new" if tag else "needs_review", officers.get(r.get("ward_id")), r.get("override"),
                  1 if tag else 2, db.now(), db.now(), (r.get("town") or "")[:60], r.get("lat"), r.get("lng"),
-                 r.get("audio_path"), r.get("voice_lang"))).lastrowid
+                 r.get("audio_path"), r.get("voice_lang"), r.get("dup_of"))).lastrowid
             db.event(con, pid, "Kural Main Agent", "registered",
                      f"via {r.get('source', 'bulk')}; " + (f"{tag.department}, {tag.urgency}" if tag else "needs review"))
             if r.get("override"):
                 db.event(con, pid, "Urgency Assessor", "safety override", r["override"])
+            if r.get("dup_of"):
+                con.execute("UPDATE petitions SET me_too=COALESCE(me_too,0)+1, updated_at=? WHERE id=?", (db.now(), r["dup_of"]))
+                parent = con.execute("SELECT ext_id FROM petitions WHERE id=?", (r["dup_of"],)).fetchone()
+                db.event(con, pid, "Duplicate Finder", "linked", f"same problem as {parent['ext_id']}, already with the ward team")
+                db.event(con, r["dup_of"], "Duplicate Finder", "reported again", f"another citizen reported this ({r['ext_id']})")
             if tag and tag.urgency == "critical":
                 crit += 1
             saved.append(pid)

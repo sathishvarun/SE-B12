@@ -9,4 +9,3 @@ backups/
 docs/screens/*.tmp
 .pytest_cache/
 web/assets/tour/*/parts/
-docs/screens/

@@ -26,4 +26,13 @@
 | Video | 19-scene tour, captions in EN/TA/HI, language picker | ✅ |
 | Video | Natural voice-over EN/TA/HI (OpenAI TTS) | ⏳ built automatically by `./start.sh` on your Mac (needs internet + key) |
 | A11y | Text size A- A A+ A++ and high contrast (header, footer, workspace) | ✅ tested |
-| Launch | GitHub, VPS, HTTPS | ⏳ only after your approval |
+| Launch | GitHub, VPS, HTTPS | ✅ approved 7 Dec 2026 |
+| Agents | Duplicate Finder agent (repeat reports linked, close together) | ✅ built and tested |
+| Citizen | Before / after photos (GPS stripped, private to citizen + ward team) | ✅ built and tested |
+| Citizen | Public ward scorecard | ✅ built and tested |
+| Citizen | WhatsApp share of tracking number | ✅ built |
+| Design | Phone / tablet / laptop layouts | ✅ audited at 360, 390, 768, 1280 px |
+| Launch | Docker image + VPS install script (Traefik HTTPS, backups, non-root, caps dropped) | ✅ built |
+| Launch | DNS record kural.sathishsakthivel.tech | ⏳ set in hPanel |
+| Launch | Live install on VPS (paste OpenAI key when asked) | ⏳ needs the owner |
+

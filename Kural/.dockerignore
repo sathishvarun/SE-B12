@@ -1,0 +1,13 @@
+.venv
+.env
+data
+backups
+docs
+tests
+tools/video
+tools/qa
+tools/pub_section.js
+web/assets/tour/*/voice
+web/assets/tour/*/parts
+__pycache__
+.pytest_cache

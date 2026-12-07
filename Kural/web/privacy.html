@@ -17,7 +17,9 @@
 <tr><td>Sign-in times, actions (uploads, exports, status changes)</td><td>Security, audit trail, support</td><td>12 months</td></tr>
 <tr><td>Petition text, ward, channel, date, petitioner name and contact uploaded by an organisation</td><td>Tag, count and report petitions for that organisation</td><td>Until the organisation deletes the upload or the account (we recommend deleting uploads after 12 months)</td></tr>
 <tr><td>AI tags, summaries and reply drafts</td><td>Show the desk, inbox, ward map and brief</td><td>Same as the petition they belong to</td></tr>
-<tr><td>Token counts per upload</td><td>Cost monitoring by the Kural admin</td><td>24 months</td></tr></table>
+<tr><td>Token counts per upload</td><td>Cost monitoring by the Kural admin</td><td>24 months</td></tr>
+<tr><td>Citizen report: name, mobile number, ward, town, optional location, text or voice recording</td><td>Send the report to the right ward team and let the citizen track it</td><td>Until the organisation deletes it, or 24 months after it is closed</td></tr>
+<tr><td>Optional photos (before, from the citizen; after, from the crew)</td><td>Show the problem and the fix. Each photo is resized and saved as a new file, which removes the GPS position and phone details stored inside it</td><td>Same as the report they belong to</td></tr></table>
 
 <h2>3. How AI is used</h2>
 <p>When AI tagging is switched on, only the petition text, ward and channel are sent to OpenAI's API, <strong>after</strong> phone numbers, email addresses and 12-digit Aadhaar-style numbers are masked. Petitioner names and contact numbers are never sent. OpenAI does not use API data to train its models by default. AI output can be wrong; officers must check critical petitions themselves.</p>

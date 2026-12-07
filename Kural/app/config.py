@@ -66,8 +66,8 @@ def check_production() -> None:
         problems.append("APP_URL must start with https://")
     if not ADMIN_PASSWORD or len(ADMIN_PASSWORD) < 12:
         problems.append("ADMIN_PASSWORD must be set and at least 12 characters")
-    if DEMO_SEED:
-        problems.append("DEMO_SEED must be 0 in production (no demo accounts on a live site)")
+    if DEMO_SEED and os.getenv("SHOWCASE", "0") != "1":
+        problems.append("DEMO_SEED must be 0 in production (set SHOWCASE=1 only for a public sample-data demo site)")
     if problems:
         raise SystemExit("Kural will not start in production: " + "; ".join(problems))
 

@@ -72,7 +72,7 @@ const NAV = [["product", "Product", "தயாரிப்பு"], ["agents", "
 
 function a11yBar() {
   const h = document.documentElement, fs = ["sm", "", "lg", "xl"].find(v => v ? h.classList.contains("fs-" + v) : !["sm", "lg", "xl"].some(x => h.classList.contains("fs-" + x)));
-  return `<span class="a11ybar" role="group" aria-label="${L("Text size and contrast", "எழுத்து அளவு, மாறுபாடு")}">${[["sm", "A-", "Smaller text"], ["", "A", "Normal text"], ["lg", "A+", "Larger text"], ["xl", "A++", "Largest text"]].map(([v, t, a]) => `<button data-action="fs" data-v="${v}" aria-label="${a}" aria-pressed="${fs === v}" class="${fs === v ? "on" : ""}">${t}</button>`).join("")}<button data-action="hc" aria-label="${L("High contrast", "உயர் மாறுபாடு")}" aria-pressed="${h.classList.contains("hc")}" class="${h.classList.contains("hc") ? "on" : ""}">◐</button></span>`;
+  return `<span class="a11ybar" role="group" aria-label="${L("Text size and contrast", "எழுத்து அளவு, மாறுபாடு")}">${[["sm", "A-", "Smaller text"], ["", "A", "Normal text"], ["lg", "A+", "Larger text"], ["xl", "A++", "Largest text"]].map(([v, t, a]) => `<button data-action="fs" data-v="${v}" aria-label="${a}" aria-pressed="${fs === v}" class="${fs === v ? "on" : ""}">${t}</button>`).join("")}<button data-action="hc" aria-label="${L("High contrast", "உயர் மாறுபாடு")}" aria-pressed="${h.classList.contains("hc")}" class="${h.classList.contains("hc") ? "on" : ""}">${L("Contrast", "மாறுபாடு")}</button></span>`;
 }
 function brandMark() { return `<a class="kbrand" href="#/"><img src="/assets/logo.svg" alt=""><span>Kural<small>AI grievance desk</small></span></a>`; }
 function siteNav(route) {
@@ -81,7 +81,7 @@ function siteNav(route) {
    <div class="acts"><button class="pill" data-action="lang" data-v="${S.lang === "en" ? "ta" : "en"}" aria-label="Switch language">${S.lang === "en" ? "தமிழ்" : "EN"}</button>
     <a class="btn ghost small" href="#/login">${L("Sign in", "உள்நுழைக")}</a><a class="btn small hide-s" href="#/demo">${L("Live demo", "நேரடி டெமோ")}</a>
     <button class="burger" data-action="pubmenu" aria-label="Open menu">☰</button></div></div>
-   <div class="mnav">${NAV.map(([r, en, ta]) => `<a href="#/${r}">${L(en, ta)}</a>`).join("")}<a href="#/track">${L("Track a report", "புகார் நிலையை அறிய")}</a><a href="#/demo">${L("Live demo", "நேரடி டெமோ")}</a></div></header>`;
+   <div class="mnav">${NAV.map(([r, en, ta]) => `<a href="#/${r}">${L(en, ta)}</a>`).join("")}<a href="#/track">${L("Track a report", "புகார் நிலையை அறிய")}</a><a href="#/demo">${L("Live demo", "நேரடி டெமோ")}</a><a href="#/faq" data-action="openhelp">${L("Quick help", "உடனடி உதவி")}</a><button type="button" class="mlang" data-action="lang" data-v="${S.lang === "en" ? "ta" : "en"}">${S.lang === "en" ? "தமிழில் பார்க்க" : "View in English"}</button></div></header>`;
 }
 function siteFoot() {
   return `<footer class="sfoot"><div class="in">
@@ -132,14 +132,14 @@ async function pHome() {
      ["alert", "Safety-first triage", "Live wires, sewage in homes or dengue always jump to critical, even if the AI hesitates."], ["doc", "Reply drafts", "A polite acknowledgement in the citizen's own language, ready to send."],
      ["up2", "Auto-escalation", "Late items climb from ward team to zone lead to city head — no chasing."], ["chart", "Live insight", "Hotspots, SLA tracker, ratings and a weekly AI brief with real numbers."]]
      .map(([i, t, d]) => `<div class="fcard"><span class="fic">${ico(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
-  <section class="sec dark reveal"><div class="in split"><div><span class="eyebrow">${L("Under the hood", "உள்ளே என்ன நடக்கிறது")}</span><h2>${L("A team of 25 AI agents, managed by one.", "ஒரு தலைமை முகவர் வழிநடத்தும் 25 AI முகவர்களின் குழு.")}</h2>
+  <section class="sec dark reveal"><div class="in split"><div><span class="eyebrow">${L("Under the hood", "உள்ளே என்ன நடக்கிறது")}</span><h2>${L("A team of 26 AI agents, managed by one.", "ஒரு தலைமை முகவர் வழிநடத்தும் 26 AI முகவர்களின் குழு.")}</h2>
     <p>${L("The Main Agent plans every job and hands it to six specialists — Intake, Ward Routing, Triage, Reply, Escalation and Insight — each with its own small helpers. Every hand-over is logged, so you can see exactly who did what.", "தலைமை முகவர் ஒவ்வொரு வேலையையும் திட்டமிட்டு, பெறுதல், வார்டு வழிநடத்தல், வகைப்படுத்தல், பதில், மேலனுப்புதல், நுண்ணறிவு என்ற ஆறு நிபுணர் முகவர்களிடம் ஒப்படைக்கிறது. ஒவ்வொன்றுக்கும் தனி உதவியாளர்கள் உண்டு. ஒவ்வொரு ஒப்படைப்பும் பதிவாவதால், யார் என்ன செய்தார்கள் என்று தெளிவாகப் பார்க்கலாம்.")}</p><a class="btn mari" href="#/agents">${L("See the agent map", "முகவர் வரைபடத்தைப் பார்க்க")}</a></div>
-    <div class="alist"><div class="arow main"><b>Main Agent</b><span>${L("plans every job", "ஒவ்வொரு வேலையையும் திட்டமிடுகிறது")}</span></div>${["Intake", "Ward Routing", "Triage", "Reply", "Escalation", "Insight"].map((x, i) => `<div class="arow"><b>${x} Agent</b><span>${L("3 helpers", "3 உதவி முகவர்கள்")}</span></div>`).join("")}</div></div></section>
+    <div class="alist"><div class="arow main"><b>Main Agent</b><span>${L("plans every job", "ஒவ்வொரு வேலையையும் திட்டமிடுகிறது")}</span></div>${["Intake", "Ward Routing", "Triage", "Reply", "Escalation", "Insight"].map((x, i) => `<div class="arow"><b>${x} Agent</b><span>${i === 2 ? L("4 helpers", "4 உதவி முகவர்கள்") : L("3 helpers", "3 உதவி முகவர்கள்")}</span></div>`).join("")}</div></div></section>
   <section class="sec reveal"><div class="in"><span class="eyebrow">${L("How it works", "எப்படி வேலை செய்கிறது")}</span><h2>${L("Four steps. Zero sorting.", "நான்கே படிகள். கையால் பிரிக்கும் வேலையே இல்லை.")}</h2>
    <div class="steps4">${[["Capture", "Citizens report in the app; staff add counter, phone or bulk CSV."], ["Understand", "Agents mask numbers, detect language, find ward, department and urgency."], ["Act", "Ward teams assign field crew, close with a note; citizens track and rate."], ["Improve", "Escalations, SLA tracker and the weekly brief show where to send people."]]
      .map(([t, d], i) => `<div class="st"><b>0${i + 1}</b><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
   <section class="sec reveal" id="plans"><div class="in"><span class="eyebrow">${L("Getting started", "தொடங்குவது எப்படி")}</span><h2>${L("Start with a free pilot.", "இலவச சோதனை ஓட்டத்துடன் தொடங்குங்கள்.")}</h2>
-   <div class="plans"><div class="plan"><h3>Pilot</h3><p class="price">${L("Free · 30 days", "இலவசம் · 30 நாட்கள்")}</p><ul><li>${L("Up to 10 wards", "10 வார்டுகள் வரை")}</li><li>${L("All 25 agents", "அனைத்து 25 முகவர்கள்")}</li><li>${L("Citizen app on your link", "உங்கள் இணைப்பில் குடிமக்கள் செயலி")}</li></ul><a class="btn ghost" href="#/contact">${L("Request pilot", "சோதனை ஓட்டம் கேட்க")}</a></div>
+   <div class="plans"><div class="plan"><h3>Pilot</h3><p class="price">${L("Free · 30 days", "இலவசம் · 30 நாட்கள்")}</p><ul><li>${L("Up to 10 wards", "10 வார்டுகள் வரை")}</li><li>${L("All 26 agents", "அனைத்து 26 முகவர்கள்")}</li><li>${L("Citizen app on your link", "உங்கள் இணைப்பில் குடிமக்கள் செயலி")}</li></ul><a class="btn ghost" href="#/contact">${L("Request pilot", "சோதனை ஓட்டம் கேட்க")}</a></div>
     <div class="plan hot"><span class="chip">${L("Most chosen", "அதிகம் தேர்வு செய்யப்படுவது")}</span><h3>City</h3><p class="price">${L("Per ward, billed yearly", "வார்டு ஒன்றுக்கு, ஆண்டுக் கட்டணம்")}</p><ul><li>${L("Zones, wards & teams", "மண்டலங்கள், வார்டுகள், குழுக்கள்")}</li><li>${L("Auto-escalation & SLA tracker", "தானியங்கி மேலனுப்புதல் & காலக்கெடு கண்காணிப்பு")}</li><li>${L("Weekly AI brief", "வார AI அறிக்கை")}</li></ul><a class="btn" href="#/contact">${L("Talk to us", "எங்களுடன் பேசுங்கள்")}</a></div>
     <div class="plan"><h3>Enterprise</h3><p class="price">${L("Custom", "தனிப்பயன்")}</p><ul><li>${L("Your own server or cloud", "உங்கள் சொந்த சர்வர் அல்லது கிளவுட்")}</li><li>${L("Integrations & SSO", "பிற மென்பொருள் இணைப்பு & ஒற்றை உள்நுழைவு (SSO)")}</li><li>${L("Dedicated support", "தனிப்பட்ட ஆதரவுக் குழு")}</li></ul><a class="btn ghost" href="#/contact">${L("Contact sales", "விற்பனைக் குழுவைத் தொடர்புகொள்ள")}</a></div></div></div></section>`, { full: true });
 }
@@ -155,7 +155,7 @@ async function pProduct() {
 }
 async function pAgents() {
   const r = await api("/api/public/agents");
-  site("agents", "AI agents", `<section class="pagehero"><span class="eyebrow">LangChain · OpenAI</span><h1>${L("1 main agent · 6 specialists · 18 helpers", "1 தலைமை முகவர் · 6 நிபுணர்கள் · 18 உதவியாளர்கள்")}</h1>
+  site("agents", "AI agents", `<section class="pagehero"><span class="eyebrow">LangChain · OpenAI</span><h1>${L("1 main agent · 6 specialists · 19 helpers", "1 தலைமை முகவர் · 6 நிபுணர்கள் · 19 உதவியாளர்கள்")}</h1>
    <p class="lead">${L("Every hand-over goes Main → specialist → Main. The Main Agent checks each result before the next step, and every run is logged for audit.", "ஒவ்வொரு ஒப்படைப்பும் தலைமை → நிபுணர் → தலைமை என்றே நடக்கும். அடுத்த படிக்கு முன் தலைமை முகவர் ஒவ்வொரு முடிவையும் சரிபார்க்கிறது; தணிக்கைக்காக ஒவ்வொரு ஓட்டமும் பதிவாகிறது.")}</p></section>${agentTree(r.agents, false)}`);
 }
 function pCities() {
@@ -183,6 +183,7 @@ async function pReport() {
    <div class="field"><label for="l-town">${L("Town / area", "ஊர் / பகுதி")} <span class="req">*</span></label><input id="l-town" name="town" maxlength="60" required placeholder="${L("e.g. Gandhipuram", "எ.கா. காந்திபுரம்")}"></div></div>
    <div class="field"><label for="l-text" id="l-text-label">${L("What's the problem?", "என்ன பிரச்சினை?")} <span class="req">*</span></label><textarea id="l-text" name="text" maxlength="2000" placeholder="${L("e.g. Streetlight near the bus stop has not worked for 4 days.", "எ.கா. பேருந்து நிறுத்தம் அருகே 4 நாட்களாக விளக்கு எரியவில்லை.")}"></textarea></div>
    <div class="field"><label for="l-addr">${L("Street / landmark (optional)", "தெரு / அடையாளம்")}</label><input id="l-addr" name="address" maxlength="200"></div>
+   <div class="field"><label for="l-photo">${L("Photo of the problem (optional)", "பிரச்சினையின் படம் (விருப்பம்)")}</label><input id="l-photo" type="file" accept="image/*" capture="environment"><span class="muted fine">${L("JPG or PNG, up to 8 MB. Location data inside the photo is removed.", "JPG/PNG, 8 MB வரை. படத்தில் உள்ள இருப்பிடத் தகவல் நீக்கப்படும்.")}</span></div>
    <p class="locrow"><button type="button" class="btn ghost small" data-action="geo">📍 ${L("Add my current location", "என் இருப்பிடத்தைச் சேர்")}</button> <span id="geoStatus" class="muted fine">${L("Optional — helps the crew find the spot.", "விருப்பம் — இடத்தைக் கண்டுபிடிக்க உதவும்.")}</span></p>
    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    <label class="check"><input type="checkbox" name="consent" id="l-consent"><span>${L("Share my name, mobile and location only with the team handling this report", "என் பெயர், கைபேசி எண், இருப்பிடம் இந்தப் புகாரைக் கையாளும் குழுவுடன் மட்டுமே பகிரப்படலாம்")} (<a href="/privacy" target="_blank">${L("privacy", "தனியுரிமை")}</a>).</span></label>
@@ -214,9 +215,14 @@ async function pReport() {
         if (S.geo) { fd.append("lat", S.geo.lat); fd.append("lng", S.geo.lng); }
         r = await api("/api/public/voice-grievance", { method: "POST", body: fd });
       } else r = await api("/api/public/grievances", { method: "POST", json: body });
+      const pic = $("#l-photo").files[0]; let picNote = "";
+      if (pic) { const pf = new FormData(); pf.append("photo", pic); pf.append("ext_id", r.ext_id); pf.append("last4", body.mobile.slice(-4));
+        try { await api("/api/public/photo", { method: "POST", body: pf }); picNote = L("Photo attached.", "படம் இணைக்கப்பட்டது."); } catch (x) { picNote = L("Report saved, but the photo could not be added: ", "புகார் சேமிக்கப்பட்டது; படம் சேர்க்க முடியவில்லை: ") + x.message; } }
       $("#lodgeOut").innerHTML = `<div class="receipt"><p>${L("Report received", "புகார் பெறப்பட்டது")}</p><div class="no">${esc(r.ext_id)}</div>
         <dl class="kv mt"><dt>${L("Team", "குழு")}</dt><dd>${esc(r.department)}</dd><dt>${L("Priority", "முன்னுரிமை")}</dt><dd>${urgChip(r.urgency) || L("Being checked", "சரிபார்க்கப்படுகிறது")}</dd><dt>${L("Target date", "இலக்கு தேதி")}</dt><dd>${fd(r.due)}</dd>${r.heard ? `<dt>${L("We heard", "நாங்கள் கேட்டது")}</dt><dd>${esc(r.heard)}</dd>` : ""}</dl>
-        <p class="fine muted">${L("Keep this number. Track it with the last 4 digits of your mobile.", "இந்த எண்ணைப் பத்திரமாக வைத்துக்கொள்ளுங்கள்.")}</p><a class="btn" href="#/track">${L("Track it", "நிலையை அறிய")}</a></div>`;
+        ${r.same_as ? `<p class="notice">${L(`The same problem was already reported in your ward (${r.same_as}). Your report is linked to it, so the crew sees ${r.others} people waiting and you are updated when it is fixed.`, `இதே பிரச்சினை உங்கள் வார்டில் ஏற்கனவே பதிவாகியுள்ளது (${r.same_as}). உங்கள் புகார் அதனுடன் இணைக்கப்பட்டது; சரிசெய்யப்பட்டதும் உங்களுக்கும் தெரியும்.`)}</p>` : ""}
+        ${picNote ? `<p class="fine">${esc(picNote)}</p>` : ""}
+        <p class="fine muted">${L("Keep this number. Track it with the last 4 digits of your mobile.", "இந்த எண்ணைப் பத்திரமாக வைத்துக்கொள்ளுங்கள்.")}</p><p class="ctas"><a class="btn" href="#/track">${L("Track it", "நிலையை அறிய")}</a>${shareLink(r.ext_id)}</p></div>`;
       f.reset(); w.disabled = true; S.rec.blob = null; S.geo = null; $("#micPlay").hidden = true; toast(L("Report received: ", "புகார் பெறப்பட்டது: ") + r.ext_id);
     } catch (x) { err.textContent = x.message; } finally { b.disabled = false; b.textContent = L("Send report", "புகாரை அனுப்பு"); }
   });
@@ -254,6 +260,16 @@ function addLocation() {
   navigator.geolocation.getCurrentPosition(p => { S.geo = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }; st.textContent = `✓ ${L("Location added", "இருப்பிடம் சேர்க்கப்பட்டது")} (±${Math.round(p.coords.accuracy)} m)`; },
     () => { st.textContent = L("Location permission was not given — that's fine, the town and ward are enough.", "இருப்பிட அனுமதி இல்லை — பரவாயில்லை, ஊரும் வார்டும் போதும்."); }, { enableHighAccuracy: true, timeout: 10000 });
 }
+function shareLink(no) {
+  const msg = L(`My Kural report number is ${no}. Track it at ${location.origin}/#/track`, `என் குரல் புகார் எண் ${no}. நிலையை அறிய: ${location.origin}/#/track`);
+  return `<a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${L("Share on WhatsApp", "வாட்ஸ்அப்பில் பகிர")}</a>`;
+}
+async function trackPhoto(q, kind, el) {
+  try { const res = await fetch("/api/public/photo-view", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...q, kind }) });
+    if (!res.ok) return; const url = URL.createObjectURL(await res.blob());
+    el.innerHTML = `<figure><img src="${url}" alt="${kind === "before" ? L("Photo of the problem", "பிரச்சினையின் படம்") : L("Photo after the fix", "சரிசெய்த பின் படம்")}"><figcaption class="muted fine">${kind === "before" ? L("Before", "முன்") : L("After", "பின்")}</figcaption></figure>`;
+  } catch { /* photo is optional */ }
+}
 async function pTrack() {
   site("track", "Track a report", `<div class="grid two"><form class="card formcard" id="trackForm">
    <div class="field"><label for="t-no">${L("Tracking number", "கண்காணிப்பு எண்")}</label><input id="t-no" name="no" required maxlength="40" placeholder="KRL-261205-AB12CD"></div>
@@ -275,9 +291,20 @@ function showTrack(r, q) {
    <dl class="kv"><dt>${L("Status", "நிலை")}</dt><dd><b>${esc(st)}</b></dd><dt>${L("Ward", "வார்டு")}</dt><dd>${esc(r.ward)} · ${esc(r.zone)}</dd><dt>${L("Team", "குழு")}</dt><dd>${esc(r.department)} ${urgChip(r.urgency)}</dd>
    <dt>${L("Reported", "புகார் நாள்")}</dt><dd>${fd(r.date)}</dd><dt>${L("Target date", "இலக்கு")}</dt><dd>${fd(r.due)}</dd>${r.resolution_note ? `<dt>${L("What was done", "செய்யப்பட்ட வேலை")}</dt><dd>${esc(r.resolution_note)}</dd>` : ""}</dl>
    ${r.reply ? `<div class="reply ta">${esc(r.reply)}</div>` : ""}
+   ${r.duplicate_of ? `<p class="notice">${L(`Linked to ${r.duplicate_of}: the same problem reported earlier in your ward. When it is fixed, your report closes too.`, `${r.duplicate_of} உடன் இணைக்கப்பட்டது: உங்கள் வார்டில் முன்பே பதிவான அதே பிரச்சினை. அது சரிசெய்யப்பட்டதும் உங்கள் புகாரும் முடிவடையும்.`)}</p>` : ""}
+   ${r.me_too ? `<p class="notice">${L(`${r.me_too} other ${r.me_too === 1 ? "person has" : "people have"} reported the same problem.`, `மேலும் ${r.me_too} பேர் இதே பிரச்சினையைப் பதிவு செய்துள்ளனர்.`)}</p>` : ""}
+   <div class="photos mt"><div id="phB"></div><div id="phA"></div></div>
+   ${!r.has_before && r.status !== "resolved" ? `<form id="addPhoto" class="mt"><label for="tp">${L("Add a photo of the problem", "பிரச்சினையின் படத்தைச் சேர்க்க")}</label><input id="tp" type="file" accept="image/*" capture="environment"> <button class="btn small">${L("Upload photo", "படத்தைப் பதிவேற்று")}</button></form>` : ""}
+   <p class="mt">${shareLink(r.ext_id)}</p>
    <h4 class="mt">${L("Timeline", "காலவரிசை")}</h4><ol class="timeline">${r.events.map(e => `<li><b>${esc(e.action)}</b> · ${esc(e.actor)}<br><span class="muted fine">${ft(e.created_at)}</span></li>`).join("")}</ol>
    ${r.status === "resolved" && !r.rating ? `<form id="rateForm" class="mt"><h4>${L("Rate the fix", "தீர்வை மதிப்பிடுங்கள்")}</h4><div class="stars" role="radiogroup">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-action="star" data-v="${n}" aria-label="${n} star">★</button>`).join("")}</div>
      <div class="field"><label for="r-c">${L("Comment (optional)", "கருத்து (விருப்பம்)")}</label><input id="r-c" name="c" maxlength="500"></div><button class="btn">${L("Send rating", "மதிப்பீட்டை அனுப்பு")}</button></form>` : r.rating ? `<p class="notice">${L("Your rating", "உங்கள் மதிப்பீடு")}: ${"★".repeat(r.rating)}</p>` : ""}</div>`;
+  if (r.has_before) trackPhoto(q, "before", $("#phB"));
+  if (r.has_after) trackPhoto(q, "after", $("#phA"));
+  const ap = $("#addPhoto");
+  if (ap) ap.addEventListener("submit", async e => { e.preventDefault(); const f = $("#tp").files[0]; if (!f) return toast(L("Choose a photo first.", "முதலில் ஒரு படத்தைத் தேர்வு செய்யவும்."), true);
+    const pf = new FormData(); pf.append("photo", f); pf.append("ext_id", q.ext_id); pf.append("last4", q.last4);
+    try { await api("/api/public/photo", { method: "POST", body: pf }); toast(L("Photo added.", "படம் சேர்க்கப்பட்டது.")); showTrack(await api("/api/public/track", { method: "POST", json: q }), q); } catch (x) { toast(x.message, true); } });
   const rf = $("#rateForm");
   if (rf) rf.addEventListener("submit", async e => { e.preventDefault(); const n = $$(".stars .on").length; if (!n) return toast(L("Pick 1 to 5 stars.", "1 முதல் 5 நட்சத்திரங்களைத் தேர்வு செய்யவும்."), true);
     try { await api("/api/public/feedback", { method: "POST", json: { ...q, rating: n, comment: rf.c.value } }); toast(L("Thanks for rating.", "மதிப்பிட்டதற்கு நன்றி.")); rf.remove(); } catch (x) { toast(x.message, true); } });
@@ -299,7 +326,19 @@ async function pStatus() {
    <div class="grid two mt"><section class="card scroll"><h3>${L("By zone", "மண்டல வாரியாக")}</h3><table class="t"><thead><tr><th>${L("Zone", "மண்டலம்")}</th><th>${L("Reports", "புகார்கள்")}</th><th>${L("Closed", "தீர்வு")}</th><th>%</th><th>${L("Late", "தாமதம்")}</th><th>★</th></tr></thead><tbody>
    ${st.zones.map(z => `<tr><td><b>${esc(L(z.name, z.name_ta))}</b></td><td>${z.total}</td><td>${z.resolved || 0}</td><td>${z.total ? Math.round(100 * (z.resolved || 0) / z.total) : 0}%</td><td>${z.overdue || 0}</td><td>${z.rating ?? "—"}</td></tr>`).join("")}</tbody></table></section>
    <section class="card"><h3>${L("By category", "வகை வாரியாக")}</h3><div class="bars">${st.departments.map(d => `<div class="b"><span>${dl(d.department)}</span><span class="t"><i data-w="${Math.round(100 * d.n / max)}"></i></span><b>${d.n}</b></div>`).join("")}</div></section></div>
+   <section class="mt" id="scorecard"><h3>${L("Ward scorecard", "வார்டு மதிப்பெண் அட்டை")}</h3>
+   <p class="muted">${L("Each ward gets a score out of 100: half for how many reports it closed, 30% for closing them on time and 20% for citizens' ratings. Repeat reports of the same problem count once.", "ஒவ்வொரு வார்டுக்கும் 100-க்கு மதிப்பெண்: பாதி தீர்த்த புகார்களுக்கு, 30% நேரத்தில் தீர்த்ததற்கு, 20% மக்கள் மதிப்பீட்டுக்கு. ஒரே பிரச்சினையின் மறு புகார்கள் ஒருமுறை மட்டுமே கணக்கிடப்படும்.")}</p>
+   <div class="filters"><select id="sz" aria-label="${L("Zone", "மண்டலம்")}"><option value="">${L("All zones", "அனைத்து மண்டலங்கள்")}</option>${st.zones.map(z => `<option value="${esc(z.name)}">${esc(L(z.name, z.name_ta))}</option>`).join("")}</select>
+   <select id="so" aria-label="${L("Sort", "வரிசை")}"><option value="best">${L("Best first", "சிறந்தவை முதலில்")}</option><option value="worst">${L("Needs attention first", "கவனம் தேவையானவை முதலில்")}</option></select>
+   <input id="sq" type="search" placeholder="${L("Ward number or area", "வார்டு எண் / பகுதி")}" aria-label="${L("Search ward", "வார்டைத் தேடு")}"></div><div id="scoreT">${loading}</div></section>
    <p class="muted fine">${L("Counts only. No personal details are shown.", "எண்ணிக்கைகள் மட்டுமே; தனிப்பட்ட விவரங்கள் எதுவும் காட்டப்படுவதில்லை.")}</p>`, { app: ["Live status", "நேரலை நிலை", L("How fast your city is closing reports.", "உங்கள் நகரம் புகார்களை எவ்வளவு வேகமாகத் தீர்க்கிறது என்று பாருங்கள்.")] });
+  const ws = (await api("/api/public/ward-scores")).wards;
+  const draw = () => { const z = $("#sz").value, q = $("#sq").value.trim().toLowerCase(), worst = $("#so").value === "worst";
+    const list = ws.filter(w => (!z || w.zone === z) && (!q || String(w.number) === q || (w.area || "").toLowerCase().includes(q)));
+    if (worst) list.reverse();
+    $("#scoreT").innerHTML = list.length ? `<table class="t"><thead><tr><th>${L("Ward", "வார்டு")}</th><th>${L("Score", "மதிப்பெண்")}</th><th>${L("Reports", "புகார்கள்")}</th><th>${L("Closed", "தீர்வு")}</th><th>${L("On time", "நேரத்தில்")}</th><th>${L("Avg days to fix", "சராசரி நாட்கள்")}</th><th>${L("Late now", "தாமதம்")}</th><th>★</th></tr></thead><tbody>
+      ${list.map(w => `<tr><td><b>${w.number}</b> ${esc(w.area || "")}<br><span class="muted fine">${esc(L(w.zone, w.zone_ta))}</span></td><td><b class="${w.score >= 70 ? "c-ok" : w.score < 40 ? "c-red" : ""}">${w.score}</b></td><td>${w.total}</td><td>${w.resolved || 0}</td><td>${w.on_time || 0}</td><td>${w.days ?? "—"}</td><td>${w.overdue || 0}</td><td>${w.rating ?? "—"}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">${L("No ward found.", "வார்டு எதுவும் கிடைக்கவில்லை.")}</p>`; };
+  ["#sz", "#so"].forEach(x => $(x).addEventListener("change", draw)); $("#sq").addEventListener("input", draw); draw();
 }
 function pFaq() {
   const qa = [["What is Kural?", "A SaaS grievance desk with AI agents for municipal bodies, panchayats and townships."], ["Which languages?", "English, Tamil script and Tanglish. Replies go back in the citizen's language."],
@@ -360,7 +399,7 @@ function pLogin() {
 const G = v => ["g/" + v[0], v[1], v[2], v[3], v[4]];
 const GRIEV = [["all", "All issues", "அனைத்து புகார்கள்", "list"], ["new", "Inbox (new)", "புதியவை", "inbox", "new"], ["critical", "Urgent", "அவசரம்", "alert", "critical"],
   ["in_progress", "In progress", "நடைபெறுகிறது", "clock", "in_progress"], ["escalated", "Escalated", "மேலனுப்பப்பட்டவை", "up2", "escalated"], ["overdue", "Overdue", "தாமதம்", "flag", "overdue"],
-  ["resolved", "Closed", "தீர்க்கப்பட்டவை", "check", "resolved"], ["needs_review", "Needs review", "பரிசீலனை", "help", "needs_review"], ["citizen", "Citizen app & calls", "செயலி & அழைப்பு புகார்கள்", "users", "citizen"], ["voice", "Voice complaints", "குரல் புகார்கள்", "phone", "voice"]].map(G);
+  ["resolved", "Closed", "தீர்க்கப்பட்டவை", "check", "resolved"], ["needs_review", "Needs review", "பரிசீலனை", "help", "needs_review"], ["citizen", "Citizen app & calls", "செயலி & அழைப்பு புகார்கள்", "users", "citizen"], ["voice", "Voice complaints", "குரல் புகார்கள்", "phone", "voice"], ["duplicates", "Reported again", "மீண்டும் வந்த புகார்கள்", "users", "duplicates"], ["with_photo", "With photo", "படத்துடன்", "doc", "with_photo"]].map(G);
 const OFFICER_MENU = [
   ["Overview", "மேலோட்டம்", [["desk", "Pulse", "நிலவரம்", "desk"], ["heat", "Heatmap", "அடர்த்தி வரைபடம்", "map"]]],
   ["Issues", "புகார்கள்", GRIEV],
@@ -454,7 +493,7 @@ function pTable(items) {
   if (!items.length) return `<p class="muted">${L("Nothing here.", "இங்கே எதுவும் இல்லை.")}</p>`;
   return `<div class="scroll"><table class="t"><thead><tr><th>${L("No.", "எண்")}</th><th>${L("Date", "தேதி")}</th><th>${L("Ward", "வார்டு")}</th><th>${L("Category", "வகை")}</th><th>${L("Summary", "சுருக்கம்")}</th><th>${L("Priority", "முன்னுரிமை")}</th><th>${L("Due", "காலக்கெடு")}</th><th>${L("Status", "நிலை")}</th><th></th></tr></thead><tbody>
    ${items.map(p => `<tr class="${p.urgency === "critical" ? "crit" : ""}"><td class="nowrap"><b>${esc(p.ext_id)}</b><br><span class="muted fine">${esc(p.source)} · ${esc(p.channel)}</span></td><td class="nowrap">${fd(p.date)}</td><td class="nowrap">${esc(p.ward || p.ward_raw)}<br><span class="muted fine">${esc(p.zone || "")}</span></td><td>${p.department ? dl(p.department) : "—"}</td>
-   <td>${esc(p.summary || L("AI answer invalid twice — please review.", "AI இருமுறை சரியான பதில் தரவில்லை — நீங்கள் சரிபார்க்கவும்."))}</td><td>${urgChip(p.urgency)} ${lvlChip(p.level)}</td><td class="nowrap ${p.sla_due && p.sla_due < today() && p.status !== "resolved" ? "c-red" : ""}">${fd(p.sla_due)}</td><td>${statChip(p.status)}${p.assigned_to ? `<br><span class="fine muted">${esc(p.assigned_to)}</span>` : ""}</td><td><a class="btn ghost small" href="#/c/p/${p.id}">${L("Open", "நிலுவையில்")}</a></td></tr>`).join("")}</tbody></table></div>`;
+   <td>${esc(p.summary || L("AI answer invalid twice — please review.", "AI இருமுறை சரியான பதில் தரவில்லை — நீங்கள் சரிபார்க்கவும்."))}${p.me_too ? ` <b class="c-kum">+${p.me_too} ${L("reported again", "மீண்டும்")}</b>` : ""}${p.duplicate_of ? ` <span class="muted fine">${L("(same as an earlier report)", "(முந்தைய புகாரைப் போன்றது)")}</span>` : ""}${p.photo_before ? " 📷" : ""}</td><td>${urgChip(p.urgency)} ${lvlChip(p.level)}</td><td class="nowrap ${p.sla_due && p.sla_due < today() && p.status !== "resolved" ? "c-red" : ""}">${fd(p.sla_due)}</td><td>${statChip(p.status)}${p.assigned_to ? `<br><span class="fine muted">${esc(p.assigned_to)}</span>` : ""}</td><td><a class="btn ghost small" href="#/c/p/${p.id}">${L("Open", "நிலுவையில்")}</a></td></tr>`).join("")}</tbody></table></div>`;
 }
 
 async function cGrievances(view) {
@@ -485,6 +524,9 @@ async function cPetition(id) {
     <p class="mt0"><b>${esc(p.summary || "—")}</b></p><div class="orig ${p.language && p.language !== "English" ? "ta" : ""}">${esc(p.text_redacted)}${p.masked_items ? `<br><span class="muted fine">🔒 ${p.masked_items} ${L("personal number(s) masked by the Privacy Guard", "தனிப்பட்ட எண்களைத் தனியுரிமைக் காவலர் மறைத்தது")}</span>` : ""}</div>
     ${p.audio_path ? `<div class="voicecard"><b>🎙 ${L("Voice complaint", "குரல் புகார்")}</b>${p.voice_lang ? ` · ${esc({ ta: "தமிழ்", en: "English", hi: "हिन्दी" }[p.voice_lang] || p.voice_lang)}` : ""}<audio controls preload="none" src="/api/petitions/${p.id}/audio"></audio></div>` : ""}
     ${p.override_note ? `<p class="notice red">${ico("alert")} ${esc(p.override_note)} — Urgency Assessor</p>` : ""}
+    ${r.parent ? `<p class="notice">${L("Same problem as", "இதே பிரச்சினை:")} <a href="#/c/p/${r.parent.id}">${esc(r.parent.ext_id)}</a> · ${L("it closes when that one is fixed.", "அது சரிசெய்யப்பட்டதும் இதுவும் முடியும்.")}</p>` : ""}
+    ${r.same.length ? `<p class="notice"><b>${r.same.length} ${L("more citizen(s) reported this", "மேலும் பேர் இதைப் பதிவு செய்தனர்")}:</b> ${r.same.map(x => `<a href="#/c/p/${x.id}">${esc(x.ext_id)}</a>`).join(", ")}. ${L("Closing this report closes them too.", "இதை முடித்தால் அவையும் முடியும்.")}</p>` : ""}
+    <div class="photos mt">${p.photo_before ? `<figure><img src="/api/petitions/${p.id}/photo/before" alt="${L("Before", "முன்")}"><figcaption class="muted fine">${L("Before · from the citizen", "முன் · குடிமகனிடமிருந்து")}</figcaption></figure>` : ""}${p.photo_after ? `<figure><img src="/api/petitions/${p.id}/photo/after" alt="${L("After", "பின்")}"><figcaption class="muted fine">${L("After · from the crew", "பின் · களக் குழுவிடமிருந்து")}</figcaption></figure>` : ""}</div>
     <dl class="kv mt"><dt>${L("Ward / zone", "வார்டு / மண்டலம்")}</dt><dd>${esc(p.ward)}${p.ward_area ? " · " + esc(p.ward_area) : ""} · ${esc(p.zone || "")}</dd><dt>${L("Category", "வகை")}</dt><dd>${p.department ? dl(p.department) : "—"}</dd><dt>${L("Place", "இடம்")}</dt><dd>${esc(p.location_hint || "—")}</dd>
      <dt>${L("Language / tone", "மொழி / தொனி")}</dt><dd>${esc(p.language || "—")} · ${esc(p.tone || "—")}</dd><dt>${L("Received", "பெறப்பட்டது")}</dt><dd>${fd(p.date)} · ${esc(p.source)} / ${esc(p.channel)}</dd><dt>${L("Due", "காலக்கெடு")}</dt><dd>${fd(p.sla_due)}</dd>
      <dt>${L("Reported by", "புகார் அளித்தவர்")}</dt><dd>${esc(p.petitioner || "—")}${p.contact ? ` · <a href="tel:${esc(p.contact)}">${esc(p.contact)}</a>` : ""}</dd>
@@ -499,6 +541,7 @@ async function cPetition(id) {
     <details ${p.status === "needs_review" ? "open" : ""}><summary><b>${p.status === "needs_review" ? L("Review: set department and priority", "சரிபார்ப்பு: வகையையும் முன்னுரிமையையும் அமைக்கவும்") : L("Correct the AI tags", "AI வகைப்படுத்தலைத் திருத்து")}</b></summary>
      <div class="row2 mt"><div class="field"><label for="a-d">${L("Category", "வகை")}</label><select id="a-d" name="department"><option value="">—</option>${Object.keys(DEPT).map(k => `<option value="${k}" ${p.department === k ? "selected" : ""}>${dl(k)}</option>`).join("")}</select></div>
      <div class="field"><label for="a-u">${L("Priority", "முன்னுரிமை")}</label><select id="a-u" name="urgency"><option value="">—</option>${URG.map(u => `<option ${p.urgency === u ? "selected" : ""}>${u}</option>`).join("")}</select></div></div></details>
+    <div class="field"><label for="a-ph">${L("Photo after the fix (optional)", "சரிசெய்த பின் படம் (விருப்பம்)")}</label><input id="a-ph" type="file" accept="image/*" capture="environment"></div>
     <p class="err" id="aErr"></p><button class="btn kum">${L("Save", "சேமி")}</button></form>
     <div class="card mt"><h3>${ico("clock")} ${L("Timeline", "காலவரிசை")}</h3><ol class="timeline">${r.events.map(e => `<li><b>${esc(e.action)}</b> · ${esc(e.actor)}${e.detail ? `<br><span class="fine">${esc(e.detail)}</span>` : ""}<br><span class="muted fine">${ft(e.created_at)}</span></li>`).join("")}</ol></div></section></div>`;
   $("#actForm").addEventListener("submit", async e => {
@@ -509,8 +552,13 @@ async function cPetition(id) {
     if (f.department.value && f.department.value !== p.department) body.department = f.department.value;
     if (f.urgency.value && f.urgency.value !== p.urgency) body.urgency = f.urgency.value;
     if (p.status === "needs_review" && f.department.value && f.urgency.value) { body.department = f.department.value; body.urgency = f.urgency.value; }
-    if (!Object.keys(body).length) return toast(L("Nothing changed.", "மாற்றம் இல்லை."));
-    try { await api("/api/petitions/" + id, { method: "PATCH", json: body }); toast(L("Saved.", "சேமிக்கப்பட்டது.")); cPetition(id); } catch (x) { $("#aErr").textContent = x.message; }
+    const pic = $("#a-ph").files[0];
+    if (!Object.keys(body).length && !pic) return toast(L("Nothing changed.", "மாற்றம் இல்லை."));
+    try {
+      if (pic) { const pf = new FormData(); pf.append("photo", pic); pf.append("kind", "after"); await api(`/api/petitions/${id}/photo`, { method: "POST", body: pf }); }
+      if (Object.keys(body).length) await api("/api/petitions/" + id, { method: "PATCH", json: body });
+      toast(L("Saved.", "சேமிக்கப்பட்டது.")); cPetition(id);
+    } catch (x) { $("#aErr").textContent = x.message; }
   });
 }
 
@@ -644,7 +692,7 @@ function agentTree(list, stats) {
 async function cAgents() {
   await con("agents", "Agent map", "முகவர் வரைபடம்", loading, { noctx: true, acts: S.user.role === "admin" ? `<button class="btn mari small" data-action="sweep">${ico("up2")} ${L("Run escalation sweep now", "தாமதமானவற்றை இப்போதே மேலனுப்பு")}</button>` : "" });
   const r = await api("/api/agents");
-  $("#view").innerHTML = `<div class="grid kpis">${kpi(r.runs, L("Agent runs", "முகவர் இயக்கங்கள்"), "", "#/c/runs")}${kpi(r.agents.length, L("Agents (1 main · 6 sub · 18 child)", "முகவர்கள் (1 தலைமை · 6 நிபுணர் · 18 உதவியாளர்)"), "mari", "#/c/agents")}${kpi(r.mode === "live" ? "OpenAI" : "Demo", esc(r.model), "", "#/c/agents")}${kpi(r.tokens.toLocaleString("en-IN"), L("AI tokens used", "பயன்படுத்திய AI டோக்கன்கள்"), "", "#/c/runs")}${kpi("$" + r.cost_usd.toFixed(3), L("Estimated AI cost", "மதிப்பிடப்பட்ட AI செலவு"), "", "#/c/runs")}${kpi(r.agents.filter(a => a.calls).length, L("Agents active", "செயல்பட்ட முகவர்கள்"), "ok", "#/c/runs")}</div>
+  $("#view").innerHTML = `<div class="grid kpis">${kpi(r.runs, L("Agent runs", "முகவர் இயக்கங்கள்"), "", "#/c/runs")}${kpi(r.agents.length, L("Agents (1 main · 6 sub · 19 child)", "முகவர்கள் (1 தலைமை · 6 நிபுணர் · 19 உதவியாளர்)"), "mari", "#/c/agents")}${kpi(r.mode === "live" ? "OpenAI" : "Demo", esc(r.model), "", "#/c/agents")}${kpi(r.tokens.toLocaleString("en-IN"), L("AI tokens used", "பயன்படுத்திய AI டோக்கன்கள்"), "", "#/c/runs")}${kpi("$" + r.cost_usd.toFixed(3), L("Estimated AI cost", "மதிப்பிடப்பட்ட AI செலவு"), "", "#/c/runs")}${kpi(r.agents.filter(a => a.calls).length, L("Agents active", "செயல்பட்ட முகவர்கள்"), "ok", "#/c/runs")}</div>
    <p class="notice mt">${S.user.role === "admin" ? L("Whole-city view of every agent.", "எல்லா முகவர்களின் முழு நகரப் பார்வை.") : L("Counts cover agent runs that touched your wards.", "உங்கள் வார்டுகள் தொடர்பான முகவர் ஓட்டங்கள் மட்டுமே கணக்கில்.")} ${L("Every hand-over goes Main → sub-agent → Main. Child agents do one small job each.", "ஒவ்வொரு ஒப்படைப்பும் தலைமை → நிபுணர் → தலைமை என்றே நடக்கும். ஒவ்வொரு உதவியாளரும் ஒரு சிறு வேலையை மட்டும் செய்கிறது.")}</p><div class="mt">${agentTree(r.agents, true)}</div>`;
 }
 async function cRuns() {
@@ -765,6 +813,7 @@ document.addEventListener("click", async e => {
   if (act === "fs") { html.classList.remove("fs-sm", "fs-lg", "fs-xl"); if (a.dataset.v) html.classList.add("fs-" + a.dataset.v); setCookie("kfs", a.dataset.v); refreshA11y(); toast(L("Text size changed.", "எழுத்து அளவு மாற்றப்பட்டது.")); return; }
   if (act === "hc") { html.classList.toggle("hc"); setCookie("khc", html.classList.contains("hc") ? "1" : ""); refreshA11y(); toast(html.classList.contains("hc") ? L("High contrast on.", "உயர் மாறுபாடு இயக்கப்பட்டது.") : L("High contrast off.", "உயர் மாறுபாடு நிறுத்தப்பட்டது.")); return; }
   if (act === "lang") { S.lang = a.dataset.v; setCookie("klang", S.lang); html.lang = S.lang; route_(); return; }
+  if (act === "openhelp") { e.preventDefault(); $(".snav")?.classList.remove("open"); $("#helpPanel").hidden = false; $("#helpForm input").focus(); return; }
   if (act === "pubmenu") { $(".snav").classList.toggle("open"); return; }
   if (act === "navsub") { const li = a.parentElement; const was = li.classList.contains("open"); $$(".gnav li.open").forEach(x => x.classList.remove("open")); if (!was) li.classList.add("open"); return; }
   if (act === "cmenu") { $("#cside").classList.toggle("open"); return; }

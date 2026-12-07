@@ -25,6 +25,34 @@ NOT_FOUND = {
 }
 
 STATIC = [
+    ("Photos, photo of the problem, before and after photo, picture, upload image",
+     "Citizens can add one photo of the problem when they send a report, or later from the Track page using the "
+     "tracking number and the last 4 digits of their mobile. JPG, PNG or WebP up to 8 MB. Kural shrinks the photo and "
+     "saves a fresh copy, which removes the location (GPS) and phone details hidden inside it. The ward crew adds an "
+     "'after' photo when they fix it, and the citizen sees both photos on the Track page. Only the citizen with the "
+     "tracking number and the ward team for that ward can see the photos."),
+    ("படம், புகைப்படம், முன் பின் படம்",
+     "புகார் அனுப்பும்போதோ பின்னர் 'நிலை அறிய' பக்கத்திலோ ஒரு படத்தைச் சேர்க்கலாம் (JPG/PNG, 8 MB வரை). படத்தில் உள்ள "
+     "இருப்பிடத் தகவல் நீக்கப்படும். சரிசெய்த பின் களக் குழு 'பின்' படத்தைச் சேர்க்கும்; இரண்டையும் நீங்கள் பார்க்கலாம்."),
+    ("Same problem reported again, duplicate report, many people reported, me too",
+     "When someone reports a problem that is already open in the same ward and category in the last 14 days, the "
+     "Duplicate Finder agent links the new report to the first one. The citizen still gets their own tracking number, "
+     "the ward team sees how many people are waiting ('+N reported again'), and when the first report is closed every "
+     "linked report closes with the same note. Ward teams see them under Issues → Reported again."),
+    ("ஒரே புகார் மீண்டும், பலர் புகார்",
+     "அதே வார்டில் அதே பிரச்சினை ஏற்கனவே திறந்திருந்தால், புதிய புகார் முதல் புகாருடன் இணைக்கப்படும். உங்களுக்கும் "
+     "தனி எண் கிடைக்கும்; முதல் புகார் சரிசெய்யப்பட்டதும் உங்கள் புகாரும் முடிவடையும்."),
+    ("Ward scorecard, ward ranking, best ward, worst ward, ward score",
+     "Live status shows a public ward scorecard. Each ward gets a score out of 100: 50% for the share of reports "
+     "closed, 30% for closing them on time and 20% for citizens' star ratings. Repeat reports of the same problem "
+     "count once. You can filter by zone, search a ward and sort best or needs-attention first. Only counts are shown, "
+     "never names or phone numbers."),
+    ("வார்டு மதிப்பெண் அட்டை",
+     "'நேரலை நிலை' பக்கத்தில் ஒவ்வொரு வார்டுக்கும் 100-க்கு மதிப்பெண்: தீர்த்த புகார்கள் 50%, நேரத்தில் தீர்த்தது 30%, "
+     "மக்கள் மதிப்பீடு 20%. எண்ணிக்கைகள் மட்டுமே; பெயர்கள் அல்லது எண்கள் இல்லை."),
+    ("Share on WhatsApp, send tracking number to family",
+     "After sending a report, and on the Track page, the 'Share on WhatsApp' link opens WhatsApp with the tracking "
+     "number and the tracking page link, so you can send it to family or the residents' association."),
     ("What is Kural — about the Kural product", "Kural is a SaaS grievance desk for municipal corporations, town and village panchayats, gated "
      "townships, councillor and MLA offices and industrial estates. Its AI agents read every civic complaint in English, "
      "Tamil or Tanglish, find the ward and the category, set a target date, draft a reply in the citizen's language and "
@@ -92,7 +120,7 @@ STATIC = [
      "Ganapathy, Coimbatore — acknowledged within 24 hours, resolved within 15 days."),
     ("தனியுரிமை", "AI படிக்கும் முன் தொலைபேசி, மின்னஞ்சல், ஆதார் எண்கள் மறைக்கப்படும். பெயரும் கைபேசி எண்ணும் புகாரைக் "
      "கையாளும் குழுவுக்கு மட்டுமே. வார்டு குழுக்கள் தங்கள் வார்டுகளை மட்டுமே பார்க்க முடியும்."),
-    ("Plans, pricing, price, cost, free trial and pilot", "Kural starts with a free 30-day pilot for up to 10 wards with all 25 agents and the citizen "
+    ("Plans, pricing, price, cost, free trial and pilot", "Kural starts with a free 30-day pilot for up to 10 wards with all 26 agents and the citizen "
      "app. The City plan is priced per ward, billed yearly (zones, teams, auto-escalation, SLA tracker, weekly AI brief). "
      "Enterprise is custom (own server or cloud, integrations and SSO, dedicated support). Exact prices are given on "
      "request through Contact."),

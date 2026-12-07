@@ -26,6 +26,21 @@ ADMIN = ["c/city", "c/zones", "c/wardstats", "c/heat", "c/g/all", "c/g/escalated
 issues, views = [], 0
 
 
+def set_lang(page, v):
+    sel = f".snav .acts [data-action=lang][data-v={v}]"
+    if page.is_visible(sel):
+        page.click(sel); return
+    page.click(".snav .burger"); page.click(f".snav .mnav [data-action=lang][data-v={v}]")
+
+
+def open_help(page):
+    """Desktop: floating Help button. Phone: Quick help in the menu."""
+    if page.is_visible("#helpFab"):
+        page.click("#helpFab"); return
+    if page.is_visible(".snav .burger"):
+        page.click(".snav .burger"); page.click(".snav .mnav [data-action=openhelp]"); return
+    page.evaluate("document.querySelector('#helpPanel').hidden = false")
+
 def watch(page, tag):
     page.on("console", lambda m: m.type in ("error", "warning") and not any(i in m.text for i in IGNORE)
             and issues.append(f"[{tag}] console {m.type}: {m.text[:160]} @ {page.url}"))
@@ -118,17 +133,17 @@ with sync_playwright() as p:
         page.goto(BASE + "/#/report"); settle(page, "main")
         page.click("[data-action=rmode][data-v=voice]"); page.wait_for_timeout(200)
         check(page, tag, "p81-report-voice")
-        page.click("#helpFab"); page.fill("#helpForm input", "is there a free trial"); page.press("#helpForm input", "Enter")
+        open_help(page); page.fill("#helpForm input", "is there a free trial"); page.press("#helpForm input", "Enter")
         page.wait_for_selector(".help-log p.bot >> nth=1"); page.wait_for_selector("#typing", state="detached")
         if "pilot" not in page.inner_text(".help-log"):
             issues.append(f"[{tag}] quick help did not answer from the site")
         page.click("[data-action=help-close]")
         # Tamil + accessibility toggles
         page.goto(BASE + "/#/"); settle(page, "main")
-        page.click("[data-action=lang][data-v=ta]"); page.wait_for_timeout(300)
+        set_lang(page, "ta"); page.wait_for_timeout(300)
         page.click(".sfoot [data-action=fs][data-v=lg]"); page.wait_for_timeout(300)
         check(page, tag, "p90-home-tamil-large")
-        page.click("[data-action=lang][data-v=en]"); page.wait_for_timeout(300); page.click(".sfoot [data-action=fs][data-v='']")
+        set_lang(page, "en"); page.wait_for_timeout(300); page.click(".sfoot [data-action=fs][data-v='']")
         page.wait_for_timeout(300)
         ctx.close()
 
@@ -153,7 +168,7 @@ with sync_playwright() as p:
         check(page, tag, "o90-grievance-detail", DEMO[1])
         page.goto(f"{BASE}/#/c/desk"); settle(page)
         page.select_option("#cw", index=0); settle(page)
-        page.click("#helpFab"); page.fill("#helpForm input", "how does escalation work")
+        open_help(page); page.fill("#helpForm input", "how does escalation work")
         page.press("#helpForm input", "Enter"); page.wait_for_selector(".help-log p.bot >> nth=1")
         check(page, tag, "o91-help", DEMO[1])
         ctx.close()

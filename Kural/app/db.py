@@ -87,7 +87,8 @@ def tx():
 
 
 MIGRATIONS = {"petitions": [("town", "TEXT"), ("lat", "REAL"), ("lng", "REAL"), ("audio_path", "TEXT"),
-                             ("voice_lang", "TEXT")]}
+                             ("voice_lang", "TEXT"), ("duplicate_of", "INTEGER"),
+                             ("me_too", "INTEGER DEFAULT 0"), ("photo_before", "TEXT"), ("photo_after", "TEXT")]}
 
 
 def init() -> None:

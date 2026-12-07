@@ -108,7 +108,7 @@ def test_agent_hierarchy_and_handover_through_main():
     keys = {a[0]: a for a in agents.AGENTS}
     assert sum(1 for a in agents.AGENTS if a[3] is None) == 1
     subs = [a for a in agents.AGENTS if a[3] == "main"]
-    assert len(subs) == 6 and all(sum(1 for c in agents.AGENTS if c[3] == s[0]) == 3 for s in subs)
+    assert len(subs) == 6 and all(sum(1 for c in agents.AGENTS if c[3] == s[0]) >= 3 for s in subs)
     c = client(DEMO)
     r = c.post("/api/petitions/counter", json={"text": "Live wire hanging near Raja Street, children play here",
                                                "ward_id": ward_id(45), "channel": "phone"}).json()
@@ -121,7 +121,7 @@ def test_agent_hierarchy_and_handover_through_main():
         if keys.get(s["from"], (0, 0, 0, None))[3] == "main":
             assert s["to"] == "main" or keys[s["to"]][3] == s["from"]
     tree = c.get("/api/agents").json()
-    assert len(tree["agents"]) == 25 and tree["runs"] >= 1
+    assert len(tree["agents"]) == 26 and tree["runs"] >= 1
 
 
 def test_urgency_safety_override():
@@ -382,4 +382,97 @@ def test_tour_videos_listed_per_language():
 
 def test_permissions_allow_microphone_and_location_on_own_site():
     pp = TestClient(main.app).get("/").headers["permissions-policy"]
-    assert "microphone=(self)" in pp and "geolocation=(self)" in pp and "camera=()" in pp
+    assert "microphone=(self)" in pp and "geolocation=(self)" in pp and "camera=(self)" in pp and "payment" not in pp
+
+
+def _lodge(c, ward, text, mobile="9876511111", town="Ramnagar"):
+    return c.post("/api/public/grievances", json={"name": "Ravi", "mobile": mobile, "ward_id": ward_id(ward),
+                                                  "consent": True, "text": text, "town": town}).json()
+
+
+def test_duplicate_reports_are_linked_and_close_together():
+    c = TestClient(main.app)
+    a = _lodge(c, 41, "Garbage not cleared near Ramnagar market for 5 days, bad smell everywhere", "9876511111")
+    b = _lodge(c, 41, "Garbage not cleared near Ramnagar market, smell is very bad for 5 days", "9876522222")
+    assert a["same_as"] is None and b["same_as"] == a["ext_id"] and b["others"] == 1
+    other = _lodge(c, 41, "Streetlight not working at the school junction since Monday night", "9876533333")
+    assert other["same_as"] is None  # different problem stays separate
+    t = c.post("/api/public/track", json={"ext_id": a["ext_id"], "last4": "1111"}).json()
+    assert t["me_too"] == 1
+    tb = c.post("/api/public/track", json={"ext_id": b["ext_id"], "last4": "2222"}).json()
+    assert tb["duplicate_of"] == a["ext_id"]
+    o = client(DEMO)
+    pid = o.get(f"/api/petitions?q={a['ext_id']}").json()["items"][0]["id"]
+    d = o.get(f"/api/petitions/{pid}").json()
+    assert [x["ext_id"] for x in d["same"]] == [b["ext_id"]]
+    assert o.get("/api/petitions?view=duplicates").json()["total"] >= 1
+    assert o.patch(f"/api/petitions/{pid}", json={"status": "resolved", "resolution_note": "Bins cleared"}).status_code == 200
+    tb = c.post("/api/public/track", json={"ext_id": b["ext_id"], "last4": "2222"}).json()
+    assert tb["status"] == "resolved" and tb["resolution_note"] == "Bins cleared"
+
+
+def _jpeg_with_gps() -> bytes:
+    import io
+    from PIL import Image
+    img = Image.new("RGB", (2400, 1200), (200, 90, 60))
+    exif = Image.Exif()
+    exif[0x010F] = "PhoneMaker"  # camera make
+    exif[0x8825] = {1: "N", 2: (11.0, 1.0, 0.0)}  # GPS block
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", exif=exif)
+    return buf.getvalue()
+
+
+def test_photos_before_after_strip_location_and_stay_private():
+    import io
+    from PIL import Image
+    c = TestClient(main.app)
+    r = _lodge(c, 40, "Drain overflowing on the main road near the bus stand, water on the road", "9876544444")
+    files = {"photo": ("p.jpg", _jpeg_with_gps(), "image/jpeg")}
+    assert c.post("/api/public/photo", data={"ext_id": r["ext_id"], "last4": "0000"}, files=files).status_code == 404
+    assert c.post("/api/public/photo", data={"ext_id": r["ext_id"], "last4": "4444"},
+                  files={"photo": ("x.jpg", b"not an image at all", "image/jpeg")}).status_code == 400
+    assert c.post("/api/public/photo", data={"ext_id": r["ext_id"], "last4": "4444"}, files=files).status_code == 200
+    assert c.post("/api/public/photo", data={"ext_id": r["ext_id"], "last4": "4444"}, files=files).status_code == 400  # once
+    v = c.post("/api/public/photo-view", json={"ext_id": r["ext_id"], "last4": "4444", "kind": "before"})
+    assert v.status_code == 200 and v.headers["content-type"] == "image/jpeg"
+    img = Image.open(io.BytesIO(v.content))
+    assert max(img.size) <= 1600 and not img.getexif()  # resized, no EXIF/GPS left
+    assert c.post("/api/public/photo-view", json={"ext_id": r["ext_id"], "last4": "9999", "kind": "before"}).status_code == 404
+    o = client(DEMO)
+    pid = o.get(f"/api/petitions?q={r['ext_id']}").json()["items"][0]["id"]
+    assert o.get(f"/api/petitions/{pid}/photo/before").status_code == 200
+    assert o.post(f"/api/petitions/{pid}/photo", data={"kind": "after"}, files=files).status_code == 200
+    assert c.post("/api/public/track", json={"ext_id": r["ext_id"], "last4": "4444"}).json()["has_after"] is True
+    assert TestClient(main.app).get(f"/api/petitions/{pid}/photo/before").status_code == 401  # not signed in
+
+
+def test_officer_cannot_see_photos_outside_their_wards():
+    c = TestClient(main.app)
+    r = _lodge(c, 2, "Big pothole on the main road near the temple, two wheelers falling", "9876555555")
+    c.post("/api/public/photo", data={"ext_id": r["ext_id"], "last4": "5555"},
+           files={"photo": ("p.jpg", _jpeg_with_gps(), "image/jpeg")})
+    a = client(ADMIN)
+    pid = a.get(f"/api/petitions?q={r['ext_id']}").json()["items"][0]["id"]
+    assert client(DEMO).get(f"/api/petitions/{pid}/photo/before").status_code == 404  # ward 2 is not West zone
+
+
+def test_public_ward_scorecard_has_no_personal_details():
+    r = TestClient(main.app).get("/api/public/ward-scores").json()["wards"]
+    assert r and all(0 <= w["score"] <= 100 for w in r)
+    assert r == sorted(r, key=lambda w: -w["score"])
+    assert not any(k in r[0] for k in ("petitioner", "contact", "text_redacted"))
+
+
+def test_health_check_and_production_guard(monkeypatch):
+    assert TestClient(main.app).get("/healthz").json() == {"ok": True}
+    monkeypatch.setattr(config, "APP_ENV", "production")
+    monkeypatch.setattr(config, "APP_URL", "https://kural.example.com")
+    monkeypatch.setattr(config, "ADMIN_PASSWORD", "a-long-admin-password")
+    monkeypatch.setattr(config, "DEMO_SEED", True)
+    monkeypatch.setenv("SECRET_KEY", "x" * 40)
+    monkeypatch.setenv("SHOWCASE", "0")
+    with pytest.raises(SystemExit):
+        config.check_production()
+    monkeypatch.setenv("SHOWCASE", "1")
+    config.check_production()  # public sample-data demo site is allowed on purpose
