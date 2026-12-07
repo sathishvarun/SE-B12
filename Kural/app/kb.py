@@ -94,7 +94,7 @@ STATIC = [
     ("மேலனுப்புதல்", "இலக்குத் தேதி தாண்டியும் முடியாவிட்டால் புகார் தானாக வார்டு குழுவிலிருந்து (நிலை 1) மண்டலத் "
      "தலைவருக்கு (நிலை 2) செல்லும்; இருமடங்கு தாமதமானால் நகரத் தலைவருக்கு (நிலை 3) செல்லும். ஒவ்வொரு 10 நிமிடமும் "
      "சரிபார்க்கப்படுகிறது."),
-    ("Live demo", "On the Live demo page you can watch the 90-second tour video (voice in English, Tamil or Hindi) and "
+    ("Live demo", "On the Live demo page you can watch the 4-minute tour video (voice in English, Tamil or Hindi) and "
      "press Start live demo to open the ward team workspace of a sample city with 5 zones, 100 wards and about 280 "
      "reports. No account or password is needed. Please don't enter real personal details in the demo."),
     ("Ward team workspace", "Ward teams sign in, pick their ward with the Zone → Ward picker and work the queues: Inbox, "
@@ -137,8 +137,21 @@ STATIC = [
     ("Mobile phones and the app", "Kural works in the browser of any mobile phone, tablet or computer — there is nothing "
      "to install. Citizens open the site link on their phone to report, speak, track and rate. Ward teams can work their "
      "queue from a phone too."),
-    ("Accessibility", "Use the A- A A+ A++ buttons to change the text size and ◐ for high contrast (top bar and "
-     "footer). The site works with a keyboard, has a skip link and works on any phone."),
+    ("Accessibility, text size, high contrast", "Use the A- A A+ A++ buttons to change the text size and the Contrast button "
+     "for high contrast (on the Citizen app pages and in the footer). The site works with a keyboard, has a skip link "
+     "and works on any phone, tablet or laptop."),
+    ("Phone menu, mobile menu, help on mobile, language on mobile",
+     "On a phone, tap the ☰ menu at the top right for every page, Quick help and the Tamil / English switch. On a "
+     "laptop, Quick help is the Help button at the bottom right and the language switch is at the top."),
+    ("How many agents, number of agents, agent team, list of agents",
+     "Kural has 26 AI agents: 1 Main Agent, 6 specialist agents and 19 helper agents. Every hand-over goes through the "
+     "Main Agent. Intake Agent: Format Checker, Privacy Guard, Language Detector. Ward Routing Agent: Ward Matcher, "
+     "Officer Assigner, SLA Setter. Triage Agent (AI): Department Classifier, Urgency Assessor, Location Extractor, "
+     "Duplicate Finder. Reply Agent: English Writer, Tamil Writer, Tone Checker. Escalation Agent: SLA Watcher, "
+     "Escalator, Critical Alert. Insight Agent: Hotspot Finder, Brief Writer, Stats Publisher."),
+    ("எத்தனை முகவர்கள்",
+     "குரலில் 26 AI முகவர்கள் உள்ளன: 1 தலைமை முகவர், 6 நிபுணர் முகவர்கள், 19 உதவி முகவர்கள். ஒவ்வொரு பணி ஒப்படைப்பும் "
+     "தலைமை முகவர் வழியாகவே நடக்கும்."),
     ("Which AI is used", "Kural uses OpenAI through LangChain for triage, the weekly brief, voice transcription and this "
      "quick help. Without a key it runs a built-in rule engine for demos."),
 ]
