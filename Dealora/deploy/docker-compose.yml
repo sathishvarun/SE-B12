@@ -1,0 +1,20 @@
+# Dealora on the VPS. Traefik (already running for Virundhu) adds HTTPS automatically.
+# Run from /opt/dealora/deploy:  docker compose up -d --build
+name: dealora
+
+services:
+  app:
+    build: ..
+    env_file: ../.env
+    restart: unless-stopped
+    volumes:
+      - ../data:/app/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dealora.rule=Host(`${DOMAIN:?set in deploy/.env}`)
+      - traefik.http.routers.dealora.entrypoints=websecure
+      - traefik.http.routers.dealora.tls.certresolver=letsencrypt
+      - traefik.http.services.dealora.loadbalancer.server.port=8000
+      - traefik.http.middlewares.dealora-sec.headers.stsSeconds=31536000
+      - traefik.http.middlewares.dealora-sec.headers.stsIncludeSubdomains=true
+      - traefik.http.routers.dealora.middlewares=dealora-sec
