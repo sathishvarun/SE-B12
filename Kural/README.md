@@ -8,6 +8,73 @@ system reads every complaint (typed or spoken in English, Tamil, Tanglish or Hin
 links repeat reports of the same problem, sets the deadline, drafts a reply in the citizen's language and escalates
 anything that runs late.
 
+## How it works, in pictures
+
+### 1. The big picture
+```mermaid
+flowchart LR
+    C["👤 Citizen<br/>type, speak or call<br/>EN · தமிழ் · Hindi"] -->|HTTPS| T["🔒 Traefik<br/>free SSL certificate"]
+    IVR["📞 Phone line<br/>IVR recording"] --> T
+    W["👷 Ward and zone officers"] -->|HTTPS| T
+    AD["🏛️ Commissioner / admin"] -->|HTTPS| T
+    T --> A["⚙️ Kural app<br/>FastAPI"]
+    A --> DB[("🗄️ Database<br/>grievances, photos,<br/>agent runs")]
+    A --> M["🧠 Kural Main Agent<br/>LangChain"]
+    M --> O["☁️ OpenAI"]
+    A --> PUB["📊 Public ward scorecard<br/>counts only, no personal data"]
+```
+
+### 2. The agent team
+Every hand-over goes **Main Agent → sub-agent → Main Agent**.
+```mermaid
+flowchart TD
+    MA{{"🧠 Kural Main Agent<br/>orchestrator"}}
+    MA --> IA["📥 Intake Agent"]
+    MA --> WA["📍 Ward Routing Agent"]
+    MA --> TA["🏷️ Triage Agent"]
+    MA --> RA["✉️ Reply Agent"]
+    MA --> EA["⏰ Escalation Agent"]
+    MA --> NA["📈 Insight Agent"]
+    IA --- IA1["Format Checker · Privacy Guard · Language Detector"]
+    WA --- WA1["Ward Matcher · Officer Assigner · SLA Setter"]
+    TA --- TA1["Department · Urgency · Location · Duplicate Finder"]
+    RA --- RA1["English Writer · Tamil Writer · Tone Checker"]
+    EA --- EA1["SLA Watcher · Escalator L1→L2→L3 · Critical Alert"]
+    NA --- NA1["Hotspot Finder · Brief Writer · Stats Publisher"]
+```
+
+### 3. The life of one complaint
+```mermaid
+flowchart LR
+    L["📝 Citizen reports<br/>e.g. street light not working,<br/>Ward 42"] --> AG["🧠 Agents read it<br/>ward, department,<br/>urgency, deadline"]
+    AG --> D{"Same problem<br/>already reported?"}
+    D -->|yes| LK["🔗 Linked to the first report<br/>+1 reported again"]
+    D -->|no| AS["👷 Ward officer<br/>assigns field staff"]
+    LK --> AS
+    AS --> FX["🔧 Fixed<br/>after photo added"]
+    FX --> CL["✅ Closed<br/>reply in the citizen's language"]
+    CL --> RT["⭐ Citizen rates the service"]
+```
+
+### 4. What happens when a deadline is missed
+```mermaid
+flowchart LR
+    N["⏳ Deadline passed"] --> L1["Level 1<br/>Ward officer"]
+    L1 -->|"still late"| L2["Level 2<br/>Zone officer"]
+    L2 -->|"still late"| L3["Level 3<br/>Commissioner"]
+    CR["🚨 Safety issue<br/>e.g. live wire, open drain"] -->|"critical alert at once"| L3
+```
+
+### 5. Who uses it
+```mermaid
+flowchart TD
+    K(("Kural"))
+    K --> P1["👤 Citizen, no login<br/>report, track, rate"]
+    K --> P2["👷 Ward officer<br/>act, assign, resolve"]
+    K --> P3["🧭 Zone officer<br/>handles late complaints"]
+    K --> P4["🏛️ Commissioner<br/>whole city, 5 zones, 100 wards"]
+```
+
 ## What's new (Dec 2026)
 - **Duplicate Finder agent** — when the same problem is reported again in the same ward (same category, last 14 days),
   the new report is linked to the first one. The crew sees "+N reported again", and closing the first report closes all

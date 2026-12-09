@@ -8,6 +8,54 @@ Kalam is a competitor research app for Tamil Nadu founders, built on a team of A
 
 ![Agents at work](docs/agents-at-work.png)
 
+## How it works, in pictures
+
+### 1. The big picture
+```mermaid
+flowchart LR
+    F["👤 Founder<br/>phone or laptop"] -->|HTTPS| T["🔒 Traefik<br/>free SSL certificate"]
+    AD["🛡️ Admin"] -->|HTTPS| T
+    T --> A["⚙️ Kalam app<br/>FastAPI"]
+    A --> DB[("🗄️ Database<br/>users, reports,<br/>agent activity")]
+    A --> C["🧠 AI crew<br/>CrewAI"]
+    C --> CL["☁️ Claude<br/>thinks and writes"]
+    C --> FW["🛡️ Safety firewall<br/>blocks private addresses<br/>and hidden instructions"]
+    FW --> SP["🔎 SerpApi<br/>Google search<br/>Google Maps reviews"]
+    A --> PDF["📄 PDF / Markdown report"]
+```
+
+### 2. The agent team: a Manager and four specialists
+The **Manager** gives each task to the right agent, checks the result and sends weak work back.
+```mermaid
+flowchart TD
+    IN["📝 Founder's idea<br/>business, city, target customer"] --> MG{{"🧑‍💼 Manager<br/>gives each task to the right agent"}}
+    MG --> MR["🔎 Market Researcher<br/>3 to 5 real competitors,<br/>prices and offers"]
+    MG --> RA["⭐ Review Analyst<br/>what customers like<br/>and complain about"]
+    MG --> SA["♟️ Strategy Analyst<br/>market gap, price,<br/>positioning"]
+    MG --> RW["✍️ Report Writer<br/>6-section report<br/>with sources"]
+    MR & RA & SA & RW --> CK{"Manager checks:<br/>is every price sourced?"}
+    CK -->|"no: send it back"| MG
+    CK -->|"yes"| OUT["✅ Competitor report"]
+```
+
+### 3. What the founder does
+```mermaid
+flowchart LR
+    S1["1️⃣ Sign up"] --> S2["2️⃣ Fill the form<br/>idea, city, customer"]
+    S2 --> S3["3️⃣ Watch the agents<br/>work live"]
+    S3 --> S4["4️⃣ Read the report"]
+    S4 --> S5["📥 Download<br/>PDF or Markdown"]
+    S4 --> S6["🔗 Share a<br/>read-only link"]
+    S4 --> S7["🏙️ Compare with<br/>another city"]
+    S4 --> S8["🔄 Re-run with<br/>fresh results"]
+```
+
+### 4. The 6 sections of every report
+```mermaid
+flowchart LR
+    R1["1 Key competitors"] --> R2["2 Customer complaints"] --> R3["3 Market gap"] --> R4["4 Recommended positioning"] --> R5["5 30-day launch plan"] --> R6["6 Sources"]
+```
+
 ## The agents
 
 | Agent | Job | Tools |

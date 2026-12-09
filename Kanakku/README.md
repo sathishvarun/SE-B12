@@ -10,6 +10,88 @@ A shop owner in Tamil Nadu runs the shop and the home from the same money: the s
 school fees, and the cash drawer funds both. Kanakku puts every book in one place and lets you ask questions about it in
 Tamil or English. Every number is calculated by code; the AI agents plan, explain and check, and they never make up figures.
 
+## How it works, in pictures
+
+### 1. The big picture
+```mermaid
+flowchart LR
+    U["👤 Shop owner<br/>phone or laptop"] -->|HTTPS| T["🔒 Traefik<br/>free SSL certificate"]
+    AD["🛡️ Admin"] -->|HTTPS| T
+    T --> A["⚙️ Kanakku app<br/>FastAPI"]
+    A --> DB[("🗄️ Database<br/>books, statements,<br/>agent runs")]
+    A --> M["🧠 AI agent teams<br/>Microsoft AutoGen"]
+    M -->|"names masked<br/>5 sample rows only"| O["☁️ OpenAI"]
+    M --> S["🧪 Sandbox<br/>runs the agents' code<br/>no internet, no files"]
+```
+
+### 2. Ask a question about your sales file: the self-correcting team
+The **Manager** decides who works next. Every hand-over goes back to the Manager, and the Reviewer can send work back.
+```mermaid
+flowchart TD
+    Q["❓ Owner asks:<br/>Which item sold most in Diwali week?"] --> MG{{"🧑‍💼 Manager"}}
+    MG -->|"1 make a plan"| PL["📝 Planner"]
+    PL --> MG
+    MG -->|"2 write the code"| CO["💻 Coder"]
+    CO --> MG
+    MG -->|"3 run it safely"| EX["🧪 Executor<br/>sandbox"]
+    EX --> MG
+    MG -->|"4 check the result"| RV["🔍 Reviewer"]
+    RV -->|"FIX: try again"| MG
+    RV -->|"OK"| ANS["✅ Answer and chart<br/>every number calculated by code"]
+```
+
+### 3. My money: from UPI statements to a monthly report
+```mermaid
+flowchart LR
+    ST["📄 GPay / PhonePe PDF<br/>Paytm Excel<br/>Bank CSV / Excel"] --> IM["📥 Importer<br/>reads and removes<br/>duplicate payments"]
+    IM --> CA["🏷️ Categoriser<br/>groceries, stock,<br/>fees, EMI ..."]
+    CA --> BK[("📒 My books")]
+    BK --> MM{{"🧑‍💼 Money Manager"}}
+    MM --> E1["💸 Expense Tracker"]
+    MM --> E2["💰 Income Tracker"]
+    MM --> E3["🧾 Cash Book Keeper"]
+    MM --> E4["🤝 Credit Collector"]
+    MM --> E5["🏦 Loan Tracker"]
+    MM --> E6["🐷 Savings Optimiser"]
+    E1 & E2 & E3 & E4 & E5 & E6 --> R["📊 Monthly report<br/>+ Accounts pack Excel"]
+```
+
+### 4. Ask Kanakku chat: answers only from your own books (RAG)
+```mermaid
+sequenceDiagram
+    actor O as Owner
+    participant K as Kanakku
+    participant KB as My private knowledge base
+    participant AI as OpenAI
+    O->>K: How much did I spend on stock last month?
+    K->>KB: Find the matching entries
+    KB-->>K: Top matching passages
+    K->>K: Swap people's names for Person-1, Person-2
+    K->>AI: Question + those passages only
+    AI-->>K: Answer
+    K-->>O: Answer with the sources it used
+```
+
+### 5. Everything the owner keeps in one place
+```mermaid
+mindmap
+  root((Kanakku))
+    Shop books
+      Sales and stock files
+      Petty cash
+      Credit book
+    Home books
+      My money UPI and bank
+      Loans and EMIs
+      Gold and hand loans
+      Chit funds
+      Bills and budgets
+    Reports
+      Home screen
+      Monthly report
+      Accounts pack for the auditor
+```
+
 ## What's inside
 
 **🏪 Shop books**
