@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Expenses · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Expenses</h1><div class="sub">Bills you paid. GST on them counts as input tax and lowers the GST you pay.</div></div>{% include "finance/_sub.html" %}</div>
+<div class="row">
+  <section class="grow card tablebox"><table><thead><tr><th>Date</th><th>Category</th><th>Vendor</th><th>What</th><th class="right">Amount</th><th class="right">GST</th><th>By</th></tr></thead><tbody>
+  {% for e in items %}<tr><td class="nowrap">{{ e.spent_on|dt }}</td><td>{{ e.category }}</td><td>{{ e.vendor }}</td><td class="small">{{ e.description }}</td><td class="right">{{ e.amount|inr }}</td><td class="right">{{ e.gst_amount|inr }}</td><td class="small">{{ names.get(e.created_by, '') }}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No expenses yet.</td></tr>{% endfor %}</tbody></table></section>
+  {% if user.role != 'viewer' %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add an expense</h2>
+    <label>Date<input type="datetime-local" name="spent_on"></label>
+    <label>Category<select name="category">{% for c in cats %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>Vendor<input name="vendor"></label><label>Vendor GSTIN<input name="vendor_gstin" maxlength="15"></label>
+    <label>What for<input name="description"></label>
+    <div class="form-grid"><label>Amount before GST ₹<input name="amount" required inputmode="decimal"></label>
+    <label>GST %<select name="gst_rate">{% for r in rates %}<option value="{{ r }}" {% if r == 18 %}selected{% endif %}>{{ '%g'|format(r) }}%</option>{% endfor %}</select></label></div>
+    <button class="btn primary" type="submit">Save expense</button></form>{% endif %}
+</div>
+{% endblock %}

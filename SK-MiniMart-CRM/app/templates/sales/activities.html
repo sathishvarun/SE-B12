@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Calls & meetings · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Calls &amp; meetings</h1><div class="sub">Everything booked by you or the Meeting agent.</div></div>
+  <div class="inline"><a class="btn small {% if show=='upcoming' %}dark{% endif %}" href="?show=upcoming">Open</a><a class="btn small {% if show!='upcoming' %}dark{% endif %}" href="?show=all">All</a></div></div>
+<div class="card tablebox"><table><thead><tr><th>When</th><th>What</th><th>How</th><th>Booked by</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in acts %}<tr><td class="nowrap">{{ a.due_at|dt if a.due_at else a.created_at|dt }}</td><td><a href="/contacts/{{ a.contact_id }}">{{ a.subject }}</a></td><td>{{ a.mode or a.kind }}</td><td>{{ a.by_agent or 'A person' }}</td><td><span class="tag {{ 'won' if a.status=='done' else '' }}">{{ a.status }}</span></td>
+<td>{% if a.status == 'open' and user.role != 'viewer' %}<form method="post" action="/activities/{{ a.id }}/done"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Mark done</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nothing here.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

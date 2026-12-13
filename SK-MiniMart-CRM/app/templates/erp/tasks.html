@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tasks · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Tasks</h1><div class="sub">Your to-dos. Give a task to yourself or someone in your team; they get an email, and a reminder on the day it's due.</div></div></div>
+<nav class="chips"><a class="chip {% if show == 'mine' %}on{% endif %}" href="/tasks">Mine</a><a class="chip {% if show == 'given' %}on{% endif %}" href="/tasks?show=given">Given by me</a><a class="chip {% if show == 'team' %}on{% endif %}" href="/tasks?show=team">My team</a></nav>
+<div class="row">
+  <section class="grow card stack">
+  {% for t in tasks %}<div class="task {{ t.status }} {{ 'late' if t.status == 'open' and t.due_on and t.due_on < now_utc }}">
+    <form method="post" action="/tasks/{{ t.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="/tasks?show={{ show }}">
+      <button class="tickbox" name="action" value="{{ 'reopen' if t.status == 'done' else 'done' }}" type="submit" aria-label="{{ 'Open again' if t.status == 'done' else 'Mark done' }}">{{ '✓' if t.status == 'done' else '' }}</button></form>
+    <div class="grow"><b>{{ t.title }}</b>{% if t.priority == 'high' %} <span class="tag sql">high</span>{% endif %}
+      <div class="small muted">{% if t.due_on %}Due {{ t.due_on|day }}{% else %}No due date{% endif %}{% if show != 'mine' %} · {{ t.owner.name }}{% endif %}{% if t.link %} · <a href="{{ t.link }}">open</a>{% endif %}</div></div>
+  </div>{% else %}<p class="muted">Nothing here. Nice and clear.</p>{% endfor %}
+  </section>
+  <form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>New task</h2>
+    <label>What needs doing<input name="title" required maxlength="200" placeholder="e.g. Call Hotel Annam about December order"></label>
+    <label>For<select name="owner_id">{% for p in people %}<option value="{{ p.id }}" {% if p.id == user.id %}selected{% endif %}>{{ 'Me' if p.id == user.id else p.name }}</option>{% endfor %}</select></label>
+    <div class="form-grid"><label>Due<input type="date" name="due_on" value="{{ today }}"></label>
+      <label>Priority<select name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label></div>
+    <label>Link (optional)<input name="link" placeholder="/contacts/12"></label>
+    <button class="btn primary" type="submit">Add task</button></form>
+</div>
+{% endblock %}

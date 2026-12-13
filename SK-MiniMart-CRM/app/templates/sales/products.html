@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Products & prices · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Products &amp; prices</h1><div class="sub">The price list your team and agents quote from. {% if not can_manage %}Only the owner, admin or accounts head can change prices.{% endif %}</div></div></div>
+<div class="row"><div class="grow card tablebox"><table><thead><tr><th>Product</th><th>Unit</th><th class="right">Price</th><th>Active</th>{% if can_manage %}<th></th>{% endif %}</tr></thead><tbody>
+{% for p in products %}<tr>{% if can_manage %}<td>{{ p.name }}</td><td>{{ p.unit }}</td>
+  <td colspan="3"><form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ p.id }}"><label class="sr" for="pp{{ p.id }}">Price</label><input id="pp{{ p.id }}" name="price" value="{{ p.price|round(2) }}" inputmode="decimal"><label class="check"><input type="checkbox" name="active" {% if p.active %}checked{% endif %}> active</label><button class="btn small" type="submit">Save</button></form></td>
+{% else %}<td>{{ p.name }}</td><td>{{ p.unit }}</td><td class="right">{{ p.price|inr }}</td><td>{{ 'yes' if p.active else 'no' }}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>
+{% if can_manage %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add product</h2>
+  <label>Name<input name="name" required></label><label>Unit<input name="unit" placeholder="kg, bag, box"></label><label>Price (₹)<input name="price" inputmode="decimal" required></label>
+  <button class="btn primary" type="submit">Add</button></form>{% endif %}</div>
+{% endblock %}

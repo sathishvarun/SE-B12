@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Logins & roles · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Logins &amp; roles</h1><div class="sub"><b>{{ used }} of {{ t.seat_limit }} seats used.</b> People &amp; HR decides who is a head, team lead, senior, junior or assistant, and who they report to. New people get a welcome email to set their own password.{% if not hr_head %} Only the HR head can make someone a department head, CXO or system admin.{% endif %}</div></div>
+  <details class="addbox"><summary class="btn primary">+ Add a person</summary>
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <p class="small muted">They get an email to set their own password. Nobody sees or sends passwords.</p>
+      <div class="form-grid">
+        <label>Name<input name="name" required></label><label>Company email<input type="email" name="email" required placeholder="name@{{ (t.settings.get('allowed_domains') or ['skminimart.com'])[0] }}"></label>
+        <label>Job title<input name="job_title" placeholder="e.g. Senior Sales Executive"></label><label>Employee ID<input name="employee_code" maxlength="20"></label>
+        <label>Level<select name="role">{% for r in roles if r != 'owner' %}<option value="{{ r }}" {% if r == 'member' %}selected{% endif %}>{{ ROLE_LABELS[r] }}</option>{% endfor %}</select></label>
+        <label>Department<select name="department_id"><option value="">None</option>{% for d in depts %}<option value="{{ d.id }}" {% if d.id == dept %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+        <label>Reports to<select name="manager_id"><option value="">Nobody</option>{% for x in everyone if x.active %}<option value="{{ x.id }}">{{ x.name }}</option>{% endfor %}</select></label>
+      </div>
+      <button class="btn primary" type="submit" {% if used >= t.seat_limit %}disabled{% endif %}>Send invite</button>
+      {% if used >= t.seat_limit %}<p class="small">All seats are in use.</p>{% endif %}
+    </form></details>
+</div>
+
+<nav class="chips" aria-label="Departments">
+  <a class="chip {% if not dept %}on{% endif %}" href="/setup/users">Everyone <span>{{ everyone|selectattr('active')|list|length }}</span></a>
+  {% for d in depts %}<a class="chip {% if d.id == dept %}on{% endif %}" href="/setup/users?dept={{ d.id }}">{{ d.name }} <span>{{ counts[d.id] }}</span></a>{% endfor %}
+</nav>
+
+<section class="card tablebox">
+<table class="people-table"><thead><tr><th>Person</th><th>Job title</th><th>Level</th><th>Department</th><th>Reports to</th><th></th></tr></thead><tbody>
+{% for p in people %}<tr class="{{ '' if p.active else 'off' }}">
+  <td><b>{{ p.name }}</b>{% if not p.active %} <span class="tag lost">switched off</span>{% endif %}<div class="tiny muted">{{ p.email }}</div></td>
+  {% if p.role == 'owner' %}
+  <td>{{ p.job_title }}</td><td><span class="tag mql">CEO</span></td><td class="muted">—</td><td class="muted">—</td><td class="tiny muted">Only the CEO changes this login</td>
+  {% else %}
+  <td><form id="f{{ p.id }}" method="post" action="/setup/users/{{ p.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"></form>
+    <label class="sr" for="j{{ p.id }}">Job title</label><input form="f{{ p.id }}" id="j{{ p.id }}" name="job_title" value="{{ p.job_title }}" placeholder="Job title"></td>
+  <td><label class="sr" for="r{{ p.id }}">Level</label><select form="f{{ p.id }}" id="r{{ p.id }}" name="role">{% for r in roles if r != 'owner' %}<option value="{{ r }}" {% if r == p.role %}selected{% endif %}>{{ ROLE_LABELS[r] }}</option>{% endfor %}</select></td>
+  <td><label class="sr" for="d{{ p.id }}">Department</label><select form="f{{ p.id }}" id="d{{ p.id }}" name="department_id"><option value="">None</option>{% for d in depts %}<option value="{{ d.id }}" {% if d.id == p.department_id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></td>
+  <td><label class="sr" for="m{{ p.id }}">Reports to</label><select form="f{{ p.id }}" id="m{{ p.id }}" name="manager_id"><option value="">Nobody</option>{% for x in everyone if x.id != p.id and x.active %}<option value="{{ x.id }}" {% if x.id == p.manager_id %}selected{% endif %}>{{ x.name }}</option>{% endfor %}</select></td>
+  <td><div class="row-actions">
+    <button class="btn small primary" form="f{{ p.id }}" type="submit">Save</button>
+    <details class="drop more"><summary class="btn small" aria-label="More for {{ p.name }}">More</summary><div class="dropmenu right">
+      <form method="post" action="/setup/users/{{ p.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="reset"><button class="menubtn" type="submit"><b>Send password reset link</b><span>They choose a new password</span></button></form>
+      {% if p.id != user.id %}<form method="post" action="/setup/users/{{ p.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="toggle"><button class="menubtn" type="submit" {% if p.active %}data-confirm="Switch off {{ p.name }}'s login? They are signed out at once and the seat is freed."{% endif %}><b>{{ 'Switch off login' if p.active else 'Switch login back on' }}</b><span>{{ 'For people who leave' if p.active else 'Uses one seat' }}</span></button></form>{% endif %}
+    </div></details>
+  </div></td>
+  {% endif %}
+</tr>{% else %}<tr><td colspan="6" class="muted">Nobody here yet.</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

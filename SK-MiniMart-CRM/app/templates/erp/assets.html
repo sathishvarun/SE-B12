@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Company assets · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Company assets</h1><div class="sub">{{ items|length }} items worth {{ value|inr }} (bought price). Give an item to a person and it shows on their profile.</div></div></div>
+<div class="row"><section class="grow card tablebox"><table class="people-table"><thead><tr><th>Asset</th><th>Kind</th><th class="right">Cost</th><th>With</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in items %}<tr><td><b>{{ a.tag }}</b> {{ a.name }}<div class="tiny muted">{{ a.serial }}{% if a.bought_on %} · bought {{ a.bought_on|day }}{% endif %}</div></td><td>{{ a.kind }}</td><td class="right">{{ a.cost|inr }}</td>
+  <td><form id="a{{ a.id }}" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ a.id }}"></form>
+    <label class="sr" for="w{{ a.id }}">With</label><select form="a{{ a.id }}" id="w{{ a.id }}" name="assigned_to"><option value="">In store</option>{% for p in people %}<option value="{{ p.id }}" {% if p.id == a.assigned_to %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></td>
+  <td><label class="sr" for="s{{ a.id }}">Status</label><select form="a{{ a.id }}" id="s{{ a.id }}" name="status">{% for k, v in [('in_use','In use'),('in_store','In store'),('repair','At repair'),('retired','Retired')] %}<option value="{{ k }}" {% if k == a.status %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></td>
+  <td><button class="btn small" form="a{{ a.id }}" type="submit">Save</button></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No assets yet.</td></tr>{% endfor %}</tbody></table></section>
+<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add an asset</h2>
+  <label>Name<input name="name" required placeholder="e.g. Dell Latitude 3440"></label>
+  <div class="form-grid"><label>Kind<select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label><label>Tag (empty = automatic)<input name="tag" maxlength="30"></label></div>
+  <div class="form-grid"><label>Serial / reg. no.<input name="serial"></label><label>Cost (₹)<input name="cost" inputmode="decimal"></label></div>
+  <label>Bought on<input type="date" name="bought_on"></label><button class="btn primary" type="submit">Add</button></form></div>
+{% endblock %}

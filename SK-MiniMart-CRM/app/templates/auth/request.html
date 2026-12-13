@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Request access · SK Mini Mart CRM{% endblock %}
+{% block public %}
+<div class="auth">{% include "auth/_hero.html" %}
+  <section class="panel"><div class="box">
+    {% if sent %}
+    <h2>Request sent</h2><div class="flash" role="status">Thanks. Your company owner will review it. Once approved, you'll get an email to set your password.</div>
+    <a class="btn" href="/login">Back to sign in</a>
+    {% else %}
+    <h2>Request access</h2>
+    <p class="muted">Your company owner decides who gets a login. Ask them for your company code. New company? Leave the code empty and we'll contact you.</p>
+    {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Company code<input name="company_code" value="{{ form.company_code if form else '' }}" placeholder="e.g. sk-mini-mart"></label>
+      <label>Your name<input name="name" required value="{{ form.name if form else '' }}" autocomplete="name"></label>
+      <label>Company email (e.g. name@skminimart.com)<input type="email" name="email" required value="{{ form.email if form else '' }}" autocomplete="email"></label>
+      <label>Mobile<input name="phone" autocomplete="tel"></label>
+      <label>Access you need<select name="role"><option value="member">Junior</option><option value="senior">Senior</option><option value="manager">Team lead</option><option value="dept_head">Department head</option><option value="viewer">Viewer (read only)</option></select></label>
+      <label>Department<input name="department" placeholder="Sales, Accounts, Marketing, Support"></label>
+      <label>Anything else<textarea name="note" maxlength="500"></textarea></label>
+      <button class="btn primary" type="submit">Send request</button></form>
+    <a href="/login">Back to sign in</a>
+    {% endif %}
+  </div></section></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Company & rules · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Company &amp; rules</h1><div class="sub">{{ t.name }} · company code <b class="mono">{{ t.slug }}</b> · plan {{ t.plan }} · seats {{ used }} of {{ t.seat_limit }}</div></div></div>
+<div class="row">
+<form class="grow card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Rules the agents follow</h2>
+  <div class="form-grid">
+    <label>MQL from score<input name="mql_score" value="{{ t.settings.get('mql_score', 50) }}" inputmode="numeric"></label>
+    <label>SQL from score (meeting booked)<input name="sql_score" value="{{ t.settings.get('sql_score', 75) }}" inputmode="numeric"></label>
+    <label>Discount limit without approval (%)<input name="discount_limit" value="{{ t.settings.get('discount_limit', 10) }}" inputmode="decimal"></label>
+    <label>Default meeting mode<select name="default_meeting_mode">{% for m in ['Google Meet','Zoom','Microsoft Teams','In person','Phone call'] %}<option {% if m == t.settings.get('default_meeting_mode') %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+    <label>GST number<input name="gst_number" value="{{ t.gst_number }}" maxlength="15"></label>
+    <label>City<input name="city" value="{{ t.city }}"></label>
+    <label>State (for GST)<input name="state" value="{{ t.settings.get('state', 'Tamil Nadu') }}"></label>
+    <label>Invoice prefix<input name="invoice_prefix" value="{{ t.settings.get('invoice_prefix', '') }}" placeholder="e.g. SKM" maxlength="10"></label>
+    <label class="full">Who can sign in — email domains (comma separated)<input name="allowed_domains" value="{{ t.settings.get('allowed_domains', [])|join(', ') }}" placeholder="skminimart.com"></label>
+  </div>
+  <p class="small muted">Only emails ending in these domains can sign in, be invited or be approved. Personal Gmail addresses are refused.</p>
+  <button class="btn primary" type="submit">Save rules</button></form>
+<section class="side-col card stack"><h2>Website lead form</h2>
+  <p class="small">Your website can send new enquiries straight into the CRM. Post JSON to:</p>
+  <p class="mono">{{ settings.BASE_URL }}/webhooks/lead/{{ t.slug }}</p>
+  {% if user.role == 'admin' %}<p class="small">with <span class="mono">"key": "{{ t.settings.get('intake_key', '') }}"</span>, plus first_name, email or phone, city, message, consent_email, consent_whatsapp. Keep the key private.</p>{% endif %}
+</section></div>
+{% endblock %}

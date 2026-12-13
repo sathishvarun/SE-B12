@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Targets · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Targets for {{ month_label }}</h1><div class="sub">Won deals count towards the month they were won, after discount and before GST.{% if can_set %} Type a target for each person and save.{% endif %}</div></div>
+  <div class="inline"><a class="btn small" href="/targets?month={{ prev }}">← Previous</a><a class="btn small" href="/targets?month={{ nxt }}">Next →</a></div></div>
+<div class="grid g3">
+  <div class="card kpi"><div class="label">Team target</div><div class="num">{{ total_t|inr_short }}</div></div>
+  <div class="card kpi"><div class="label">Won so far</div><div class="num">{{ total_g|inr_short }}</div></div>
+  <div class="card kpi {{ 'profit' if total_t and total_g >= total_t else '' }}"><div class="label">Done</div><div class="num">{{ ((total_g / total_t) * 100)|round|int if total_t else '—' }}{{ '%' if total_t }}</div></div>
+</div>
+<form method="post" class="card stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="month" value="{{ month }}">
+  <div class="tablebox"><table><thead><tr><th>Person</th><th>Target (₹)</th><th class="right">Won</th><th>Progress</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td><b>{{ r.u.name }}</b><div class="tiny muted">{{ r.u.job_title }}</div></td>
+    <td>{% if can_set and r.u.id != user.id %}<label class="sr" for="t{{ r.u.id }}">Target for {{ r.u.name }}</label><input id="t{{ r.u.id }}" name="t_{{ r.u.id }}" value="{{ r.target|round|int }}" inputmode="numeric" class="narrow">{% else %}{{ r.target|inr if r.target else '—' }}{% endif %}</td>
+    <td class="right">{{ r.got|inr }}</td>
+    <td><div class="bar progress"><span class="track"><span class="fill {{ 'done' if r.pct and r.pct >= 100 else '' }}" data-w="{{ [r.pct or 0, 100]|min }}"></span></span><span class="val small">{{ r.pct ~ '%' if r.pct is not none else 'No target' }}</span></div></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">Nobody in your sales team yet.</td></tr>{% endfor %}</tbody></table></div>
+  {% if can_set and rows %}<button class="btn primary" type="submit">Save targets</button>{% endif %}
+</form>
+{% endblock %}

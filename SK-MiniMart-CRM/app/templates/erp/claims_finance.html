@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Staff claims · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Staff claims to pay</h1><div class="sub">Claims approved by the person's manager. Pay them back and press Paid: it's recorded as an expense.</div></div>{% include "finance/_sub.html" %}</div>
+<section class="card tablebox"><table><thead><tr><th>Person</th><th>For</th><th>Date</th><th class="right">Amount</th><th></th></tr></thead><tbody>
+{% for c in items %}<tr><td><b>{{ c.user.name }}</b></td><td>{{ c.category }}<div class="tiny muted">{{ c.description }}{% if c.bill_ref %} · bill {{ c.bill_ref }}{% endif %}</div></td><td>{{ c.spent_on|day }}</td><td class="right">{{ c.amount|inr }}</td>
+  <td>{% if c.status == 'approved' and user.role != 'viewer' %}<form method="post" action="/claims/{{ c.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="paid_ref" placeholder="UTR / reference" class="narrow"><button class="btn small dark" name="action" value="pay" type="submit">Paid</button></form>
+  {% else %}<span class="tag won">paid{% if c.paid_ref %} · {{ c.paid_ref }}{% endif %}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No approved claims waiting.</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

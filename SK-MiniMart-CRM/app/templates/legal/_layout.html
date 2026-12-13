@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block content %}<div class="card legal">{% block legal %}{% endblock %}</div>{% endblock %}
+{% block public %}<div class="public-top"><a class="brand" href="/login"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>by SK Mini Mart</span></span></a></div><div class="legal">{{ self.legal() }}</div>{% endblock %}

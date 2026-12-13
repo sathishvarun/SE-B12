@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ d.name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ '/' if summary_only else '/insights' }}">{{ 'Overview' if summary_only else 'Departments' }}</a> / {{ d.name }}</div>
+<div class="top"><div><h1>{{ d.name }}</h1><div class="sub">Head: <b>{{ head.name if head else 'not set' }}</b>{% if head and head.job_title %} ({{ head.job_title }}){% endif %}</div></div></div>
+<div class="grid g4">{% for k, v in nums %}<div class="card kpi"><div class="label">{{ k }}</div><div class="num">{{ v }}</div></div>{% endfor %}</div>
+{% if summary_only %}
+<section class="card"><h2>Team size by level</h2>
+  <div class="levels">{% for r, c in levels %}<div class="level"><span class="num">{{ c }}</span><span class="small">{{ ROLE_LABELS[r] }}</span></div>{% endfor %}</div>
+  <p class="tiny muted">Who sits at which level is decided by People &amp; HR. Day-to-day requests are handled by {{ head.name.split()[0] if head else 'the department head' }} and the team.</p></section>
+{% else %}
+<div class="row">
+  <section class="grow card"><h2>Team</h2><div class="tablebox"><table><thead><tr><th>Name</th><th>Title</th><th>Role</th></tr></thead><tbody>
+    {% for u in team %}<tr><td><b>{{ u.name }}</b></td><td>{{ u.job_title }}</td><td>{{ ROLE_LABELS[u.role] }}</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="side-col card"><h2>Open requests to this team</h2>
+    {% for t in tickets %}<p class="small"><a href="/helpdesk/{{ t.id }}">#{{ t.id }} {{ t.subject if not t.confidential else 'Private request' }}</a>{% if t.escalated %} <span class="tag sql">late</span>{% endif %}<br><span class="muted">due {{ t.sla_due|dt }}</span></p>{% else %}<p class="muted small">None open.</p>{% endfor %}</section>
+</div>
+{% endif %}
+{% endblock %}

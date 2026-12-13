@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Purchase requests · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Purchase requests</h1><div class="sub">Up to {{ limit|inr }} the Procurement head approves; above that the CFO. After approval, send a purchase order (PO) to the supplier. When goods arrive, press Received: stock goes up and Finance sees the cost.</div></div><div class="inline"><a class="btn" href="/inventory/suppliers">Suppliers</a><a class="btn" href="/inventory">← Stock</a></div></div>
+<div class="row">
+  <section class="grow card tablebox"><table><thead><tr><th>#</th><th>Item</th><th class="right">Qty</th><th class="right">Cost</th><th>Asked by</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for pr in items %}<tr><td>{{ pr.id }}</td><td><b>{{ pr.product.name }}</b><div class="tiny muted">{% if pr.po_number %}<b>{{ pr.po_number }}</b> · {% endif %}{{ pr.vendor }}{% if pr.reason %} · {{ pr.reason }}{% endif %}{% if pr.expected_on and pr.status == 'ordered' %} · expected {{ pr.expected_on|day }}{% endif %}</div></td><td class="right">{{ '%g'|format(pr.qty) }}</td><td class="right">{{ pr.est_cost|inr }}</td>
+    <td class="small">{{ pr.by_agent or names.get(pr.raised_by, '') }}</td><td><span class="tag {{ 'won' if pr.status in ['approved','received','ordered'] else ('lost' if pr.status == 'rejected' else 'mql') }}">{{ pr.status }}</span></td>
+    <td><form method="post" action="/inventory/purchases/{{ pr.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if pr.status == 'pending' and can_decide[pr.id] %}<button class="btn small dark" name="decision" value="approve" type="submit">Approve</button><button class="btn small" name="decision" value="reject" type="submit">Reject</button>{% endif %}
+      {% if pr.status in ['approved', 'ordered'] %}<button class="btn small {{ 'dark' if pr.status == 'ordered' }}" name="decision" value="received" type="submit">Received</button>{% endif %}</form>
+      {% if pr.status == 'approved' and user.role != 'viewer' %}<details class="drop more"><summary class="btn small dark">Send PO</summary><div class="dropmenu right">
+        <form method="post" action="/inventory/purchases/{{ pr.id }}/order" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+          <label>Supplier<select name="supplier_id">{% for s in suppliers %}<option value="{{ s.id }}" {% if s.name == pr.vendor %}selected{% endif %}>{{ s.name }}</option>{% else %}<option value="">Add a supplier first</option>{% endfor %}</select></label>
+          <label>Rate per unit (₹)<input name="rate" inputmode="decimal" value="{{ '%.2f'|format(pr.est_cost / pr.qty) if pr.qty else '' }}"></label>
+          <label>Deliver by<input type="date" name="expected_on"></label>
+          <button class="btn primary" type="submit">Email the PO</button></form></div></details>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No purchase requests yet.</td></tr>{% endfor %}</tbody></table></section>
+  {% if user.role != 'viewer' %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Ask to buy</h2>
+    <label>Item<select name="product_id">{% for p in products %}<option value="{{ p.id }}">{{ p.name }} ({{ '%g'|format(p.stock) }} {{ p.unit }} in stock)</option>{% endfor %}</select></label>
+    <label>Quantity<input name="qty" required inputmode="decimal"></label><label>Vendor<input name="vendor"></label><label>Estimated cost ₹ (empty = qty × cost)<input name="est_cost" inputmode="decimal"></label>
+    <label>Why<input name="reason"></label><button class="btn primary" type="submit">Send for approval</button></form>{% endif %}
+</div>
+{% endblock %}

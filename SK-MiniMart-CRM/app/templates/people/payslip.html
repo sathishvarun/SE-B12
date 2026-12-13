@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Payslip {{ slip.month }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="inline noprint"><a href="{{ '/payroll/' ~ run.id if slip.user_id != user.id else '/people/payslips' }}">← Back</a><button class="btn small" type="button" data-print>Print / save as PDF</button></div>
+<article class="invoice stack">
+  <div class="top"><div><h1>Payslip · {{ slip.month }}</h1><div class="sub">{{ tenant.name }}{% if tenant.gst_number %} · GSTIN {{ tenant.gst_number }}{% endif %}</div></div>{% if run.status != 'final' %}<span class="tag mql">Draft</span>{% endif %}</div>
+  <dl class="kv"><dt>Name</dt><dd><b>{{ slip.user.name }}</b></dd><dt>Role</dt><dd>{{ slip.user.job_title or ROLE_LABELS[slip.user.role] }}</dd>
+    <dt>Employee ID</dt><dd>{{ slip.user.employee_code or '—' }}</dd><dt>Days paid</dt><dd>{{ '%g'|format(slip.days_in_month - slip.lop_days) }} of {{ slip.days_in_month }}{% if slip.lop_days %} ({{ '%g'|format(slip.lop_days) }} loss of pay){% endif %}</dd></dl>
+  <div class="grid g2">
+    <table><thead><tr><th>Earnings</th><th class="right">₹</th></tr></thead><tbody>{% for k, v in slip.earnings.items() %}<tr><td>{{ k }}</td><td class="right">{{ '{:,.2f}'.format(v) }}</td></tr>{% endfor %}<tr><td><b>Gross</b></td><td class="right"><b>{{ '{:,.2f}'.format(slip.gross) }}</b></td></tr></tbody></table>
+    <table><thead><tr><th>Deductions</th><th class="right">₹</th></tr></thead><tbody>{% for k, v in slip.deductions.items() %}<tr><td>{{ k }}</td><td class="right">{{ '{:,.2f}'.format(v) }}</td></tr>{% else %}<tr><td class="muted">None</td><td></td></tr>{% endfor %}<tr><td><b>Total</b></td><td class="right"><b>{{ '{:,.2f}'.format(slip.total_deductions) }}</b></td></tr></tbody></table>
+  </div>
+  <div class="card dark kpi"><div class="label">Take-home pay</div><div class="num">{{ slip.net|inr }}</div></div>
+  {% if slip.employer %}<p class="small muted">Paid by the company on top: {% for k, v in slip.employer.items() %}{{ k }} ₹{{ '{:,.0f}'.format(v) }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+</article>
+{% endblock %}

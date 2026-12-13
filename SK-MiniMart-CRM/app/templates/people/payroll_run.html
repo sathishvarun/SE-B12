@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Payroll {{ run.month }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/payroll">Payroll</a> / {{ run.month }}</div>
+<div class="top"><div><h1>Payroll · {{ run.month }}</h1><div class="sub">{{ run.totals.get('people', 0) }} people · <span class="tag {{ run.status }}">{{ run.status }}</span></div></div>
+  {% if run.status == 'draft' %}<form method="post" action="/payroll/{{ run.id }}/finalise"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary" type="submit" data-confirm="Finalise payroll for {{ run.month }}? Everyone will be emailed and it can't be changed.">Finalise and email payslips</button></form>{% endif %}</div>
+<div class="grid g5">
+  <div class="card kpi"><div class="label">Gross pay</div><div class="num">{{ run.totals.get('gross',0)|inr }}</div></div>
+  <div class="card kpi"><div class="label">PF (employees)</div><div class="num">{{ run.totals.get('pf',0)|inr }}</div></div>
+  <div class="card kpi"><div class="label">ESI (employees)</div><div class="num">{{ run.totals.get('esi',0)|inr }}</div></div>
+  <div class="card kpi"><div class="label">TDS + prof. tax</div><div class="num">{{ (run.totals.get('tds',0) + run.totals.get('pt',0))|inr }}</div></div>
+  <div class="card dark kpi"><div class="label">Take home (total)</div><div class="num">{{ run.totals.get('net',0)|inr }}</div></div>
+</div>
+<div class="card tablebox"><table><thead><tr><th>Person</th><th class="right">Days paid</th><th class="right">Gross</th><th class="right">Deductions</th><th class="right">Take home</th><th></th></tr></thead><tbody>
+{% for s in slips %}<tr><td><b>{{ s.user.name }}</b></td><td class="right">{{ '%g'|format(s.days_in_month - s.lop_days) }}/{{ s.days_in_month }}</td><td class="right">{{ s.gross|inr }}</td><td class="right">{{ s.total_deductions|inr }}</td><td class="right"><b>{{ s.net|inr }}</b></td><td><a href="/people/payslips/{{ s.id }}">Payslip</a></td></tr>{% endfor %}
+</tbody></table></div>
+<p class="small muted">The company also pays {{ run.totals.get('employer',0)|inr }} as employer PF and ESI this month.</p>
+{% endblock %}

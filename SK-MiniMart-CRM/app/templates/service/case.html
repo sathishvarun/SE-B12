@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Case #{{ c.id }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/cases">Cases</a> / #{{ c.id }}</div>
+<div class="top"><div><h1>Case #{{ c.id }}</h1><div class="sub">From {{ asker.name if asker else (c.from_email or 'a website visitor') }} · {{ c.created_at|dt }} · with {{ assignee.name if assignee else '—' }}</div></div><span class="tag {{ c.status }}">{{ c.status }}</span></div>
+<div class="row"><section class="grow card stack"><h2>Question</h2><div class="quote">{{ c.body }}</div>
+  {% if c.answer %}<h2>Answer</h2><div class="quote">{{ c.answer }}</div>{% endif %}
+  <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Your answer (emailed to the person who asked)<textarea name="answer" required>{{ c.answer }}</textarea></label>
+    <label class="check"><input type="checkbox" name="close"> Close the case</label><button class="btn primary" type="submit">Send answer</button></form></section>
+<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="move"><h2>Send to another department</h2>
+  <label>Department<select name="department_id">{% for d in depts %}<option value="{{ d.id }}" {% if d.id == c.department_id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+  <button class="btn" type="submit">Move</button></form></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Voice desk · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Voice desk</h1><div class="sub">Talk with a customer while the Voice agent listens and suggests replies out loud. Speech to text and text to speech run in your browser (Chrome or Edge work best), in Tamil or English. When you end the call, the Voice agent writes the summary and rescores the lead.</div></div></div>
+<section class="card stack" id="voicedesk">
+  <div class="inline">
+    <label>Lead<select name="lead_id"><option value="">Choose…</option>{% for l in leads %}<option value="{{ l.id }}" {% if chosen == l.id %}selected{% endif %}>{{ l.contact.full_name }} · {{ l.stage|upper }} {{ l.score }}</option>{% endfor %}</select></label>
+    <label>Language<select name="lang"><option value="ta-IN">தமிழ் (ta-IN)</option><option value="en-IN">English (en-IN)</option></select></label>
+  </div>
+  <div class="inline">
+    <button class="btn dark start" type="button">Start call</button>
+    <button class="btn primary talk" type="button" disabled>Customer spoke</button>
+    <button class="btn end" type="button" disabled>End call and save</button>
+  </div>
+  <label>No microphone? Type what the customer said, then press "Customer spoke"<input name="typed" autocomplete="off"></label>
+  <p class="status small muted" aria-live="polite"></p>
+  <div class="log stack"></div>
+  <p class="tiny muted">The agent says at the start that the call is recorded. Server-side Whisper and Indic Parler-TTS can be switched on later for phone-line calls (see docs/DATA_AND_MODELS.md).</p>
+</section>
+{% endblock %}

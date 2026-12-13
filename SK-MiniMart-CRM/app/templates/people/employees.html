@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Employees · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Employees</h1><div class="sub">Everyone's job details. HR edits job details; Payroll edits bank, PAN and UAN. Every opening of bank or PAN details is logged.</div></div>
+  <form class="inline" method="get"><label class="sr" for="eq">Search</label><input id="eq" name="q" value="{{ q }}" placeholder="Name or title"><button class="btn small" type="submit">Search</button></form></div>
+<div class="card tablebox"><table><thead><tr><th>Name</th><th>Title</th><th>Department</th><th>Role</th><th>ID</th><th>Joined</th></tr></thead><tbody>
+{% for p in people %}<tr><td><a href="/people/employees/{{ p.id }}"><b>{{ p.name }}</b></a>{% if not p.active %} <span class="tag lost">left</span>{% endif %}</td><td>{{ p.job_title }}</td><td>{{ p.department.name if p.department else '—' }}</td><td>{{ ROLE_LABELS[p.role] }}</td><td class="mono">{{ p.employee_code }}</td><td class="small">{{ p.joined_on.strftime('%d %b %Y') if p.joined_on else '' }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

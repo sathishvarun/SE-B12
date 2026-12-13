@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ 'ta' if user and user.language == 'ta' else 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf }}">
+<title>{% block title %}SK Mini Mart CRM{% endblock %}</title>
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+{% if user %}
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>{{ tenant.name }}</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="mainnav" id="mainnav" aria-label="Main menu">
+      <a class="tab {% if path == '/' %}on{% endif %}" href="/">{{ 'Overview' if 'exec' in mods else 'Home' }}</a>
+      {% macro menu(m) -%}
+        {% if m.links|length == 1 %}
+        <a class="tab {% if active_menu == m.key %}on{% endif %}" href="{{ m.links[0].href }}">{{ m.title }}</a>
+        {% else %}
+        <details class="drop">
+          <summary class="tab {% if active_menu == m.key %}on{% endif %}">{{ m.title }}</summary>
+          <div class="dropmenu {% if m.links|length > 5 %}wide{% endif %}">
+            {% for l in m.links %}<a href="{{ l.href }}" {% if path == l.href %}aria-current="page"{% endif %}><b>{{ l.label }}</b><span>{{ l.desc }}</span></a>{% endfor %}
+          </div>
+        </details>
+        {% endif %}
+      {%- endmacro %}
+      {% for m in nav_first %}{{ menu(m) }}{% endfor %}
+      {% if nav_mega %}
+        <details class="drop">
+          <summary class="tab {% if active_menu in nav_depts|map(attribute='key')|list %}on{% endif %}">Departments</summary>
+          <div class="dropmenu mega">
+            {% for m in nav_depts %}<div class="megacol"><div class="megatitle">{{ m.title }}</div>
+              {% for l in m.links %}<a href="{{ l.href }}" {% if path == l.href %}aria-current="page"{% endif %}><b>{{ l.label }}</b></a>{% endfor %}</div>{% endfor %}
+          </div>
+        </details>
+      {% else %}
+        {% for m in nav_depts %}{{ menu(m) }}{% endfor %}
+      {% endif %}
+      {% for m in nav_last %}{{ menu(m) }}{% endfor %}
+    </nav>
+    <div class="tools">
+      <form class="search" action="/search" method="get" role="search"><label class="sr" for="gs">Search</label><input id="gs" name="q" placeholder="{{ 'Search customers, deals…' if ('contacts' in mods or 'leads' in mods) else 'Search people…' }}" autocomplete="off"></form>
+      {% if needs_count %}<a class="needs" href="/agents" title="Things waiting for you">Needs you <span class="pill">{{ needs_count }}</span></a>{% endif %}
+      <details class="drop account">
+        <summary class="avatar" aria-label="My account">{{ user.name.split()|map('first')|join('')|upper|truncate(2, True, '') }}</summary>
+        <div class="dropmenu right">
+          <div class="who"><b>{{ user.name }}</b><span>{{ user.job_title or ROLE_LABELS[user.role] }}{% if user.department %} · {{ user.department.name }}{% endif %}</span></div>
+          <a href="/me"><b>My account</b><span>Password, language, sign-in code</span></a>
+          {% if 'self_service' in mods %}<a href="/people/leave"><b>My leave</b><span>Apply and see balances</span></a>
+          <a href="/people/payslips"><b>My payslips</b><span>Monthly salary slips</span></a>{% endif %}
+          {% if 'platform' in mods %}<a href="/platform"><b>All companies</b><span>SK Mini Mart platform console</span></a>{% endif %}
+          <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="signout" type="submit">Sign out</button></form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="content" id="main">
+  {% if flash %}<div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% else %}
+{% block public %}{% endblock %}
+{% endif %}
+{% include "_voice.html" %}
+{% include "_chat.html" %}
+<script src="/static/js/app.js"></script>
+</body>
+</html>

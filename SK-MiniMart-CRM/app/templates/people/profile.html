@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ person.name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+{% if not self_view %}<div class="crumbs"><a href="/people/employees">Employees</a> / {{ person.name }}</div>{% endif %}
+<section class="card top"><div><h1>{{ person.name }}</h1><div class="sub">{{ person.job_title or ROLE_LABELS[person.role] }}{% if person.department %} · {{ person.department.name }}{% endif %}{% if manager %} · reports to {{ manager.name }}{% endif %}</div></div>
+  <span class="tag">{{ person.employee_code or 'No ID yet' }}</span></section>
+<div class="grid g3">
+  <section class="card stack"><h2>Job <span class="tiny muted">(set by HR)</span></h2>
+    <dl class="kv"><dt>Title</dt><dd>{{ person.job_title or '—' }}</dd><dt>Role</dt><dd>{{ ROLE_LABELS[person.role] }}</dd><dt>Department</dt><dd>{{ person.department.name if person.department else '—' }}</dd>
+      <dt>Reports to</dt><dd>{{ manager.name if manager else '—' }}</dd><dt>Joined</dt><dd>{{ person.joined_on.strftime('%d %b %Y') if person.joined_on else '—' }}</dd>
+      <dt>Type</dt><dd>{{ p.employment_type }}</dd><dt>Location</dt><dd>{{ p.work_location }}</dd><dt>Work email</dt><dd>{{ person.email }}</dd></dl>
+    {% if self_view %}<p class="tiny muted">To change these, raise a Helpdesk request to HR.</p>{% endif %}
+    {% if can_hr %}<details><summary class="small"><b>Edit job details</b></summary>
+      <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="hr">
+        <label>Job title<input name="job_title" value="{{ person.job_title }}"></label><label>Employee ID<input name="employee_code" value="{{ person.employee_code }}"></label>
+        <label>Type<select name="employment_type">{% for t in ['Full-time','Part-time','Contract','Intern'] %}<option {% if t == p.employment_type %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+        <label>Location<input name="work_location" value="{{ p.work_location }}"></label>
+        <label>Joined on<input type="date" name="joined_on" value="{{ person.joined_on.strftime('%Y-%m-%d') if person.joined_on else '' }}"></label>
+        <label>Date of birth<input type="date" name="date_of_birth" value="{{ p.date_of_birth.strftime('%Y-%m-%d') if p.date_of_birth else '' }}"></label>
+        <button class="btn small dark" type="submit">Save</button></form></details>{% endif %}
+  </section>
+  <section class="card stack"><h2>Personal <span class="tiny muted">({{ 'you can change' if self_view else 'set by the employee' }})</span></h2>
+    {% if self_view %}
+    <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="personal">
+      <label>Mobile<input name="phone" value="{{ person.phone }}"></label><label>Personal email<input type="email" name="personal_email" value="{{ p.personal_email }}"></label>
+      <label>Address<textarea name="address">{{ p.address }}</textarea></label>
+      <label>Emergency contact<input name="emergency_name" value="{{ p.emergency_name }}"></label><label>Their mobile<input name="emergency_phone" value="{{ p.emergency_phone }}"></label>
+      <button class="btn small dark" type="submit">Save</button></form>
+    {% else %}<dl class="kv"><dt>Mobile</dt><dd>{{ person.phone or '—' }}</dd><dt>Personal email</dt><dd>{{ p.personal_email or '—' }}</dd><dt>Address</dt><dd>{{ p.address or '—' }}</dd><dt>Emergency</dt><dd>{{ p.emergency_name or '—' }} {{ p.emergency_phone }}</dd></dl>{% endif %}
+  </section>
+  <section class="card stack"><h2>Pay <span class="tiny muted">(Payroll)</span></h2>
+    <dl class="kv"><dt>Bank</dt><dd>{{ p.bank_name or '—' }}</dd><dt>Account</dt><dd class="mono">{{ acct }}</dd><dt>IFSC</dt><dd class="mono">{{ p.bank_ifsc or '—' }}</dd><dt>PAN</dt><dd class="mono">{{ pan }}</dd><dt>UAN (PF)</dt><dd class="mono">{{ p.uan or '—' }}</dd>
+      {% if s %}<dt>Monthly gross</dt><dd><b>{{ (s.basic + s.hra + s.special + s.other)|inr }}</b></dd>{% endif %}</dl>
+    {% if self_view %}
+    <details><summary class="small"><b>Change bank account</b></summary>
+      <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="bank">
+        <label>Bank name<input name="bank_name" required></label><label>Account number<input name="account" inputmode="numeric" required autocomplete="off"></label><label>IFSC<input name="bank_ifsc" maxlength="11" required></label>
+        <button class="btn small primary" type="submit">Send to Payroll for approval</button></form></details>
+    {% for c in pending %}<p class="tiny">{{ c.summary }} — <span class="tag {{ c.status }}">{{ c.status }}</span></p>{% endfor %}
+    <p class="tiny muted">Account and PAN are stored encrypted. Only Payroll sees them in full.</p>
+    {% elif can_pay %}
+    <details><summary class="small"><b>Edit pay details</b></summary>
+      <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="pay">
+        <label>Bank name<input name="bank_name" value="{{ p.bank_name }}"></label><label>Account number (leave empty to keep)<input name="account" autocomplete="off"></label>
+        <label>IFSC<input name="bank_ifsc" value="{{ p.bank_ifsc }}"></label><label>PAN (leave empty to keep)<input name="pan" maxlength="10" autocomplete="off"></label><label>UAN<input name="uan" value="{{ p.uan }}"></label>
+        <button class="btn small dark" type="submit">Save</button></form></details>{% endif %}
+  </section>
+</div>
+{% if assets %}<section class="card"><h2>Company things with you</h2>{% for a in assets %}<p class="small"><b>{{ a.tag }}</b> {{ a.name }} <span class="muted">({{ a.kind }}{% if a.serial %}, {{ a.serial }}{% endif %})</span></p>{% endfor %}
+  <p class="tiny muted">Please return these to IT & admin when you leave.</p></section>{% endif %}
+{% endblock %}

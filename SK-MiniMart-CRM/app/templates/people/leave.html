@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Leave · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Leave</h1><div class="sub">{% if approver %}Your requests go to {{ approver.name }}{% if approver.job_title %} ({{ approver.job_title }}){% endif %}. You'll get an email when they decide.{% else %}As CEO, your leave is recorded straight away.{% endif %} Sundays aren't counted.</div></div></div>
+
+<div class="grid g4">{% for b in balances %}
+  <div class="card kpi"><div class="label">{{ b.kind }}</div><div class="num">{{ '%g'|format(b.left) if b.left is not none else '—' }}</div><div class="small">{% if b.allowed %}left of {{ b.allowed }} this year{% else %}unpaid, cut from salary{% endif %}</div></div>
+{% endfor %}</div>
+
+{% if to_decide %}
+<section class="card warn"><h2>Waiting for your decision ({{ to_decide|length }})</h2>
+  <div class="stack">{% for lr in to_decide %}
+  <form method="post" action="/people/leave/{{ lr.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <span><b>{{ lr.user.name }}</b> · {{ lr.kind }} · {{ lr.start_date.strftime('%d %b') }}{% if lr.end_date != lr.start_date %}–{{ lr.end_date.strftime('%d %b') }}{% endif %} · {{ '%g'|format(lr.days) }} day(s){% if lr.reason %} · "{{ lr.reason }}"{% endif %}</span>
+    <label class="sr" for="n{{ lr.id }}">Note</label><input id="n{{ lr.id }}" name="note" placeholder="Note (optional)">
+    <button class="btn small dark" name="decision" value="approve" type="submit">Approve</button>
+    <button class="btn small" name="decision" value="reject" type="submit">Reject</button></form>
+  {% endfor %}</div></section>
+{% endif %}
+
+<div class="row">
+  <form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Ask for leave</h2>
+    <label>Type<select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label>
+    <div class="form-grid"><label>From<input type="date" name="start" required></label><label>To<input type="date" name="end"></label></div>
+    <label class="check"><input type="checkbox" name="half"> Half day (one date only)</label>
+    <label>Reason<textarea name="reason" maxlength="500"></textarea></label>
+    <button class="btn primary" type="submit">Send request</button></form>
+  <section class="grow card"><h2>My requests</h2><div class="tablebox"><table><thead><tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for lr in mine %}<tr><td>{{ lr.kind }}</td><td class="nowrap">{{ lr.start_date.strftime('%d %b %Y') }}{% if lr.end_date != lr.start_date %} – {{ lr.end_date.strftime('%d %b') }}{% endif %}</td><td>{{ '%g'|format(lr.days) }}</td>
+      <td><span class="tag {{ lr.status }}">{{ lr.status }}</span>{% if lr.decision_note %}<div class="tiny muted">{{ lr.decision_note }}</div>{% endif %}</td>
+      <td>{% if lr.status == 'pending' %}<form method="post" action="/people/leave/{{ lr.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" name="decision" value="cancel" type="submit">Cancel</button></form>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">No requests yet.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% if team %}<section class="card"><h2>Who's away (approved, from today)</h2><div class="tablebox"><table><tbody>
+  {% for lr in team %}<tr><td><b>{{ lr.user.name }}</b></td><td>{{ lr.kind }}</td><td>{{ lr.start_date.strftime('%d %b') }} – {{ lr.end_date.strftime('%d %b') }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

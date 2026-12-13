@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Overview · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="hello">
+  <div>
+    <h1>{{ greet }}, {{ user.name.split()[0] }}</h1>
+    <div class="sub">{{ tenant.name }} at a glance: money, customers and who runs each department. Money figures cover the last 6 months; revenue is invoiced sales before GST.</div>
+  </div>
+</div>
+
+{% for a in notices %}<section class="card noticebar"><b>{{ a.title }}</b>{% if a.body %}<p class="small pre">{{ a.body|truncate(240) }}</p>{% endif %}</section>{% endfor %}
+{% if getting_started %}
+<section class="card start"><h2>Getting started</h2>
+  <p class="small muted">Your company is empty and ready. Do these once; the menus for HR and System leave your login by themselves when those people are added.</p>
+  <ol class="steps">{% for title, why, done, link in getting_started %}
+    <li class="{{ 'done' if done }}"><span class="tick">{{ '✓' if done else loop.index }}</span><span><b>{{ title }}</b><br><span class="small muted">{{ why }}</span></span>
+      {% if not done and (link.startswith('/setup/users') and 'people_admin' in mods or link.startswith('/setup/') and 'setup' in mods) %}<a class="btn small primary" href="{{ link }}">Do it</a>{% endif %}</li>
+  {% endfor %}</ol></section>
+{% endif %}
+<div class="grid g4 money">
+  <div class="card kpi"><div class="label">Revenue</div><div class="num">{{ n.revenue|inr_short }}</div><div class="small muted">This month so far {{ this_m.rev|inr_short }}</div></div>
+  <div class="card kpi"><div class="label">Costs</div><div class="num">{{ n.costs|inr_short }}</div><div class="small muted">Salaries, PF/ESI and bills</div></div>
+  <div class="card kpi {{ 'profit' if n.profit >= 0 else 'loss' }}"><div class="label">{{ 'Profit' if n.profit >= 0 else 'Loss' }}</div><div class="num">{{ n.profit|inr_short }}</div>
+    <div class="small">{% if n.revenue %}{{ ((n.profit / n.revenue) * 100)|round|int }}% of revenue{% else %}No revenue yet{% endif %}</div></div>
+  <div class="card kpi"><div class="label">Money to collect</div><div class="num">{{ waiting|inr_short }}</div><div class="small {{ 'bad' if overdue else 'muted' }}">{{ overdue }} invoice(s) overdue</div></div>
+</div>
+
+<div class="row">
+  <section class="grow card stack"><h2>Customers and deals</h2>
+    <div class="temps">
+      <div class="temp hot"><span class="num">{{ temp.hot }}</span><b>Hot leads</b><span class="tiny">score {{ sql_at }}+ · ready to talk</span></div>
+      <div class="temp warm"><span class="num">{{ temp.warm }}</span><b>Warm leads</b><span class="tiny">score {{ mql_at }}–{{ sql_at - 1 }} · interested</span></div>
+      <div class="temp cold"><span class="num">{{ temp.cold }}</span><b>Cold leads</b><span class="tiny">below {{ mql_at }} · being nurtured</span></div>
+    </div>
+    <div class="bars funnel">{% for f in funnel %}
+      <div class="bar"><span class="name">{{ f.label }}</span><span class="track"><span class="fill" data-w="{{ f.w }}"></span></span><span class="val"><b>{{ f.n }}</b></span></div>
+    {% endfor %}</div>
+    <div class="target-strip"><b>Sales target this month</b>
+      {% if target.t %}<div class="bar progress grow"><span class="track"><span class="fill {{ 'done' if target.pct >= 100 }}" data-w="{{ [target.pct, 100]|min }}"></span></span><span class="val small"><b>{{ target.g|inr_short }}</b> of {{ target.t|inr_short }} ({{ target.pct }}%)</span></div>
+      {% else %}<span class="small muted">Not set yet: the Sales head sets targets in Sales › Targets.</span>{% endif %}</div>
+    <p class="small muted">Quotes waiting for the customer: <b>{{ quotes_open|inr_short }}</b> · Open deals worth <b>{{ n.pipeline|inr_short }}</b> · won so far <b>{{ n.won|inr_short }}</b> ({{ won_n }} deal{{ '' if won_n == 1 else 's' }}) · win rate {{ n.win_rate if n.win_rate is not none else '—' }}%</p>
+  </section>
+  <section class="side-col card"><h2>Revenue and costs by month</h2>
+    <div class="bars">{% for x in n.series %}
+      <div class="bar"><span class="name">{{ x.m }}</span><span class="track"><span class="fill rev" data-w="{{ x.rw }}"></span><span class="fill cost" data-w="{{ x.cw }}"></span></span><span class="val small">{{ x.rev|inr_short }}</span></div>
+    {% endfor %}</div>
+    <p class="tiny muted"><span class="key rev"></span> revenue &nbsp; <span class="key cost"></span> costs</p>
+  </section>
+</div>
+
+<section class="card"><h2>Who runs each department</h2>
+  {% if cxos %}<p class="small muted">Leadership: {% for c in cxos %}<b>{{ c.name }}</b> ({{ c.job_title }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+  <div class="tablebox"><table class="heads"><thead><tr><th>Department</th><th>Head</th><th class="right">People</th><th>Key number</th><th></th></tr></thead><tbody>
+  {% for r in rows %}<tr>
+    <td><a href="/insights/{{ r.d.id }}"><b>{{ r.d.name }}</b></a></td>
+    <td>{% if r.head %}<span class="headname"><span class="av">{{ r.head.name.split()|map('first')|join('')|upper|truncate(2, True, '') }}</span><span>{{ r.head.name }}<span class="tiny muted">{{ r.head.job_title }}</span></span></span>{% else %}<span class="muted">Not set</span>{% endif %}</td>
+    <td class="right">{{ r.people }}</td>
+    <td>{% if r.key %}<span class="small muted">{{ r.key[0] }}</span> <b>{{ r.key[1] }}</b>{% endif %}</td>
+    <td>{% if r.late %}<span class="tag sql">{{ r.late }} late</span>{% else %}<span class="tag won">On track</span>{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+</section>
+
+<div class="grid g4 four">
+  <div class="card"><h2>Going well</h2>{% for g in good %}<p class="small good">{{ g }}</p>{% else %}<p class="muted small">Not enough data yet.</p>{% endfor %}</div>
+  <div class="card warn"><h2>Needs attention</h2>{% for b in bad %}<p class="small">{{ b }}</p>{% else %}<p class="muted small">Nothing urgent.</p>{% endfor %}</div>
+  <div class="card"><h2>Stock needed</h2>{% for p in low %}<p class="small"><b>{{ p.name }}</b><br><span class="muted">{{ p.stock|round(1) }} left · needs {{ p.monthly_need|round(1) }} a month</span></p>{% else %}<p class="small good">All items above reorder level.</p>{% endfor %}
+    {% if low %}<p class="tiny muted">The Stock agent has asked Procurement to buy these.</p>{% endif %}</div>
+  <div class="card"><h2>Top sellers</h2>{% for name, amt in sellers %}<p class="small inline-between"><span>{{ name }}</span><b>{{ amt|inr_short }}</b></p>{% else %}<p class="muted small">No deals won yet.</p>{% endfor %}</div>
+</div>
+{% endblock %}

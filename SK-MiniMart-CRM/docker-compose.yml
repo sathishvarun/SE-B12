@@ -1,0 +1,30 @@
+# Live server: docker compose up -d   (reads your .env file)
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init-app-role.sh:/docker-entrypoint-initdb.d/init-app-role.sh:ro
+  ollama:
+    image: ollama/ollama
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://crmapp:${APP_DB_PASSWORD}@db:5432/crm
+      OLLAMA_URL: http://ollama:11434
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [appdata:/app/data]
+    depends_on: [db, ollama]
+volumes:
+  pgdata:
+  ollama:
+  appdata:

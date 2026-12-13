@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Org chart · SK Mini Mart CRM{% endblock %}
+{% macro initials(p) %}{{ p.name.split()|map('first')|join('')|upper|truncate(2, True, '') }}{% endmacro %}
+{% macro card(p, kind='') -%}
+<a class="ocard {{ kind }} {% if p.role in ['owner','cxo'] %}lead{% endif %}" href="/people?id={{ p.id }}">
+  <span class="av">{{ initials(p) }}</span>
+  <span class="who"><b>{{ p.name }}</b><small>{{ p.job_title or ROLE_LABELS[p.role] }}</small>{% if p.department %}<small class="dept">{{ p.department.name }}</small>{% endif %}</span>
+  {% if team_size.get(p.id) %}<span class="count" title="People below {{ p.name }}">{{ team_size[p.id] }}</span>{% endif %}
+</a>
+{%- endmacro %}
+{% macro branch(list, depth) -%}
+<ul>{% for p in list %}<li>
+  {% if by_manager.get(p.id) %}
+  <details {% if depth < 1 or p.id in open_ids %}open{% endif %}><summary><a class="tnode {% if focus and p.id == focus.id %}on{% endif %}" href="/people?id={{ p.id }}"><b>{{ p.name }}</b> <span>{{ p.job_title or ROLE_LABELS[p.role] }}</span></a> <span class="tcount">{{ by_manager[p.id]|length }}</span></summary>
+    {{ branch(by_manager[p.id], depth + 1) }}</details>
+  {% else %}<a class="tnode leaf {% if focus and p.id == focus.id %}on{% endif %}" href="/people?id={{ p.id }}"><b>{{ p.name }}</b> <span>{{ p.job_title or ROLE_LABELS[p.role] }}</span></a>{% endif %}
+</li>{% endfor %}</ul>
+{%- endmacro %}
+{% block content %}
+<div class="top"><div><h1>Org chart</h1><div class="sub">Open anyone to see who they report to, all the way up to the CEO, and who reports to them. {{ total }} people.</div></div>
+  <div class="inline">
+    <form class="inline" method="get" action="/people" role="search"><label class="sr" for="oq">Find a person</label><input id="oq" name="q" value="{{ q }}" placeholder="Find a person, title or team"><button class="btn small" type="submit">Find</button></form>
+    {% if 'people_admin' in mods %}<a class="btn small" href="/setup/users">Change reporting</a>{% endif %}</div></div>
+
+{% if q and matches|length != 1 %}
+<section class="card"><h2>{{ matches|length }} match{{ '' if matches|length == 1 else 'es' }} for "{{ q }}"</h2>
+  <div class="ogrid">{% for p in matches %}{{ card(p) }}{% else %}<p class="muted">Nobody found. Try part of a name.</p>{% endfor %}</div></section>
+{% endif %}
+
+{% if focus %}
+<div class="row">
+  <section class="grow card orgfocus">
+    <h2 class="section-title">Reporting line</h2>
+    <div class="chain">
+      {% for p in chain %}<div class="step">{{ card(p, 'up') }}</div>{% endfor %}
+      <div class="step me">{{ card(focus, 'focus') }}
+        <div class="facts small">{% if focus.department %}{{ focus.department.name }} · {% endif %}{{ ROLE_LABELS[focus.role] }}{% if chain %} · reports to <b>{{ chain[-1].name }}</b>{% endif %}<br><a href="mailto:{{ focus.email }}">{{ focus.email }}</a></div></div>
+    </div>
+    <h2 class="section-title">{{ 'Reports to ' ~ focus.name.split()[0] if reports else 'No one reports to ' ~ focus.name.split()[0] }}{% if reports %} ({{ reports|length }}){% endif %}</h2>
+    {% if reports %}<div class="ogrid down">{% for p in reports %}{{ card(p, 'down') }}{% endfor %}</div>{% endif %}
+    {% if peers %}<h2 class="section-title">Works with (same manager)</h2><div class="ogrid">{% for p in peers %}{{ card(p) }}{% endfor %}</div>{% endif %}
+  </section>
+  <section class="side-col card orgtree"><h2>Whole company</h2>{{ branch(roots, 0) }}</section>
+</div>
+{% endif %}
+{% endblock %}

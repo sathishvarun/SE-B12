@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Search · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Search</h1><div class="sub">{% if q %}{{ total }} result(s) for "{{ q }}" — only things you're allowed to see.{% else %}Type at least 2 letters in the search box at the top.{% endif %}</div></div></div>
+<div class="grid g2">
+  {% if results.contacts %}<section class="card"><h2>Customers</h2>{% for c in results.contacts %}<p><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> <span class="small muted">{{ c.city }}</span></p>{% endfor %}</section>{% endif %}
+  {% if results.accounts %}<section class="card"><h2>Accounts</h2>{% for a in results.accounts %}<p><a href="/accounts/{{ a.id }}">{{ a.name }}</a> <span class="small muted">{{ a.city }}</span></p>{% endfor %}</section>{% endif %}
+  {% if results.opportunities %}<section class="card"><h2>Deals</h2>{% for o in results.opportunities %}<p><a href="/opportunities/{{ o.id }}">{{ o.name }}</a> · {{ o.amount|inr }}</p>{% endfor %}</section>{% endif %}
+  {% if results.people %}<section class="card"><h2>Colleagues</h2>{% for p in results.people %}<p><b>{{ p.name }}</b> <span class="small muted">{{ p.job_title or ROLE_LABELS[p.role] }}</span></p>{% endfor %}</section>{% endif %}
+</div>
+{% endblock %}

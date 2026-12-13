@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Leads · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top">
+  <div><h1>Leads</h1><div class="sub">The Lead agent scores every new contact and moves it along. Open a lead to change its stage yourself.</div></div>
+  <div class="inline">
+    <form class="inline" method="get"><label class="sr" for="lq">Search</label><input id="lq" type="search" name="q" value="{{ q }}" placeholder="Name, city, business"><input type="hidden" name="view" value="{{ view }}"><button class="btn small" type="submit">Search</button></form>
+    <a class="btn small {% if view=='board' %}dark{% endif %}" href="?view=board&q={{ q }}">Board</a><a class="btn small {% if view=='list' %}dark{% endif %}" href="?view=list&q={{ q }}">List</a>
+    {% if user.role != 'viewer' %}<a class="btn primary" href="/contacts/new">+ Add lead</a>{% endif %}
+  </div>
+</div>
+{% if view == 'list' %}
+<div class="card tablebox"><table><thead><tr><th>Name</th><th>Company / type</th><th>City</th><th>Stage</th><th class="right">Score</th><th>Owner</th><th>Updated</th></tr></thead><tbody>
+{% for l in leads %}<tr><td><a href="/contacts/{{ l.contact_id }}">{{ l.contact.full_name }}</a></td><td>{{ l.contact.account.name if l.contact.account else l.contact.business_type }}</td><td>{{ l.contact.city }}</td><td><span class="tag {{ l.stage }}">{{ labels[l.stage] }}</span></td><td class="right"><b>{{ l.score }}</b></td><td>{{ owners.get(l.owner_id, '-') }}</td><td class="small">{{ l.updated_at|dt }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No leads match.</td></tr>{% endfor %}</tbody></table></div>
+{% else %}
+<div class="tablebox"><div class="board">
+{% for key, label, items in columns %}
+  <section class="col {{ key }}"><div class="colhead"><span>{{ label }}</span><span>{{ items|length }}</span></div>
+  {% for l in items[:40] %}
+    <a class="lcard" href="/contacts/{{ l.contact_id }}"><b>{{ l.contact.full_name }}</b><span class="muted">{{ l.contact.account.name if l.contact.account else (l.contact.business_type or '—') }} · {{ l.contact.city }}</span>
+      <span>Score {{ l.score }}{% if l.interest %} · {{ l.interest }}{% endif %}</span><span class="tiny muted">{{ owners.get(l.owner_id, '') }}</span></a>
+  {% else %}<p class="tiny muted">Nothing here.</p>{% endfor %}
+  </section>
+{% endfor %}
+</div></div>
+{% endif %}
+<section class="card"><h2>How a lead gets its score</h2>
+  <p class="small">Fit gives up to 40 points (business type, city in our area, budget). Interest gives up to 60 (asked price +20, WhatsApp reply +12, bulk order talk +12, call over 2 minutes +15, email reply +10). Score {{ tenant.settings.get('mql_score', 50) }} makes it an MQL; {{ tenant.settings.get('sql_score', 75) }} makes it an SQL and the Meeting agent books a call.</p></section>
+{% endblock %}

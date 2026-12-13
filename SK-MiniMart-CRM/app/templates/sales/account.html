@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ a.name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/accounts">Accounts</a> / {{ a.name }}</div>
+<div class="top"><div><h1>{{ a.name }}</h1><div class="sub">{{ a.customer_type or a.industry or 'Customer' }} · {{ a.city }}{% if a.gst_number %} · GSTIN {{ a.gst_number }}{% endif %}</div></div></div>
+
+<div class="grid g4">
+  <div class="card kpi"><div class="label">Billed (last 8 invoices)</div><div class="num">{{ billed|inr }}</div></div>
+  <div class="card kpi"><div class="label">Still to pay</div><div class="num">{{ used|inr }}</div></div>
+  <div class="card kpi {{ 'over' if a.credit_limit and used > a.credit_limit else '' }}"><div class="label">Credit limit</div>
+    <div class="num">{{ a.credit_limit|inr if a.credit_limit else 'Cash only' }}</div>
+    {% if a.credit_limit %}<div class="small">{{ 'Over the limit: hold new orders until paid' if used > a.credit_limit else (a.credit_limit - used)|inr ~ ' still available' }}</div>{% endif %}</div>
+  <div class="card kpi"><div class="label">Pays within</div><div class="num">{{ a.payment_terms }} days</div></div>
+</div>
+
+<div class="row">
+  <div class="grow stack">
+    <div class="grid g2">
+      <section class="card"><h2>Contacts</h2>{% for c in contacts %}<p><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> <span class="muted small">{{ c.title }}</span></p>{% else %}<p class="muted">None you can see.</p>{% endfor %}</section>
+      <section class="card"><h2>Deals</h2>{% for o in opps %}<p><a href="/opportunities/{{ o.id }}">{{ o.name }}</a> · {{ o.amount|inr }} <span class="tag {{ o.stage }}">{{ o.stage }}</span></p>{% else %}<p class="muted">None you can see.</p>{% endfor %}</section>
+    </div>
+    <section class="card"><h2>Invoices</h2>
+      {% for i in invoices %}<p class="small inline-between"><span>{{ i.number }} · {{ i.issued_on|day }}</span><span>{{ i.total|inr }} <span class="tag {{ i.status }}">{{ 'part paid' if i.status == 'issued' and i.amount_paid else i.status }}</span></span></p>
+      {% else %}<p class="muted small">No invoices yet.</p>{% endfor %}</section>
+  </div>
+  {% if user.role != 'viewer' %}
+  <form class="side-col card stack" method="post" action="/accounts/{{ a.id }}/edit"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Customer details</h2>
+    <label>Type of business<select name="customer_type"><option value="">Choose</option>{% for t in types %}<option {% if t == a.customer_type %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    <label>Billing address<textarea name="address" rows="2" maxlength="300">{{ a.address }}</textarea></label>
+    <div class="form-grid"><label>City<input name="city" value="{{ a.city }}"></label><label>PIN code<input name="pincode" value="{{ a.pincode }}" inputmode="numeric" maxlength="6"></label></div>
+    <label>State (decides CGST+SGST or IGST)<select name="state">{% for s in states %}<option {% if s == a.state %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+    <div class="form-grid"><label>GSTIN<input name="gst_number" value="{{ a.gst_number }}" maxlength="15" placeholder="33ABCDE1234F1Z5"></label><label>Phone<input name="phone" value="{{ a.phone }}"></label></div>
+    {% if money_ok %}<div class="form-grid"><label>Credit limit (₹)<input name="credit_limit" value="{{ a.credit_limit|round|int }}" inputmode="decimal"></label><label>Payment days<input name="payment_terms" value="{{ a.payment_terms }}" inputmode="numeric"></label></div>
+    {% else %}<p class="tiny muted">Credit limit and payment days are set by the Sales or Finance head.</p>{% endif %}
+    <button class="btn dark" type="submit">Save details</button></form>
+  {% endif %}
+</div>
+{% endblock %}

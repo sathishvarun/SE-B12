@@ -1,0 +1,14 @@
+# Used when nothing else serves ports 80/443: Caddy gets and renews the free Let's Encrypt certificate itself.
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [app]
+volumes:
+  caddydata:
+  caddyconfig:

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Cases · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Cases</h1><div class="sub">Questions Quick help couldn't answer, sent to the right department head.</div></div>
+  <div class="inline">{% for s in ['open','answered','closed','all'] %}<a class="btn small {% if status==s %}dark{% endif %}" href="?status={{ s }}">{{ s|capitalize }}</a>{% endfor %}</div></div>
+<div class="card tablebox"><table><thead><tr><th>#</th><th>Question</th><th>From</th><th>Department</th><th>With</th><th>Status</th><th>When</th></tr></thead><tbody>
+{% for c in items %}<tr><td>{{ c.id }}</td><td><a href="/cases/{{ c.id }}">{{ c.subject }}</a></td><td>{{ people.get(c.from_user_id) or c.from_email or 'Visitor' }}</td><td>{{ depts.get(c.department_id, 'Owner') }}</td><td>{{ people.get(c.assigned_to, '—') }}</td><td><span class="tag {{ c.status }}">{{ c.status }}</span></td><td class="small">{{ c.created_at|dt }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No cases.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

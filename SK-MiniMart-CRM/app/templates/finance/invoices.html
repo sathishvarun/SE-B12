@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Invoices · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Invoices</h1><div class="sub">GST invoices numbered by financial year. Same state as you ({{ state }}) → CGST + SGST; other states → IGST.</div></div>{% include "finance/_sub.html" %}</div>
+<div class="row">
+  <section class="grow card tablebox"><table><thead><tr><th>Number</th><th>Customer</th><th>Date</th><th class="right">Taxable</th><th class="right">GST</th><th class="right">Total</th><th>Status</th></tr></thead><tbody>
+  {% for i in items %}<tr><td><a href="/finance/invoices/{{ i.id }}">{{ i.number }}</a></td><td>{{ i.customer_name }}</td><td class="nowrap">{{ i.issued_on|dt }}</td><td class="right">{{ i.taxable|inr }}</td><td class="right">{{ (i.cgst + i.sgst + i.igst)|inr }}</td><td class="right"><b>{{ i.total|inr }}</b></td><td><span class="tag {{ i.status }}">{{ i.status }}</span></td></tr>
+  {% else %}<tr><td colspan="7" class="muted">No invoices yet.</td></tr>{% endfor %}</tbody></table></section>
+  {% if user.role != 'viewer' %}
+  <form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>New invoice</h2>
+    {% if prefill %}<input type="hidden" name="opportunity_id" value="{{ prefill.opp.id }}"><p class="small">For the won deal <b>{{ prefill.opp.name }}</b>.</p>{% endif %}
+    <label>Customer name<input name="customer_name" required value="{{ prefill.name if prefill else '' }}" list="acc"></label>
+    <datalist id="acc">{% for a in accounts %}<option value="{{ a.name }}">{% endfor %}</datalist>
+    <label>Customer GSTIN (if any)<input name="customer_gstin" maxlength="15" value="{{ prefill.gstin if prefill else '' }}"></label>
+    <label>Customer's state<input name="customer_state" value="{{ state }}"></label>
+    {% for n in range(1, 4) %}
+    <div class="section-title">Line {{ n }}</div>
+    <label>Item<input name="desc{{ n }}" {% if n == 1 %}required{% endif %} value="{{ prefill.opp.name if prefill and n == 1 else '' }}"></label>
+    <div class="grid g3"><label>Qty<input name="qty{{ n }}" value="1" inputmode="decimal"></label><label>Rate ₹<input name="rate{{ n }}" inputmode="decimal" value="{{ prefill.amount if prefill and n == 1 else '' }}"></label>
+      <label>GST %<select name="gst{{ n }}">{% for r in rates %}<option value="{{ r }}" {% if r == 18 %}selected{% endif %}>{{ '%g'|format(r) }}%</option>{% endfor %}</select></label></div>
+    {% endfor %}
+    <label>Pay within (days)<input name="due_days" value="15" inputmode="numeric"></label>
+    <button class="btn primary" type="submit">Create invoice</button></form>{% endif %}
+</div>
+{% endblock %}

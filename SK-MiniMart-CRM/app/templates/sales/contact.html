@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ c.full_name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/leads">Leads</a> / {{ c.full_name }}</div>
+<section class="card top">
+  <div><h1>{{ c.full_name }}</h1>
+    <div class="sub">{{ c.title }}{% if c.account %}{{ ', ' if c.title }}<a href="/accounts/{{ c.account_id }}">{{ c.account.name }}</a>{% endif %} · {{ c.city }} · Looked after by {{ owner.name if owner else '—' }}</div></div>
+  <div class="inline">
+    {% if lead %}<span class="tag {{ lead.stage }}">{{ labels[lead.stage] }} · score {{ lead.score }}</span>{% endif %}
+    {% if c.agent_paused %}<span class="tag sql">Agents paused</span>{% endif %}
+    {% if lead and user.role != 'viewer' and lead.stage not in ['opportunity','won','lost'] and 'opportunities' in mods %}
+    <form method="post" action="/leads/{{ lead.id }}/convert"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn dark" type="submit">Turn into a deal</button></form>{% endif %}
+    {% if opp %}<a class="btn" href="/opportunities/{{ opp.id }}">Open the deal</a>{% endif %}
+  </div>
+</section>
+
+<div class="row">
+  <div class="grow stack">
+    {% if user.role != 'viewer' %}
+    <section class="card" data-tabs>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="t-msg" type="button">Send a message</button>
+        {% if lead %}<button role="tab" aria-selected="false" aria-controls="t-meet" type="button">Book a meeting</button>
+        <button role="tab" aria-selected="false" aria-controls="t-call" type="button">Log a call</button>
+        <button role="tab" aria-selected="false" aria-controls="t-stage" type="button">Change stage</button>{% endif %}
+        <button role="tab" aria-selected="false" aria-controls="t-edit" type="button">Edit details</button>
+      </div>
+      <form id="t-msg" class="tabpanel stack" method="post" action="/contacts/{{ c.id }}/send"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="form-grid"><label>Send by<select name="channel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></label>
+        <label>Subject (only for email)<input name="subject" maxlength="200"></label></div>
+        <label>Message<textarea name="body" maxlength="4000" required></textarea></label>
+        <div><button class="btn primary" type="submit">Send</button></div></form>
+      {% if lead %}
+      <form id="t-meet" class="tabpanel stack" hidden method="post" action="/leads/{{ lead.id }}/meeting"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="form-grid"><label>How<select name="mode">{% for m in modes %}<option>{{ m }}</option>{% endfor %}</select></label>
+        <label>When (India time — leave empty for the next free slot)<input type="datetime-local" name="when"></label></div>
+        <div><button class="btn primary" type="submit">Book and send the invite</button></div></form>
+      <form id="t-call" class="tabpanel stack" hidden method="post" action="/leads/{{ lead.id }}/call"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>What was said<textarea name="notes" required placeholder="Customer: …&#10;Me: …"></textarea></label>
+        <div class="inline"><label>Minutes<input name="minutes" inputmode="numeric" maxlength="3" size="4"></label>
+        <button class="btn primary" type="submit">Save call</button><a class="small" href="/voice?lead={{ lead.id }}">or call with the Voice agent</a></div></form>
+      <form id="t-stage" class="tabpanel stack" hidden method="post" action="/leads/{{ lead.id }}/stage"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>Stage<select name="stage">{% for s in stages %}<option value="{{ s }}" {% if s == lead.stage %}selected{% endif %}>{{ labels[s] }}</option>{% endfor %}</select></label>
+        <label class="check"><input type="checkbox" name="lock" {% if lead.stage_locked %}checked{% endif %}> Keep this stage (agents won't move it)</label>
+        <div><button class="btn primary" type="submit">Save stage</button></div></form>
+      {% endif %}
+      <form id="t-edit" class="tabpanel stack" hidden method="post" action="/contacts/{{ c.id }}/edit"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="form-grid">
+        <label>First name<input name="first_name" value="{{ c.first_name }}"></label><label>Last name<input name="last_name" value="{{ c.last_name }}"></label>
+        <label>Mobile<input name="phone" value="{{ mphone(c.phone) }}"></label><label>Email<input name="email" value="{{ c.email if user.role not in ['member','senior','viewer'] else '' }}" placeholder="{{ memail(c.email) }}"></label>
+        <label>City<input name="city" value="{{ c.city }}"></label><label>Business type<input name="business_type" value="{{ c.business_type }}"></label>
+        <label>Language<select name="language"><option value="en">English</option><option value="ta" {% if c.language=='ta' %}selected{% endif %}>தமிழ்</option></select></label>
+        {% if user.role in ['owner','admin','cxo','dept_head','manager'] %}<label>Looked after by<select name="owner_id">{% for p in team %}<option value="{{ p.id }}" {% if p.id == c.owner_id %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>{% endif %}
+        </div>
+        <label class="check"><input type="checkbox" name="consent_email" {% if c.consent_email %}checked{% endif %}> Agreed to receive email</label>
+        <label class="check"><input type="checkbox" name="consent_whatsapp" {% if c.consent_whatsapp %}checked{% endif %}> Agreed to receive WhatsApp</label>
+        <div><button class="btn primary" type="submit">Save</button></div></form>
+    </section>
+    {% endif %}
+
+    <section class="card stack"><h2>Everything so far</h2>
+      <div class="feed">
+      {% for kind, at, x in timeline %}
+        {% if kind == 'message' %}
+        <div class="item"><span class="dot {{ 'in' if x.direction == 'in' else '' }}"></span><div><b>{{ 'From ' + c.first_name if x.direction == 'in' else ('Sent by ' + (x.by_agent or 'a person')) }} · {{ x.channel|channel }}</b> <span class="tag {{ x.status }}">{{ x.status|replace('_', ' ') }}</span> <span class="tiny muted">{{ at|dt }}</span>
+          {% if x.subject %}<div class="small"><b>{{ x.subject }}</b></div>{% endif %}<div class="quote">{{ x.body }}</div></div></div>
+        {% elif kind == 'activity' %}
+        <div class="item"><span class="dot activity"></span><div><b>{{ x.kind|capitalize }}: {{ x.subject }}</b> <span class="tiny muted">{{ at|dt }}</span>
+          {% if x.due_at %}<div class="small">When: <b>{{ x.due_at|dt }}</b> · {{ x.mode }} · {{ x.status }}</div>{% endif %}
+          {% if x.body %}<div class="quote">{{ x.body }}</div>{% endif %}</div></div>
+        {% else %}
+        <div class="item"><span class="dot agent"></span><div><b>{{ x.agent }}</b> — {{ x.action }}{% if x.status == 'needs_approval' %} <span class="tag needs_approval">needs a person</span>{% endif %} <span class="tiny muted">{{ at|dt }}</span><div class="small muted">{{ x.detail }}</div></div></div>
+        {% endif %}
+      {% else %}<p class="muted">Nothing yet.</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="side-col stack">
+    <section class="card stack"><h2>Details</h2>
+      <dl class="kv">
+        <dt>Mobile</dt><dd>{{ mphone(c.phone) or '—' }}</dd>
+        <dt>Email</dt><dd>{{ memail(c.email) or '—' }}</dd>
+        <dt>Business</dt><dd>{{ c.business_type or '—' }}</dd>
+        <dt>Language</dt><dd>{{ 'தமிழ்' if c.language == 'ta' else 'English' }}</dd>
+        <dt>Came from</dt><dd>{{ c.source|replace('_',' ') }}</dd>
+        <dt>Email OK?</dt><dd>{{ 'Yes' if c.consent_email else 'No' }}</dd>
+        <dt>WhatsApp OK?</dt><dd>{{ 'Yes' if c.consent_whatsapp else 'No' }}</dd>
+        {% if lead %}<dt>Wants</dt><dd>{{ lead.interest or '—' }}</dd><dt>Budget</dt><dd>{{ lead.budget|inr }}</dd>{% endif %}
+      </dl>
+      {% if user.role in ['member','senior','viewer'] and c.phone %}<p class="tiny muted">Phone and email are partly hidden for your role.</p>{% endif %}
+    </section>
+    {% if lead %}<section class="card stack"><h2>Why the score is {{ lead.score }}</h2>
+      <div class="small">{% for r in lead.score_reasons %}<div>{{ r }}</div>{% else %}<div class="muted">No signals yet.</div>{% endfor %}</div></section>{% endif %}
+    {% if user.role != 'viewer' %}<form class="card" method="post" action="/contacts/{{ c.id }}/agents"><input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if c.agent_paused %}<button class="btn small" name="pause" value="0" type="submit">Let the agents work on this customer again</button>
+      {% else %}<button class="btn small" name="pause" value="1" type="submit">Stop the agents for this customer</button>{% endif %}</form>{% endif %}
+  </aside>
+</div>
+{% endblock %}

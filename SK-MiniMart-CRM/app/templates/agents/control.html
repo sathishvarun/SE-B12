@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Agent control room · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Agent control room</h1><div class="sub">One Main agent for {{ tenant.name }} hands out the work. Sub agents never talk to each other directly; every handover goes back through the Main agent and is logged here.</div></div>
+  {% if can_manage %}<form method="post" action="/agents/pause"><input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if tenant.agents_paused %}<button class="btn dark" name="pause" value="0" type="submit">Resume all agents</button>{% else %}<button class="btn primary" name="pause" value="1" type="submit" data-confirm="Stop all agents for the whole company?">Pause all agents</button>{% endif %}</form>{% endif %}</div>
+{% if tenant.agents_paused %}<div class="flash error">All agents are paused. Nothing is sent automatically until you resume them.</div>{% endif %}
+
+<section class="card tree">
+  <div class="node super"><b>Owner's view</b>Watches the whole company</div><span class="stem"></span>
+  <div class="node main"><b>Main agent · {{ tenant.name }}</b>Reads every event, picks who acts next, checks the result</div><span class="stem"></span>
+  <div class="grid g3">{% for name, what, kids in team %}
+    <div class="agentcard"><h3>{{ name }}</h3><div class="muted">{{ what }}</div><div class="kids">{% for k in kids %}↳ {{ k }}<br>{% endfor %}</div>
+      <a class="small" href="?agent={{ name|urlencode }}">{{ counts.get(name, 0) }} actions — see log</a></div>{% endfor %}</div>
+</section>
+
+<div class="grid g3">
+  <div class="card kpi"><div class="label">AI model (Ollama)</div><div class="num">{{ 'On' if ai.ok else 'Off' }}</div><div class="small">{% if ai.ok %}{{ ai.models|join(', ') }}{% else %}Agents use safe fixed replies until Ollama runs.{% endif %}</div></div>
+  <div class="card kpi"><div class="label">WhatsApp Cloud API</div><div class="num">{{ 'On' if wa else 'Off' }}</div><div class="small">{{ 'Connected.' if wa else 'Not connected: WhatsApp replies are kept in the inbox, not delivered.' }}</div></div>
+  <div class="card kpi"><div class="label">Email (Workspace relay)</div><div class="num">{{ 'On' if mail else 'Outbox' }}</div><div class="small">{{ 'Sending from skminimart.com.' if mail else 'Mails are saved to the outbox until SMTP is set.' }}</div></div>
+</div>
+
+{% if pending %}<section class="card warn"><h2>Needs a person ({{ pending|length }})</h2><div class="feed">{% for n in pending %}
+  <div class="item"><span class="when">{{ n.created_at|dt }}</span><span class="who">{{ n.agent }}</span><span><b>{{ n.action }}.</b> {{ n.detail }}
+    {% if can_decide %}<form method="post" action="/agents/approvals/{{ n.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="btn small dark" name="decision" value="approve" type="submit">{{ 'Approve' if n.payload.get('kind') == 'discount' else 'Handled, resume agents' }}</button>
+      <button class="btn small" name="decision" value="reject" type="submit">{{ 'Reject' if n.payload.get('kind') == 'discount' else 'Keep paused' }}</button></form>{% endif %}</span></div>
+{% endfor %}</div></section>{% endif %}
+
+<section class="card"><div class="inline"><h2>Run log</h2>{% if agent %}<span class="tag">{{ agent }}</span> <a class="small" href="/agents">show all</a>{% endif %}</div>
+  <div class="tablebox"><table><thead><tr><th>When</th><th>Agent</th><th>Handover</th><th>What happened</th><th>Status</th></tr></thead><tbody>
+  {% for e in events %}<tr><td class="nowrap small">{{ e.created_at|dt }}</td><td><b>{{ e.agent }}</b></td><td class="mono">{{ e.handover }}</td><td><b>{{ e.action }}.</b> {{ e.detail }}{% if e.target_type in ['lead','contact'] and e.target_id %} {% endif %}</td><td><span class="tag {{ e.status }}">{{ e.status|replace('_',' ') }}</span></td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No agent activity yet. Add a contact to see the agents work.</td></tr>{% endfor %}</tbody></table></div></section>
+
+<section class="card"><h2>What agents may do alone</h2><div class="tablebox"><table><tbody>
+  <tr><td>Score and move leads, check duplicates</td><td><span class="tag won">Alone</span></td></tr>
+  <tr><td>Email and WhatsApp replies to people who gave consent</td><td><span class="tag won">Alone</span></td></tr>
+  <tr><td>Book meetings and send invites</td><td><span class="tag won">Alone</span></td></tr>
+  <tr><td>Discount above {{ tenant.settings.get('discount_limit', 10)|round|int }}%</td><td><span class="tag needs_approval">Asks the owner</span></td></tr>
+  <tr><td>Upset or legal-sounding message</td><td><span class="tag needs_approval">Stops, alerts owner and support head</span></td></tr>
+  <tr><td>Delete or export contacts</td><td><span class="tag lost">Never — people only</span></td></tr></tbody></table></div></section>
+{% endblock %}

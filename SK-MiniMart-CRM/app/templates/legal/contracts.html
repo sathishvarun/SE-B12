@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contracts · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Contracts</h1><div class="sub">Every agreement in one place. Signed contracts ending within 45 days are flagged so nothing lapses by surprise.</div></div></div>
+<div class="grid g3">
+  <div class="card kpi"><div class="label">Contracts</div><div class="num">{{ items|length }}</div></div>
+  <div class="card kpi"><div class="label">Value of signed contracts</div><div class="num">{{ signed_value|inr }}</div></div>
+  <div class="card kpi hot"><div class="label">Ending within 45 days</div><div class="num">{{ soon|length }}</div></div>
+</div>
+<div class="row">
+  <section class="grow card tablebox"><table><thead><tr><th>Contract</th><th>With</th><th>Type</th><th class="right">Value</th><th>Ends</th><th>Status</th></tr></thead><tbody>
+  {% for c in items %}<tr><td><b>{{ c.title }}</b><div class="tiny muted">{{ names.get(c.owner_id, '') }}</div></td><td>{{ c.party }}</td><td>{{ c.kind }}</td><td class="right">{{ c.value|inr }}</td>
+    <td class="nowrap {% if c in soon %}hotcell{% endif %}">{{ c.end_date.strftime('%d %b %Y') if c.end_date else '—' }}</td>
+    <td>{% if user.role != 'viewer' %}<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ c.id }}"><label class="sr" for="s{{ c.id }}">Status</label><select id="s{{ c.id }}" name="status" data-autosubmit>{% for s in statuses %}<option value="{{ s }}" {% if s == c.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form>{% else %}{{ c.status }}{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No contracts yet.</td></tr>{% endfor %}</tbody></table></section>
+  {% if user.role != 'viewer' %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add a contract</h2>
+    <label>Title<input name="title" required></label><label>Other party<input name="party" required></label>
+    <label>Type<select name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></label><label>Value ₹<input name="value" inputmode="decimal"></label>
+    <div class="form-grid"><label>Starts<input type="date" name="start"></label><label>Ends<input type="date" name="end"></label></div>
+    <label>Notes<textarea name="notes"></textarea></label><button class="btn primary" type="submit">Save as draft</button></form>{% endif %}
+</div>
+{% endblock %}

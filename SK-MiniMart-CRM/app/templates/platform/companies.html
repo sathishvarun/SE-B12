@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}All companies · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>All companies</h1><div class="sub">Companies using SK Mini Mart CRM. You see counts and seats only — never their customers' details.</div></div></div>
+<div class="row"><section class="grow card tablebox"><table><thead><tr><th>Company</th><th>Owner</th><th>Seats</th><th class="right">Contacts</th><th class="right">Leads</th><th class="right">Deals</th><th>Status</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.t.name }}</b><div class="mono tiny">{{ r.t.slug }}</div></td><td class="small">{{ r.owner.name if r.owner else '—' }}<div class="muted">{{ r.owner.email if r.owner else '' }}</div></td>
+<td><form method="post" action="/platform/{{ r.t.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">{{ r.used }} of <label class="sr" for="s{{ r.t.id }}">Seats</label><input id="s{{ r.t.id }}" name="seats" value="{{ r.t.seat_limit }}" size="3" inputmode="numeric"><button class="btn small" type="submit">Set</button></form></td>
+<td class="right">{{ r.contacts }}</td><td class="right">{{ r.leads }}</td><td class="right">{{ r.opps }}</td>
+<td><form method="post" action="/platform/{{ r.t.id }}"><input type="hidden" name="csrf" value="{{ csrf }}">{% if r.t.status == 'active' %}<button class="btn small" name="status" value="suspended" type="submit" data-confirm="Pause access for {{ r.t.name }}?">Active · pause</button>{% else %}<button class="btn small primary" name="status" value="active" type="submit">Paused · turn on</button>{% endif %}</form></td></tr>{% endfor %}
+</tbody></table></section>
+<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add a company</h2>
+  <label>Company name<input name="name" required></label><label>Company code (staff use it to request access)<input name="slug" placeholder="made from the name if empty"></label>
+  <label>City<input name="city"></label><label>GST number<input name="gst" maxlength="15"></label><label>Seats<input name="seats" value="10" inputmode="numeric"></label>
+  <label>Owner's name<input name="owner_name" required></label><label>Owner's email<input type="email" name="owner_email" required></label>
+  <button class="btn primary" type="submit">Create and email the owner</button></form></div>
+{% if demo %}
+<form class="card warn stack" method="post" action="/platform/clear-sample-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <h2>Remove the sample data</h2>
+  <p class="small">Deletes every sample person, customer, lead, deal, quote, invoice, payslip, product and the demo company. Keeps your company, its 10 departments and your CEO login. A backup copy is saved first (on SQLite). The sample data is never added again.</p>
+  <label>Type CLEAR to confirm<input name="confirm" autocomplete="off" required></label>
+  <button class="btn primary" type="submit">Remove sample data</button></form>
+{% endif %}
+{% endblock %}

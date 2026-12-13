@@ -1,0 +1,32 @@
+# Live server: started by deploy/go_live.sh (do not run by hand unless you know Docker).
+name: skcrm
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?missing}
+      TZ: Asia/Kolkata
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/init-app-role.sh:/docker-entrypoint-initdb.d/init-app-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file: .env.live
+    environment:
+      DATABASE_URL: postgresql+psycopg://crmapp:${APP_DB_PASSWORD}@db:5432/crm
+      TZ: Asia/Kolkata
+    volumes: [appdata:/app/data]
+    ports: ["127.0.0.1:${APP_PORT:-8600}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:
+  appdata:

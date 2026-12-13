@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Mail & WhatsApp · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Mail, WhatsApp &amp; AI</h1><div class="sub">Connections are set in the .env file on the server (see README). This page shows what's working.</div></div></div>
+<div class="grid g3">
+  <section class="card stack"><h2>Email</h2><p>{{ 'Sending through ' + settings.SMTP_HOST if smtp else 'Not connected: mails are saved to the outbox below.' }}</p>
+    <p class="small">From: {{ settings.MAIL_FROM }} · sales mail: {{ settings.MAIL_SALES_FROM }} · replies to: {{ settings.MAIL_REPLY_TO }}</p>
+    <form method="post" action="/setup/integrations/test-mail"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Send me a test mail</button></form></section>
+  <section class="card stack"><h2>WhatsApp</h2><p>{{ 'Connected to WhatsApp Cloud API.' if wa else 'Not connected yet.' }}</p><p class="small">Webhook URL: <span class="mono">{{ settings.BASE_URL }}/webhooks/whatsapp</span></p></section>
+  <section class="card stack"><h2>AI models</h2><p>{{ 'Ollama is running.' if ai.ok else 'Ollama is not running: agents use fixed safe replies.' }}</p><p class="small">Main model {{ settings.OLLAMA_MODEL }} · quick model {{ settings.OLLAMA_FAST_MODEL }}{% if ai.models %} · installed: {{ ai.models|join(', ') }}{% endif %}</p></section>
+</div>
+{% if outbox %}<section class="card"><h2>Mail outbox (not sent, saved for checking)</h2><div class="tablebox"><table><tbody>
+{% for f in outbox %}<tr><td class="small">{{ f.header }}</td><td><a href="/setup/outbox/{{ f.name }}" target="_blank" rel="noopener">Open</a></td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% endblock %}

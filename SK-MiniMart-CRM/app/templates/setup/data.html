@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Data & storage · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Data &amp; storage</h1><div class="sub">What your company has stored, how much space it needs and which models are used.</div></div></div>
+<div class="row">
+<section class="grow card"><h2>Your records</h2><div class="tablebox"><table><tbody>{% for name, n in counts %}<tr><td>{{ name|capitalize }}</td><td class="right">{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+  <p class="small muted">Database: {{ engine }}{% if size_mb is not none %} · file size {{ size_mb }} MB (all companies){% endif %}</p></section>
+<section class="side-col stack">
+  <div class="card stack"><h2>Space needed</h2><p class="small">A contact with its lead ≈ 2 KB · a message ≈ 1 KB · a call with transcript ≈ 5–10 KB.</p>
+    <p class="small"><b>10,000 contacts</b> with 20 messages each and some calls ≈ <b>250 MB</b>. Backups need the same again.</p></div>
+  <div class="card stack"><h2>Models</h2><p class="small">Agents: {{ settings.OLLAMA_MODEL }} (≈ 8 GB RAM). Quick replies: {{ settings.OLLAMA_FAST_MODEL }} (≈ 2 GB). Status: {{ 'running' if ai.ok else 'not running (fixed replies in use)' }}.</p></div>
+  <div class="card stack"><h2>Accuracy</h2><p class="small">Scores come from fixed rules, so the same facts always give the same score. AI writes wording only, never prices, discounts or numbers. Quick help answers only from help pages and records you may see.</p></div>
+</section></div>
+{% endblock %}

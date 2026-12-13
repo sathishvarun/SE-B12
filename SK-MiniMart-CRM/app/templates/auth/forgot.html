@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Forgot password · SK Mini Mart CRM{% endblock %}
+{% block public %}
+<div class="auth">{% include "auth/_hero.html" %}
+  <section class="panel"><div class="box">
+    <h2>Forgot your password?</h2>
+    {% if sent %}
+    <div class="flash" role="status">If that email has a login, a reset link is on its way. Check your inbox (and spam) in a minute.</div>
+    <a class="btn" href="/login">Back to sign in</a>
+    {% else %}
+    <p class="muted">Enter your work email. We'll send a link to choose a new password.</p>
+    <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+      <button class="btn primary" type="submit">Send reset link</button></form>
+    <a href="/login">Back to sign in</a>
+    {% endif %}
+  </div></section></div>
+{% endblock %}

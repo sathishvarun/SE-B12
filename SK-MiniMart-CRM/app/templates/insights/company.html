@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Insights · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>{{ 'All departments' if user.role == 'owner' else 'Your departments' }}</h1><div class="sub">Each department, its head and its key numbers. Click one to see more.</div></div></div>
+{% if full %}
+<div class="grid g4">
+  <div class="card kpi"><div class="label">Revenue</div><div class="num">{{ n.revenue|inr }}</div></div>
+  <div class="card kpi"><div class="label">Costs</div><div class="num">{{ n.costs|inr }}</div></div>
+  <div class="card dark kpi"><div class="label">Profit</div><div class="num">{{ n.profit|inr }}</div></div>
+  <div class="card kpi"><div class="label">Deals in progress</div><div class="num">{{ n.pipeline|inr }}</div><div class="small">{{ n.headcount }} people · win rate {{ n.win_rate if n.win_rate is not none else '—' }}%</div></div>
+</div>
+<div class="row">
+  <section class="grow card"><h2>Revenue and costs by month</h2>
+    <div class="bars">{% for x in n.series %}
+      <div class="bar"><span class="name">{{ x.m }}</span><span class="track"><span class="fill rev" data-w="{{ x.rw }}"></span><span class="fill cost" data-w="{{ x.cw }}"></span></span><span class="val small">{{ x.rev|inr }}<br><span class="muted">{{ x.cost|inr }}</span></span></div>
+    {% endfor %}</div>
+    <p class="tiny muted"><span class="key rev"></span> revenue &nbsp; <span class="key cost"></span> costs</p></section>
+  <section class="side-col stack">
+    <div class="card"><h2>Going well</h2>{% for g in good %}<p class="small good">{{ g }}</p>{% else %}<p class="muted small">Not enough data yet.</p>{% endfor %}</div>
+    <div class="card warn"><h2>Needs attention</h2>{% for b in bad %}<p class="small">{{ b }}</p>{% else %}<p class="muted small">Nothing urgent.</p>{% endfor %}</div>
+  </section>
+</div>
+{% endif %}
+<div class="apps">{% for c in cards %}
+  <a class="app-tile dept" href="/insights/{{ c.d.id }}"><h2>{{ c.d.name }}</h2><span class="small muted">Head: {{ c.head.name if c.head else 'not set' }}</span>
+    <dl class="kv">{% for k, v in c.nums %}<dt>{{ k }}</dt><dd><b>{{ v }}</b></dd>{% endfor %}</dl></a>
+{% endfor %}</div>
+{% endblock %}

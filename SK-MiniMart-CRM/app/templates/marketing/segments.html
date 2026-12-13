@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Segments · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Segments</h1><div class="sub">Saved audiences for journeys. They always show who matches right now.</div></div></div>
+<div class="row"><div class="grow card tablebox"><table><thead><tr><th>Segment</th><th>Rules</th><th class="right">People now</th></tr></thead><tbody>
+{% for s in segs %}<tr><td><a href="/marketing/segments/{{ s.id }}">{{ s.name }}</a></td><td class="small">{% for k, v in s.rules.items() %}{{ k|replace('_',' ') }}: <b>{{ v }}</b>{{ ' · ' if not loop.last }}{% else %}everyone{% endfor %}</td><td class="right">{{ sizes[s.id] }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No segments yet.</td></tr>{% endfor %}</tbody></table></div>
+{% if user.role != 'viewer' %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>New segment</h2>
+  <label>Name<input name="name" required></label><label>City<input name="city"></label>
+  <label>Language<select name="language"><option value="">Any</option><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+  <label>Business type contains<input name="business_type"></label>
+  <label>Lead stage<select name="stage"><option value="">Any</option>{% for s in ['new','nurturing','mql','sql','opportunity'] %}<option value="{{ s }}">{{ s|upper }}</option>{% endfor %}</select></label>
+  <label>Minimum score<input name="min_score" inputmode="numeric"></label>
+  <button class="btn primary" type="submit">Save segment</button></form>{% endif %}</div>
+{% endblock %}

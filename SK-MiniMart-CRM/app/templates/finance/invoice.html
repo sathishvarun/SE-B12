@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ inv.number }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="inline noprint"><a href="/finance/invoices">← Invoices</a><button class="btn small" type="button" data-print>Print / save as PDF</button>
+  {% if user.role != 'viewer' %}{% if inv.status == 'issued' %}
+  <form method="post" action="/finance/invoices/{{ inv.id }}/remind"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Send payment reminder</button></form>
+  <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" name="status" value="cancelled" type="submit" data-confirm="Cancel this invoice?">Cancel invoice</button></form>
+  {% endif %}{% endif %}</div>
+<article class="invoice stack">
+  <div class="top"><div><h1>Tax invoice</h1><div class="sub"><b>{{ t.name }}</b><br>{{ settings.COMPANY_ADDRESS }}{% if t.gst_number %}<br>GSTIN {{ t.gst_number }}{% endif %}</div></div>
+    <dl class="kv"><dt>Invoice no.</dt><dd><b>{{ inv.number }}</b></dd><dt>Date</dt><dd>{{ inv.issued_on|dt }}</dd><dt>Due</dt><dd>{{ inv.due_on|dt }}</dd><dt>Status</dt><dd><span class="tag {{ inv.status }}">{{ inv.status }}</span></dd></dl></div>
+  <div><div class="section-title">Bill to</div><b>{{ inv.customer_name }}</b>{% if inv.customer_gstin %} · GSTIN {{ inv.customer_gstin }}{% endif %} · Place of supply: {{ inv.customer_state }}</div>
+  <table><thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">GST</th><th class="right">Amount</th></tr></thead><tbody>
+  {% for it in inv.items %}<tr><td>{{ it.desc }}</td><td class="right">{{ '%g'|format(it.qty) }}</td><td class="right">{{ '{:,.2f}'.format(it.rate) }}</td><td class="right">{{ '%g'|format(it.gst) }}%</td><td class="right">{{ '{:,.2f}'.format(it.amount) }}</td></tr>{% endfor %}
+  <tr><td colspan="4" class="right">Taxable value</td><td class="right">{{ '{:,.2f}'.format(inv.taxable) }}</td></tr>
+  {% if inv.igst %}<tr><td colspan="4" class="right">IGST</td><td class="right">{{ '{:,.2f}'.format(inv.igst) }}</td></tr>
+  {% else %}<tr><td colspan="4" class="right">CGST</td><td class="right">{{ '{:,.2f}'.format(inv.cgst) }}</td></tr><tr><td colspan="4" class="right">SGST</td><td class="right">{{ '{:,.2f}'.format(inv.sgst) }}</td></tr>{% endif %}
+  <tr><td colspan="4" class="right"><b>Total</b></td><td class="right"><b>₹{{ '{:,.2f}'.format(inv.total) }}</b></td></tr></tbody></table>
+  {% if inv.amount_paid %}<p class="right"><b>Paid so far ₹{{ '{:,.2f}'.format(inv.amount_paid) }}</b> · Balance ₹{{ '{:,.2f}'.format(inv.balance) }}</p>{% endif %}
+  <p class="small muted">Thank you for your business. Questions: {{ settings.MAIL_REPLY_TO }} · {{ settings.COMPANY_PHONE }}</p>
+</article>
+<div class="row noprint">
+  {% if inv.status == 'issued' and user.role != 'viewer' %}
+  <section class="grow card stack"><h2>Record a payment</h2>
+    <p class="small muted">Balance <b>₹{{ '{:,.2f}'.format(inv.balance) }}</b>. Part payments are fine; the invoice closes itself when the balance reaches zero.</p>
+    <form method="post" action="/finance/invoices/{{ inv.id }}/payment" class="form-grid"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Amount (₹)<input name="amount" inputmode="decimal" value="{{ '%.2f'|format(inv.balance) }}" required></label>
+      <label>How it was paid<select name="mode">{% for m in modes %}<option>{{ m }}</option>{% endfor %}</select></label>
+      <label>UTR / cheque no. / reference<input name="reference" maxlength="60" placeholder="Not needed for cash"></label>
+      <div><button class="btn primary" type="submit">Save payment</button></div>
+    </form></section>
+  {% endif %}
+  <section class="side-col card"><h2>Payments</h2>
+    {% for p in payments %}<p class="small inline-between"><span>{{ p.received_on|dt }} · {{ p.mode }}{% if p.reference %} · {{ p.reference }}{% endif %}</span><b>{{ p.amount|inr }}</b></p>
+    {% else %}<p class="muted small">Nothing received yet.</p>{% endfor %}
+    {% if inv.reminders_sent %}<p class="tiny muted">{{ inv.reminders_sent }} reminder(s) sent, last on {{ inv.last_reminder_at|dt }}.</p>{% endif %}</section>
+</div>
+{% endblock %}

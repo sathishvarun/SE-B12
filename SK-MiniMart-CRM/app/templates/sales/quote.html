@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ q.number }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="inline noprint"><a href="/quotes">← Quotations</a>{% if q.opportunity_id %}<a href="/opportunities/{{ q.opportunity_id }}">Open the deal</a>{% endif %}
+  <button class="btn small" type="button" data-print>Print / save as PDF</button>
+  {% if user.role != 'viewer' %}
+    {% if q.status in ['draft','sent'] %}
+    <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="send"><button class="btn small dark" type="submit" {% if not contact %}disabled title="Add an email to this customer's contact first"{% endif %}>{{ 'Send again' if q.status == 'sent' else 'Email to customer' }}</button></form>
+    <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="accepted"><button class="btn small primary" type="submit">Customer accepted</button></form>
+    <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="rejected"><button class="btn small" type="submit" data-confirm="Mark this quote as rejected?">Customer said no</button></form>
+    {% endif %}
+  {% endif %}</div>
+<article class="invoice stack">
+  <div class="top"><div><h1>Quotation</h1><div class="sub"><b>{{ t.name }}</b><br>{{ settings.COMPANY_ADDRESS }}{% if t.gst_number %}<br>GSTIN {{ t.gst_number }}{% endif %}</div></div>
+    <dl class="kv"><dt>Quote no.</dt><dd><b>{{ q.number }}</b></dd><dt>Date</dt><dd>{{ q.created_at|day }}</dd><dt>Valid until</dt><dd>{{ q.valid_until|day }}</dd><dt>Status</dt><dd><span class="tag {{ q.status }}">{{ q.status }}</span></dd></dl></div>
+  <div><div class="section-title">For</div><b>{{ q.customer_name }}</b>{% if contact %} · {{ contact.full_name }} ({{ contact.email }}){% endif %}</div>
+  <table><thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">GST</th><th class="right">Amount</th></tr></thead><tbody>
+  {% for it in q.items %}<tr><td>{{ it.desc }}</td><td class="right">{{ '%g'|format(it.qty) }}</td><td class="right">{{ '{:,.2f}'.format(it.rate) }}</td><td class="right">{{ '%g'|format(it.gst) }}%</td><td class="right">{{ '{:,.2f}'.format(it.amount) }}</td></tr>{% endfor %}
+  <tr><td colspan="4" class="right">Before GST</td><td class="right">{{ '{:,.2f}'.format(q.taxable) }}</td></tr>
+  {% if q.igst %}<tr><td colspan="4" class="right">IGST</td><td class="right">{{ '{:,.2f}'.format(q.igst) }}</td></tr>
+  {% else %}<tr><td colspan="4" class="right">CGST</td><td class="right">{{ '{:,.2f}'.format(q.cgst) }}</td></tr><tr><td colspan="4" class="right">SGST</td><td class="right">{{ '{:,.2f}'.format(q.sgst) }}</td></tr>{% endif %}
+  <tr><td colspan="4" class="right"><b>Total</b></td><td class="right"><b>₹{{ '{:,.2f}'.format(q.total) }}</b></td></tr></tbody></table>
+  {% if q.note %}<p><b>Note:</b> {{ q.note }}</p>{% endif %}
+  <p class="small muted">Prices are valid until the date above. Questions: {{ settings.MAIL_REPLY_TO }} · {{ settings.COMPANY_PHONE }}</p>
+</article>
+{% endblock %}

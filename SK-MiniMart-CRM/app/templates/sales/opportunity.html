@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ o.name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/opportunities">Opportunities</a> / {{ o.name }}</div>
+<div class="top"><div><h1>{{ o.name }}</h1><div class="sub">{{ o.amount|inr }} · {{ o.probability }}% likely · Owner {{ owner.name if owner else '—' }}{% if o.contact %} · <a href="/contacts/{{ o.contact_id }}">{{ o.contact.full_name }}</a>{% endif %}</div></div>
+  <span class="tag {{ o.stage }}">{{ o.stage|capitalize }}</span></div>
+<div class="row">
+  <div class="grow stack">
+    <section class="card"><h2>History</h2><div class="feed">{% for e in events %}<div class="item"><span class="when">{{ e.created_at|dt }}</span><span class="who">{{ e.agent }}</span><span>{{ e.action }}. {{ e.detail }}{% if e.status != 'done' %} <span class="tag {{ e.status }}">{{ e.status|replace('_',' ') }}</span>{% endif %}</span></div>{% else %}<p class="muted">No history yet.</p>{% endfor %}</div></section>
+    <section class="card stack"><h2>Quotations</h2>
+      {% for q in quotes %}<p class="inline-between"><a href="/quotes/{{ q.id }}"><b>{{ q.number }}</b></a><span>{{ q.total|inr }} <span class="tag {{ q.status }}">{{ q.status }}</span></span></p>{% else %}<p class="muted small">No quote yet.</p>{% endfor %}
+      {% if 'quotes' in mods and user.role != 'viewer' and o.stage not in ['won','lost'] %}
+      <details class="quotebox"><summary class="btn">Make a quotation</summary>
+      <form method="post" action="/opportunities/{{ o.id }}/quote" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <p class="small muted">Prices come from the price list{% if o.discount_pct %}, less the {{ o.discount_pct|round|int }}% discount on this deal{% endif %}. GST is worked out for you.</p>
+        <div class="qlines">{% for i in range(1, 6) %}
+          <label class="sr" for="p{{ i }}">Product {{ i }}</label><select id="p{{ i }}" name="product{{ i }}"><option value="">{{ 'Choose a product' if i == 1 else '—' }}</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} · {{ p.price|inr }} / {{ p.unit }}</option>{% endfor %}</select>
+          <label class="sr" for="q{{ i }}">Quantity {{ i }}</label><input id="q{{ i }}" name="qty{{ i }}" inputmode="decimal" placeholder="Qty">
+          <label class="sr" for="g{{ i }}">GST {{ i }}</label><select id="g{{ i }}" name="gst{{ i }}">{% for r in [0, 5, 18] %}<option value="{{ r }}" {% if r == 5 %}selected{% endif %}>{{ r }}% GST</option>{% endfor %}</select>
+        {% endfor %}</div>
+        <div class="form-grid"><label>Valid for (days)<input name="valid_days" value="15" inputmode="numeric"></label><label>Note to customer<input name="note" maxlength="300" placeholder="e.g. Free delivery within Coimbatore"></label></div>
+        <button class="btn primary" type="submit">Make quote</button></form></details>{% endif %}
+    </section>
+  </div>
+  {% if user.role != 'viewer' %}
+  <div class="side-col stack">
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="stage"><h2>Stage and amount</h2>
+      <label>Stage<select name="stage">{% for s in stages %}<option value="{{ s }}" {% if s == o.stage %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}</select></label>
+      <label>Amount (₹)<input name="amount" value="{{ o.amount|round|int }}" inputmode="decimal"></label>
+      <button class="btn dark" type="submit">Save</button></form>
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="discount"><h2>Discount</h2>
+      <p class="small muted">Now {{ o.discount_pct|round|int }}%. Up to {{ limit|round|int }}% is applied at once; more goes to the Sales head for approval.</p>
+      <label>Discount %<input name="pct" inputmode="decimal" required></label><button class="btn" type="submit">Ask for discount</button></form>
+    {% if is_accounts and o.stage == 'won' %}
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="invoice"><h2>Billing</h2>
+      <label>Status<select name="invoice_status">{% for s in ['not_billed','invoiced','paid'] %}<option value="{{ s }}" {% if s == o.invoice_status %}selected{% endif %}>{{ s|replace('_',' ')|capitalize }}</option>{% endfor %}</select></label>
+      <button class="btn dark" type="submit">Save billing status</button></form>{% endif %}
+  </div>{% endif %}
+</div>
+{% endblock %}

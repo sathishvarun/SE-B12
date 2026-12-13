@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Privacy & data · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Privacy &amp; data</h1><div class="sub">Consent, data requests and erasure under India's DPDP Act, 2023. Every export and erasure is written to the audit log.</div></div></div>
+<div class="grid g4">
+  <div class="card kpi"><div class="label">Contacts</div><div class="num">{{ total }}</div></div>
+  <div class="card kpi"><div class="label">Email consent</div><div class="num">{{ email_yes }}</div></div>
+  <div class="card kpi"><div class="label">WhatsApp consent</div><div class="num">{{ wa_yes }}</div></div>
+  <div class="card kpi"><div class="label">Messages blocked (no consent)</div><div class="num">{{ blocked }}</div></div>
+</div>
+<section class="card stack"><h2>Handle a person's request</h2>
+  <form class="inline" method="get"><label class="sr" for="pq">Find</label><input id="pq" name="q" value="{{ q }}" placeholder="Name, email or phone"><button class="btn small" type="submit">Find</button></form>
+  {% for c in found %}<div class="inline"><b>{{ c.full_name }}</b> <span class="small muted">{{ c.email }} · {{ c.phone }}</span>
+    <form method="post" action="/setup/privacy/{{ c.id }}/export"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Download their data</button></form>
+    {% if user.role in ['dept_head','cxo'] %}<form method="post" action="/setup/privacy/{{ c.id }}/erase" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><label class="sr" for="e{{ c.id }}">Type ERASE</label><input id="e{{ c.id }}" name="confirm" placeholder="Type ERASE" size="8"><button class="btn small primary" type="submit">Erase</button></form>
+    {% else %}<span class="small muted">Only the Contact management head can erase.</span>{% endif %}</div>
+  {% else %}{% if q %}<p class="muted">Nobody found.</p>{% endif %}{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Suppliers · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Suppliers</h1><div class="sub">Who we buy from. Purchase orders are emailed to them from Purchase requests.</div></div><a class="btn" href="/inventory/purchases">Purchase requests</a></div>
+<div class="row"><section class="grow card tablebox"><table><thead><tr><th>Supplier</th><th>Supplies</th><th>Contact</th><th class="right">Ordered so far</th><th>Rating</th><th></th></tr></thead><tbody>
+{% for s in items %}<tr class="{{ '' if s.active else 'off' }}"><td><b>{{ s.name }}</b><div class="tiny muted">{{ s.city }}{% if s.gstin %} · {{ s.gstin }}{% endif %} · pays in {{ s.payment_terms }} days</div></td><td class="small">{{ s.supplies }}</td>
+  <td class="small">{{ s.contact_person }}<br>{{ s.phone }}{% if s.email %}<br>{{ s.email }}{% endif %}</td><td class="right">{{ spend.get(s.id, 0)|inr }}</td>
+  <td><form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ s.id }}"><label class="sr" for="r{{ s.id }}">Rating</label><select id="r{{ s.id }}" name="rating">{% for n in range(0, 6) %}<option value="{{ n }}" {% if n == s.rating %}selected{% endif %}>{{ '★' * n if n else 'Not rated' }}</option>{% endfor %}</select><button class="btn small" type="submit">Save</button></form></td>
+  <td><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ s.id }}"><button class="btn small" name="action" value="toggle" type="submit">{{ 'Stop using' if s.active else 'Use again' }}</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No suppliers yet.</td></tr>{% endfor %}</tbody></table></section>
+<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Add a supplier</h2>
+  <label>Name<input name="name" required></label><label>What they supply<input name="supplies" placeholder="Rice, dal, oil"></label>
+  <div class="form-grid"><label>Contact person<input name="contact_person"></label><label>Phone<input name="phone"></label></div>
+  <label>Email (for purchase orders)<input type="email" name="email"></label>
+  <div class="form-grid"><label>GSTIN<input name="gstin" maxlength="15"></label><label>City<input name="city"></label></div>
+  <label>Pay within (days)<input name="payment_terms" value="30" inputmode="numeric"></label><button class="btn primary" type="submit">Add supplier</button></form></div>
+{% endblock %}

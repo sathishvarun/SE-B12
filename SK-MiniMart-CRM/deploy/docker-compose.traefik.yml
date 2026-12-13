@@ -1,0 +1,20 @@
+# Used when the server already runs Traefik (Hostinger Docker apps): Traefik gets the free HTTPS certificate.
+services:
+  app:
+    networks: [default, edge]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK}"
+      - "traefik.http.services.skcrm.loadbalancer.server.port=8000"
+      - "traefik.http.routers.skcrm.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.skcrm.entrypoints=${EP_SECURE}"
+      - "traefik.http.routers.skcrm.tls=true"
+      - "traefik.http.routers.skcrm.tls.certresolver=${CERT_RESOLVER}"
+      - "traefik.http.routers.skcrm-http.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.skcrm-http.entrypoints=${EP_WEB}"
+      - "traefik.http.routers.skcrm-http.middlewares=skcrm-https"
+      - "traefik.http.middlewares.skcrm-https.redirectscheme.scheme=https"
+networks:
+  edge:
+    external: true
+    name: ${TRAEFIK_NETWORK}

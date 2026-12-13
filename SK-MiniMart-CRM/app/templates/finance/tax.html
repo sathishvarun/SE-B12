@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}GST & tax · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>GST &amp; tax</h1><div class="sub">Month-by-month numbers to hand to your CA for GSTR-1 / GSTR-3B, PF, ESI and TDS filings. Estimates from what's in the CRM.</div></div>{% include "finance/_sub.html" %}</div>
+<section class="card"><h2>GST by month</h2><div class="tablebox"><table><thead><tr><th>Month</th><th class="right">Sales (taxable)</th><th class="right">GST collected</th><th class="right">Purchases</th><th class="right">GST paid (input)</th><th class="right">Net GST to pay</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.month }}</b></td><td class="right">{{ r.sales|inr }}</td><td class="right">{{ r.gst_out|inr }}</td><td class="right">{{ r.purchases|inr }}</td><td class="right">{{ r.gst_in|inr }}</td><td class="right"><b>{{ r.net|inr }}</b></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No invoices or expenses yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card"><h2>Payroll deductions to deposit</h2><div class="tablebox"><table><thead><tr><th>Month</th><th class="right">PF (employee)</th><th class="right">ESI (employee)</th><th class="right">Employer PF + ESI</th><th class="right">TDS</th><th class="right">Professional tax</th></tr></thead><tbody>
+{% for r in runs %}<tr><td><b>{{ r.month }}</b></td><td class="right">{{ r.totals.get('pf',0)|inr }}</td><td class="right">{{ r.totals.get('esi',0)|inr }}</td><td class="right">{{ r.totals.get('employer',0)|inr }}</td><td class="right">{{ r.totals.get('tds',0)|inr }}</td><td class="right">{{ r.totals.get('pt',0)|inr }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No finalised payroll yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<p class="small muted">GST slabs used: 0%, 5%, 18% and 40% (from 22 Sep 2025), plus 3% and 0.25% for precious metals and stones. Always confirm returns with your chartered accountant.</p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Contacts · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Contacts</h1><div class="sub">People you deal with. Consent for email and WhatsApp is kept per person.</div></div>
+  <div class="inline"><form class="inline" method="get"><label class="sr" for="cq">Search</label><input id="cq" type="search" name="q" value="{{ q }}" placeholder="Name, city, email"><button class="btn small" type="submit">Search</button></form>
+  {% if user.role != 'viewer' %}<a class="btn primary" href="/contacts/new">+ Add contact</a>{% endif %}</div></div>
+<div class="card tablebox"><table><thead><tr><th>Name</th><th>Account</th><th>Phone</th><th>Email</th><th>City</th><th>Consent</th><th>Lead</th></tr></thead><tbody>
+{% for c in contacts %}{% set l = leads.get(c.id) %}
+<tr><td><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a>{% if c.agent_paused %} <span class="tag sql">agents paused</span>{% endif %}</td><td>{{ c.account.name if c.account else '' }}</td><td class="nowrap">{{ mphone(c.phone) }}</td><td>{{ memail(c.email) }}</td><td>{{ c.city }}</td>
+<td class="small">{{ 'Email ✓' if c.consent_email else 'Email ✗' }} · {{ 'WA ✓' if c.consent_whatsapp else 'WA ✗' }}</td><td>{% if l %}<span class="tag {{ l.stage }}">{{ labels[l.stage] }} · {{ l.score }}</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No contacts yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

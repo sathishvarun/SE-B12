@@ -1,0 +1,38 @@
+{% if user %}
+<button id="voice-btn" class="voice-btn" type="button" aria-controls="voice" aria-expanded="false" title="Speak instead of typing · பேசுங்கள்">
+  <span class="mic" aria-hidden="true"></span><span>Speak</span>
+</button>
+<section id="voice" class="voice" aria-label="Voice assistant" hidden>
+  <header><b>Voice assistant · குரல் உதவி</b><button class="close" type="button" aria-label="Close">×</button></header>
+  <div class="v-body">
+    <div class="v-lang" role="group" aria-label="Language">
+      <button type="button" class="chip on" data-lang="ta-IN">தமிழ்</button>
+      <button type="button" class="chip" data-lang="en-IN">English</button>
+    </div>
+    <button type="button" class="v-mic" aria-label="Tap and speak"><span class="ring"></span><span class="mic big"></span></button>
+    <p class="v-hint">Tap the mic and speak. · மைக்கை தொட்டு பேசுங்கள்.</p>
+    <label class="sr" for="voice-text">What you said</label>
+    <textarea id="voice-text" rows="2" maxlength="600" placeholder="Your words appear here. You can correct them before saving."></textarea>
+    <button type="button" class="btn small v-check">Understand</button>
+    <div class="v-plan" hidden>
+      <p class="v-say"></p>
+      <div class="v-fields"></div>
+      <div class="v-actions"><button type="button" class="btn primary v-yes">Yes, save it · சரி</button><button type="button" class="btn ghost v-no">No · வேண்டாம்</button></div>
+    </div>
+    <p class="v-result" aria-live="polite"></p>
+    <details class="v-examples"><summary>What can I say?</summary>
+      <ul>
+        <li>“வந்துட்டேன்” / “Check me in”</li>
+        <li>“நாளைக்கு ரமேஷுக்கு கால் பண்ணணும்” — task for you</li>
+        <li>“Kavin, deliver rice to Anand Stores tomorrow” — task for your team member</li>
+        <li>“நாளை லீவு வேணும், காய்ச்சல்” — sick leave request to HR</li>
+        <li>“Petrol 250 rupees customer visit” — expense claim</li>
+        <li>“New customer Murugan phone 9876543210 from Tiruppur” — new lead</li>
+        <li>“Spoke to Lakshmi, she wants 20 bags next week” — note on a customer</li>
+        <li>“சம்பளம் வரல” — sends to the right helpdesk team</li>
+      </ul>
+      <small>Speech-to-text runs in your browser (Chrome or Edge works best). Chrome may send audio to Google to turn it into text; nothing is saved until you press Yes.</small>
+    </details>
+  </div>
+</section>
+{% endif %}

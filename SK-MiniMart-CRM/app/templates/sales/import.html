@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Import contacts · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Import contacts</h1><div class="sub">Bring in a customer list from Excel: in Excel choose <b>File › Save as › CSV</b>, then upload it here. People already in the CRM (same email or phone) are skipped, so nothing is doubled.</div></div></div>
+<div class="row">
+  <form class="grow card stack" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <h2>Upload</h2>
+    <label>CSV file (up to 2 MB, 2,000 rows)<input type="file" name="file" accept=".csv,text/csv" required></label>
+    <p class="small muted">Each new person gets a lead, and the Lead agent scores them. Only tick consent columns "yes" when the customer really agreed; the agents only email or WhatsApp people who said yes.</p>
+    <button class="btn primary" type="submit">Import</button>
+  </form>
+  <section class="side-col card"><h2>Columns we understand</h2>
+    <p class="small"><b>Needed:</b> name (or first_name), and email or phone.</p>
+    <p class="small"><b>Optional:</b> last_name, city, company, business_type, language (en/ta), consent_email (yes/no), consent_whatsapp (yes/no).</p>
+    <p class="tiny muted">Example first line:<br><code>first_name,last_name,email,phone,city,company,consent_email</code></p></section>
+</div>
+{% if result %}
+<section class="card stack"><h2>Result</h2>
+  <div class="grid g3"><div class="card kpi"><div class="label">Added</div><div class="num">{{ result.added }}</div></div>
+    <div class="card kpi"><div class="label">Already in the CRM</div><div class="num">{{ result.dupes_n }}</div></div>
+    <div class="card kpi"><div class="label">Rows with problems</div><div class="num">{{ result.bad_n }}</div></div></div>
+  {% for d in result.dupes %}<p class="small muted">{{ d }}</p>{% endfor %}
+  {% for b in result.bad %}<p class="small bad">{{ b }}</p>{% endfor %}
+  {% if result.added %}<a class="btn" href="/contacts">See contacts</a>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

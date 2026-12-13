@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}My payslips · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>My payslips</h1><div class="sub">Only you, the CEO and the finance/HR heads can see these.</div></div></div>
+<div class="card tablebox"><table><thead><tr><th>Month</th><th class="right">Gross</th><th class="right">Deductions</th><th class="right">Take home</th><th></th></tr></thead><tbody>
+{% for s in slips %}<tr><td><b>{{ s.month }}</b></td><td class="right">{{ s.gross|inr }}</td><td class="right">{{ s.total_deductions|inr }}</td><td class="right"><b>{{ s.net|inr }}</b></td><td><a href="/people/payslips/{{ s.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No payslips yet. They appear once payroll is finalised for a month.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

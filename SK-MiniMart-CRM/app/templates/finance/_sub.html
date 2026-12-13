@@ -1,0 +1,7 @@
+<div class="inline noprint">
+  <a class="btn small {% if path == '/finance' %}dark{% endif %}" href="/finance">Overview</a>
+  <a class="btn small {% if path.startswith('/finance/invoices') %}dark{% endif %}" href="/finance/invoices">Invoices</a>
+  <a class="btn small {% if path == '/finance/collections' %}dark{% endif %}" href="/finance/collections">Collections</a>
+  <a class="btn small {% if path == '/finance/expenses' %}dark{% endif %}" href="/finance/expenses">Expenses</a>
+  <a class="btn small {% if path == '/finance/tax' %}dark{% endif %}" href="/finance/tax">GST &amp; tax</a>
+</div>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ seg.name }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/marketing/segments">Segments</a> / {{ seg.name }}</div>
+<h1>{{ seg.name }}</h1>
+<div class="card tablebox"><table><thead><tr><th>Name</th><th>City</th><th>Language</th><th>Email ok</th><th>WhatsApp ok</th></tr></thead><tbody>
+{% for c in contacts %}<tr><td><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a></td><td>{{ c.city }}</td><td>{{ c.language }}</td><td>{{ 'yes' if c.consent_email else 'no' }}</td><td>{{ 'yes' if c.consent_whatsapp else 'no' }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nobody matches right now.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

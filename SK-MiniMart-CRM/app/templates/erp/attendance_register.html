@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Attendance register · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Attendance for {{ month_label }}</h1><div class="sub">{{ workdays }} working days so far (Sundays and holidays left out). "Late" means checked in after 9:45 AM.</div></div>
+  <div class="inline"><a class="btn small" href="/people/attendance?month={{ prev }}">← Previous</a><a class="btn small" href="/people/attendance?month={{ nxt }}">Next →</a></div></div>
+<section class="card tablebox"><table><thead><tr><th>Person</th><th>Department</th><th class="right">Present</th><th class="right">On leave</th><th class="right">Absent</th><th class="right">Late</th><th>Today</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b>{{ r.u.name }}</b><div class="tiny muted">{{ r.u.job_title }}</div></td><td class="small">{{ r.u.department.name if r.u.department else '—' }}</td>
+  <td class="right">{{ r.present }}</td><td class="right">{{ r.leave }}</td><td class="right">{% if r.absent %}<span class="tag sql">{{ r.absent }}</span>{% else %}0{% endif %}</td><td class="right">{{ r.late }}</td>
+  <td class="small">{% if r.today %}In {{ r.today.check_in|dt }}{% if r.today.check_out %} · out{% endif %}{% else %}<span class="muted">not in</span>{% endif %}</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Stock · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Stock</h1><div class="sub">What's in the godown, what's running low and how much is needed. The Stock agent asks for a purchase as soon as an item drops to its reorder level.</div></div>
+  <div class="inline"><a class="btn" href="/inventory/purchases">Purchase requests</a>
+  <form method="post" action="/inventory/check"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn dark" type="submit">Let the Stock agent check now</button></form></div></div>
+<div class="grid g3">
+  <div class="card kpi"><div class="label">Items</div><div class="num">{{ items|length }}</div></div>
+  <div class="card kpi hot"><div class="label">Running low</div><div class="num">{{ low|length }}</div></div>
+  <div class="card dark kpi"><div class="label">Stock value (at cost)</div><div class="num">{{ value|inr }}</div></div>
+</div>
+<section class="card tablebox"><table><thead><tr><th>Item</th><th class="right">In stock</th><th class="right">Reorder at</th><th class="right">Needed / month</th><th>Status</th><th>Stock in / out</th><th>Levels</th></tr></thead><tbody>
+{% for p in items %}<tr><td><b>{{ p.name }}</b><div class="tiny muted">{{ p.unit }} · cost {{ p.cost|inr }} · sells {{ p.price|inr }}</div></td>
+  <td class="right"><b>{{ '%g'|format(p.stock) }}</b></td><td class="right">{{ '%g'|format(p.reorder_level) }}</td><td class="right">{{ '%g'|format(p.monthly_need) }}</td>
+  <td>{% if p in low %}<span class="tag sql">Order ~{{ '%g'|format(suggested[p.id]) }}</span>{% else %}<span class="tag won">OK</span>{% endif %}</td>
+  <td>{% if user.role != 'viewer' %}<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="product_id" value="{{ p.id }}">
+    <label class="sr" for="d{{ p.id }}">In or out</label><select id="d{{ p.id }}" name="direction"><option value="in">In</option><option value="out">Out</option></select>
+    <label class="sr" for="q{{ p.id }}">Qty</label><input id="q{{ p.id }}" name="qty" size="4" inputmode="decimal" placeholder="Qty"><button class="btn small" type="submit">Save</button></form>{% endif %}</td>
+  <td>{% if user.role != 'viewer' %}<details><summary class="small">Edit</summary><form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="product_id" value="{{ p.id }}"><input type="hidden" name="action" value="levels">
+    <label>Reorder at<input name="reorder_level" value="{{ p.reorder_level }}"></label><label>Needed / month<input name="monthly_need" value="{{ p.monthly_need }}"></label><label>Cost ₹<input name="cost" value="{{ p.cost }}"></label>
+    <button class="btn small dark" type="submit">Save</button></form></details>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

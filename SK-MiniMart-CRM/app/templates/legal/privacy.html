@@ -1,0 +1,24 @@
+{% extends "legal/_layout.html" %}
+{% block title %}Privacy policy · SK Mini Mart CRM{% endblock %}
+{% block legal %}
+<h1>Privacy policy</h1>
+<p class="muted">Last updated: December 2026. SK Mini Mart, {{ settings.COMPANY_ADDRESS }}.</p>
+<h2>Who is responsible</h2>
+<p>Each company using SK Mini Mart CRM decides what customer data it puts in and why; it is the "data fiduciary" under India's Digital Personal Data Protection Act, 2023. SK Mini Mart runs the software and stores the data on that company's behalf, as a "data processor".</p>
+<h2>What we store</h2>
+<ul><li>Staff accounts: name, work email, phone, role, sign-in times.</li>
+<li>Customer records the company adds: names, business, phone, email, city, language, messages, call notes and summaries, deals and meetings.</li>
+<li>Consent for email and WhatsApp, with the date and how it was given.</li>
+<li>An audit log of sign-ins, exports, role changes and approvals.</li></ul>
+<h2>Why we use it</h2>
+<p>Only to run the CRM for the company: keep records, send the messages the company or its agents send, book meetings, and produce reports. We do not sell data, show ads, or use one company's data for another.</p>
+<h2>AI processing</h2>
+<p>AI models run on our own server through Ollama. Customer text is not sent to outside AI companies unless the company switches that on in writing. AI is used for wording and summaries only, never to decide prices or discounts.</p>
+<h2>Your rights</h2>
+<p>Anyone whose data is in the CRM can ask the company that holds it to see, correct or erase it, or withdraw consent. Companies can export or erase a person's data from Setup › Privacy. You can also write to {{ settings.MAIL_REPLY_TO }}; we will pass the request to the right company and help them act on it.</p>
+<h2>Security and breaches</h2>
+<p>See our <a href="/legal/security">security page</a>. If a personal data breach happens, we inform the affected companies without delay so they can inform the Data Protection Board of India and the people affected, as the law requires.</p>
+<h2>Where and how long</h2>
+<p>Data is stored on servers in India, with daily backups. It is kept while the company uses the CRM; erased contacts are anonymised at once; audit logs are kept for one year. When a company leaves, its data is deleted within 30 days after we give it an export.</p>
+<h2>Contact</h2><p>{{ settings.MAIL_REPLY_TO }} · {{ settings.COMPANY_PHONE }}</p>
+{% endblock %}

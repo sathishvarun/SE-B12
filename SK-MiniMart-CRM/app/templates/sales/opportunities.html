@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Opportunities · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Opportunities</h1><div class="sub">Deals in progress. Weighted forecast (amount × chance): <b>{{ weighted|inr }}</b>.</div></div></div>
+<div class="tablebox"><div class="board">
+{% for stage, items in cols %}
+<section class="col {{ stage }}"><div class="colhead"><span>{{ stage|capitalize }}</span><span>{{ totals[stage]|inr }}</span></div>
+{% for o in items %}<a class="lcard" href="/opportunities/{{ o.id }}"><b>{{ o.name }}</b><span>{{ o.amount|inr }} · {{ o.probability }}%</span>
+  {% if o.discount_pct %}<span class="tiny">Discount {{ o.discount_pct|round|int }}%</span>{% endif %}{% if o.stage == 'won' %}<span class="tag {{ 'paid' if o.invoice_status == 'paid' else '' }}">{{ o.invoice_status|replace('_', ' ') }}</span>{% endif %}</a>
+{% else %}<p class="tiny muted">Nothing here.</p>{% endfor %}</section>
+{% endfor %}
+</div></div>
+{% endblock %}

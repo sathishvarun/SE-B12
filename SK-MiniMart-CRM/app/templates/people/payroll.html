@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Payroll · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Payroll</h1><div class="sub">Set each person's monthly pay once. Each month, prepare the payroll, check it, then finalise: everyone gets an email that their payslip is ready. Unpaid leave (Loss of pay) is cut automatically.</div></div></div>
+<div class="row">
+  <form class="side-col card stack" method="post" action="/payroll/run"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Run a month</h2>
+    <label>Month<input type="month" name="month" value="{{ this_month }}" required></label>
+    <button class="btn primary" type="submit">Prepare payroll</button>
+    <p class="tiny muted">PF 12% of basic (on up to ₹15,000), ESI 0.75% when gross is ₹21,000 or less. Professional tax and TDS are entered per person below, because they depend on your state and each person's tax choices. Please confirm with your CA.</p></form>
+  <section class="grow card"><h2>Past runs</h2><div class="tablebox"><table><thead><tr><th>Month</th><th>People</th><th class="right">Gross</th><th class="right">Take home</th><th>Status</th></tr></thead><tbody>
+    {% for r in runs %}<tr><td><a href="/payroll/{{ r.id }}"><b>{{ r.month }}</b></a></td><td>{{ r.totals.get('people', 0) }}</td><td class="right">{{ r.totals.get('gross', 0)|inr }}</td><td class="right">{{ r.totals.get('net', 0)|inr }}</td><td><span class="tag {{ r.status }}">{{ r.status }}</span></td></tr>
+    {% else %}<tr><td colspan="5" class="muted">No payroll yet.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+<section class="card"><h2>Monthly pay per person</h2>
+  <div class="stack">{% for p in people %}{% set s = structs.get(p.id) %}
+  <details class="card-line"><summary><b>{{ p.name }}</b> <span class="small muted">{{ p.job_title or ROLE_LABELS[p.role] }}</span> · {{ ((s.basic + s.hra + s.special + s.other) if s else 0)|inr }} a month</summary>
+    <form method="post" action="/payroll/salary/{{ p.id }}" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="grid g3">
+        <label>Basic<input name="basic" value="{{ s.basic if s else 0 }}" inputmode="decimal"></label><label>HRA<input name="hra" value="{{ s.hra if s else 0 }}" inputmode="decimal"></label>
+        <label>Special allowance<input name="special" value="{{ s.special if s else 0 }}" inputmode="decimal"></label><label>Other allowance<input name="other" value="{{ s.other if s else 0 }}" inputmode="decimal"></label>
+        <label>Professional tax a month<input name="professional_tax" value="{{ s.professional_tax if s else 0 }}" inputmode="decimal"></label><label>TDS a month<input name="monthly_tds" value="{{ s.monthly_tds if s else 0 }}" inputmode="decimal"></label></div>
+      <div class="inline"><label class="check"><input type="checkbox" name="pf" {% if not s or s.pf %}checked{% endif %}> PF</label><label class="check"><input type="checkbox" name="esi" {% if not s or s.esi %}checked{% endif %}> ESI (if eligible)</label>
+      <button class="btn small dark" type="submit">Save</button></div></form></details>
+  {% endfor %}</div></section>
+{% endblock %}

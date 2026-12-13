@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Attendance · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Attendance</h1><div class="sub">Check in when you start and check out when you finish. HR sees the monthly register.</div></div></div>
+<div class="row">
+  <section class="grow card stack checkin">
+    {% if not row %}
+    <h2>Good to see you. Starting work?</h2>
+    <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="in">
+      <div class="form-grid"><label>Where<select name="mode">{% for m in modes %}<option>{{ m }}</option>{% endfor %}</select></label><label>Note (optional)<input name="note" maxlength="200" placeholder="e.g. Visiting Hotel Annam"></label></div>
+      <button class="btn primary big" type="submit">Check in now</button></form>
+    {% elif not row.check_out %}
+    <h2>Checked in at {{ row.check_in|dt }}</h2><p class="small muted">{{ row.mode }}{% if row.note %} · {{ row.note }}{% endif %}</p>
+    <form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="out"><button class="btn dark big" type="submit">Check out</button></form>
+    {% else %}
+    <h2>Done for today</h2><p>In {{ row.check_in|dt }} · out {{ row.check_out|dt }}</p>
+    {% endif %}
+    <h2>This month</h2>
+    <div class="tablebox"><table><thead><tr><th>Day</th><th>In</th><th>Out</th><th>Where</th></tr></thead><tbody>
+    {% for a in mine %}<tr><td>{{ a.day }}</td><td>{{ a.check_in|dt }}</td><td>{{ a.check_out|dt if a.check_out else '—' }}</td><td>{{ a.mode }}</td></tr>{% else %}<tr><td colspan="4" class="muted">No days yet this month.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <section class="side-col card"><h2>Coming holidays</h2>{% for h in holidays %}<p class="small"><b>{{ h.name }}</b><br><span class="muted">{{ h.day }}</span></p>{% else %}<p class="muted small">HR hasn't added holidays yet.</p>{% endfor %}</section>
+</div>
+{% endblock %}

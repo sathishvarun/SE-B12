@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Home · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="hello">
+  <div>
+    <h1>{{ greet }}, {{ user.name.split()[0] }}</h1>
+    <div class="sub">{{ user.job_title or ROLE_LABELS[user.role] }}{% if user.department %} · {{ user.department.name }}{% endif %} ·
+      {% if user.role == 'cxo' %}you're seeing the departments you look after.{% elif user.role == 'admin' %}you look after the system: rules, connections, agents and the audit log.{% elif user.role == 'dept_head' %}you're seeing your whole department.{% elif user.role in ['manager','senior'] %}you're seeing you and your team.{% else %}you're seeing your own work.{% endif %}
+      {% if tenant.agents_paused %}<b>Agents are paused.</b>{% endif %}</div>
+  </div>
+  {% if 'contacts' in mods and user.role != 'viewer' %}<a class="btn primary" href="/contacts/new">+ Add customer</a>{% endif %}
+</div>
+
+{% if needs %}
+<section class="card warn"><h2>Waiting for you ({{ needs|length }})</h2>
+  <div class="stack">{% for n in needs %}
+    <div class="inline"><span><b>{{ n.action }}.</b> {{ n.detail }}</span>
+      <form method="post" action="/agents/approvals/{{ n.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="/">
+        <button class="btn small dark" name="decision" value="approve" type="submit">{{ 'Approve' if n.payload.get('kind') == 'discount' else 'Handled, resume agents' }}</button>
+        <button class="btn small" name="decision" value="reject" type="submit">{{ 'Reject' if n.payload.get('kind') == 'discount' else 'Keep paused' }}</button></form></div>
+  {% endfor %}{% if leave_waiting %}<div class="inline"><span><b>{{ leave_waiting }} leave request(s)</b> to approve.</span><a class="btn small dark" href="/people/leave">Open</a></div>{% endif %}</div></section>
+{% elif leave_waiting %}
+<section class="card warn inline"><span><b>{{ leave_waiting }} leave request(s)</b> waiting for your approval.</span><a class="btn small dark" href="/people/leave">Open</a></section>
+{% endif %}
+
+{% for a in notices %}<section class="card noticebar"><b>{{ a.title }}</b>{% if a.body %}<p class="small pre">{{ a.body|truncate(240) }}</p>{% endif %}<a class="tiny" href="/announcements">Notice board</a></section>{% endfor %}
+<div class="grid g2">
+  <section class="card"><div class="inline-between"><h2>My tasks</h2><a class="btn small" href="/tasks">All tasks</a></div>
+    {% for t in my_tasks %}<p class="small inline-between"><span>{% if t.priority == 'high' %}<span class="tag sql">high</span> {% endif %}{{ t.title }}</span><span class="{{ 'bad' if t.due_on and t.due_on < now_utc else 'muted' }}">{{ t.due_on|day if t.due_on else '' }}</span></p>
+    {% else %}<p class="muted small">No open tasks.</p>{% endfor %}</section>
+  <section class="card"><h2>Today</h2>
+    {% if checked_in %}<p class="small">Checked in at <b>{{ checked_in.check_in|dt }}</b> ({{ checked_in.mode }}){% if checked_in.check_out %}, out at {{ checked_in.check_out|dt }}{% endif %}.</p>
+    {% else %}<p class="small muted">You haven't checked in yet.</p>{% endif %}
+    <a class="btn small {{ '' if checked_in else 'primary' }}" href="/attendance">{{ 'Attendance' if checked_in else 'Check in' }}</a> <a class="btn small" href="/claims">Expense claim</a></section>
+</div>
+{% if my_target %}
+<section class="card target-strip"><b>Your target this month</b>
+  <div class="bar progress grow"><span class="track"><span class="fill {{ 'done' if my_target.pct >= 100 }}" data-w="{{ [my_target.pct, 100]|min }}"></span></span>
+  <span class="val small"><b>{{ my_target.g|inr }}</b> of {{ my_target.t|inr }} ({{ my_target.pct }}%){% if my_target.pct >= 100 %} · well done!{% endif %}</span></div></section>
+{% endif %}
+{% if 'leads' in mods or 'opportunities' in mods %}
+<div class="grid g4">
+  <div class="card kpi"><div class="label">Warm leads (MQL)</div><div class="num">{{ by_stage.get('mql', 0) }}</div></div>
+  <div class="card kpi hot"><div class="label">Ready to buy (SQL)</div><div class="num">{{ by_stage.get('sql', 0) }}</div></div>
+  <div class="card kpi"><div class="label">Open deals</div><div class="num">{{ open_opps }}</div></div>
+  <div class="card dark kpi"><div class="label">Open pipeline</div><div class="num">{{ pipeline|inr }}</div></div>
+</div>
+{% endif %}
+
+<h2 class="section-title">Your apps</h2>
+<div class="apps">
+  {% for m in nav %}
+  <section class="app-tile">
+    <div class="inline"><span class="ic {{ m.key }}">{{ icon(m.key) }}</span><h2>{{ m.title }}</h2></div>
+    <ul>{% for l in m.links[:4] %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="row">
+  <div class="grow stack">
+    {% if hot %}
+    <section class="card"><h2>Hottest leads</h2>
+      <div class="tablebox"><table><thead><tr><th>Name</th><th>City</th><th>Stage</th><th class="right">Score</th></tr></thead><tbody>
+      {% for l in hot %}<tr><td><a href="/contacts/{{ l.contact_id }}">{{ l.contact.full_name }}</a><div class="tiny muted">{{ l.interest }}</div></td><td>{{ l.contact.city }}</td><td><span class="tag {{ l.stage }}">{{ l.stage|upper }}</span></td><td class="right"><b>{{ l.score }}</b></td></tr>{% endfor %}
+      </tbody></table></div></section>
+    {% endif %}
+    {% if events %}
+    <section class="card"><h2>What the agents did</h2>
+      <div class="feed">{% for e in events %}<div class="item"><span class="when">{{ e.created_at|dt }}</span><span class="who">{{ e.agent }}</span><span><b>{{ e.action }}.</b> {{ e.detail }}</span></div>{% endfor %}</div></section>
+    {% endif %}
+  </div>
+  <div class="side-col stack">
+    <section class="card"><h2>Coming up</h2>
+      {% if meetings %}<div class="stack small">{% for m in meetings %}<div><b>{{ m.due_at|dt }}</b> · {{ m.mode }}<br><a href="/contacts/{{ m.contact_id }}">{{ m.subject }}</a></div>{% endfor %}</div>
+      {% else %}<p class="muted small">No meetings booked.</p>{% endif %}</section>
+    <section class="card"><h2>Away today</h2>
+      {% if away %}{% for lr in away %}<p class="small"><b>{{ lr.user.name }}</b> · {{ lr.kind }} till {{ lr.end_date.strftime('%d %b') }}</p>{% endfor %}{% else %}<p class="muted small">Everyone's in.</p>{% endif %}</section>
+  </div>
+</div>
+{% endblock %}

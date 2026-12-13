@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Journeys · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Journeys</h1><div class="sub">Step-by-step outreach, like Journey Builder. The Journey agent sends each step on its day, only to people with consent.</div></div></div>
+<div class="row"><div class="grow stack">{% for j in js %}
+  <section class="card stack"><div class="inline"><h2>{{ j.name }}</h2><span class="tag {{ 'won' if j.status=='running' else '' }}">{{ j.status }}</span></div>
+    <p class="small">Audience: <b>{{ seg_names.get(j.segment_id, 'new contacts only') }}</b>{% if j.auto_enroll_new %} · adds every new contact{% endif %} · Enrolled {{ counts.get(j.id, 0) }}, finished {{ done.get(j.id, 0) }}</p>
+    <div class="inline small">{% for s in j.steps %}<span class="tag">Day {{ s.day }} · {{ s.channel }} · {{ tpl_names.get(s.template_id, '?') }}</span>{% if not loop.last %}→{% endif %}{% endfor %}</div>
+    {% if user.role != 'viewer' %}<div class="inline">
+      {% if j.status != 'running' %}<form method="post" action="/marketing/journeys/{{ j.id }}/start"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary small" type="submit" data-confirm="Start this journey and enrol the segment now?">Start</button></form>
+      {% else %}<form method="post" action="/marketing/journeys/{{ j.id }}/stop"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Stop</button></form>
+      <form method="post" action="/marketing/journeys/{{ j.id }}/run"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small" type="submit">Send due steps now</button></form>{% endif %}</div>{% endif %}
+  </section>{% else %}<p class="muted">No journeys yet.</p>{% endfor %}</div>
+{% if user.role != 'viewer' %}<form class="side-col card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>New journey</h2>
+  <label>Name<input name="name" required></label>
+  <label>Audience<select name="segment_id"><option value="">New contacts only</option>{% for s in segs %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+  <label class="check"><input type="checkbox" name="auto"> Add every new contact automatically</label>
+  {% for i in range(1, 4) %}<div class="inline"><label>Step {{ i }} day<input name="d{{ i }}" inputmode="numeric" size="3" {% if i == 1 %}value="0"{% endif %}></label>
+    <label>Template<select name="t{{ i }}"><option value="">—</option>{% for t in tpls %}<option value="{{ t.id }}">{{ t.name }} ({{ t.channel }})</option>{% endfor %}</select></label></div>{% endfor %}
+  <button class="btn primary" type="submit">Save as draft</button></form>{% endif %}</div>
+{% endblock %}

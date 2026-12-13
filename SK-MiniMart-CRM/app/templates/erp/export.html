@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Export · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Export for Tally / your CA</h1><div class="sub">Download a month's sales invoices, money received and expenses as CSV. They open in Excel and can be imported into Tally.</div></div>{% include "finance/_sub.html" %}</div>
+<form class="card stack" method="get" id="exp"><label>Month<input type="month" name="month" value="{{ month }}" required></label>
+  <div class="inline"><button class="btn primary" formaction="/finance/export/sales.csv" type="submit">Sales invoices (GST)</button>
+  <button class="btn" formaction="/finance/export/receipts.csv" type="submit">Money received</button>
+  <button class="btn" formaction="/finance/export/expenses.csv" type="submit">Expenses &amp; purchases</button></div>
+  <p class="small muted">Every download is written in the audit log.</p></form>
+{% endblock %}

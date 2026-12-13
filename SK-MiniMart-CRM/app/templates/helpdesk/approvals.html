@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Approvals · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Approvals</h1><div class="sub">{% if total %}{{ total }} thing(s) waiting for your yes or no.{% else %}Nothing is waiting for you.{% endif %}</div></div></div>
+{% if leave %}<section class="card stack"><h2>Leave</h2>{% for lr in leave %}
+  <form method="post" action="/people/leave/{{ lr.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <span><b>{{ lr.user.name }}</b> · {{ lr.kind }} · {{ lr.start_date.strftime('%d %b') }}{% if lr.end_date != lr.start_date %}–{{ lr.end_date.strftime('%d %b') }}{% endif %} · {{ '%g'|format(lr.days) }} day(s){% if lr.reason %} · "{{ lr.reason }}"{% endif %}</span>
+    <button class="btn small dark" name="decision" value="approve" type="submit">Approve</button><button class="btn small" name="decision" value="reject" type="submit">Reject</button></form>{% endfor %}</section>{% endif %}
+{% if claims %}<section class="card stack"><h2>Expense claims</h2>{% for c in claims %}
+  <div class="inline-between"><span><b>{{ c.user.name }}</b> · {{ c.category }} · {{ c.amount|inr }} on {{ c.spent_on|day }}<br><span class="small muted">{{ c.description }}{% if c.bill_ref %} · bill {{ c.bill_ref }}{% endif %}</span></span>
+    <form method="post" action="/claims/{{ c.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="note" placeholder="Note (optional)" class="narrow">
+      <button class="btn small dark" name="action" value="approve" type="submit">Approve</button><button class="btn small" name="action" value="reject" type="submit">Reject</button></form></div>
+{% endfor %}</section>{% endif %}
+{% if purchases %}<section class="card stack"><h2>Purchases</h2>{% for pr in purchases %}
+  <form method="post" action="/inventory/purchases/{{ pr.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <span><b>{{ pr.product.name }}</b> × {{ '%g'|format(pr.qty) }} {{ pr.product.unit }} · {{ pr.est_cost|inr }}{% if pr.vendor %} from {{ pr.vendor }}{% endif %} · asked by {{ pr.by_agent or 'a person' }}{% if pr.reason %} · {{ pr.reason }}{% endif %}</span>
+    <button class="btn small dark" name="decision" value="approve" type="submit">Approve</button><button class="btn small" name="decision" value="reject" type="submit">Reject</button></form>{% endfor %}
+  <p class="tiny muted">Up to {{ limit|inr }} the Procurement head approves; above that the CFO.</p></section>{% endif %}
+{% if changes %}<section class="card stack"><h2>Bank and tax detail changes</h2>{% for c in changes %}
+  <form method="post" action="/approvals/change/{{ c.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <span><b>{{ c.user.name }}</b> · {{ c.summary }} · {{ c.created_at|dt }}</span>
+    <button class="btn small dark" name="decision" value="approve" type="submit">Approve</button><button class="btn small" name="decision" value="reject" type="submit">Reject</button></form>{% endfor %}</section>{% endif %}
+{% if events %}<section class="card stack"><h2>From the agents</h2>{% for n in events %}
+  <form method="post" action="/agents/approvals/{{ n.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="/approvals">
+    <span><b>{{ n.action }}.</b> {{ n.detail }}</span>
+    <button class="btn small dark" name="decision" value="approve" type="submit">{{ 'Approve' if n.payload.get('kind') == 'discount' else 'Handled, resume agents' }}</button>
+    <button class="btn small" name="decision" value="reject" type="submit">{{ 'Reject' if n.payload.get('kind') == 'discount' else 'Keep paused' }}</button></form>{% endfor %}</section>{% endif %}
+{% endblock %}

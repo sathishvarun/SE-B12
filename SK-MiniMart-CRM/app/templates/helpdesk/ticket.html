@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}#{{ t.id }} {{ t.subject }} · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/helpdesk">Helpdesk</a> / #{{ t.id }}</div>
+<section class="card top"><div><h1>{{ t.subject }}</h1><div class="sub">{{ t.category }} · from {{ t.raiser.name }} · with {{ t.assignee.name if t.assignee else 'the team' }} · due {{ t.sla_due|dt }}{% if t.confidential %} · private to Payroll{% endif %}</div></div>
+  <div class="inline"><span class="tag {{ 'won' if t.status == 'resolved' else '' }}">{{ t.status|replace('_',' ') }}</span>{% if t.priority == 'high' %}<span class="tag sql">urgent</span>{% endif %}</div></section>
+<div class="row">
+  <section class="grow card stack"><h2>Conversation</h2>
+    <div class="feed">{% for m in msgs %}
+      <div class="item"><span class="dot {{ 'agent' if m.by_agent else ('in' if m.author_id == t.raised_by else 'activity') }}"></span><div>
+        <b>{{ m.by_agent or (people[m.author_id].name if m.author_id in people else '') }}</b>{% if m.internal %} <span class="tag mql">team note</span>{% endif %} <span class="tiny muted">{{ m.created_at|dt }}</span>
+        <div class="quote">{{ m.body }}</div></div></div>{% endfor %}</div>
+    {% if t.status != 'resolved' or team %}
+    <form method="post" class="stack"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="reply">
+      <label>Your reply<textarea name="body" required></textarea></label>
+      <div class="inline">{% if team %}<label class="check"><input type="checkbox" name="internal"> Team note (not shown to {{ t.raiser.name.split()[0] }})</label>{% endif %}
+        <label class="check"><input type="checkbox" name="resolve"> Mark as solved</label><button class="btn primary" type="submit">Send</button></div></form>
+    {% endif %}
+  </section>
+  {% if team %}
+  <aside class="side-col stack">
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="assign"><h2>Give to</h2>
+      <label>Teammate<select name="user_id">{% for u in teammates %}<option value="{{ u.id }}" {% if u.id == t.assigned_to %}selected{% endif %}>{{ u.name }}</option>{% endfor %}</select></label><button class="btn small" type="submit">Assign</button></form>
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="move"><h2>Wrong team?</h2>
+      <label>Send to<select name="department_id">{% for d in depts %}<option value="{{ d.id }}" {% if d.id == t.department_id %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label><button class="btn small" type="submit">Move</button></form>
+    <form class="card stack" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="status"><h2>Status</h2>
+      <label>Set to<select name="status">{% for s in ['open','in_progress','waiting','resolved'] %}<option value="{{ s }}" {% if s == t.status %}selected{% endif %}>{{ s|replace('_',' ') }}</option>{% endfor %}</select></label><button class="btn small" type="submit">Save</button></form>
+  </aside>{% endif %}
+</div>
+{% endblock %}

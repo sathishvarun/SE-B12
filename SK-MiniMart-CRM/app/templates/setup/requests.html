@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Access requests · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Access requests</h1><div class="sub">People who asked to join {{ t.name }} (company code <b class="mono">{{ t.slug }}</b>). Seats: {{ used }} of {{ t.seat_limit }}.</div></div></div>
+<div class="stack">{% for r in reqs %}
+<section class="card stack"><div class="inline"><b>{{ r.name }}</b> · {{ r.email }} {% if r.phone %}· {{ r.phone }}{% endif %} <span class="tag {{ 'won' if r.status=='approved' else ('lost' if r.status=='declined' else '') }}">{{ r.status }}</span> <span class="tiny muted">{{ r.created_at|dt }}</span></div>
+  <div class="small">Wants: <b>{{ ROLE_LABELS.get(r.role_wanted, r.role_wanted) }}</b>{% if r.department_wanted %} in {{ r.department_wanted }}{% endif %}{% if r.note %} · "{{ r.note }}"{% endif %}</div>
+  {% if r.status == 'pending' %}<form method="post" action="/setup/requests/{{ r.id }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Role<select name="role">{% for role in roles if role != 'owner' %}<option value="{{ role }}" {% if role == r.role_wanted %}selected{% endif %}>{{ ROLE_LABELS[role] }}</option>{% endfor %}</select></label>
+    <label>Department<select name="department_id"><option value="">None</option>{% for d in depts %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></label>
+    <button class="btn dark" name="decision" value="approve" type="submit">Approve</button><button class="btn" name="decision" value="decline" type="submit">Decline</button></form>{% endif %}
+</section>{% else %}<p class="muted">No requests yet. Share your company code with staff who need access.</p>{% endfor %}</div>
+{% endblock %}

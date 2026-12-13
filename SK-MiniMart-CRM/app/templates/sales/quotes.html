@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Quotations · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Quotations</h1><div class="sub">Make a quote from any deal (open the deal, then "Make a quotation"). Send it, and when the customer says yes, mark it accepted so Finance can bill it in one click.</div></div></div>
+<section class="card tablebox"><table><thead><tr><th>Quote</th><th>Customer</th><th>Made</th><th>Valid until</th><th class="right">Total with GST</th><th>Status</th></tr></thead><tbody>
+{% for q in quotes %}<tr><td><a href="/quotes/{{ q.id }}"><b>{{ q.number }}</b></a></td><td>{{ q.customer_name }}</td><td>{{ q.created_at|day }}</td><td>{{ q.valid_until|day }}</td><td class="right">{{ q.total|inr }}</td><td><span class="tag {{ q.status }}">{{ q.status }}</span></td></tr>
+{% else %}<tr><td colspan="6" class="muted">No quotes yet.</td></tr>{% endfor %}</tbody></table></section>
+{% endblock %}

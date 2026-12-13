@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Finance · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Finance</h1><div class="sub">This month at a glance, for the Accounts &amp; finance team.</div></div>{% include "finance/_sub.html" %}</div>
+<div class="grid g3">
+  <div class="card kpi"><div class="label">Billed this month</div><div class="num">{{ kpi.billed|inr }}</div></div>
+  <div class="card kpi"><div class="label">Collected this month</div><div class="num">{{ kpi.collected|inr }}</div></div>
+  <div class="card kpi hot"><div class="label">Waiting to be paid (all)</div><div class="num">{{ kpi.outstanding|inr }}</div></div>
+  <div class="card kpi"><div class="label">Spent this month</div><div class="num">{{ kpi.spent|inr }}</div></div>
+  <div class="card kpi"><div class="label">GST collected − GST paid</div><div class="num">{{ kpi.gst_out|inr }} − {{ kpi.gst_in|inr }}</div></div>
+  <div class="card dark kpi"><div class="label">GST to pay this month (estimate)</div><div class="num">{{ kpi.gst_net|inr }}</div>{% if kpi.gst_net < 0 %}<div class="small">More GST paid than collected: carried forward as input credit.</div>{% endif %}</div>
+</div>
+<div class="row">
+  <section class="grow card"><h2>Accepted quotes to bill</h2>
+    {% for q in quotes %}<div class="inline-between"><span><b>{{ q.customer_name }}</b> · {{ q.number }} · {{ q.total|inr }}</span>
+      <form method="post" action="/finance/quotes/{{ q.id }}/bill"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small dark" type="submit">Make invoice</button></form></div>
+    {% else %}<p class="muted small">No accepted quotes waiting.</p>{% endfor %}
+    <h2>Won deals still to invoice</h2>
+    {% for o in to_bill %}<div class="inline"><span><b>{{ o.name }}</b> · {{ o.amount|inr }}{% if o.discount_pct %} (−{{ o.discount_pct|round|int }}%){% endif %}</span><a class="btn small dark" href="/finance/invoices?opp={{ o.id }}">Make invoice</a></div>
+    {% else %}<p class="muted">Nothing waiting. Nice.</p>{% endfor %}</section>
+  <section class="side-col card"><h2>Overdue invoices</h2>
+    {% for i in overdue %}<p><a href="/finance/invoices/{{ i.id }}">{{ i.number }}</a> · {{ i.customer_name }} · {{ i.balance|inr }}</p>{% else %}<p class="muted">None overdue.</p>{% endfor %}
+    <a class="btn small" href="/finance/collections">See collections</a></section>
+</div>
+<section class="card"><h2>Latest invoices</h2><div class="tablebox"><table><thead><tr><th>Number</th><th>Customer</th><th>Date</th><th class="right">Total</th><th>Status</th></tr></thead><tbody>
+{% for i in recent %}<tr><td><a href="/finance/invoices/{{ i.id }}">{{ i.number }}</a></td><td>{{ i.customer_name }}</td><td>{{ i.issued_on|dt }}</td><td class="right">{{ i.total|inr }}</td><td><span class="tag {{ i.status }}">{{ i.status }}</span></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No invoices yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

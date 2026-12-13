@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Reports · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Reports</h1><div class="sub">Only counts what your role can see.</div></div></div>
+<div class="grid g2">
+  <section class="card"><h2>Leads by stage</h2><div class="bars">{% for s in stages %}{% set n = by_stage.get(s, 0) %}<div class="bar"><span class="name">{{ labels[s] }}</span><span class="track"><span class="fill" data-w="{{ (n / max_stage * 100)|round }}"></span></span><span class="val">{{ n }}</span></div>{% endfor %}</div></section>
+  <section class="card"><h2>Opportunities by stage</h2><table><thead><tr><th>Stage</th><th class="right">Deals</th><th class="right">Amount</th></tr></thead><tbody>{% for s, n, amt in opp_stage %}<tr><td>{{ s|capitalize }}</td><td class="right">{{ n }}</td><td class="right">{{ amt|inr }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No deals yet.</td></tr>{% endfor %}</tbody></table></section>
+  <section class="card"><h2>Leads by owner</h2><table><tbody>{% for name, n in by_owner %}<tr><td>{{ name }}</td><td class="right">{{ n }}</td></tr>{% endfor %}</tbody></table></section>
+  <section class="card"><h2>Where contacts come from</h2><table><tbody>{% for s, n in by_source %}<tr><td>{{ s|replace('_',' ')|capitalize }}</td><td class="right">{{ n }}</td></tr>{% endfor %}</tbody></table></section>
+  <section class="card"><h2>Messages sent</h2><table><thead><tr><th>Channel</th><th>Result</th><th class="right">Count</th></tr></thead><tbody>{% for ch, st, n in msg_status %}<tr><td>{{ ch|channel }}</td><td><span class="tag {{ st }}">{{ st|replace('_',' ') }}</span></td><td class="right">{{ n }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Nothing sent yet.</td></tr>{% endfor %}</tbody></table></section>
+  <section class="card"><h2>Billing of won deals</h2><table><tbody>{% for st, n, amt in billing %}<tr><td>{{ st|replace('_',' ')|capitalize }}</td><td class="right">{{ n }}</td><td class="right">{{ amt|inr }}</td></tr>{% else %}<tr><td class="muted">No won deals yet.</td></tr>{% endfor %}</tbody></table></section>
+  {% if by_agent %}<section class="card"><h2>Agent work</h2><table><tbody>{% for a, n in by_agent %}<tr><td>{{ a }}</td><td class="right">{{ n }} actions</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+</div>
+{% endblock %}

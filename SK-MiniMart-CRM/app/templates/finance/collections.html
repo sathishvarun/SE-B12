@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Collections · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Collections</h1><div class="sub">Money customers still owe, and how late it is. The Collections agent emails a polite reminder once a week (up to 4 times) and asks the salesperson to call after the third.</div></div>{% include "finance/_sub.html" %}</div>
+<div class="row">
+  <section class="grow card"><h2>Who owes what</h2>
+    <div class="tablebox"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th class="right">Balance</th><th>Late</th><th>Reminders</th><th></th></tr></thead><tbody>
+    {% for r in rows %}<tr><td><a href="/finance/invoices/{{ r.i.id }}">{{ r.i.number }}</a></td><td>{{ r.i.customer_name }}</td><td>{{ r.i.due_on|day }}</td>
+      <td class="right"><b>{{ r.i.balance|inr }}</b></td>
+      <td>{% if r.late > 0 %}<span class="tag {{ 'sql' if r.late > 30 else 'mql' }}">{{ r.late }} days</span>{% else %}<span class="tag won">not due</span>{% endif %}</td>
+      <td class="small">{{ r.i.reminders_sent or 0 }}{% if r.i.last_reminder_at %} · last {{ r.i.last_reminder_at|day }}{% endif %}</td>
+      <td>{% if user.role != 'viewer' and r.late > 0 %}<form method="post" action="/finance/invoices/{{ r.i.id }}/remind"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="collections"><button class="btn small" type="submit">Remind now</button></form>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">Everyone has paid. Lovely.</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="side-col card"><h2>How late ({{ total|inr_short }} open)</h2>
+    <div class="bars">{% for b in bars %}<div class="bar"><span class="name">{{ b.k }}</span><span class="track"><span class="fill {{ 'cost' if loop.index > 2 else 'rev' }}" data-w="{{ b.w }}"></span></span><span class="val small">{{ b.v|inr_short }}</span></div>{% endfor %}</div></section>
+</div>
+{% endblock %}

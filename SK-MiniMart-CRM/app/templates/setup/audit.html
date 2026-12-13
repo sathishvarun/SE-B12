@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Audit log · SK Mini Mart CRM{% endblock %}
+{% block content %}
+<div class="top"><div><h1>Audit log</h1><div class="sub">Who did what and when. Nobody can edit this list from the app.</div></div></div>
+<div class="card tablebox"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="nowrap small">{{ r.created_at|dt }}</td><td>{{ names.get(r.user_id, '—') }}</td><td><b>{{ r.action|replace('_',' ') }}</b></td><td class="small">{{ r.detail }}</td><td class="mono">{{ r.ip }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
