@@ -2,7 +2,7 @@
 {% block title %}Tester feedback · SK Mini Mart CRM{% endblock %}
 {% block content %}
 <div class="top"><div><h1>Tester feedback</h1><div class="sub">What friends and testers said about the CRM. Only you (platform owner) see this.</div></div>
-  <div class="actions"><a class="btn" href="/platform/feedback.csv">Download CSV</a><a class="btn ghost" href="/demo">Open the demo page</a></div></div>
+  <div class="actions"><a class="btn primary" href="/platform/feedback.xlsx">Download Excel report</a><a class="btn" href="/platform/feedback.csv">CSV</a><a class="btn ghost" href="/demo">Open the demo page</a></div></div>
 <div class="kpis">
   <div class="kpi card"><small>Responses</small><b>{{ s.count }}</b><span class="tiny muted">{{ s.new }} not read yet</span></div>
   <div class="kpi card"><small>Overall</small><b>{{ s.overall or '—' }}{% if s.overall %}<span class="tiny"> / 5</span>{% endif %}</b></div>
@@ -10,6 +10,11 @@
   <div class="kpi card"><small>Look & colours</small><b>{{ s.looks or '—' }}{% if s.looks %}<span class="tiny"> / 5</span>{% endif %}</b></div>
   <div class="kpi card"><small>Would use it</small><b>{{ s.use.yes }}</b><span class="tiny muted">maybe {{ s.use.maybe }} · no {{ s.use.no }}</span></div>
 </div>
+<section class="card reports">
+  <header><div><h2>Daily Excel reports</h2><p class="small muted">Made automatically every night at {{ report_hour - 12 }} PM (India time) and kept for 60 days. Each has a Summary (averages and counts as live formulas), All feedback and Suggestions sheet. Emailed to you too once mail is set up.</p></div></header>
+  {% if reports %}<ul class="report-list">{% for name, day, size in reports %}<li><a class="chip" href="/platform/reports/{{ name }}" download>📊 {{ day }}<span>{{ (size / 1024)|round(1) }} KB</span></a></li>{% endfor %}</ul>
+  {% else %}<p class="small">The first daily report will appear here tonight at {{ report_hour - 12 }} PM. Need one now? Use <a href="/platform/feedback.xlsx">Download Excel report</a>.</p>{% endif %}
+</section>
 {% for r in rows %}
 <article class="card fb-item {{ r.status }}">
   <header><div><b>{{ r.name }}</b>{% if r.contact %} · <span class="small">{{ r.contact }}</span>{% endif %}

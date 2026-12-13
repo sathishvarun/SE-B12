@@ -3,7 +3,7 @@ import csv
 import io
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -122,7 +122,30 @@ def feedback_inbox(request: Request, db: Session = Depends(get_system_db), user:
     summary = {"count": len(rows), "overall": avg(Feedback.overall), "ease": avg(Feedback.ease), "looks": avg(Feedback.looks),
                "use": {k: sum(1 for r in rows if r.would_use == k) for k in ("yes", "maybe", "no")},
                "new": sum(1 for r in rows if r.status == "new")}
-    return render(request, "demo/inbox.html", rows=rows, s=summary, demo=D.get_demo_tenant(db))
+    from ..services.feedback_report import REPORT_HOUR, saved_reports
+    return render(request, "demo/inbox.html", rows=rows, s=summary, demo=D.get_demo_tenant(db),
+                  reports=[(p.name, p.name[16:26], p.stat().st_size) for p in saved_reports()[:60]], report_hour=REPORT_HOUR)
+
+
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+@router.get("/platform/feedback.xlsx")
+def feedback_xlsx(db: Session = Depends(get_system_db), user: User | None = Depends(optional_user)):
+    _platform(user)
+    from ..services.feedback_report import all_rows, build_workbook
+    data = build_workbook(all_rows(db), tested_roles=TESTED)
+    return Response(data, media_type=XLSX, headers={"Content-Disposition": f"attachment; filename=crm-feedback-{now():%Y-%m-%d-%H%M}.xlsx"})
+
+
+@router.get("/platform/reports/{name}")
+def saved_report(name: str, user: User | None = Depends(optional_user)):
+    _platform(user)
+    from ..services.feedback_report import NAME_RE, REPORT_DIR
+    path = REPORT_DIR / name
+    if not NAME_RE.match(name) or not path.is_file():  # strict name check: no path tricks
+        raise HTTPException(404, "Not found.")
+    return Response(path.read_bytes(), media_type=XLSX, headers={"Content-Disposition": f"attachment; filename={name}"})
 
 
 @router.post("/platform/feedback/{fid}")

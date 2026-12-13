@@ -48,6 +48,7 @@ flowchart LR
 - The demo company is **completely separate** from the real company: its own people (`@skdemo.example`), customers, invoices and payroll. Its CEO is not the platform owner.
 - **Shared logins are locked**: their passwords, sign-in settings and on/off status can't be changed, and wrong passwords never lock them, so every tester gets the same experience.
 - **Feedback** (`/feedback`, also in every page's banner and the profile menu): overall, ease and look ratings, voice assistant, would-you-use, liked / problems / wanted, device. The owner reads it at **Tester feedback** (`/platform/feedback`): averages, newest first, mark read or done, download CSV, and **Reset demo company** to fresh sample data. Feedback is never deleted by a reset.
+- **Excel report:** *Download Excel report* on the Tester feedback page gives a workbook with a **Summary** sheet (responses, averages, would-use, voice, by login, by device, last 14 days — all live Excel formulas), **All feedback** and **Suggestions**. Every night at **9 PM India time** the CRM saves that day's report (kept 60 days, listed under *Daily Excel reports*) and emails it to the owner once mail is set up.
 - Turn the demo company off with `DEMO_COMPANY=false` in `.env`.
 
 ---
@@ -418,7 +419,7 @@ source .venv/bin/activate
 python -m pytest -q
 ```
 
-84 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, the **voice assistant** (Tamil and English, role checks, forged-field attempts), and the **demo company** (one-click logins, locked shared logins, feedback inbox, reset). They pass on SQLite and on PostgreSQL 16 with row-level security.
+85 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, the **voice assistant** (Tamil and English, role checks, forged-field attempts), and the **demo company** (one-click logins, locked shared logins, feedback inbox, reset). They pass on SQLite and on PostgreSQL 16 with row-level security.
 
 ---
 

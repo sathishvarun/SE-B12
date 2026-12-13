@@ -33,6 +33,9 @@ def _journey_loop():
                 collections_agent.check(db)
                 from .routes.erp_extra import remind_tasks
                 remind_tasks(db)
+            with session_scope() as db:
+                from .services.feedback_report import nightly
+                nightly(db)  # 9 PM IST Excel feedback report
         except Exception:  # noqa: BLE001 - keep the loop alive
             time.sleep(5)
 

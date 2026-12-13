@@ -461,3 +461,7 @@ input.narrow{max-width:160px}
 .brand.dark b{color:var(--teal)} .pub-links .btn{white-space:nowrap}
 @media (max-width:560px){.pub-top .brand span span{display:none} .pub-links{gap:6px} .pub-hero{padding:22px 18px}}
 @media (max-width:560px){.pub-links .btn.ghost{display:none}}
+.reports{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.report-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.report-list a.chip{background:var(--turmeric-soft);border-color:var(--turmeric);color:var(--teal);font-weight:600}
+.top .actions{display:flex;gap:8px;flex-wrap:wrap}

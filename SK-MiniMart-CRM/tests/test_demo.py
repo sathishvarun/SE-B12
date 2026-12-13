@@ -124,3 +124,35 @@ def test_reset_demo_keeps_feedback_and_real_company(started, owner):
         assert db.scalar(select(func.count()).select_from(Contact).where(Contact.tenant_id == t.id, Contact.deleted_at.is_(None))) == n_contacts
         assert db.scalar(select(func.count()).select_from(User).where(User.email.like("%@skminimart.com"))) == real_users
     assert login("kavin.r@skdemo.example", DEMO_SHARED_PASSWORD).get("/").status_code == 200
+
+
+def test_excel_report_download_and_nightly(started, owner, tmp_path, monkeypatch):
+    import io
+    from datetime import datetime
+    from openpyxl import load_workbook
+    from app.services import feedback_report as FR
+    _demo_on()
+    anon = _client()
+    anon.post("/feedback", data={"csrf": page_token(anon, "/feedback"), "name": "Excel Tester", "overall": "4", "tested_as": "CFO",
+                                 "problems": "Payroll page needs a search box", "device": "Laptop", "would_use": "maybe"})
+    r = owner.get("/platform/feedback.xlsx")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("application/vnd.openxmlformats")
+    wb = load_workbook(io.BytesIO(r.content))
+    assert wb.sheetnames == ["Summary", "All feedback", "Suggestions"]
+    assert wb["Summary"]["B5"].value.startswith("=COUNTA(")
+    names = [c.value for c in wb["All feedback"]["C"]]
+    assert "Excel Tester" in names
+    assert any("search box" in str(c.value) for c in wb["Suggestions"]["E"])
+    k = login("kavin.r@skdemo.example", DEMO_SHARED_PASSWORD)
+    assert k.get("/platform/feedback.xlsx").status_code == 403
+    # nightly: nothing before 9 PM, one file at/after 9 PM, never twice
+    monkeypatch.setattr(FR, "REPORT_DIR", tmp_path)
+    with SessionLocal() as db:
+        assert FR.nightly(db, datetime(2026, 12, 13, 20, 59)) is None
+        p = FR.nightly(db, datetime(2026, 12, 13, 21, 0))
+        assert p and p.name == "feedback-report-2026-12-13.xlsx" and p.stat().st_size > 3000
+        assert FR.nightly(db, datetime(2026, 12, 13, 22, 30)) is None
+    assert owner.get("/platform/reports/feedback-report-2026-12-13.xlsx").status_code == 200
+    assert "2026-12-13" in owner.get("/platform/feedback").text
+    assert owner.get("/platform/reports/..%2F..%2Fcrm.db").status_code == 404
+    assert k.get("/platform/reports/feedback-report-2026-12-13.xlsx").status_code == 403
