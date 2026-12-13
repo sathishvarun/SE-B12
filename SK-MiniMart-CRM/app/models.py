@@ -702,3 +702,28 @@ class Task(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
     owner = relationship("User", foreign_keys=[owner_id])
 
+
+
+class Feedback(Base):
+    """What testers think of the CRM. Platform-level (like tenants): only the platform owner reads it.
+    It has no tenant_id on purpose, so resetting the demo company never deletes feedback."""
+    __tablename__ = "feedback"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    company: Mapped[str] = mapped_column(String(160), default="")
+    user_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    login_as: Mapped[str] = mapped_column(String(120), default="")
+    name: Mapped[str] = mapped_column(String(120), default="")
+    contact: Mapped[str] = mapped_column(String(160), default="")
+    tested_as: Mapped[str] = mapped_column(String(120), default="")
+    overall: Mapped[int] = mapped_column(Integer, default=0)
+    ease: Mapped[int] = mapped_column(Integer, default=0)
+    looks: Mapped[int] = mapped_column(Integer, default=0)
+    voice: Mapped[str] = mapped_column(String(20), default="")
+    would_use: Mapped[str] = mapped_column(String(20), default="")
+    liked: Mapped[str] = mapped_column(Text, default="")
+    problems: Mapped[str] = mapped_column(Text, default="")
+    wanted: Mapped[str] = mapped_column(Text, default="")
+    device: Mapped[str] = mapped_column(String(40), default="")
+    status: Mapped[str] = mapped_column(String(20), default="new")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)

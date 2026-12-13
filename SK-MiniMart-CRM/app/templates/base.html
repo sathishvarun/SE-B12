@@ -55,6 +55,8 @@
           {% if 'self_service' in mods %}<a href="/people/leave"><b>My leave</b><span>Apply and see balances</span></a>
           <a href="/people/payslips"><b>My payslips</b><span>Monthly salary slips</span></a>{% endif %}
           {% if 'platform' in mods %}<a href="/platform"><b>All companies</b><span>SK Mini Mart platform console</span></a>{% endif %}
+          {% if user.is_platform_owner %}<a href="/platform/feedback"><b>Tester feedback</b><span>What friends said, demo reset</span></a>{% endif %}
+          <a href="/feedback"><b>Give feedback</b><span>Tell us what works and what doesn't</span></a>
           <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="signout" type="submit">Sign out</button></form>
         </div>
       </details>
@@ -62,6 +64,10 @@
   </div>
 </header>
 <main class="content" id="main">
+  {% if tenant and tenant.settings and tenant.settings.get('demo') %}
+  <div class="demo-bar" role="note"><span><b>Demo company</b> · you're signed in as {{ user.name }} ({{ user.job_title or user.role }}). Sample data only — click anything.</span>
+    <span class="demo-bar-go"><a href="/demo">Switch login</a><a class="btn small primary" href="/feedback">Give feedback</a></span></div>
+  {% endif %}
   {% if flash %}<div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div>{% endif %}
   {% block content %}{% endblock %}
 </main>

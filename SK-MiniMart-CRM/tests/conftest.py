@@ -96,3 +96,12 @@ def hr_head(started):
 @pytest.fixture
 def it_admin(started):
     return login("vignesh.it@skminimart.com")
+
+
+def real_tid() -> int:
+    """The sample company's id (tests look records up by name; the demo company has copies of the same names)."""
+    from sqlalchemy import select
+    from app.db import SessionLocal
+    from app.models import User
+    with SessionLocal() as db:
+        return db.scalars(select(User).where(User.email == "owner@skminimart.com")).first().tenant_id

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Try the demo · SK Mini Mart CRM{% endblock %}
+{% block public %}
+<div class="pub">
+  <header class="pub-top"><a class="brand dark" href="/demo"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>Demo for testers</span></span></a>
+    <nav class="pub-links"><a href="/feedback" class="btn small">Give feedback</a><a href="/login" class="btn small ghost">Sign in</a></nav></header>
+
+  <section class="pub-hero">
+    <p class="eyebrow">Demo · please test and tell us what you think</p>
+    <h1>Try SK Mini Mart CRM as different people in a company</h1>
+    <p class="lead">This is <b>{{ company or 'the demo company' }}</b>, filled with sample customers, deals, invoices, staff, leave and payroll. Pick a login below and you're in. Each person sees only what their job needs — try a few to see the difference.</p>
+    <div class="pub-steps">
+      <div><b>1</b><span>Pick a login and press <em>Sign in as…</em></span></div>
+      <div><b>2</b><span>Click around, try the <em>Speak</em> button (Tamil or English)</span></div>
+      <div><b>3</b><span>Sign out and try another login</span></div>
+      <div><b>4</b><span>Fill the <a href="/feedback">feedback form</a> — 2 minutes</span></div>
+    </div>
+    <div class="pub-pass card">
+      <div><small>Every demo login uses the same password</small><b class="mono">{{ password }}</b></div>
+      <p class="small muted">Prefer typing? Use the email shown on a card and this password on the <a href="/login">sign-in page</a>. It's sample data only — change anything you like. Passwords and the demo logins themselves can't be changed, so the next tester gets the same experience.</p>
+    </div>
+  </section>
+
+  {% if not cards %}<div class="card"><p>The demo company is being prepared. Please try again in a minute.</p></div>{% endif %}
+  <section class="tour">
+  {% for c in cards %}
+    <article class="tour-card card">
+      <header><div><h2>{{ c.label }}</h2><p class="small muted">{{ c.name }} · <span class="mono">{{ c.email }}</span></p></div>
+        <form method="post" action="/demo/login/{{ c.key }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary small" type="submit">Sign in as {{ c.label.split(' (')[0] }}</button></form></header>
+      <p>{{ c.what }}</p>
+      <div class="tour-cols">
+        <div><h3>Can open</h3><ul class="can">{% for m in c.menus %}<li><b>{{ m.title }}</b>{% if m.key != 'me' %}<span>{{ m.links|map(attribute='label')|join(' · ') }}</span>{% else %}<span>tasks, attendance, leave, payslips, claims, helpdesk…</span>{% endif %}</li>{% endfor %}</ul></div>
+        <div><h3>Can't open</h3><ul class="cannot">{% for x in c.cannot %}<li>{{ x }}</li>{% else %}<li>Nothing — this login sees every area it oversees</li>{% endfor %}</ul></div>
+      </div>
+      <div class="tryit"><h3>Try this</h3><ol>{% for t in c.tries %}<li>{{ t }}</li>{% endfor %}</ol></div>
+    </article>
+  {% endfor %}
+  </section>
+
+  <section class="card pub-foot"><h2>Done testing?</h2><p>Tell us what worked, what was confusing and what's missing. Every answer is read by the founder.</p><a class="btn primary" href="/feedback">Give feedback</a></section>
+</div>
+{% endblock %}

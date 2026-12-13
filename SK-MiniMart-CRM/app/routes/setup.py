@@ -142,6 +142,9 @@ async def user_update(uid: int, request: Request, db: Session = Depends(get_db),
     _hr(user)
     target = get_scoped(db, User, uid, user)
     t = db.get(Tenant, user.tenant_id)
+    from ..demo import LOCKED_MSG, locked_ids
+    if target.id in locked_ids(t):
+        return back("/setup/users", request, LOCKED_MSG, "error")
     if f.get("action") == "toggle":
         if target.id == user.id:
             return back("/setup/users", request, "You can't deactivate yourself.", "error")

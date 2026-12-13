@@ -1,0 +1,25 @@
+{% if sent %}
+<div class="card fb-done"><h2>Thank you!</h2><p>Your feedback reached Sathish. It really helps make the CRM better.</p>
+  <p><a class="btn" href="{{ '/' if user else '/demo' }}">{{ 'Back to the CRM' if user else 'Back to the demo' }}</a> <a class="btn ghost" href="/feedback">Send more</a></p></div>
+{% else %}
+<form method="post" action="/feedback" class="card stack fb"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <h2>Feedback on SK Mini Mart CRM</h2>
+  <p class="small muted">About 2 minutes. Only the founder reads it. {% if user %}We'll note that you tested as <b>{{ user.name }} · {{ user.job_title }}</b>.{% endif %}</p>
+  <div class="fb-row"><label>Your name<input name="name" required maxlength="120" value="{{ user.name if user and tenant and tenant.settings.get('demo') is not true else '' }}" autocomplete="name"></label>
+    <label>Phone or email (optional, if we may contact you)<input name="contact" maxlength="160" autocomplete="email"></label></div>
+  <label>Which login did you mostly try?<select name="tested_as"><option value="">Choose…</option>{% for t in tested %}<option>{{ t }}</option>{% endfor %}</select></label>
+  {% for key, q in [('overall', 'Overall, how good is it?'), ('ease', 'How easy was it to find things?'), ('looks', 'How do you like the look and colours?')] %}
+  <fieldset class="stars"><legend>{{ q }}{% if key == 'overall' %} <span class="req">required</span>{% endif %}</legend>
+    {% for n in range(5, 0, -1) %}<input type="radio" id="{{ key }}{{ n }}" name="{{ key }}" value="{{ n }}"{% if key == 'overall' and n == 5 %} required{% endif %}><label for="{{ key }}{{ n }}" title="{{ n }} star{{ 's' if n > 1 }}">★</label>{% endfor %}
+  </fieldset>{% endfor %}
+  <fieldset class="pick"><legend>Did the voice assistant (Speak button) work for you?</legend>
+    <label><input type="radio" name="voice" value="worked"> Worked well</label><label><input type="radio" name="voice" value="problems"> Had problems</label><label><input type="radio" name="voice" value="not tried"> Didn't try</label></fieldset>
+  <fieldset class="pick"><legend>Would you use this (or recommend it) for a business?</legend>
+    <label><input type="radio" name="would_use" value="yes"> Yes</label><label><input type="radio" name="would_use" value="maybe"> Maybe</label><label><input type="radio" name="would_use" value="no"> No</label></fieldset>
+  <label>What did you like?<textarea name="liked" maxlength="3000" rows="3"></textarea></label>
+  <label>What was confusing, slow or broken? (which page?)<textarea name="problems" maxlength="3000" rows="3"></textarea></label>
+  <label>What's missing that you'd want?<textarea name="wanted" maxlength="3000" rows="3"></textarea></label>
+  <fieldset class="pick"><legend>You tested on a</legend><label><input type="radio" name="device" value="Phone"> Phone</label><label><input type="radio" name="device" value="Laptop"> Laptop</label><label><input type="radio" name="device" value="Tablet"> Tablet</label></fieldset>
+  <button class="btn primary" type="submit">Send feedback</button>
+</form>
+{% endif %}

@@ -16,6 +16,12 @@ DEPTS = [("Sales", "sales"), ("Marketing", "marketing"), ("Customer support", "s
          ("Finance & accounts", "accounts"), ("Payroll", "payroll"), ("People & HR", "hr"), ("Legal", "legal"),
          ("Procurement & inventory", "procurement"), ("IT & admin", "it")]
 DEMO_VERSION = 7  # bump when the demo people or data change: an older demo database is then rebuilt
+# The sample people's email domain. Changed only while the separate demo company for testers is being built.
+DOM = "skminimart.com"
+DEMO_PASSWORD: str | None = None  # one shared password for the demo company's logins (testers), else random per person
+DEMO_SLUG = "demo"
+DEMO_DOMAIN = "skdemo.example"  # .example never receives real mail
+DEMO_SHARED_PASSWORD = "SkDemo@2026"
 DEFAULT_SETTINGS = {"mql_score": 50, "sql_score": 75, "discount_limit": 10, "default_meeting_mode": "Google Meet"}
 
 
@@ -83,51 +89,51 @@ def _demo_people_and_data(db, t, d, owner):
 
     def person(name, email, role, dept, manager, title, code):
         u = add_user(db, t, name, email, role, d[dept] if dept else None, manager=manager, title=title, code=code,
-                     password=(pw := secrets.token_urlsafe(9)))
+                     password=(pw := DEMO_PASSWORD or secrets.token_urlsafe(9)))
         logins.append((title, name, email, pw))
         return u
 
-    cfo = person("Meenakshi R", "meenakshi.cfo@skminimart.com", "cxo", "accounts", owner, "CFO", "SKM002")
-    coo = person("Prakash V", "prakash.coo@skminimart.com", "cxo", "sales", owner, "COO", "SKM003")
-    cwo = person("Lavanya S", "lavanya.cwo@skminimart.com", "cxo", "hr", owner, "CWO (Chief Workforce Officer)", "SKM004")
+    cfo = person("Meenakshi R", f"meenakshi.cfo@{DOM}", "cxo", "accounts", owner, "CFO", "SKM002")
+    coo = person("Prakash V", f"prakash.coo@{DOM}", "cxo", "sales", owner, "COO", "SKM003")
+    cwo = person("Lavanya S", f"lavanya.cwo@{DOM}", "cxo", "hr", owner, "CWO (Chief Workforce Officer)", "SKM004")
     # Sales
-    divya = person("Sakthivel M", "sakthivel.sales@skminimart.com", "dept_head", "sales", coo, "Head of Sales", "SKM010")
-    arun = person("Arun K", "arun.k@skminimart.com", "manager", "sales", divya, "Sales Team Lead", "SKM011")
-    sneha = person("Sneha J", "sneha.j@skminimart.com", "senior", "sales", arun, "Senior Sales Executive", "SKM012")
-    kavin = person("Kavin R", "kavin.r@skminimart.com", "member", "sales", arun, "Sales Executive", "SKM013")
-    person("Priyanka M", "priyanka.m@skminimart.com", "member", "sales", sneha, "Sales Executive", "SKM014")
+    divya = person("Sakthivel M", f"sakthivel.sales@{DOM}", "dept_head", "sales", coo, "Head of Sales", "SKM010")
+    arun = person("Arun K", f"arun.k@{DOM}", "manager", "sales", divya, "Sales Team Lead", "SKM011")
+    sneha = person("Sneha J", f"sneha.j@{DOM}", "senior", "sales", arun, "Senior Sales Executive", "SKM012")
+    kavin = person("Kavin R", f"kavin.r@{DOM}", "member", "sales", arun, "Sales Executive", "SKM013")
+    person("Priyanka M", f"priyanka.m@{DOM}", "member", "sales", sneha, "Sales Executive", "SKM014")
     # Marketing
-    nisha = person("Krishnaveni R", "krishnaveni.marketing@skminimart.com", "dept_head", "marketing", coo, "Head of Marketing", "SKM030")
-    vimal = person("Vimal R", "vimal.r@skminimart.com", "senior", "marketing", nisha, "Senior Marketing Executive", "SKM031")
-    person("Keerthana S", "keerthana.s@skminimart.com", "member", "marketing", vimal, "Marketing Executive", "SKM032")
+    nisha = person("Krishnaveni R", f"krishnaveni.marketing@{DOM}", "dept_head", "marketing", coo, "Head of Marketing", "SKM030")
+    vimal = person("Vimal R", f"vimal.r@{DOM}", "senior", "marketing", nisha, "Senior Marketing Executive", "SKM031")
+    person("Keerthana S", f"keerthana.s@{DOM}", "member", "marketing", vimal, "Marketing Executive", "SKM032")
     # Customer support
-    gokul = person("Gokul T", "gokul.support@skminimart.com", "dept_head", "support", coo, "Head of Customer Support", "SKM040")
-    person("Deepa K", "deepa.k@skminimart.com", "member", "support", gokul, "Support Executive", "SKM041")
+    gokul = person("Gokul T", f"gokul.support@{DOM}", "dept_head", "support", coo, "Head of Customer Support", "SKM040")
+    person("Deepa K", f"deepa.k@{DOM}", "member", "support", gokul, "Support Executive", "SKM041")
     # Contact management
-    anand = person("Anand P", "anand.p@skminimart.com", "dept_head", "contacts", coo, "Head of Contact Management", "SKM045")
-    person("Swetha L", "swetha.l@skminimart.com", "member", "contacts", anand, "Data Executive", "SKM046")
+    anand = person("Anand P", f"anand.p@{DOM}", "dept_head", "contacts", coo, "Head of Contact Management", "SKM045")
+    person("Swetha L", f"swetha.l@{DOM}", "member", "contacts", anand, "Data Executive", "SKM046")
     # Finance & accounts
-    revathi = person("Revathi M", "revathi.accounts@skminimart.com", "dept_head", "accounts", cfo, "Head of Accounts", "SKM020")
-    person("Karthikeyan S", "karthikeyan.s@skminimart.com", "senior", "accounts", revathi, "Senior Accountant", "SKM022")
-    person("Bala K", "bala.accounts@skminimart.com", "member", "accounts", revathi, "Accounts Executive", "SKM021")
+    revathi = person("Revathi M", f"revathi.accounts@{DOM}", "dept_head", "accounts", cfo, "Head of Accounts", "SKM020")
+    person("Karthikeyan S", f"karthikeyan.s@{DOM}", "senior", "accounts", revathi, "Senior Accountant", "SKM022")
+    person("Bala K", f"bala.accounts@{DOM}", "member", "accounts", revathi, "Accounts Executive", "SKM021")
     # Payroll
-    saranya = person("Saranya V", "saranya.payroll@skminimart.com", "dept_head", "payroll", cfo, "Payroll Manager", "SKM060")
-    person("Mohan R", "mohan.r@skminimart.com", "member", "payroll", saranya, "Payroll Executive", "SKM061")
+    saranya = person("Saranya V", f"saranya.payroll@{DOM}", "dept_head", "payroll", cfo, "Payroll Manager", "SKM060")
+    person("Mohan R", f"mohan.r@{DOM}", "member", "payroll", saranya, "Payroll Executive", "SKM061")
     # People & HR
-    hema = person("Hema N", "hema.hr@skminimart.com", "dept_head", "hr", cwo, "HR Manager", "SKM050")
-    ramya = person("Ramya D", "ramya.d@skminimart.com", "member", "hr", hema, "HR Executive", "SKM051")
-    person("Priya A", "priya.a@skminimart.com", "assistant", "hr", ramya, "HR Assistant", "SKM052")
+    hema = person("Hema N", f"hema.hr@{DOM}", "dept_head", "hr", cwo, "HR Manager", "SKM050")
+    ramya = person("Ramya D", f"ramya.d@{DOM}", "member", "hr", hema, "HR Executive", "SKM051")
+    person("Priya A", f"priya.a@{DOM}", "assistant", "hr", ramya, "HR Assistant", "SKM052")
     # Legal
-    jayanthi = person("Jayanthi N", "jayanthi.legal@skminimart.com", "dept_head", "legal", owner, "Legal Counsel", "SKM070")
-    person("Harish B", "harish.b@skminimart.com", "member", "legal", jayanthi, "Legal Associate", "SKM071")
+    jayanthi = person("Jayanthi N", f"jayanthi.legal@{DOM}", "dept_head", "legal", owner, "Legal Counsel", "SKM070")
+    person("Harish B", f"harish.b@{DOM}", "member", "legal", jayanthi, "Legal Associate", "SKM071")
     # Procurement & inventory
-    selvam = person("Selvam K", "selvam.procurement@skminimart.com", "dept_head", "procurement", coo, "Head of Procurement", "SKM080")
-    person("Naveen G", "naveen.g@skminimart.com", "member", "procurement", selvam, "Stores Executive", "SKM081")
+    selvam = person("Selvam K", f"selvam.procurement@{DOM}", "dept_head", "procurement", coo, "Head of Procurement", "SKM080")
+    person("Naveen G", f"naveen.g@{DOM}", "member", "procurement", selvam, "Stores Executive", "SKM081")
     # IT & admin (the IT head is the system admin)
-    vignesh = person("Vignesh A", "vignesh.it@skminimart.com", "admin", "it", coo, "IT & Systems Admin", "SKM090")
+    vignesh = person("Vignesh A", f"vignesh.it@{DOM}", "admin", "it", coo, "IT & Systems Admin", "SKM090")
     d["it"].head_user_id = vignesh.id
-    person("Rahul S", "rahul.s@skminimart.com", "member", "it", vignesh, "IT Support", "SKM091")
-    if not settings.TESTING:
+    person("Rahul S", f"rahul.s@{DOM}", "member", "it", vignesh, "IT Support", "SKM091")
+    if not settings.TESTING and not DEMO_PASSWORD:
         f = DATA_DIR / "demo-logins.txt"
         lines = ["SK Mini Mart CRM — demo team logins (private: don't share or upload)", "",
                  f"{'Title':<32}{'Name':<16}{'Email':<38}Password"]
@@ -246,9 +252,9 @@ def _demo_hr_finance(db, t):
         b, h, sp = pay.get(u.role, (12000, 4800, 2000))
         db.add(SalaryStructure(tenant_id=t.id, user_id=u.id, basic=b, hra=h, special=sp, esi=True, pf=True,
                                professional_tax=208 if b >= 20000 else 0, monthly_tds=round(b * 0.08) if b >= 40000 else 0))
-    kavin = db.scalars(select(User).where(User.email == "kavin.r@skminimart.com")).first()
-    sneha = db.scalars(select(User).where(User.email == "sneha.j@skminimart.com")).first()
-    arun = db.scalars(select(User).where(User.email == "hema.hr@skminimart.com")).first()  # People & HR decides leave
+    kavin = db.scalars(select(User).where(User.email == f"kavin.r@{DOM}")).first()
+    sneha = db.scalars(select(User).where(User.email == f"sneha.j@{DOM}")).first()
+    arun = db.scalars(select(User).where(User.email == f"hema.hr@{DOM}")).first()  # People & HR decides leave
     start = now() + timedelta(days=3)
     db.add(LeaveRequest(tenant_id=t.id, user_id=kavin.id, kind="Casual leave", start_date=start.replace(hour=0, minute=0, second=0, microsecond=0),
                         end_date=start.replace(hour=0, minute=0, second=0, microsecond=0), days=1, reason="Family function in Erode",
@@ -279,7 +285,7 @@ def _demo_departments(db, t):
             p.cost, p.stock, p.reorder_level, p.monthly_need = stock[p.name]
     db.flush()
     stock_agent.check(db, t.id)
-    legal = db.scalars(select(User).where(User.email == "jayanthi.legal@skminimart.com")).first()
+    legal = db.scalars(select(User).where(User.email == f"jayanthi.legal@{DOM}")).first()
     for title, party, kind, value, start, days, status in [
             ("Annual supply agreement", "Raman Textiles", "Customer", 1200000, -335, 30, "signed"),
             ("Godown lease", "Ambigai Properties", "Lease", 300000, -120, 245, "signed"),
@@ -287,9 +293,9 @@ def _demo_departments(db, t):
             ("Mutual NDA", "Kovai Logistics", "NDA", 0, 0, 730, "draft")]:
         db.add(Contract(tenant_id=t.id, title=title, party=party, kind=kind, value=value, start_date=now() + timedelta(days=start),
                         end_date=now() + timedelta(days=days), status=status, owner_id=legal.id if legal else None))
-    for email, subject, body in [("kavin.r@skminimart.com", "November salary looks less than expected",
+    for email, subject, body in [(f"kavin.r@{DOM}", "November salary looks less than expected",
                                   "My November salary seems about ₹1,500 less. Can you check the deductions?"),
-                                 ("sneha.j@skminimart.com", "Laptop very slow, can't open the CRM quickly",
+                                 (f"sneha.j@{DOM}", "Laptop very slow, can't open the CRM quickly",
                                   "My laptop takes 5 minutes to start. Please check.")]:
         who = db.scalars(select(User).where(User.email == email)).first()
         tk = Ticket(tenant_id=t.id, subject=subject, category="Other", raised_by=who.id)
@@ -480,7 +486,7 @@ def _demo_more(db, t):
                     assigned_to=U("deepa.k").id if U("deepa.k") else None, status=status,
                     answer="Sent the invoice copy by email." if status == "answered" else "", created_at=now() - timedelta(days=rnd.randint(0, 6))))
     # ---- someone asking to join, and a bank change waiting for Payroll
-    db.add(AccessRequest(tenant_id=t.id, company_code=t.slug, name="Vasanth R", email="vasanth.r@skminimart.com", phone="+919812345670",
+    db.add(AccessRequest(tenant_id=t.id, company_code=t.slug, name="Vasanth R", email=f"vasanth.r@{DOM}", phone="+919812345670",
                          role_wanted="member", department_wanted="Sales", note="Joined on Monday as Sales Executive, Erode route"))
     if U("priyanka.m"):
         db.add(ChangeRequest(tenant_id=t.id, user_id=U("priyanka.m").id, kind="bank",

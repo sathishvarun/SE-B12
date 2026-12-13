@@ -12,7 +12,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from .config import settings
 from .db import Base, engine
-from .routes import (agents, api, auth, crm, erp_extra, finance, sales_extra, helpdesk, insights, inventory, legal, marketing, pages, people, platform,
+from .routes import (agents, api, auth, crm, demo, erp_extra, finance, sales_extra, helpdesk, insights, inventory, legal, marketing, pages, people, platform,
                      service, setup)
 from .security import LoginRequired
 from .web import render
@@ -58,6 +58,8 @@ async def lifespan(app: FastAPI):
     from .seed import seed
     seed(quiet_owner=bool(cleared))
     restore_ceo_login()
+    from .demo import ensure_demo_company
+    ensure_demo_company()
     worker = None
     if not settings.TESTING:
         worker = threading.Thread(target=_journey_loop, daemon=True)
@@ -106,5 +108,5 @@ async def _http_error(request: Request, exc: HTTPException):
 
 
 app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "static")), name="static")
-for module in (auth, pages, crm, sales_extra, erp_extra, marketing, service, people, finance, helpdesk, legal, inventory, insights, agents, setup, platform, api):
+for module in (auth, demo, pages, crm, sales_extra, erp_extra, marketing, service, people, finance, helpdesk, legal, inventory, insights, agents, setup, platform, api):
     app.include_router(module.router)

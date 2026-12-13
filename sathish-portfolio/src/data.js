@@ -332,7 +332,7 @@ window.PROFILE = {
     "fastapi",
     "docker"
    ],
-   "live": "https://skcrm.sathishsakthivel.tech",
+   "live": "https://skcrm.sathishsakthivel.tech/demo",
    "code": "https://github.com/sathishvarun/SE-B12/tree/main/SK-MiniMart-CRM"
   },
   {
@@ -1432,7 +1432,7 @@ window.PROFILE = {
   },
   {
    "q": "Which projects are live right now?",
-   "a": "Live now — five major products: SK Mini Mart CRM + ERP at skcrm.sathishsakthivel.tech, Kural at kural.sathishsakthivel.tech, Kalam at kalam.sathishsakthivel.tech, Kanakku at kanakku.sathishsakthivel.tech and Virundhu at virundhu.sathishsakthivel.tech. Also live: the AI Help Desk at helpdesk.sathishsakthivel.tech, the AI Customer Support Desk at support.sathishsakthivel.tech, Beldex AI at demo.sathishsakthivel.tech, a self-hosted n8n, and this portfolio."
+   "a": "Live now — five major products: SK Mini Mart CRM + ERP at skcrm.sathishsakthivel.tech (try it at /demo), Kural at kural.sathishsakthivel.tech, Kalam at kalam.sathishsakthivel.tech, Kanakku at kanakku.sathishsakthivel.tech and Virundhu at virundhu.sathishsakthivel.tech. Also live: the AI Help Desk at helpdesk.sathishsakthivel.tech, the AI Customer Support Desk at support.sathishsakthivel.tech, Beldex AI at demo.sathishsakthivel.tech, a self-hosted n8n, and this portfolio."
   }
  ],
  "blog": [

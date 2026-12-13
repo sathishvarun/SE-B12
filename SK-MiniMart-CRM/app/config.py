@@ -94,6 +94,8 @@ class Settings:
     LIVE_MODE = (not TESTING and not (DATA_DIR / "load-sample-data").exists()
                  and ((DATA_DIR / "live-mode").exists() or (DATA_DIR / "clear-sample-data").exists()))
     SEED_DEMO = _bool("SEED_DEMO", True) and not LIVE_MODE
+    # A separate demo company for friends and testers (shared password, one-click logins, feedback form). Never touches your real company.
+    DEMO_COMPANY = _bool("DEMO_COMPANY", True) and not TESTING
 
 
 settings = Settings()

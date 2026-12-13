@@ -65,7 +65,9 @@ async def login(request: Request, db: Session = Depends(get_db)):
     if locked:
         return render(request, "auth/login.html", status_code=423, error=locked, email=email, next=nxt)
     if not verify_password(password, user.password_hash):
-        register_failed_login(user)
+        from ..demo import is_shared_login
+        if not is_shared_login(db, user):  # one tester's typos must not lock the shared demo login for everyone
+            register_failed_login(user)
         audit(db, request, user, "login_failed")
         db.commit()
         return render(request, "auth/login.html", status_code=401, error=GENERIC_FAIL, email=email, next=nxt)
@@ -108,7 +110,8 @@ async def forgot(request: Request, db: Session = Depends(get_db)):
     f = await read_form(request)
     if not rate_limited(f"forgot:{client_ip(request)}", 5, 900):
         user = db.scalars(select(User).where(User.email == f.get("email", "").lower(), User.active.is_(True))).first()
-        if user:
+        from ..demo import is_shared_login
+        if user and not is_shared_login(db, user):
             send_set_password_mail(user, "reset")
             audit(db, request, user, "password_reset_requested")
             db.commit()
@@ -126,7 +129,8 @@ def reset_page(request: Request, token: str, db: Session = Depends(get_db)):
 async def reset(request: Request, token: str, db: Session = Depends(get_db)):
     f = await read_form(request)
     user = read_reset_token(db, token)
-    if not user:
+    from ..demo import is_shared_login
+    if not user or is_shared_login(db, user):
         return render(request, "auth/reset.html", token=token, valid=False)
     pw, pw2 = f.get("password", ""), f.get("password2", "")
     problem = password_problem(pw) or (None if pw == pw2 else "The two passwords don't match.")
@@ -190,6 +194,9 @@ async def me_save(request: Request, db: Session = Depends(get_db), user: User = 
     f = await read_form(request)
     user = db.get(User, user.id)
     action = f.get("action")
+    from ..demo import LOCKED_MSG, is_shared_login
+    if action != "profile" and is_shared_login(db, user):
+        return back("/me", request, LOCKED_MSG, "error")
     if action == "profile":
         user.language = "ta" if f.get("language") == "ta" else "en"
         user.phone = f.get("phone", "")[:30]

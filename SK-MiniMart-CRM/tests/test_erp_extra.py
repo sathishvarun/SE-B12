@@ -6,7 +6,7 @@ from sqlalchemy import select
 from app.db import SessionLocal
 from app.models import Asset, Attendance, Expense, ExpenseClaim, Product, PurchaseRequest, Supplier, Task, User, now
 from app.services.mailer import OUTBOX
-from conftest import login, page_token
+from conftest import login, page_token, real_tid
 
 
 def _uid(email):
@@ -86,8 +86,8 @@ def test_assets_by_it_shown_on_profile(started):
 
 def test_purchase_order_to_supplier_and_receive(started):
     with SessionLocal() as db:
-        p = db.scalars(select(Product).where(Product.name == "Ponni rice 25 kg")).first()
-        sup = db.scalars(select(Supplier).where(Supplier.name == "Kovai Wholesale Traders")).first()
+        p = db.scalars(select(Product).where(Product.tenant_id == real_tid(), Product.name == "Ponni rice 25 kg")).first()
+        sup = db.scalars(select(Supplier).where(Supplier.tenant_id == real_tid(), Supplier.name == "Kovai Wholesale Traders")).first()
         pr = PurchaseRequest(tenant_id=p.tenant_id, product_id=p.id, qty=10, est_cost=20000, status="approved", raised_by=_uid("naveen.g@skminimart.com"))
         db.add(pr)
         db.commit()
@@ -105,7 +105,7 @@ def test_purchase_order_to_supplier_and_receive(started):
     naveen.post(f"/inventory/purchases/{pid}", data={"csrf": tok, "decision": "received"})
     with SessionLocal() as db:
         assert db.get(PurchaseRequest, pid).status == "received"
-        assert db.scalars(select(Product).where(Product.name == "Ponni rice 25 kg")).first().stock == stock0 + 10
+        assert db.scalars(select(Product).where(Product.tenant_id == real_tid(), Product.name == "Ponni rice 25 kg")).first().stock == stock0 + 10
     assert login("kavin.r@skminimart.com").get("/inventory/suppliers").status_code == 403
 
 

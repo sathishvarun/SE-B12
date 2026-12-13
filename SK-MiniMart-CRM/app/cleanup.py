@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from .config import DATA_DIR, settings
 from .models import Base, Department, Tenant, User
 
-KEEP = {"tenants", "departments", "users"}
+KEEP = {"feedback", "tenants", "departments", "users"}
 LIVE_MARKER = DATA_DIR / "live-mode"
 CLEAR_MARKER = DATA_DIR / "clear-sample-data"
 LOAD_MARKER = DATA_DIR / "load-sample-data"

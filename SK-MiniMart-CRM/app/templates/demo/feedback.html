@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Feedback · SK Mini Mart CRM{% endblock %}
+{% block content %}<div class="fb-wrap">{% include "demo/_feedback_form.html" %}</div>{% endblock %}
+{% block public %}
+<div class="pub">
+  <header class="pub-top"><a class="brand dark" href="/demo"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>Feedback</span></span></a>
+    <nav class="pub-links"><a href="/demo" class="btn small ghost">Try the demo</a></nav></header>
+  {% if flash %}<div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div>{% endif %}
+  <div class="fb-wrap">{% include "demo/_feedback_form.html" %}</div>
+</div>
+{% endblock %}

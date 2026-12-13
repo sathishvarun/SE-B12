@@ -7,7 +7,7 @@ from app.agents import collections_agent
 from app.db import SessionLocal
 from app.models import Account, Contact, Invoice, Opportunity, Product, Quote, SalesTarget, User, now
 from app.services.mailer import OUTBOX
-from conftest import login, page_token
+from conftest import login, page_token, real_tid
 
 CEO = ("owner@skminimart.com", "OwnerPass2026")
 
@@ -23,8 +23,8 @@ def _new_mail(before):
 
 def test_quote_to_invoice_to_payment(started):
     with SessionLocal() as db:
-        o = db.scalars(select(Opportunity).where(Opportunity.name == "Hotel Annam — monthly rice and oil")).first()
-        rice = db.scalars(select(Product).where(Product.name == "Ponni rice 25 kg")).first()
+        o = db.scalars(select(Opportunity).where(Opportunity.tenant_id == real_tid(), Opportunity.name == "Hotel Annam — monthly rice and oil")).first()
+        rice = db.scalars(select(Product).where(Product.tenant_id == real_tid(), Product.name == "Ponni rice 25 kg")).first()
         oid, pid, disc = o.id, rice.id, o.discount_pct or 0
     rep = login("kavin.r@skminimart.com")
     tok = page_token(rep, f"/opportunities/{oid}")
@@ -68,7 +68,7 @@ def test_quote_to_invoice_to_payment(started):
 
 def test_collections_agent_reminds_weekly_then_asks_for_a_call(started):
     with SessionLocal() as db:
-        acc = db.scalars(select(Account).where(Account.name == "Hotel Annam")).first()
+        acc = db.scalars(select(Account).where(Account.tenant_id == real_tid(), Account.name == "Hotel Annam")).first()
         inv = Invoice(tenant_id=acc.tenant_id, number="TEST/LATE/1", account_id=acc.id, customer_name=acc.name, items=[], taxable=10000,
                       cgst=250, sgst=250, total=10500, status="issued", issued_on=now() - timedelta(days=40), due_on=now() - timedelta(days=25))
         db.add(inv)
@@ -117,7 +117,7 @@ def test_targets_set_by_head_shown_to_rep_and_ceo(started):
 
 def test_credit_limit_only_by_heads(started):
     with SessionLocal() as db:
-        aid = db.scalars(select(Account).where(Account.name == "Hotel Annam")).first().id
+        aid = db.scalars(select(Account).where(Account.tenant_id == real_tid(), Account.name == "Hotel Annam")).first().id
     rep = login("kavin.r@skminimart.com")
     tok = page_token(rep, f"/accounts/{aid}")
     rep.post(f"/accounts/{aid}/edit", data={"csrf": tok, "credit_limit": "9999999", "customer_type": "Hotel", "pincode": "638001"})
@@ -147,7 +147,8 @@ def test_import_contacts_skips_duplicates(started):
         c = db.scalars(select(Contact).where(Contact.email == "malar@newshop.example")).first()
         assert c and c.consent_email and c.source == "import" and c.account.name == "Malar Stores"
         assert db.scalars(select(Contact).where(Contact.first_name == "NoContact")).first() is None
-        assert len(list(db.scalars(select(Contact).where(Contact.email == "ramesh@hotelannam.example")))) == 1
+        tid = db.scalars(select(User).where(User.email == "anand.p@skminimart.com")).first().tenant_id
+        assert len(list(db.scalars(select(Contact).where(Contact.tenant_id == tid, Contact.email == "ramesh@hotelannam.example")))) == 1
     # Uploading again adds nobody
     r = anand.post("/contacts/import", data={"csrf": page_token(anand, "/contacts/import")},
                    files={"file": ("list.csv", csv_text.encode(), "text/csv")})

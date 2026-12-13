@@ -4,12 +4,14 @@ A CRM and ERP for businesses that sell to other businesses, built by SK Mini Mar
 
 Many companies can use one installation. Each company's data is kept completely separate. Inside a company, every person sees only what their role and department allow.
 
-**Live:** https://skcrm.sathishsakthivel.tech (HTTPS, Let's Encrypt). Logins are given privately by the owner.
+**Live:** https://skcrm.sathishsakthivel.tech (HTTPS, Let's Encrypt).
+**Try it yourself:** https://skcrm.sathishsakthivel.tech/demo — one-click logins for the CEO, CFO, COO, HR, IT admin, sales and more, in a separate demo company. Then tell us what you think on the [feedback form](https://skcrm.sathishsakthivel.tech/feedback).
 
 ---
 
 ## Contents
 
+1. [Try the demo](#try-the-demo)
 1. [How it fits together](#how-it-fits-together)
 2. [Who sees what — every login](#who-sees-what--every-login)
 3. [Voice assistant — speak instead of typing](#voice-assistant--speak-instead-of-typing)
@@ -22,6 +24,31 @@ Many companies can use one installation. Each company's data is kept completely 
 10. [Tests](#tests)
 11. [Live server](#live-server)
 12. [Folder structure](#folder-structure)
+
+---
+
+## Try the demo
+
+```mermaid
+flowchart LR
+    F[Friend / tester] --> D["/demo page<br/>pick a login"]
+    D -->|one click| C["Demo company<br/>SK Mini Mart — Demo"]
+    C --> R{Role}
+    R --> CEO[CEO: business overview]
+    R --> CFO[CFO: finance + payroll]
+    R --> HR[HR: logins, roles, leave]
+    R --> IT[IT admin: system only]
+    R --> S[Sales: leads, quotes, voice]
+    C --> FB["Feedback form<br/>stars + comments"]
+    FB --> O["Owner's feedback inbox<br/>averages, CSV, demo reset"]
+```
+
+- **/demo** lists every demo login with what it **can open**, what it **can't open**, and three things to try. The menus shown there are read from the running app, so they are always accurate.
+- Each card has a **Sign in as…** button. Testers who prefer typing use the email on the card and the shared demo password shown on the page.
+- The demo company is **completely separate** from the real company: its own people (`@skdemo.example`), customers, invoices and payroll. Its CEO is not the platform owner.
+- **Shared logins are locked**: their passwords, sign-in settings and on/off status can't be changed, and wrong passwords never lock them, so every tester gets the same experience.
+- **Feedback** (`/feedback`, also in every page's banner and the profile menu): overall, ease and look ratings, voice assistant, would-you-use, liked / problems / wanted, device. The owner reads it at **Tester feedback** (`/platform/feedback`): averages, newest first, mark read or done, download CSV, and **Reset demo company** to fresh sample data. Feedback is never deleted by a reset.
+- Turn the demo company off with `DEMO_COMPANY=false` in `.env`.
 
 ---
 
@@ -391,7 +418,7 @@ source .venv/bin/activate
 python -m pytest -q
 ```
 
-77 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, and the **voice assistant** (Tamil and English, role checks, forged-field attempts). They pass on SQLite and on PostgreSQL 16 with row-level security.
+84 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, the **voice assistant** (Tamil and English, role checks, forged-field attempts), and the **demo company** (one-click logins, locked shared logins, feedback inbox, reset). They pass on SQLite and on PostgreSQL 16 with row-level security.
 
 ---
 
