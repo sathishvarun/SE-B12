@@ -5,6 +5,13 @@
   // Bar widths come from data-w (0–100) so no inline styles are needed
   document.querySelectorAll('[data-w]').forEach(el => { el.style.width = Math.max(2, Math.min(100, +el.dataset.w || 0)) + '%'; });
 
+  // Saved / error messages pop up and fade away (errors stay a little longer)
+  document.querySelectorAll('.toasts .flash').forEach(t => {
+    const hide = () => { t.classList.add('out'); setTimeout(() => t.remove(), 320); };
+    setTimeout(hide, t.classList.contains('error') ? 9000 : 4500);
+    t.addEventListener('click', hide);
+  });
+
   // Confirm before risky buttons
   document.querySelectorAll('[data-confirm]').forEach(el => el.addEventListener('click', e => {
     if (!window.confirm(el.dataset.confirm)) e.preventDefault();
@@ -33,6 +40,134 @@
 
   // Auto-submit selects
   document.querySelectorAll('select[data-autosubmit]').forEach(s => s.addEventListener('change', () => s.form.submit()));
+
+  // =========================================================== Interactive layer (v2)
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Thin loading bar while the next page opens
+  const bar = document.createElement('div'); bar.className = 'nprogress'; document.body.appendChild(bar);
+  const startBar = () => { bar.classList.remove('done'); void bar.offsetWidth; bar.classList.add('go'); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const href = a.getAttribute('href');
+    if (href.startsWith('/') && !href.startsWith('//') && !href.includes('.csv') && !href.includes('.xlsx')) startBar();
+  });
+  document.addEventListener('submit', e => { if (!e.defaultPrevented && (e.target.method || '').toLowerCase() === 'post') startBar(); });
+  window.addEventListener('pageshow', () => bar.classList.remove('go'));
+
+  // Cards and tiles ease in as they come into view
+  if (!calm && 'IntersectionObserver' in window) {
+    const items = document.querySelectorAll('main .card, main .app-tile, main .kpi, main .col, .tour-card');
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = Math.min(i % 8, 7) * 40 + 'ms'; io.observe(el); });
+  }
+
+  // Big numbers count up (₹2.79 Cr, ₹3,48,558, 17 …)
+  function countUp(el) {
+    const txt = el.textContent.trim(); const m = txt.match(/[\d,]+(\.\d+)?/);
+    if (!m || el.dataset.counted) return; el.dataset.counted = '1';
+    const raw = m[0], target = parseFloat(raw.replace(/,/g, '')); if (!isFinite(target) || target === 0) return;
+    const dec = (m[1] || '').length ? m[1].length - 1 : 0, commas = raw.includes(','), pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length);
+    const fmt = v => commas ? Math.round(v).toLocaleString('en-IN') : v.toFixed(dec);
+    const t0 = performance.now(), dur = 900;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + fmt(target * e) + post; if (k < 1) requestAnimationFrame(step); else el.textContent = txt; };
+    requestAnimationFrame(step);
+  }
+  if (!calm) {
+    const nums = document.querySelectorAll('.kpi .num, .num, .kpis .kpi b, .pub-pass b:not(.mono)');
+    if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { countUp(en.target); io2.unobserve(en.target); } }));
+      nums.forEach(n => io2.observe(n));
+    }
+  }
+
+  // Bars grow from zero
+  if (!calm) document.querySelectorAll('[data-w]').forEach(el => { const w = el.style.width; el.style.width = '0%'; el.classList.add('grow'); requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; })); });
+
+  // Buttons: soft press ripple
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn, .tab, .chip'); if (!b || calm) return;
+    const r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'ripple';
+    const d = Math.max(r.width, r.height); s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    b.appendChild(s); setTimeout(() => s.remove(), 600);
+  });
+
+  // Table rows open their record when you click anywhere on the row
+  document.querySelectorAll('main table tbody tr').forEach(tr => {
+    const links = tr.querySelectorAll('a[href]'); if (links.length !== 1 || tr.querySelector('form, input, select, button')) return;
+    tr.classList.add('rowlink');
+    tr.addEventListener('click', e => { if (!e.target.closest('a')) { startBar(); location.href = links[0].href; } });
+  });
+
+  // Small pop-up message (used by drag & drop and copy)
+  function toast(text, bad) {
+    let box = document.querySelector('.toasts'); if (!box) { box = document.createElement('div'); box.className = 'toasts'; document.body.appendChild(box); }
+    const t = document.createElement('div'); t.className = 'flash' + (bad ? ' error' : ''); t.setAttribute('role', 'status'); t.textContent = text; box.appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 320); }, bad ? 6000 : 3000);
+  }
+
+  // Lead board: drag a card to another column to change its stage
+  const board = document.querySelector('.board[data-drag]');
+  if (board) {
+    let dragged = null;
+    board.addEventListener('dragstart', e => { const c = e.target.closest('.lcard'); if (!c) return; dragged = c; c.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.dataset.lead); });
+    board.addEventListener('dragend', () => { if (dragged) dragged.classList.remove('dragging'); board.querySelectorAll('.col.over').forEach(c => c.classList.remove('over')); dragged = null; });
+    board.querySelectorAll('.col').forEach(col => {
+      col.addEventListener('dragover', e => { if (!dragged) return; e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', e => { if (!col.contains(e.relatedTarget)) col.classList.remove('over'); });
+      col.addEventListener('drop', async e => {
+        e.preventDefault(); col.classList.remove('over'); if (!dragged) return;
+        const from = dragged.closest('.col'); if (from === col) return;
+        const card = dragged, recount = () => board.querySelectorAll('.col').forEach(c => {
+          const n = c.querySelectorAll('.lcard').length; c.querySelector('.count').textContent = n;
+          let em = c.querySelector('.empty'); if (!n && !em) { em = document.createElement('p'); em.className = 'tiny muted empty'; em.textContent = 'Nothing here.'; c.appendChild(em); } else if (n && em) em.remove();
+        });
+        col.querySelector('.colhead').after(card); recount(); card.classList.add('landed'); setTimeout(() => card.classList.remove('landed'), 700);
+        try {
+          const r = await fetch(`/api/leads/${card.dataset.lead}/stage`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf }, body: JSON.stringify({ stage: col.dataset.stage }) });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(d.error || 'Could not move it.');
+          toast(`${card.querySelector('b').textContent} moved to ${d.label}. The agents will leave it there.`);
+        } catch (err) { from.querySelector('.colhead').after(card); recount(); toast(err.message, true); }
+      });
+    });
+  }
+
+  // Quick jump: Ctrl+K (or ⌘K, or "/") to find any page you can open
+  const links = [...document.querySelectorAll('#mainnav a[href^="/"], .dropmenu a[href^="/"], .app-tile a[href^="/"]')]
+    .map(a => ({ href: a.getAttribute('href'), label: (a.querySelector('b') || a).textContent.trim(), hint: (a.querySelector('span') || {}).textContent || '' }))
+    .filter((v, i, arr) => v.label && arr.findIndex(x => x.href === v.href) === i);
+  if (links.length) {
+    const pal = document.createElement('div'); pal.className = 'palette'; pal.hidden = true;
+    pal.innerHTML = '<div class="pal-box" role="dialog" aria-label="Jump to a page"><input type="search" placeholder="Where to? Type a page, e.g. leave, invoices, leads…" aria-label="Find a page"><ul role="listbox"></ul><p class="pal-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p></div>';
+    document.body.appendChild(pal);
+    const inp = pal.querySelector('input'), ul = pal.querySelector('ul'); let sel = 0, shown = [];
+    const draw = () => {
+      const q = inp.value.toLowerCase().trim();
+      shown = links.filter(l => !q || (l.label + ' ' + l.hint + ' ' + l.href).toLowerCase().includes(q)).slice(0, 9);
+      if (q && document.querySelector('.search input')) shown.push({ href: '/search?q=' + encodeURIComponent(inp.value), label: `Search for “${inp.value}”`, hint: 'customers, deals, people' });
+      sel = Math.min(sel, Math.max(0, shown.length - 1));
+      ul.innerHTML = ''; shown.forEach((l, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.className = i === sel ? 'on' : ''; const b = document.createElement('b'); b.textContent = l.label; const sp = document.createElement('span'); sp.textContent = l.hint; li.append(b, sp); li.addEventListener('click', () => go(i)); ul.appendChild(li); });
+    };
+    const open = () => { pal.hidden = false; inp.value = ''; sel = 0; draw(); inp.focus(); };
+    const close = () => { pal.hidden = true; };
+    const go = i => { const l = shown[i]; if (l) { startBar(); location.href = l.href; } };
+    inp.addEventListener('input', () => { sel = 0; draw(); });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); draw(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+      else if (e.key === 'Enter') { go(sel); e.preventDefault(); }
+    });
+    pal.addEventListener('click', e => { if (e.target === pal) close(); });
+    document.addEventListener('keydown', e => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); pal.hidden ? open() : close(); }
+      else if (e.key === 'Escape' && !pal.hidden) close();
+    });
+    document.querySelectorAll('[data-palette]').forEach(b => b.addEventListener('click', open));
+  }
 
   // ---------------------------------------------------------- Voice assistant (speak instead of typing)
   const vBtn = document.getElementById('voice-btn'), vBox = document.getElementById('voice');

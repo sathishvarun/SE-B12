@@ -357,6 +357,15 @@ flowchart LR
 
 ---
 
+## Design
+
+Light, warm look (deep teal, turmeric and brick on warm paper), one font (Plus Jakarta Sans), and small touches that make it feel alive:
+coloured welcome banner on every Home, numbers that count up, bars that grow, cards that ease in as you scroll, a thin loading bar between pages,
+**drag & drop** on the lead board, **Ctrl+K quick jump** to any page you can open, clickable table rows, pop-up messages that fade away,
+and round Speak / Help buttons that never cover your work. Everything respects "reduce motion" settings and works on phones.
+
+---
+
 ## Security
 
 | Risk | Protection |
@@ -419,7 +428,7 @@ source .venv/bin/activate
 python -m pytest -q
 ```
 
-85 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, the **voice assistant** (Tamil and English, role checks, forged-field attempts), and the **demo company** (one-click logins, locked shared logins, feedback inbox, reset). They pass on SQLite and on PostgreSQL 16 with row-level security.
+87 tests cover company isolation, role limits, CSRF, lockout, the agent flow, discount approvals, journeys, Quick help scoping, seats, access requests, erasure, company-email-only sign-in, leave, payroll maths and privacy, GST invoices, per-department menus, helpdesk routing, encrypted bank changes, purchase limits, quotations, payments and collections, targets, CSV import, tasks, attendance, claims, assets, suppliers, the org chart, clean start, the **voice assistant** (Tamil and English, role checks, forged-field attempts), the **demo company** (one-click logins, locked shared logins, feedback inbox, reset), and **drag & drop** on the lead board. `python tools/qa/sweep.py http://localhost:8000` opens every menu page as six roles on laptop and phone and reports errors, failed requests and sideways scrolling (last run: 230 page views, 0 issues). They pass on SQLite and on PostgreSQL 16 with row-level security.
 
 ---
 

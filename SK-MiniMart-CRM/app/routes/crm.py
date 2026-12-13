@@ -120,7 +120,7 @@ def leads_page(request: Request, q: str = "", view: str = "board", stage: str = 
     columns = [(s, STAGE_LABEL[s], [l for l in leads if l.stage == s]) for s in ["new", "nurturing", "mql", "sql", "opportunity"]]
     owners = {u.id: u.name for u in db.scalars(select(User).where(User.tenant_id == user.tenant_id))}
     return render(request, "sales/leads.html", leads=leads, columns=columns, q=q, view=view, stage=stage, owners=owners,
-                  stages=LEAD_STAGES, labels=STAGE_LABEL)
+                  stages=LEAD_STAGES, labels=STAGE_LABEL, can_drag=can_edit(user))
 
 
 @router.get("/leads/{lead_id}")
@@ -143,6 +143,27 @@ async def lead_stage(lead_id: int, request: Request, db: Session = Depends(get_d
             + (" (locked)" if lead.stage_locked else ""), target_type="lead", target_id=lead.id)
         db.commit()
     return back(f"/contacts/{lead.contact_id}", request, "Stage updated.")
+
+
+@router.post("/api/leads/{lead_id}/stage")
+async def lead_stage_drag(lead_id: int, request: Request, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    """Drag a card on the lead board to another column. Same checks as the form: CSRF, edit rights, own records only."""
+    from .api import _check_header_csrf, _json
+    _check_header_csrf(request)
+    need_module(user, "leads")
+    _need_edit(user)
+    data = await _json(request)
+    stage = str(data.get("stage", ""))
+    if stage not in LEAD_STAGES:
+        raise HTTPException(400, "Unknown stage.")
+    lead = get_scoped(db, Lead, lead_id, user)
+    old = lead.stage
+    if old != stage:
+        lead.stage, lead.stage_locked = stage, True  # a person moved it, so agents won't move it back
+        log(db, user.tenant_id, "Person", "Stage changed by hand", f"{user.name}: {old.upper()} → {stage.upper()} (dragged on board, locked)",
+            target_type="lead", target_id=lead.id)
+        db.commit()
+    return {"ok": True, "stage": stage, "label": STAGE_LABEL.get(stage, stage)}
 
 
 @router.post("/leads/{lead_id}/convert")

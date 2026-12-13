@@ -14,13 +14,13 @@
 {% for l in leads %}<tr><td><a href="/contacts/{{ l.contact_id }}">{{ l.contact.full_name }}</a></td><td>{{ l.contact.account.name if l.contact.account else l.contact.business_type }}</td><td>{{ l.contact.city }}</td><td><span class="tag {{ l.stage }}">{{ labels[l.stage] }}</span></td><td class="right"><b>{{ l.score }}</b></td><td>{{ owners.get(l.owner_id, '-') }}</td><td class="small">{{ l.updated_at|dt }}</td></tr>
 {% else %}<tr><td colspan="7" class="muted">No leads match.</td></tr>{% endfor %}</tbody></table></div>
 {% else %}
-<div class="tablebox"><div class="board">
+<div class="tablebox"><div class="board"{% if can_drag %} data-drag="1"{% endif %}>
 {% for key, label, items in columns %}
-  <section class="col {{ key }}"><div class="colhead"><span>{{ label }}</span><span>{{ items|length }}</span></div>
+  <section class="col {{ key }}" data-stage="{{ key }}"><div class="colhead"><span>{{ label }}</span><span class="count">{{ items|length }}</span></div>
   {% for l in items[:40] %}
-    <a class="lcard" href="/contacts/{{ l.contact_id }}"><b>{{ l.contact.full_name }}</b><span class="muted">{{ l.contact.account.name if l.contact.account else (l.contact.business_type or '—') }} · {{ l.contact.city }}</span>
+    <a class="lcard" href="/contacts/{{ l.contact_id }}" data-lead="{{ l.id }}"{% if can_drag %} draggable="true"{% endif %}><b>{{ l.contact.full_name }}</b><span class="muted">{{ l.contact.account.name if l.contact.account else (l.contact.business_type or '—') }} · {{ l.contact.city }}</span>
       <span>Score {{ l.score }}{% if l.interest %} · {{ l.interest }}{% endif %}</span><span class="tiny muted">{{ owners.get(l.owner_id, '') }}</span></a>
-  {% else %}<p class="tiny muted">Nothing here.</p>{% endfor %}
+  {% else %}<p class="tiny muted empty">Nothing here.</p>{% endfor %}
   </section>
 {% endfor %}
 </div></div>

@@ -7,16 +7,21 @@
 <title>{% block title %}SK Mini Mart CRM{% endblock %}</title>
 <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/theme.css">
 </head>
 <body>
 {% if user %}
+{% if tenant and tenant.settings and tenant.settings.get('demo') %}
+<div class="demo-strip" role="note"><span><b>Demo company</b><span class="ds-who"> · you're {{ user.name }}, {{ user.job_title or user.role }}</span></span><a href="/demo">Switch role</a><a href="/feedback">Give feedback →</a></div>
+{% endif %}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="/"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>{{ tenant.name }}</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="mainnav" id="mainnav" aria-label="Main menu">
+      <a class="tab only-m {% if path == '/search' %}on{% endif %}" href="/search">Search</a>
       <a class="tab {% if path == '/' %}on{% endif %}" href="/">{{ 'Overview' if 'exec' in mods else 'Home' }}</a>
       {% macro menu(m) -%}
         {% if m.links|length == 1 %}
@@ -45,6 +50,7 @@
       {% for m in nav_last %}{{ menu(m) }}{% endfor %}
     </nav>
     <div class="tools">
+      <button class="kbtn" type="button" data-palette title="Jump to any page (Ctrl+K)"><span>Jump to…</span><kbd>Ctrl K</kbd></button>
       <form class="search" action="/search" method="get" role="search"><label class="sr" for="gs">Search</label><input id="gs" name="q" placeholder="{{ 'Search customers, deals…' if ('contacts' in mods or 'leads' in mods) else 'Search people…' }}" autocomplete="off"></form>
       {% if needs_count %}<a class="needs" href="/agents" title="Things waiting for you">Needs you <span class="pill">{{ needs_count }}</span></a>{% endif %}
       <details class="drop account">
@@ -64,18 +70,16 @@
   </div>
 </header>
 <main class="content" id="main">
-  {% if tenant and tenant.settings and tenant.settings.get('demo') %}
-  <div class="demo-bar" role="note"><span><b>Demo company</b> · you're signed in as {{ user.name }} ({{ user.job_title or user.role }}). Sample data only — click anything.</span>
-    <span class="demo-bar-go"><a href="/demo">Switch login</a><a class="btn small primary" href="/feedback">Give feedback</a></span></div>
-  {% endif %}
-  {% if flash %}<div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div>{% endif %}
+  {% if flash %}<div class="toasts" aria-live="polite"><div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div></div>{% endif %}
   {% block content %}{% endblock %}
 </main>
 {% else %}
 {% block public %}{% endblock %}
 {% endif %}
+<div class="fab-dock">
 {% include "_voice.html" %}
 {% include "_chat.html" %}
+</div>
 <script src="/static/js/app.js"></script>
 </body>
 </html>
