@@ -30,6 +30,7 @@ Demo projects by **[Sathish Sakthivel](https://github.com/sathishvarun)** — se
 | [Week 4](Week4) | n8n agents & CrewAI | [Telegram agents](Week4/Day1), [n8n agent workflows](Week4/Day2), [Travel planner](Week4/Day3), [Newsletter crew](Week4/Day4), [Support crew](Week4/Day5/support-agent) |
 | [Week 5](Week5) | AutoGen multi-agent | [HR agent](Week5/Day1/hr-agent), [Weather agent](Week5/Day2/weather-news-agent), [Support hub](Week5/Day3/autogen-support-hub), [Support desk](Week5/support-desk-project), [AI Help Desk](Week5/smart-helpdesk-agents) |
 | [Week 6](Week6) | Fine-tuning & distillation | [Marketing AI Assistant (LoRA + RAG)](Week6/Day1-Day2/Marketing_AI_Assistant), [SLM distillation](Week6/Day3-Day4/slm-distillation) |
+| [sathish-portfolio](sathish-portfolio) | Portfolio website | [sathishsakthivel.tech: one self-contained page, in-browser Ask-me agent (BM25), Tamil voice](sathish-portfolio) |
 | [SK-MiniMart-CRM](SK-MiniMart-CRM) | CRM + ERP SaaS | [Multi-company CRM/ERP: role-based views, 13 agents, Tamil/English voice assistant, GST, payroll](SK-MiniMart-CRM) |
 | [Kural](Kural) | LangChain multi-agent SaaS | [Civic grievance desk: agent hierarchy, voice complaints, wards and zones, RAG help](Kural) |
 | [Kanakku](Kanakku) | AutoGen multi-agent SaaS | [Shop + home accounts: agent teams, UPI imports, loans, chits, RAG chat, admin](Kanakku) |
