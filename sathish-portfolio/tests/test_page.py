@@ -93,7 +93,7 @@ def test_renders_cleanly(browser, size):
         page.evaluate(f"window.scrollTo({{top:{y},behavior:'instant'}})")
         page.wait_for_timeout(40)
     assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), "sideways scroll"
-    for i, sec in enumerate(["experience", "ai", "skills", "education", "contact"], 2):
+    for i, sec in enumerate(["allyhive", "ai", "experience", "skills", "education", "contact"], 2):
         page.evaluate(f"document.getElementById('{sec}').scrollIntoView({{behavior:'instant'}})")
         page.wait_for_timeout(500)
         page.screenshot(path=str(SHOTS / f"{size}-{i:02d}-{sec}.png"))
@@ -270,3 +270,22 @@ def test_tamil_numbers_are_spoken_as_words(browser):
     page, _ = open_page(browser, "desktop")
     got = page.evaluate("() => [2026, 2019, 25, 35, 85, 12, 15, 40].map((n) => window.TAMIL.num(n))")
     assert got == ["இரண்டாயிரத்து இருபத்தாறு", "இரண்டாயிரத்து பத்தொன்பது", "இருபத்தைந்து", "முப்பத்தைந்து", "எண்பத்தைந்து", "பன்னிரண்டு", "பதினைந்து", "நாற்பது"]
+
+
+def test_allyhive_comes_first_and_demo_opens_whatsapp(browser):
+    page, errors = open_page(browser, "desktop")
+    order = page.evaluate("[...document.querySelectorAll('main > section[id]')].map(s => s.id)")
+    assert order[:6] == ["top", "allyhive", "ai", "experience", "skills", "education"], order
+    nav = page.evaluate("[...document.querySelectorAll('nav.links a')].map(a => a.textContent.trim())")
+    assert nav[:5] == ["AllyHive", "AI work", "Experience", "Skills", "Education"] and nav[-1].startswith("Contact"), nav
+    demo = page.locator("#allyhive a.btn").first
+    assert "Book a free demo" in demo.inner_text()
+    href = demo.get_attribute("href")
+    assert href.startswith("https://wa.me/919500130111?text=") and demo.get_attribute("target") == "_blank"
+    assert page.locator("#allyhive a[download][href='AllyHive-Visiting-Card.pdf']").count() == 1
+    assert (ROOT / "dist" / "AllyHive-Visiting-Card.pdf").exists()
+    page.evaluate("document.getElementById('allyhive').scrollIntoView({behavior:'instant'})")
+    page.wait_for_timeout(600)
+    assert page.evaluate("[...document.querySelectorAll('#allyhive img')].every(i => i.complete && i.naturalWidth > 0)")
+    assert page.locator(".ah-pill").is_visible()
+    assert errors == []

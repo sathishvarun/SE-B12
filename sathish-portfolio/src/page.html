@@ -36,14 +36,14 @@
   <div class="wrap nav-in">
     <a class="logo" href="#top" aria-label="Sathish Sakthivel, back to top"><span class="ring" aria-hidden="true"></span>Sathish Sakthivel</a>
     <nav class="links" aria-label="Main">
-      <a class="ul" href="#experience" data-sec="experience">Experience</a><a class="ul" href="#ai" data-sec="ai">AI work</a><a class="ul" href="#skills" data-sec="skills">Skills</a><a class="ul" href="#education" data-sec="education">Education</a>
+      <a class="ul ah-link" href="#allyhive" data-sec="allyhive">AllyHive</a><a class="ul" href="#ai" data-sec="ai">AI work</a><a class="ul" href="#experience" data-sec="experience">Experience</a><a class="ul" href="#skills" data-sec="skills">Skills</a><a class="ul" href="#education" data-sec="education">Education</a>
       <a class="btn btn-sm" href="#contact">Contact <span class="arr" aria-hidden="true">→</span></a>
     </nav>
     <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i><i></i></button>
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menu">
-  <a href="#experience">Experience</a><a href="#ai">AI work</a><a href="#skills">Skills</a><a href="#education">Education</a>
+  <a class="ah-link" href="#allyhive">AllyHive</a><a href="#ai">AI work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
   <a class="btn" href="#contact">Contact <span class="arr" aria-hidden="true">→</span></a>
 </nav>
 
@@ -53,6 +53,7 @@
     <div class="wrap bento">
       <div class="b-card b-intro fade-up" style="--d:.05s">
         <p class="kicker"><span class="pulse" aria-hidden="true"></span>{{STATUS}}</p>
+        <a class="ah-pill" href="#allyhive"><svg class="ah-mark sm" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1F3D2B"/><circle cx="24" cy="24" r="19" fill="none" stroke="#D9731A" stroke-width="1.2" opacity=".7"/><path d="M12.5 35.2 L20.3 13.8 L28.1 35.2" fill="none" stroke="#F4EFE6" stroke-width="3.61" stroke-linecap="round" stroke-linejoin="round"/><line x1="15.8" y1="28.2" x2="24.8" y2="28.2" stroke="#D9731A" stroke-width="2.62" stroke-linecap="round"/><circle cx="25.3" cy="28.2" r="1.97" fill="#D9731A"/><line x1="34.2" y1="22.0" x2="34.2" y2="35.2" stroke="#F4EFE6" stroke-width="3.61" stroke-linecap="round"/><circle cx="34.2" cy="15.9" r="2.71" fill="#D9731A"/></svg><span>Founder, <b>AllyHive</b> · AI Automation Solutions</span></a>
         <h1 id="h1"><span class="nm">Sathish Sakthivel</span><span class="rl">Marketing Operations Strategy · <em>Automation · Reporting · AI</em></span></h1>
         <p class="lead">{{TAGLINE}}</p>
         <div class="cta">
@@ -78,12 +79,24 @@
     </div>
   </section>
 
-  <!-- 2 EXPERIENCE -->
-  <section class="sec" id="experience" aria-labelledby="xp-h">
-    <div class="wrap">
-      <div class="head"><span class="label">Experience · 15 years</span><h2 id="xp-h">From writing code to building AI agents</h2></div>
-      <div class="xtabs" role="tablist" aria-label="Roles, newest first">{{XTABS}}</div>
-      <div class="xpanes">{{XPANES}}</div>
+  <!-- 2 ALLYHIVE: my company -->
+  <section class="sec allyhive" id="allyhive" aria-labelledby="ah-h">
+    <div class="wrap ah-grid">
+      <div class="ah-text">
+        <div class="head"><span class="label">My company</span><h2 id="ah-h">AllyHive · your manual work, automated with AI</h2></div>
+        <div class="ah-brand"><svg class="ah-mark" viewBox="0 0 48 48" role="img" aria-label="AllyHive logo"><circle cx="24" cy="24" r="22" fill="#1F3D2B"/><circle cx="24" cy="24" r="19" fill="none" stroke="#D9731A" stroke-width="1.2" opacity=".7"/><path d="M12.5 35.2 L20.3 13.8 L28.1 35.2" fill="none" stroke="#F4EFE6" stroke-width="3.61" stroke-linecap="round" stroke-linejoin="round"/><line x1="15.8" y1="28.2" x2="24.8" y2="28.2" stroke="#D9731A" stroke-width="2.62" stroke-linecap="round"/><circle cx="25.3" cy="28.2" r="1.97" fill="#D9731A"/><line x1="34.2" y1="22.0" x2="34.2" y2="35.2" stroke="#F4EFE6" stroke-width="3.61" stroke-linecap="round"/><circle cx="34.2" cy="15.9" r="2.71" fill="#D9731A"/></svg><div><b class="ah-name"><span>A</span>llyH<span>i</span>ve</b><small>AI AUTOMATION SOLUTIONS</small></div></div>
+        <p class="ah-lead">I founded AllyHive to bring the automation I build for global marketing teams to shops, startups and growing businesses in Coimbatore and beyond. Tell me the work your team does by hand, and I'll show you a working AI version of it.</p>
+        <ul class="ah-chips"><li>AI chatbots</li><li>AI voice agents</li><li>Custom CRM &amp; ERP</li><li>Any manual work, automated</li></ul>
+        <div class="cta">
+          <a class="btn" href="https://wa.me/{{WA}}?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo" target="_blank" rel="noopener">Book a free demo on WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="#ai">See my live work</a>
+        </div>
+        <p class="ah-dl"><a class="ul" href="AllyHive-Visiting-Card.pdf" download>Download my visiting card (PDF) ↓</a></p>
+      </div>
+      <div class="ah-cards" aria-label="AllyHive visiting card, front and back">
+        <img src="allyhive-card-front.jpg" width="900" height="514" loading="lazy" decoding="async" alt="AllyHive visiting card, front: Sathish Sakthivel, Founder, with a QR code to this portfolio">
+        <img src="allyhive-card-back.jpg" width="900" height="514" loading="lazy" decoding="async" alt="AllyHive visiting card, back: AI chatbots, voice agents, custom CRM and ERP, with a QR code for a free demo on WhatsApp">
+      </div>
     </div>
   </section>
 
@@ -99,16 +112,25 @@
     </div>
   </section>
 
-  <!-- 4 SKILLS -->
-  <section class="sec" id="skills" aria-labelledby="sk-h">
+  <!-- 4 EXPERIENCE -->
+  <section class="sec" id="experience" aria-labelledby="xp-h">
+    <div class="wrap">
+      <div class="head"><span class="label">Experience · 15 years</span><h2 id="xp-h">From writing code to building AI agents</h2></div>
+      <div class="xtabs" role="tablist" aria-label="Roles, newest first">{{XTABS}}</div>
+      <div class="xpanes">{{XPANES}}</div>
+    </div>
+  </section>
+
+  <!-- 5 SKILLS -->
+  <section class="sec inv" id="skills" aria-labelledby="sk-h">
     <div class="wrap">
       <div class="head"><span class="label">Expertise</span><h2 id="sk-h">Enterprise MarTech, measured in years</h2></div>
       <div class="sk-grid">{{SKILLS}}</div>
     </div>
   </section>
 
-  <!-- 5 EDUCATION -->
-  <section class="sec inv" id="education" aria-labelledby="ed-h">
+  <!-- 6 EDUCATION -->
+  <section class="sec" id="education" aria-labelledby="ed-h">
     <div class="wrap">
       <div class="head"><span class="label">Recognition</span><h2 id="ed-h">Awarded, certified, qualified</h2></div>
       <div class="creds">{{CREDS}}</div>
@@ -116,7 +138,7 @@
   </section>
 
   <!-- 6 FIRST 90 DAYS -->
-  <section class="sec" id="plan" aria-labelledby="pl-h">
+  <section class="sec inv" id="plan" aria-labelledby="pl-h">
     <div class="wrap">
       <div class="head"><span class="label">Fast and proactive</span><h2 id="pl-h">Up to speed in 30 days, fully optimised by 90</h2></div>
       <ol class="plan">

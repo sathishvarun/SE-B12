@@ -307,6 +307,9 @@ def jsonld() -> str:
          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Bharathiar University"}],
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": x} for x in P["credentials"]["certifications"]],
          "worksFor": {"@type": "Organization", "name": "Visa"}},
+        {"@type": "Organization", "@id": f"{SITE}/#allyhive", "name": "AllyHive", "description": "AI automation solutions: AI chatbots, AI voice agents, custom CRM and ERP, and automation for manual work.",
+         "url": SITE + "/#allyhive", "founder": {"@id": f"{SITE}/#me"}, "areaServed": "IN",
+         "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": "Sathish Sakthivel", "inLanguage": "en"},
         {"@type": "ProfilePage", "url": SITE + "/", "mainEntity": {"@id": f"{SITE}/#me"}, "dateModified": date.today().isoformat()},
         {"@type": "ItemList", "name": "Projects", "itemListElement": [
@@ -344,6 +347,9 @@ def build() -> None:
     (DIST / "index.html").write_text(out, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n</urlset>\n')
+    import shutil  # AllyHive visiting card: images shown on the page + the PDF to download
+    for f in (SRC / "assets").glob("*"):
+        shutil.copy2(f, DIST / f.name)
     print(f"dist/index.html  {len(out) / 1024:.0f} KB  (self-contained)")
 
 
