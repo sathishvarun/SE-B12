@@ -23,10 +23,10 @@
   </section>
 
   {% if not groups %}<div class="card"><p>The demo company is being prepared. Please try again in a minute.</p></div>{% endif %}
-  <nav class="dept-jump" aria-label="Departments">{% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} <span>{{ g.cards|length }}</span></a>{% endfor %}</nav>
+  <nav class="dept-jump" aria-label="Departments">{% for g in groups %}<a href="#{{ g.id }}"><i>{{ g.n }}</i>{{ g.title }} <span>{{ g.cards|length }}</span></a>{% endfor %}</nav>
   {% for g in groups %}
   <section class="dept" id="{{ g.id }}">
-    <div class="sec-head"><h2>{{ g.title }}</h2><span>{{ g.blurb }}</span></div>
+    <div class="sec-head"><h2><i class="step">{{ g.n }}</i>{{ g.title }}</h2><span><b>{{ g.reports }}</b> · {{ g.blurb }}</span></div>
     <div class="vcards">{% for c in g.cards %}
       <article class="vcard demo-card">
         <div class="vt"><span class="av" aria-hidden="true">{{ c.name.split()|map("first")|join("")|upper|truncate(2, True, "") }}</span><span class="level">{{ c.level }}</span></div>

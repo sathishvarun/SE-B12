@@ -43,7 +43,7 @@ def demo_page(request: Request, db: Session = Depends(get_system_db)):
                 titles = [m["title"] for m in nav_for(u) if m["key"] != "me"]
                 cards.append({"key": key, "label": label, "level": "C-level" if u.role == "cxo" else ROLE_LABELS.get(u.role, ""), "name": u.name, "email": u.email, "what": what, "tip": tip, "titles": titles})
             if cards:
-                groups.append({"title": title, "blurb": blurb, "cards": cards, "id": title.lower().replace(" & ", "-").replace(" ", "-")})
+                groups.append({"title": title, "blurb": blurb, "cards": cards, "n": len(groups) + 1, "reports": D.REPORTS_TO.get(title, ""), "id": title.lower().replace(" & ", "-").replace(" ", "-")})
     return render(request, "demo/demo.html", groups=groups, password=DEMO_SHARED_PASSWORD, company=t.name if t else "")
 
 

@@ -46,7 +46,9 @@ def test_demo_page_lists_roles_and_password(started):
     assert DEMO_SHARED_PASSWORD in html and "ceo@skdemo.example" in html
     for dept in ("Leadership", "Sales", "Marketing", "Customer support", "Finance &amp; accounts", "Payroll", "People &amp; HR",
                  "Procurement &amp; inventory", "Legal", "IT &amp; admin"):
-        assert f'<h2>{dept}</h2>' in html, dept  # every department, each with its own levels
+        assert f'</i>{dept}</h2>' in html, dept  # every department, each with its own levels
+    pos = [html.index(f'</i>{d}</h2>') for d in ("Leadership", "People &amp; HR", "Payroll", "Finance &amp; accounts", "Sales")]
+    assert pos == sorted(pos)  # in hierarchy order
     assert "Sales Team Lead" in html and "Payroll Executive" in html and "Stores Executive" in html
 
 

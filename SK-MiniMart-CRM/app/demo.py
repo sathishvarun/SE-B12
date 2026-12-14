@@ -19,12 +19,27 @@ from .models import Tenant, User
 
 # Who testers can sign in as, grouped like a real company. key → (email local part, label, one line on what they do, one thing to try)
 # Leaders see dashboards only; heads, team leads, seniors and associates do the work of their department.
+# In hierarchy order: leadership first, then the workforce (HR, Payroll), money (Accounts), operations, Legal and IT.
 GROUPS = [
     ("Leadership", "Dashboards only — the company overview and department dashboards. Approvals for CXOs.", [
         ("ceo", "ceo", "CEO / Owner", "Revenue, costs, profit, money to collect, leads and every department at a glance.", "Departments › open any dashboard"),
         ("cfo", "meenakshi.cfo", "CFO", "Money dashboards for Accounts, Payroll and Procurement. Approves purchases above ₹50,000.", "Approvals › decide a big purchase"),
         ("coo", "prakash.coo", "COO", "Operations dashboards: Sales, Marketing, Support, Contacts, Procurement and IT.", "Departments › Sales dashboard"),
         ("cwo", "lavanya.cwo", "CWO (Chief Workforce Officer)", "Workforce dashboards: People & HR, Payroll and Legal.", "Departments › People & HR dashboard"),
+    ]),
+    ("People & HR", "Logins, roles, leave, attendance and holidays.", [
+        ("hr", "hema.hr", "HR Manager", "Creates logins, sets levels, approves everyone's leave.", "People › Logins & roles"),
+        ("hr_exec", "ramya.d", "HR Executive", "Employee records and the attendance register.", "People › Attendance register"),
+        ("assistant", "priya.a", "HR Assistant", "Day-to-day HR work; can't create heads or CXOs.", "Try to make someone a head — it is refused"),
+    ]),
+    ("Payroll", "Monthly salaries, payslips and PF / ESI.", [
+        ("payroll", "saranya.payroll", "Payroll Manager", "Runs and finalises the monthly payroll.", "Payroll › Payroll runs"),
+        ("payroll_exec", "mohan.r", "Payroll Executive", "Prepares payroll and employee pay records.", "Payroll › Employee records"),
+    ]),
+    ("Finance & accounts", "Books, payroll and stock value all sit under Accounts.", [
+        ("accounts", "revathi.accounts", "Head of Accounts", "Invoices, collections, expenses, GST, Tally export, payroll and inventory.", "Finance › Collections"),
+        ("acc_senior", "karthikeyan.s", "Senior Accountant", "Invoices, payments and GST returns.", "Finance › GST & tax"),
+        ("acc_exec", "bala.accounts", "Accounts Executive", "Records payments and pays staff claims.", "Finance › Staff claims to pay"),
     ]),
     ("Sales", "Leads, deals, quotations, targets, calls and the voice desk.", [
         ("saleshead", "sakthivel.sales", "Head of Sales", "The whole department's customers and deals, targets and big-discount approvals.", "Sales › Targets"),
@@ -45,20 +60,6 @@ GROUPS = [
         ("contacts", "anand.p", "Head of Contact Management", "Data quality and privacy requests for the company.", "Customers › Data quality"),
         ("contacts_exec", "swetha.l", "Data Executive", "Imports and fixes contact details.", "Customers › Import contacts"),
     ]),
-    ("Finance & accounts", "Books, payroll and stock value all sit under Accounts.", [
-        ("accounts", "revathi.accounts", "Head of Accounts", "Invoices, collections, expenses, GST, Tally export, payroll and inventory.", "Finance › Collections"),
-        ("acc_senior", "karthikeyan.s", "Senior Accountant", "Invoices, payments and GST returns.", "Finance › GST & tax"),
-        ("acc_exec", "bala.accounts", "Accounts Executive", "Records payments and pays staff claims.", "Finance › Staff claims to pay"),
-    ]),
-    ("Payroll", "Monthly salaries, payslips and PF / ESI.", [
-        ("payroll", "saranya.payroll", "Payroll Manager", "Runs and finalises the monthly payroll.", "Payroll › Payroll runs"),
-        ("payroll_exec", "mohan.r", "Payroll Executive", "Prepares payroll and employee pay records.", "Payroll › Employee records"),
-    ]),
-    ("People & HR", "Logins, roles, leave, attendance and holidays.", [
-        ("hr", "hema.hr", "HR Manager", "Creates logins, sets levels, approves everyone's leave.", "People › Logins & roles"),
-        ("hr_exec", "ramya.d", "HR Executive", "Employee records and the attendance register.", "People › Attendance register"),
-        ("assistant", "priya.a", "HR Assistant", "Day-to-day HR work; can't create heads or CXOs.", "Try to make someone a head — it is refused"),
-    ]),
     ("Procurement & inventory", "Stock, purchase requests and suppliers.", [
         ("procurement", "selvam.procurement", "Head of Procurement", "Stock levels, suppliers and purchase approvals.", "Inventory › Purchase requests"),
         ("stores", "naveen.g", "Stores Executive", "Updates stock and raises purchase requests.", "Inventory › Stock"),
@@ -72,6 +73,7 @@ GROUPS = [
         ("it_support", "rahul.s", "IT Support", "Company assets and helpdesk tickets.", "IT › Company assets"),
     ]),
 ]
+REPORTS_TO = {'Leadership': 'CEO and C-level', 'People & HR': 'Reports to the CWO', 'Payroll': 'Reports to the CFO', 'Finance & accounts': 'Reports to the CFO', 'Sales': 'Reports to the COO', 'Marketing': 'Reports to the COO', 'Customer support': 'Reports to the COO', 'Contact management': 'Reports to the COO', 'Procurement & inventory': 'Reports to the COO', 'Legal': 'Reports to the CEO', 'IT & admin': 'Reports to the COO'}
 TOUR = [(k, local, label, what, [tip]) for _, _, people in GROUPS for k, local, label, what, tip in people]
 TOUR_KEYS = {k for k, *_ in TOUR}
 
