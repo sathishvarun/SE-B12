@@ -6,6 +6,7 @@
     <nav class="pub-links"><a href="/feedback" class="btn small">Give feedback</a><a href="/login" class="btn small ghost">Sign in</a></nav></header>
 
   <section class="pub-hero">
+    <div class="vc-stack" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="eyebrow">Demo · please test and tell us what you think</p>
     <h1>Try SK Mini Mart CRM as different people in a company</h1>
     <p class="lead">This is <b>{{ company or 'the demo company' }}</b>, filled with sample customers, deals, invoices, staff, leave and payroll. Pick a login below and you're in. Each person sees only what their job needs — try a few to see the difference.</p>
@@ -25,7 +26,7 @@
   <section class="tour">
   {% for c in cards %}
     <article class="tour-card card">
-      <header><div><h2>{{ c.label }}</h2><p class="small muted">{{ c.name }} · <span class="mono">{{ c.email }}</span></p></div>
+      <header><span class="av" aria-hidden="true">{{ c.name.split()|map("first")|join("")|upper|truncate(2, True, "") }}</span><div><h2>{{ c.label }}</h2><p class="small muted">{{ c.name }} · <span class="mono">{{ c.email }}</span></p></div>
         <form method="post" action="/demo/login/{{ c.key }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary small" type="submit">Sign in as {{ c.label.split(' (')[0] }}</button></form></header>
       <p>{{ c.what }}</p>
       <div class="tour-cols">

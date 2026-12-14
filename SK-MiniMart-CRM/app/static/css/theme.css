@@ -305,3 +305,36 @@ kbd{font-family:inherit;font-size:11px;font-weight:700;background:var(--surface-
 main code{white-space:pre-wrap;overflow-wrap:anywhere}
 .mono{overflow-wrap:anywhere}
 .form-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))} .form-grid>*{min-width:0}
+
+/* ================================================ public demo page in Design 3 */
+.pub-top .brand b{color:var(--ink);font-family:var(--head)} .pub-top .brand span span{color:var(--muted)}
+.pub-hero{position:relative;overflow:hidden;background:var(--teal);color:#F7F1E3;border-radius:14px;padding:36px 36px 30px}
+.pub-hero>*{position:relative;z-index:1}
+.pub-hero .vc-stack{z-index:0;top:110px;margin-top:0;right:40px}
+.pub-hero h1{color:#F7F1E3;font-family:var(--head);font-size:40px;font-weight:600;max-width:640px;line-height:1.12}
+.pub-hero .lead{color:#C9D2C3;max-width:620px} .pub-hero .lead b{color:#F7F1E3}
+.pub-hero .eyebrow{color:#D9B87F;letter-spacing:.08em} .pub-hero a{color:#EFD3A0}
+.pub-steps div{background:rgba(247,241,227,.08);border:1px solid rgba(247,241,227,.14);color:#E5E9E0}
+.pub-steps b{background:var(--turmeric);color:var(--ink)}
+.pub-pass{background:var(--surface-2);border-top:5px solid var(--brick)}
+.pub-pass b.mono{color:var(--brick);font-size:26px}
+.tour{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:start}
+.tour-card{border-top:5px solid var(--turmeric);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.tour-card:nth-child(3n+2){border-top-color:var(--brick)} .tour-card:nth-child(3n){border-top-color:var(--teal)}
+.tour-card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--lift)}
+.tour-card header{display:flex;gap:12px;align-items:flex-start}
+.tour-card header>div{flex:1;min-width:0} .tour-card header form{flex:none}
+.tour-card .av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--teal);color:#F7F1E3;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tour-card:nth-child(3n+2) .av{background:var(--brick)} .tour-card:nth-child(3n) .av{background:var(--turmeric)}
+.tour-card h2{font-family:var(--head);font-size:21px}
+.tryit{background:var(--stone);border-radius:10px}
+.pub-foot{border-top:5px solid var(--brick)}
+@media (max-width:900px){.pub-hero{padding:24px 20px} .pub-hero h1{font-size:28px} .pub-hero .vc-stack{display:none} .tour{grid-template-columns:1fr} .tour-card header{flex-wrap:wrap}}
+.pub-hero>.vc-stack,.hello>.vc-stack{position:absolute}
+.pub-hero .vc-stack{top:42px;right:56px}
+.tour-card header form{flex-basis:100%} .tour-card header form .btn{width:100%}
+.tour-card .mono{overflow-wrap:anywhere}
+.pub-top .brand{order:-1}
+@media (max-width:900px){.pub-top{flex-direction:row!important;flex-wrap:nowrap} .pub-links .btn:first-child{display:none} .pub-links{display:flex!important}}
+@media (max-width:560px){.pub-links .btn.ghost{display:inline-flex}}
+.tour-card header{flex-wrap:wrap} .tour-card header form{order:3;margin-top:6px}
