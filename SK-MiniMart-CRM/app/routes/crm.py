@@ -51,7 +51,12 @@ def home(request: Request, db: Session = Depends(get_db), user: User = Depends(c
         from .insights import ceo_overview
         hour = (now() + IST).hour
         from .erp_extra import current_announcements
-        return render(request, "insights/overview.html", greet="Good morning" if hour < 12 else "Good afternoon" if hour < 17 else "Good evening",
+        fb = None
+        if user.is_platform_owner:
+            from ..models import Feedback
+            fb = {"all": db.scalar(select(func.count()).select_from(Feedback)) or 0,
+                  "new": db.scalar(select(func.count()).select_from(Feedback).where(Feedback.status == "new")) or 0}
+        return render(request, "insights/overview.html", fb=fb, greet="Good morning" if hour < 12 else "Good afternoon" if hour < 17 else "Good evening",
                       notices=current_announcements(db, user.tenant_id), **ceo_overview(db, user))
     leads = scoped(db, Lead, user).subquery()
     by_stage = dict(db.execute(select(leads.c.stage, func.count()).group_by(leads.c.stage)).all())

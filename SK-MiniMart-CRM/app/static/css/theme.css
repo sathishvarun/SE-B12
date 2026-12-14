@@ -363,3 +363,5 @@ main code{white-space:pre-wrap;overflow-wrap:anywhere}
 .dept{border-left:3px solid var(--line);padding-left:18px;margin-left:16px}
 .dept:first-of-type{border-left-color:var(--teal)}
 @media (max-width:900px){.dept{padding-left:12px;margin-left:4px}}
+.fb-strip{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:5px solid var(--brick)}
+.fb-strip h2{margin:0 0 2px} .fb-strip p{margin:0} .fb-strip .acts{display:flex;gap:10px;flex-wrap:wrap}

@@ -10,6 +10,10 @@
   <div class="vc-stack" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
+{% if fb is not none %}
+<section class="card fb-strip"><div><h2>Tester feedback</h2><p class="small muted">{{ fb.all }} response{{ '' if fb.all == 1 else 's' }} so far{% if fb.new %} · <b>{{ fb.new }} new</b>{% endif %}. A fresh Excel report is also saved every night at 9 PM.</p></div>
+  <div class="acts"><a class="btn primary" href="/platform/feedback">Open feedback</a><a class="btn" href="/platform/feedback.xlsx">Download Excel</a></div></section>
+{% endif %}
 {% for a in notices %}<section class="card noticebar"><b>{{ a.title }}</b>{% if a.body %}<p class="small pre">{{ a.body|truncate(240) }}</p>{% endif %}</section>{% endfor %}
 {% if getting_started %}
 <section class="card start"><h2>Getting started</h2>
