@@ -17,51 +17,62 @@ from .config import settings
 from .db import Base, session_scope
 from .models import Tenant, User
 
-# Who testers can sign in as. key → (email local part, label, what it is for, things to try)
-TOUR = [
-    ("ceo", "ceo", "CEO / Owner",
-     "Sees the whole company: the business overview plus every department's pages — customers, sales, marketing, finance, payroll, inventory, people, legal and IT assets. Logins and system settings stay with HR and IT.",
-     ["Open Home and read the business overview", "Open Finance › Collections, then Sales › Leads", "Departments › Department dashboards"]),
-    ("cfo", "meenakshi.cfo", "CFO",
-     "All money in the company: invoices, collections, expenses, GST, Tally export, payroll runs, and stock and purchases. Approves purchases above ₹50,000.",
-     ["Finance › Collections: see who owes money", "Payroll › Payroll runs", "Inventory › Stock value"]),
-    ("coo", "prakash.coo", "COO",
-     "Day-to-day operations: customers, sales, marketing, service, inventory and IT assets, with reports.",
-     ["Sales › Leads board", "Inventory › Stock", "Reports › Sales reports"]),
-    ("cwo", "lavanya.cwo", "CWO (Chief Workforce Officer)",
-     "The whole workforce: people, logins and roles via HR, everyone's leave and attendance, payroll and legal.",
-     ["People › Leave (all staff)", "Payroll › Payroll runs", "Legal"]),
-    ("hr", "hema.hr", "HR Manager (People & HR head)",
-     "Creates logins, sets head / team lead / senior / junior / assistant, approves everyone's leave, attendance register, holidays.",
-     ["People › Logins & roles", "People › Leave (all staff): approve a request", "My work › Org chart (tree)"]),
-    ("it", "vignesh.it", "IT System Admin",
-     "System settings only: company rules, mail & WhatsApp, agents control room, audit log, company assets. No customer, salary or money data.",
-     ["System › Audit log", "Agents › Agent control room", "Try to open /finance — it is blocked"]),
-    ("saleshead", "sakthivel.sales", "Head of Sales",
-     "Everything in Sales: leads, deals, quotations, targets, calls, voice desk, plus a department dashboard and big-discount approvals.",
-     ["Sales › Quotations: make a quote from a deal", "Sales › Targets", "My department dashboard"]),
-    ("lead", "arun.k", "Sales Team Lead",
-     "Their own team's customers and deals. Can give tasks to the team, by typing or by voice.",
-     ["Tap Speak: “Kavin deliver rice to Anand Stores tomorrow”", "My work › My tasks › Given by me", "Sales › Opportunities"]),
-    ("exec", "kavin.r", "Sales Executive (junior)",
-     "Only their own leads and customers. Phone numbers and emails of others are partly hidden.",
-     ["Tap Speak: “நாளைக்கு ரமேஷுக்கு கால் பண்ணணும்”", "My work › Attendance: check in", "My work › Expense claims"]),
-    ("accounts", "revathi.accounts", "Head of Accounts",
-     "Everything under Accounts: invoices, payments, expenses, staff claims, Tally export, payroll and inventory (stock value and purchases).",
-     ["Finance › Invoices: record a payment", "Payroll › Payroll runs", "Inventory › Stock"]),
-    ("payroll", "saranya.payroll", "Payroll Manager (Finance team)",
-     "Monthly salary runs, payslips, PF / ESI and employee pay records. Leave stays with HR.",
-     ["Payroll › Payroll runs", "Payroll › Employee records", "Try to open Leave (all staff) — that is HR's"]),
-    ("procurement", "selvam.procurement", "Head of Procurement",
-     "Stock, purchase requests, suppliers and products.",
-     ["Inventory › Stock", "Inventory › Purchase requests", "Inventory › Suppliers"]),
-    ("marketing", "krishnaveni.marketing", "Head of Marketing",
-     "Segments, message templates and multi-step journeys, plus contact imports.",
-     ["Marketing › Journeys", "Customers › Import contacts", "My department dashboard"]),
-    ("assistant", "priya.a", "HR Assistant",
-     "Day-to-day HR work. Cannot create heads, CXOs or system admins.",
-     ["People › Employees", "People › Attendance register", "Try to make someone a head — it is refused"]),
+# Who testers can sign in as, grouped like a real company. key → (email local part, label, one line on what they do, one thing to try)
+# Leaders see dashboards only; heads, team leads, seniors and associates do the work of their department.
+GROUPS = [
+    ("Leadership", "Dashboards only — the company overview and department dashboards. Approvals for CXOs.", [
+        ("ceo", "ceo", "CEO / Owner", "Revenue, costs, profit, money to collect, leads and every department at a glance.", "Departments › open any dashboard"),
+        ("cfo", "meenakshi.cfo", "CFO", "Money dashboards for Accounts, Payroll and Procurement. Approves purchases above ₹50,000.", "Approvals › decide a big purchase"),
+        ("coo", "prakash.coo", "COO", "Operations dashboards: Sales, Marketing, Support, Contacts, Procurement and IT.", "Departments › Sales dashboard"),
+        ("cwo", "lavanya.cwo", "CWO (Chief Workforce Officer)", "Workforce dashboards: People & HR, Payroll and Legal.", "Departments › People & HR dashboard"),
+    ]),
+    ("Sales", "Leads, deals, quotations, targets, calls and the voice desk.", [
+        ("saleshead", "sakthivel.sales", "Head of Sales", "The whole department's customers and deals, targets and big-discount approvals.", "Sales › Targets"),
+        ("lead", "arun.k", "Sales Team Lead", "Their team's customers and deals; gives tasks to the team by voice.", "Tap Speak: “Kavin deliver rice to Anand Stores tomorrow”"),
+        ("senior", "sneha.j", "Senior Sales Executive", "Own and junior colleagues' leads and quotations.", "Sales › Quotations: make a quote"),
+        ("exec", "kavin.r", "Sales Executive", "Own leads and customers; others' phone numbers are partly hidden.", "Tap Speak: “நாளைக்கு ரமேஷுக்கு கால் பண்ணணும்”"),
+    ]),
+    ("Marketing", "Segments, templates, journeys and contact imports.", [
+        ("marketing", "krishnaveni.marketing", "Head of Marketing", "Every campaign, journey and segment in Marketing.", "Marketing › Journeys"),
+        ("mkt_senior", "vimal.r", "Senior Marketing Executive", "Builds segments and message templates.", "Marketing › Segments"),
+        ("mkt_exec", "keerthana.s", "Marketing Executive", "Runs journeys and follows up new contacts.", "Marketing › Templates"),
+    ]),
+    ("Customer support", "Cases and customer messages.", [
+        ("support", "gokul.support", "Head of Customer Support", "All open cases and who is handling them.", "Service › Cases"),
+        ("support_exec", "deepa.k", "Support Executive", "Their own cases and replies.", "Service › Cases: close one"),
+    ]),
+    ("Contact management", "Clean customer data: duplicates, gaps, consent and privacy requests.", [
+        ("contacts", "anand.p", "Head of Contact Management", "Data quality and privacy requests for the company.", "Customers › Data quality"),
+        ("contacts_exec", "swetha.l", "Data Executive", "Imports and fixes contact details.", "Customers › Import contacts"),
+    ]),
+    ("Finance & accounts", "Books, payroll and stock value all sit under Accounts.", [
+        ("accounts", "revathi.accounts", "Head of Accounts", "Invoices, collections, expenses, GST, Tally export, payroll and inventory.", "Finance › Collections"),
+        ("acc_senior", "karthikeyan.s", "Senior Accountant", "Invoices, payments and GST returns.", "Finance › GST & tax"),
+        ("acc_exec", "bala.accounts", "Accounts Executive", "Records payments and pays staff claims.", "Finance › Staff claims to pay"),
+    ]),
+    ("Payroll", "Monthly salaries, payslips and PF / ESI.", [
+        ("payroll", "saranya.payroll", "Payroll Manager", "Runs and finalises the monthly payroll.", "Payroll › Payroll runs"),
+        ("payroll_exec", "mohan.r", "Payroll Executive", "Prepares payroll and employee pay records.", "Payroll › Employee records"),
+    ]),
+    ("People & HR", "Logins, roles, leave, attendance and holidays.", [
+        ("hr", "hema.hr", "HR Manager", "Creates logins, sets levels, approves everyone's leave.", "People › Logins & roles"),
+        ("hr_exec", "ramya.d", "HR Executive", "Employee records and the attendance register.", "People › Attendance register"),
+        ("assistant", "priya.a", "HR Assistant", "Day-to-day HR work; can't create heads or CXOs.", "Try to make someone a head — it is refused"),
+    ]),
+    ("Procurement & inventory", "Stock, purchase requests and suppliers.", [
+        ("procurement", "selvam.procurement", "Head of Procurement", "Stock levels, suppliers and purchase approvals.", "Inventory › Purchase requests"),
+        ("stores", "naveen.g", "Stores Executive", "Updates stock and raises purchase requests.", "Inventory › Stock"),
+    ]),
+    ("Legal", "Contracts and renewals.", [
+        ("legal", "jayanthi.legal", "Legal Counsel", "Every contract and what is due for renewal.", "Legal › Contracts"),
+        ("legal_assoc", "harish.b", "Legal Associate", "Drafts and files contracts.", "Legal › add a contract"),
+    ]),
+    ("IT & admin", "Runs the system — no customer, salary or money data.", [
+        ("it", "vignesh.it", "IT System Admin", "Company rules, mail & WhatsApp, agents control room, audit log.", "System › Audit log"),
+        ("it_support", "rahul.s", "IT Support", "Company assets and helpdesk tickets.", "IT › Company assets"),
+    ]),
 ]
+TOUR = [(k, local, label, what, [tip]) for _, _, people in GROUPS for k, local, label, what, tip in people]
 TOUR_KEYS = {k for k, *_ in TOUR}
 
 

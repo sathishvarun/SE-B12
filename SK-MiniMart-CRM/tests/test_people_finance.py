@@ -33,7 +33,7 @@ def test_gst_split():
 
 
 def test_junior_cannot_see_payroll_or_others_payslips(started):
-    cfo = login("meenakshi.cfo@skminimart.com")
+    cfo = login("saranya.payroll@skminimart.com")  # the Payroll team runs salaries; the CFO only sees dashboards
     tok = page_token(cfo, "/payroll")
     r = cfo.post("/payroll/run", data={"csrf": tok, "month": "2026-11"})
     assert r.status_code == 303
@@ -49,8 +49,9 @@ def test_junior_cannot_see_payroll_or_others_payslips(started):
     assert rep.get(f"/people/payslips/{arun_slip.id}").status_code == 404
     assert rep.get(f"/people/payslips/{kavin_slip.id}").status_code == 200
     assert "2026-11" in rep.get("/people/payslips").text
-    assert login("meenakshi.cfo@skminimart.com").get("/payroll").status_code == 200
-    assert login("owner@skminimart.com", "OwnerPass2026").get("/payroll").status_code == 200  # the CEO can view every department
+    assert login("saranya.payroll@skminimart.com").get("/payroll").status_code == 200
+    assert login("meenakshi.cfo@skminimart.com").get("/payroll").status_code == 403
+    assert login("owner@skminimart.com", "OwnerPass2026").get("/payroll").status_code == 403  # CEO sees totals, not salaries
 
 
 def test_leave_goes_to_hr_and_back(started):
@@ -69,8 +70,7 @@ def test_leave_goes_to_hr_and_back(started):
         c = login(email)
         assert c.post(f"/people/leave/{lr.id}", data={"csrf": page_token(c, "/people/leave"), "decision": "approve"}).status_code == 403, email
     ceo = login("owner@skminimart.com", "OwnerPass2026")
-    # The CEO can look, but leave decisions stay with HR
-    assert ceo.post(f"/people/leave/{lr.id}", data={"csrf": page_token(ceo, "/people/leave"), "decision": "approve"}).status_code == 403
+    assert ceo.get("/people/leave").status_code == 403 and "Pongal trip" not in ceo.get("/approvals").text
     hr = login("ramya.d@skminimart.com")
     assert "Pongal trip" in hr.get("/people/leave").text
     tok = page_token(hr, "/people/leave")
@@ -110,15 +110,22 @@ def test_top_menu_and_scoped_search(started):
     ceo = login("owner@skminimart.com", "OwnerPass2026")
     html = ceo.get("/").text
     assert 'class="topbar"' in html and "Hot leads" in html and "Who runs each department" in html and "Sakthivel M" in html
-    assert "Priya Raman" in ceo.get("/search?q=priya").text  # the CEO can find any customer
+    assert "Priya Raman" not in ceo.get("/search?q=priya").text  # customer details stay with the teams
     rep = login("kavin.r@skminimart.com")
     assert "Priya Raman" not in rep.get("/search?q=priya").text
     assert "Finance" not in rep.get("/").text.split("Your apps")[1]
 
 
-def test_cxo_sees_company_but_not_setup(started):
+def test_cxo_sees_dashboards_not_work_menus(started):
     coo = login("prakash.coo@skminimart.com")
-    assert "Priya Raman" in coo.get("/leads?view=list").text
-    assert coo.get("/setup/users").status_code == 403
-    assert coo.get("/payroll").status_code == 403  # COO is not finance/HR
-    assert "Org chart" in coo.get("/people").text
+    home = coo.get("/").text
+    assert "Who runs each department" in home  # the company overview dashboard
+    for path in ("/leads", "/contacts", "/setup/users", "/payroll", "/finance"):
+        assert coo.get(path).status_code == 403, path
+    assert coo.get("/insights").status_code == 200 and "Org chart" in coo.get("/people").text
+    # The people who do the work have every menu of their department
+    head, lead = login("sakthivel.sales@skminimart.com"), login("arun.k@skminimart.com")
+    assert "Priya Raman" in head.get("/leads?view=list").text
+    for c in (head, lead):
+        for path in ("/leads", "/contacts", "/opportunities", "/quotes"):
+            assert c.get(path).status_code == 200, path

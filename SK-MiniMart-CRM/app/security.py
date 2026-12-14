@@ -51,8 +51,8 @@ DEPT_MODULES = {
     "procurement": {"inventory"},
     "it": {"assets"},
 }
-# A head of Accounts runs the whole money side: books, payroll and stock value sit under Accounts.
-HEAD_FAMILY = {"accounts": {"accounts", "payroll", "procurement"}}
+# Accounts runs the whole money side: books, payroll and stock value all sit under Accounts.
+DEPT_FAMILY = {"accounts": {"accounts", "payroll", "procurement"}}
 # What each C-level officer looks after, by the department they sit in (plus any head who reports to them).
 #   CFO (accounts): finance, payroll, procurement & inventory   ·   COO (sales): customer-facing operations
 #   CWO (hr): people, leave, payroll and legal (the workforce)
@@ -213,7 +213,7 @@ def overseen_kinds(user: User) -> set[str]:
     if cached is not None:
         return cached
     from .db import SessionLocal
-    kinds = {dept_kind(user)} - {None}
+    kinds = ({dept_kind(user)} | CXO_FAMILY.get(dept_kind(user) or "", set())) - {None}
     with SessionLocal() as db:
         for d in db.scalars(select(Department).where(Department.tenant_id == user.tenant_id)):
             head = db.get(User, d.head_user_id) if d.head_user_id else None
@@ -243,32 +243,30 @@ def setup_gaps(user: User) -> set[str]:
 
 
 def modules_for(user: User) -> set[str]:
-    """Who sees which menus. The CEO sees the business picture only; the teams run the day-to-day.
+    """Who sees which menus — a normal company hierarchy.
 
-    - CEO: company overview plus every department's pages to view. No approvals, no system settings, no picking roles.
-    - People & HR: logins, roles, departments and heads, joining requests, everyone's leave.
-    - IT & admin (System admin): company rules, mail/WhatsApp, agents, audit log, data. No customer, salary or money data.
-    - CXOs: their function (CFO money, COO operations, CWO workforce) plus any department whose head reports to them.
-    - Head of Accounts: finance, payroll and inventory (all money). Payroll and HR teams keep their own menus.
-    - Everyone else: only their own department's menus, plus "My work".
+    - CEO and CXOs (CFO, COO, CWO): dashboards only — the company overview and department dashboards, plus approvals for CXOs.
+    - Department heads, managers / team leads, seniors, associates and assistants: every menu of their own department.
+      What records they see inside it still follows the reporting line (head: department, lead: team, associate: own).
+    - Accounts covers finance, payroll and inventory. Payroll, HR and Procurement teams keep their own menus.
+    - People & HR: logins, roles, departments, joining requests, everyone's leave. IT admin: system settings, no business data.
     """
     kind = dept_kind(user)
-    if user.role == "owner":
-        # The CEO can open and view every department. Logins/roles stay with HR and system settings with IT.
-        every_dept = set().union(*DEPT_MODULES.values()) - {"people_admin"}
-        mods = {"home", "exec", "insights", "people", "tasks", "announce", "self_service", "helpdesk", "cases"} | every_dept | setup_gaps(user)
+    if user.role in ("owner", "cxo"):
+        # Top of the hierarchy: dashboards only (company overview + department dashboards), no day-to-day work menus.
+        if user.role == "owner":
+            mods = {"home", "exec", "insights", "people", "tasks", "announce"} | setup_gaps(user)
+        else:
+            mods = set(EVERYONE) | {"exec", "insights", "approvals"}
     else:
         mods = set(EVERYONE)
         if user.role == "admin":
             mods |= {"setup", "agents"} | DEPT_MODULES.get(kind or "", set())
-        elif user.role == "cxo":
-            kinds = overseen_kinds(user) | CXO_FAMILY.get(kind or "", set())
-            mods |= set().union(*(DEPT_MODULES.get(k, set()) for k in kinds)) | {"insights"}
         else:
-            mods |= DEPT_MODULES.get(kind or "", set())
-            if user.role == "dept_head":
+            # Heads, managers, team leads, seniors, associates and assistants run the work of their department.
+            mods |= set().union(*(DEPT_MODULES.get(k, set()) for k in DEPT_FAMILY.get(kind or "", {kind})))
+            if user.role in ("dept_head", "manager"):
                 mods.add("insights")
-                mods |= set().union(*(DEPT_MODULES.get(k, set()) for k in HEAD_FAMILY.get(kind or "", set())))
         if user.role in ("cxo", "dept_head", "manager") or kind in ("payroll", "hr", "procurement", "accounts"):
             mods.add("approvals")
         if "people_admin" in mods:

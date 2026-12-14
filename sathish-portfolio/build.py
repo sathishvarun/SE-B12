@@ -226,13 +226,14 @@ NEW_SCREENS["kural"] = (
 )
 NEW_SCREENS["skcrm"] = (
     '<div class="vz v-sk"><div class="sk-top"><span class="sk-logo">SK</span><b>SK Mini Mart CRM</b>'
-    '<span class="sk-m">CEO overview</span><span class="sk-pill">13 agents</span></div>'
-    '<div class="sk-tiles"><div class="t"><small>Revenue</small><b>₹18.4 L</b></div>'
-    '<div class="t"><small>To collect</small><b>₹3.2 L</b></div><div class="t hot"><small>Hot leads</small><b>9</b></div></div>'
-    '<div class="sk-funnel"><span style="--w:100%">Leads 42</span><span style="--w:72%">MQL 18</span>'
-    '<span style="--w:48%">SQL 11</span><span style="--w:30%">Won 6</span></div>'
-    '<div class="sk-voice"><span class="sk-mic"></span><span class="sk-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>'
-    '<p>"நாளைக்கு ரமேஷுக்கு கால் பண்ணணும்"<small>Task saved for tomorrow</small></p></div></div>'
+    '<span class="sk-m">Home · Head of Sales</span><span class="sk-pill">13 agents</span></div>'
+    '<div class="sk-hero"><p><small>Good morning, Sakthivel</small><b>17 customers.<br>10 worth a call today.</b></p>'
+    '<span class="sk-stack"><i></i><i></i><i></i></span></div>'
+    '<div class="sk-cards"><div class="sk-vc hot"><span class="sk-av">PR</span><em>99</em><b>Priya Raman</b><small>Textile mill · Tiruppur</small>'
+    '<span class="sk-act"><i>Call</i><i>WhatsApp</i></span></div>'
+    '<div class="sk-vc"><span class="sk-av b">RG</span><em>97</em><b>Ramesh G</b><small>Hotel · Erode</small>'
+    '<span class="sk-act"><i>Call</i><i>WhatsApp</i></span></div></div>'
+    '</div>'
 )
 SCREENS.update(NEW_SCREENS)
 # <<< project visuals

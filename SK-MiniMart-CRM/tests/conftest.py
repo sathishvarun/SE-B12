@@ -79,7 +79,17 @@ def other_company(started):
 
 @pytest.fixture
 def coo(started):
-    """The COO looks after Sales, Marketing, Support, Contact management and Procurement (their heads report to him)."""
+    """A hands-on department head for customer work. (The real COO only sees dashboards now, like the CEO.)"""
+    return login("sakthivel.sales@skminimart.com")
+
+
+@pytest.fixture
+def marketing_head(started):
+    return login("krishnaveni.marketing@skminimart.com")
+
+
+@pytest.fixture
+def real_coo(started):
     return login("prakash.coo@skminimart.com")
 
 

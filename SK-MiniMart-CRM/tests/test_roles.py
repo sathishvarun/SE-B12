@@ -24,25 +24,11 @@ def test_ceo_overview_is_business_only(started):
     for words in ("Hot leads", "Warm leads", "Cold leads", "Marketing qualified (MQL)", "Sales qualified (SQL)", "Revenue", "Costs",
                   "Who runs each department", "Sakthivel M", "Krishnaveni R", "Hema N", "Going well", "Needs attention", "Stock needed"):
         assert words in html, words
-    # The CEO can view every department, but logins/roles stay with HR and system settings with IT
-    for path in ("/leads", "/contacts", "/finance", "/payroll", "/people/employees", "/inventory", "/marketing/journeys"):
-        assert ceo.get(path).status_code == 200, path
-    for path in ("/setup", "/setup/users", "/setup/departments", "/approvals"):
+    # No work menus, settings, approvals or people admin for the CEO
+    for path in ("/setup", "/setup/users", "/setup/departments", "/agents", "/leads", "/contacts", "/finance", "/payroll",
+                 "/approvals", "/people/leave", "/people/employees", "/inventory"):
         assert ceo.get(path).status_code == 403, path
-    assert "Logins &amp; roles" not in html
-
-
-def test_finance_family_cfo_accounts_head_cwo(started):
-    cfo, acc, cwo = login("meenakshi.cfo@skminimart.com"), login("revathi.accounts@skminimart.com"), login("lavanya.cwo@skminimart.com")
-    for c in (cfo, acc):  # all money: books, payroll and stock
-        for path in ("/finance", "/payroll", "/inventory"):
-            assert c.get(path).status_code == 200, path
-    assert login("bala.accounts@skminimart.com").get("/payroll").status_code == 403  # juniors keep to the books
-    assert login("mohan.r@skminimart.com").get("/payroll").status_code == 200       # the payroll team runs salaries
-    assert login("mohan.r@skminimart.com").get("/finance").status_code == 403
-    for path in ("/people/employees", "/payroll", "/contracts"):  # the CWO looks after the workforce
-        assert cwo.get(path).status_code == 200, path
-    assert cwo.get("/finance").status_code == 403
+    assert "Logins &amp; roles" not in html and "Approvals" not in html
 
 
 def test_ceo_department_view_shows_head_and_sizes_not_names(started):

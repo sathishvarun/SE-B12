@@ -119,7 +119,8 @@ def test_call_summary_rescores(coo):
         assert "Summary" in act.body
 
 
-def test_journey_start_and_send(coo):
+def test_journey_start_and_send(marketing_head):
+    coo = marketing_head
     tok = page_token(coo, "/marketing/journeys")
     coo.post("/marketing/journeys/1/start", data={"csrf": tok})
     tok = page_token(coo, "/marketing/journeys")

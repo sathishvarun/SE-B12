@@ -2,6 +2,7 @@
 import csv
 import io
 
+from ..security import ROLE_LABELS
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response, StreamingResponse
 from sqlalchemy import func, select
@@ -30,18 +31,20 @@ def _platform(user: User | None):
 @router.get("/demo")
 def demo_page(request: Request, db: Session = Depends(get_system_db)):
     t = D.get_demo_tenant(db)
-    cards = []
+    groups = []
     if t:
-        for key, local, label, what, tries in D.TOUR:
-            u = db.scalars(select(User).where(User.tenant_id == t.id, User.email == D.demo_email(local))).first()
-            if not u:
-                continue
-            menus = nav_for(u)
-            titles = [m["title"] for m in menus if m["key"] != "me"]
-            names = {m["title"] for m in menus} | ({"Departments"} if any(m["title"] == "My department" for m in menus) else set())
-            cards.append({"key": key, "label": label, "name": u.name, "email": u.email, "what": what, "tries": tries,
-                          "menus": menus, "titles": titles, "cannot": [x for x in ALL_MENUS if x not in names]})
-    return render(request, "demo/demo.html", cards=cards, password=DEMO_SHARED_PASSWORD, company=t.name if t else "")
+        users = {u.email: u for u in db.scalars(select(User).where(User.tenant_id == t.id))}
+        for title, blurb, people in D.GROUPS:
+            cards = []
+            for key, local, label, what, tip in people:
+                u = users.get(D.demo_email(local))
+                if not u:
+                    continue
+                titles = [m["title"] for m in nav_for(u) if m["key"] != "me"]
+                cards.append({"key": key, "label": label, "level": "C-level" if u.role == "cxo" else ROLE_LABELS.get(u.role, ""), "name": u.name, "email": u.email, "what": what, "tip": tip, "titles": titles})
+            if cards:
+                groups.append({"title": title, "blurb": blurb, "cards": cards, "id": title.lower().replace(" & ", "-").replace(" ", "-")})
+    return render(request, "demo/demo.html", groups=groups, password=DEMO_SHARED_PASSWORD, company=t.name if t else "")
 
 
 @router.post("/demo/login/{key}")

@@ -43,7 +43,11 @@ def test_demo_page_lists_roles_and_password(started):
     html = _client().get("/demo").text
     for label in ("CEO / Owner", "CFO", "HR Manager", "IT System Admin", "Sales Executive"):
         assert label in html
-    assert DEMO_SHARED_PASSWORD in html and "Can't open" in html and "ceo@skdemo.example" in html
+    assert DEMO_SHARED_PASSWORD in html and "ceo@skdemo.example" in html
+    for dept in ("Leadership", "Sales", "Marketing", "Customer support", "Finance &amp; accounts", "Payroll", "People &amp; HR",
+                 "Procurement &amp; inventory", "Legal", "IT &amp; admin"):
+        assert f'<h2>{dept}</h2>' in html, dept  # every department, each with its own levels
+    assert "Sales Team Lead" in html and "Payroll Executive" in html and "Stores Executive" in html
 
 
 def test_one_click_login_and_ceo_sees_overview_only(started):

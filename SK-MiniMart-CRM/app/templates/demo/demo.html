@@ -22,21 +22,23 @@
     </div>
   </section>
 
-  {% if not cards %}<div class="card"><p>The demo company is being prepared. Please try again in a minute.</p></div>{% endif %}
-  <section class="tour">
-  {% for c in cards %}
-    <article class="tour-card card">
-      <header><span class="av" aria-hidden="true">{{ c.name.split()|map("first")|join("")|upper|truncate(2, True, "") }}</span><div><h2>{{ c.label }}</h2><p class="small muted">{{ c.name }} · <span class="mono">{{ c.email }}</span></p></div>
-        <form method="post" action="/demo/login/{{ c.key }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary small" type="submit">Sign in as {{ c.label.split(' (')[0] }}</button></form></header>
-      <p>{{ c.what }}</p>
-      <div class="tour-cols">
-        <div><h3>Can open</h3><ul class="can">{% for m in c.menus %}<li><b>{{ m.title }}</b>{% if m.key != 'me' %}<span>{{ m.links|map(attribute='label')|join(' · ') }}</span>{% else %}<span>tasks, attendance, leave, payslips, claims, helpdesk…</span>{% endif %}</li>{% endfor %}</ul></div>
-        <div><h3>Can't open</h3><ul class="cannot">{% for x in c.cannot %}<li>{{ x }}</li>{% else %}<li>Nothing — this login sees every area it oversees</li>{% endfor %}</ul></div>
-      </div>
-      <div class="tryit"><h3>Try this</h3><ol>{% for t in c.tries %}<li>{{ t }}</li>{% endfor %}</ol></div>
-    </article>
-  {% endfor %}
+  {% if not groups %}<div class="card"><p>The demo company is being prepared. Please try again in a minute.</p></div>{% endif %}
+  <nav class="dept-jump" aria-label="Departments">{% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} <span>{{ g.cards|length }}</span></a>{% endfor %}</nav>
+  {% for g in groups %}
+  <section class="dept" id="{{ g.id }}">
+    <div class="sec-head"><h2>{{ g.title }}</h2><span>{{ g.blurb }}</span></div>
+    <div class="vcards">{% for c in g.cards %}
+      <article class="vcard demo-card">
+        <div class="vt"><span class="av" aria-hidden="true">{{ c.name.split()|map("first")|join("")|upper|truncate(2, True, "") }}</span><span class="level">{{ c.level }}</span></div>
+        <b class="nm">{{ c.label }}</b>
+        <span class="where">{{ c.name }} · <span class="mono">{{ c.email }}</span></span>
+        <p class="what">{{ c.what }}</p>
+        <div class="opens">{% for x in c.titles %}<span class="tag">{{ x }}</span>{% else %}<span class="tag">My work</span>{% endfor %}</div>
+        <p class="tip"><b>Try:</b> {{ c.tip }}</p>
+        <form method="post" action="/demo/login/{{ c.key }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary" type="submit">Sign in as {{ c.label.split(' (')[0] }}</button></form>
+      </article>{% endfor %}</div>
   </section>
+  {% endfor %}
 
   <section class="card pub-foot"><h2>Done testing?</h2><p>Tell us what worked, what was confusing and what's missing. Every answer is read by the founder.</p><a class="btn primary" href="/feedback">Give feedback</a></section>
 </div>

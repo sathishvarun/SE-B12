@@ -313,7 +313,7 @@ window.PROFILE = {
    "status": "live",
    "featured": true,
    "category": "Multi-agent",
-   "summary": "A CRM and ERP for businesses that sell to other businesses, where each login sees only its own work and staff who can't type can simply speak in Tamil or English. A Main agent leads 13 sub-agents that score leads (MQL/SQL), reply on WhatsApp and email, book meetings, guard discounts, route helpdesk requests, chase late payments and raise purchase requests. Strict role-based views for the CEO, CFO, COO, CWO, ten department heads, team leads, seniors and assistants; GST quotations and invoices, collections, payroll with PF/ESI/TDS, leave, attendance, expense claims, assets and suppliers. Many companies on one installation, kept apart by PostgreSQL row-level security.",
+   "summary": "A CRM and ERP for businesses that sell to other businesses, where each login sees only its own work and staff who can't type can simply speak in Tamil or English. A Main agent leads 13 sub-agents that score leads (MQL/SQL), reply on WhatsApp and email, book meetings, guard discounts, route helpdesk requests, chase late payments and raise purchase requests. A real company hierarchy: the CEO, CFO, COO and CWO see dashboards, while ten departments' heads, team leads, seniors and associates do the work in their own menus; GST quotations and invoices, collections, payroll with PF/ESI/TDS, leave, attendance, expense claims, assets and suppliers. Many companies on one installation, kept apart by PostgreSQL row-level security.",
    "tech": [
     "FastAPI",
     "PostgreSQL",
