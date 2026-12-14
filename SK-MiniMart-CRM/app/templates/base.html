@@ -7,7 +7,7 @@
 <title>{% block title %}SK Mini Mart CRM{% endblock %}</title>
 <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="/static/css/app.css">
 <link rel="stylesheet" href="/static/css/theme.css">
 </head>
@@ -21,8 +21,7 @@
     <a class="brand" href="/"><span class="mark">SK</span><span><b>SK Mini Mart CRM</b><span>{{ tenant.name }}</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="mainnav" id="mainnav" aria-label="Main menu">
-      <a class="tab only-m {% if path == '/search' %}on{% endif %}" href="/search">Search</a>
-      <a class="tab {% if path == '/' %}on{% endif %}" href="/">{{ 'Overview' if 'exec' in mods else 'Home' }}</a>
+            <a class="tab {% if path == '/' %}on{% endif %}" href="/">{{ 'Overview' if 'exec' in mods else 'Home' }}</a>
       {% macro menu(m) -%}
         {% if m.links|length == 1 %}
         <a class="tab {% if active_menu == m.key %}on{% endif %}" href="{{ m.links[0].href }}">{{ m.title }}</a>
@@ -73,6 +72,14 @@
   {% if flash %}<div class="toasts" aria-live="polite"><div class="flash {{ flash.kind }}" role="status">{{ flash.text }}</div></div>{% endif %}
   {% block content %}{% endblock %}
 </main>
+<nav class="tabbar" aria-label="Quick menu">
+  <a href="/" class="{{ 'on' if path == '/' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</a>
+  {% if 'contacts' in mods %}<a href="/contacts" class="{{ 'on' if path.startswith('/contacts') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/></svg>Customers</a>
+  {% else %}<a href="/tasks" class="{{ 'on' if path.startswith('/tasks') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8M4 6h3M4 12h3M4 18h16"/></svg>Tasks</a>{% endif %}
+  <button type="button" class="tb-mic" data-voice aria-label="Speak"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></button>
+  <a href="/search" class="{{ 'on' if path.startswith('/search') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
+  <button type="button" data-menu aria-controls="mainnav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</nav>
 {% else %}
 {% block public %}{% endblock %}
 {% endif %}

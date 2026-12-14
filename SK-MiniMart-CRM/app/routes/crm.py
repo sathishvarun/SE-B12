@@ -61,6 +61,7 @@ def home(request: Request, db: Session = Depends(get_db), user: User = Depends(c
     month_start = now().replace(day=1, hour=0, minute=0, second=0)
     won_month = db.scalar(select(func.coalesce(func.sum(opps.c.amount), 0)).where(opps.c.stage == "won"))
     today = now() - timedelta(hours=24)
+    customers_total = db.scalar(select(func.count()).select_from(scoped(db, Contact, user).subquery()))
     new_contacts = db.scalar(select(func.count()).select_from(scoped(db, Contact, user).where(Contact.created_at >= today).subquery()))
     ids = visible_owner_ids(db, user)
     mstmt = select(Activity).where(Activity.tenant_id == user.tenant_id, Activity.kind == "meeting", Activity.status == "open",
@@ -99,7 +100,7 @@ def home(request: Request, db: Session = Depends(get_db), user: User = Depends(c
                                                      Attendance.day == _today())).first()
     return render(request, "home.html", greet=greet, my_target=my_target, my_tasks=my_tasks, checked_in=checked_in,
                   notices=current_announcements(db, user.tenant_id), now_utc=now(), by_stage=by_stage, pipeline=pipeline, open_opps=open_opps, won_month=won_month,
-                  new_contacts=new_contacts, meetings=meetings, events=events, needs=needs, hot=hot, funnel=funnel,
+                  new_contacts=new_contacts, customers_total=customers_total, meetings=meetings, events=events, needs=needs, hot=hot, funnel=funnel,
                   leave_waiting=leave_waiting, away=away,
                   funnel_max=max([n for _, n in funnel] + [1]), month_start=month_start, kind=dept_kind(user))
 

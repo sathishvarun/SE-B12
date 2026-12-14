@@ -2,15 +2,35 @@
 {% from "_icons.html" import icon %}
 {% block title %}Home · SK Mini Mart CRM{% endblock %}
 {% block content %}
-<div class="hello">
+{% set sales = 'contacts' in mods %}
+{% set follow = by_stage.get('sql', 0) + by_stage.get('mql', 0) %}
+{% if sales %}
+<div class="hero-row">
+<div class="hello has-stack">
   <div>
-    <h1>{{ greet }}, {{ user.name.split()[0] }}</h1>
-    <div class="sub">{{ user.job_title or ROLE_LABELS[user.role] }}{% if user.department %} · {{ user.department.name }}{% endif %} ·
-      {% if user.role == 'cxo' %}you're seeing the departments you look after.{% elif user.role == 'admin' %}you look after the system: rules, connections, agents and the audit log.{% elif user.role == 'dept_head' %}you're seeing your whole department.{% elif user.role in ['manager','senior'] %}you're seeing you and your team.{% else %}you're seeing your own work.{% endif %}
-      {% if tenant.agents_paused %}<b>Agents are paused.</b>{% endif %}</div>
+    <div class="kicker">{{ greet }}, {{ user.name.split()[0] }} · your customers</div>
+    <h1><span class="n">{{ customers_total }}</span> customers.<br>{{ follow }} worth a call today.</h1>
+    <div class="sub">Every visiting card you collect keeps working for you here.{% if tenant.agents_paused %} <b>Agents are paused.</b>{% endif %}</div>
+    <div class="acts">{% if user.role != 'viewer' %}<a class="btn primary" href="/contacts/new">+ Add customer</a>{% endif %}<a class="btn" href="/leads">Open lead board</a></div>
   </div>
-  {% if 'contacts' in mods and user.role != 'viewer' %}<a class="btn primary" href="/contacts/new">+ Add customer</a>{% endif %}
+  <div class="vc-stack" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
+<div class="hero-side">
+  <div class="card kpi"><div class="label">Open pipeline</div><div class="num">{{ pipeline|inr }}</div><div class="small muted">{{ open_opps }} open deal{{ '' if open_opps == 1 else 's' }}</div></div>
+  <div class="card kpi owed"><div class="label">Ready to buy</div><div class="num">{{ by_stage.get('sql', 0) }}</div><div class="small muted">{{ by_stage.get('mql', 0) }} more are warm · <a href="/leads">see them</a></div></div>
+</div>
+</div>
+{% else %}
+<div class="hello has-stack">
+  <div>
+    <div class="kicker">{{ user.job_title or ROLE_LABELS[user.role] }}{% if user.department %} · {{ user.department.name }}{% endif %}</div>
+    <h1>{{ greet }}, {{ user.name.split()[0] }}.</h1>
+    <div class="sub">{% if user.role == 'admin' %}You look after the system: rules, connections, agents and the audit log.{% elif user.role == 'dept_head' %}You're seeing your whole department.{% elif user.role in ['manager','senior'] %}You're seeing you and your team.{% else %}Here's your day: tasks, attendance and requests.{% endif %}{% if tenant.agents_paused %} <b>Agents are paused.</b>{% endif %}</div>
+    <div class="acts"><a class="btn primary" href="/tasks">My tasks</a><a class="btn" href="/attendance">{{ 'Attendance' if checked_in else 'Check in' }}</a></div>
+  </div>
+  <div class="vc-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+{% endif %}
 
 {% if needs %}
 <section class="card warn"><h2>Waiting for you ({{ needs|length }})</h2>
@@ -39,13 +59,20 @@
   <div class="bar progress grow"><span class="track"><span class="fill {{ 'done' if my_target.pct >= 100 }}" data-w="{{ [my_target.pct, 100]|min }}"></span></span>
   <span class="val small"><b>{{ my_target.g|inr }}</b> of {{ my_target.t|inr }} ({{ my_target.pct }}%){% if my_target.pct >= 100 %} · well done!{% endif %}</span></div></section>
 {% endif %}
-{% if 'leads' in mods or 'opportunities' in mods %}
-<div class="grid g4">
-  <div class="card kpi"><div class="label">Warm leads (MQL)</div><div class="num">{{ by_stage.get('mql', 0) }}</div></div>
-  <div class="card kpi hot"><div class="label">Ready to buy (SQL)</div><div class="num">{{ by_stage.get('sql', 0) }}</div></div>
-  <div class="card kpi"><div class="label">Open deals</div><div class="num">{{ open_opps }}</div></div>
-  <div class="card dark kpi"><div class="label">Open pipeline</div><div class="num">{{ pipeline|inr }}</div></div>
-</div>
+
+
+{% if hot %}
+<section class="stack">
+  <div class="sec-head"><h2>Hot and warm customers</h2><span>tap a card to open</span></div>
+  <div class="vcards">{% for l in hot %}{% set c = l.contact %}
+    <article class="vcard {{ l.stage }}">
+      <div class="vt"><span class="av">{{ (c.first_name[:1] ~ (c.last_name[:1] or c.first_name[1:2]))|upper }}</span><span class="score" title="Lead score">{{ l.score }}</span></div>
+      <a class="nm" href="/contacts/{{ l.contact_id }}">{{ c.full_name }}</a>
+      <span class="where">{{ c.business_type or 'Customer' }}{% if c.city %}, {{ c.city }}{% endif %}</span>
+      <p class="what">{{ l.interest or ('Ready to buy' if l.stage == 'sql' else 'Interested') }}</p>
+      <div class="va">{% if c.phone %}<a href="tel:{{ c.phone }}">Call</a><a href="https://wa.me/{{ c.phone|replace('+','')|replace(' ','') }}" rel="noopener" target="_blank">WhatsApp</a>{% endif %}<a href="/contacts/{{ l.contact_id }}">Open</a></div>
+    </article>{% endfor %}</div>
+</section>
 {% endif %}
 
 <h2 class="section-title">Your apps</h2>
@@ -60,12 +87,7 @@
 
 <div class="row">
   <div class="grow stack">
-    {% if hot %}
-    <section class="card"><h2>Hottest leads</h2>
-      <div class="tablebox"><table><thead><tr><th>Name</th><th>City</th><th>Stage</th><th class="right">Score</th></tr></thead><tbody>
-      {% for l in hot %}<tr><td><a href="/contacts/{{ l.contact_id }}">{{ l.contact.full_name }}</a><div class="tiny muted">{{ l.interest }}</div></td><td>{{ l.contact.city }}</td><td><span class="tag {{ l.stage }}">{{ l.stage|upper }}</span></td><td class="right"><b>{{ l.score }}</b></td></tr>{% endfor %}
-      </tbody></table></div></section>
-    {% endif %}
+
     {% if events %}
     <section class="card"><h2>What the agents did</h2>
       <div class="feed">{% for e in events %}<div class="item"><span class="when">{{ e.created_at|dt }}</span><span class="who">{{ e.agent }}</span><span><b>{{ e.action }}.</b> {{ e.detail }}</span></div>{% endfor %}</div></section>

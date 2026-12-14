@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Overview · SK Mini Mart CRM{% endblock %}
 {% block content %}
-<div class="hello">
+<div class="hello has-stack">
   <div>
-    <h1>{{ greet }}, {{ user.name.split()[0] }}</h1>
+    <div class="kicker">Company overview · {{ tenant.name }}</div>
+    <h1>{{ greet }}, {{ user.name.split()[0] }}.</h1>
     <div class="sub">{{ tenant.name }} at a glance: money, customers and who runs each department. Money figures cover the last 6 months; revenue is invoiced sales before GST.</div>
   </div>
+  <div class="vc-stack" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
 {% for a in notices %}<section class="card noticebar"><b>{{ a.title }}</b>{% if a.body %}<p class="small pre">{{ a.body|truncate(240) }}</p>{% endif %}</section>{% endfor %}

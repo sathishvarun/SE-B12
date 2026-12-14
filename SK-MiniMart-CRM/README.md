@@ -359,7 +359,7 @@ flowchart LR
 
 ## Design
 
-Light, warm look (deep teal, turmeric and brick on warm paper), one font (Plus Jakarta Sans), and small touches that make it feel alive:
+"Visiting Cards" look: racing green, brass and oxblood on linen paper, Newsreader headings with Hanken Grotesk text. Customers show up as visiting cards you can call or WhatsApp in one tap. Phones get a bottom tab bar with a big Speak button, and every button is at least 44px tall for fingers. Small touches make it feel alive:
 coloured welcome banner on every Home, numbers that count up, bars that grow, cards that ease in as you scroll, a thin loading bar between pages,
 **drag & drop** on the lead board, **Ctrl+K quick jump** to any page you can open, clickable table rows, pop-up messages that fade away,
 and round Speak / Help buttons that never cover your work. Everything respects "reduce motion" settings and works on phones.

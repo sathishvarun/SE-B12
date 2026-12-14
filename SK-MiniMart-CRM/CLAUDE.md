@@ -13,4 +13,4 @@ Multi-company CRM by SK Mini Mart (Coimbatore). FastAPI + Jinja2 + SQLAlchemy, S
 - Customer emails: `services/mailer.render_email` (greeting, text, button, "Thank you so much", team sign-off, quote), sent from skminimart.com addresses.
 - Owner/admin passwords never go in README, docs or GitHub. `.env` is git-ignored.
 - Ask the owner before pushing to GitHub or deploying.
-- UI copy: plain, human wording; colours deep teal #0B3C49, turmeric #E9A23B, brick #B84A2B on stone #EEF0EC.
+- UI copy: plain, human wording. Design "Visiting Cards" (theme.css v3): racing green #2F4538, brass #B08D57, oxblood #6E2C2C on linen #EFE6D2, cards #F7F1E3; Newsreader headings, Hanken Grotesk text. Buttons and tap targets 44px; phones get the bottom tab bar.

@@ -21,6 +21,21 @@
   const mt = document.querySelector('.menu-toggle');
   if (mt) mt.addEventListener('click', () => { const bar = document.querySelector('.topbar'); const open = bar.classList.toggle('open'); mt.setAttribute('aria-expanded', open); mt.textContent = open ? 'Close' : 'Menu'; });
 
+  // Phone tab bar: Menu opens the full menu, the round mic opens the voice assistant
+  const tbMenu = document.querySelector('.tabbar [data-menu]');
+  if (tbMenu) tbMenu.addEventListener('click', () => {
+    const bar = document.querySelector('.topbar'); const open = bar.classList.toggle('open');
+    tbMenu.setAttribute('aria-expanded', open); if (open) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const tbMic = document.querySelector('.tabbar [data-voice]');
+  if (tbMic) tbMic.addEventListener('click', () => document.getElementById('voice-btn')?.click());
+
+  // Every table scrolls inside its own box on small screens instead of pushing the page sideways
+  document.querySelectorAll('main table').forEach(t => {
+    if (t.parentElement.classList.contains('tscroll')) return;
+    const w = document.createElement('div'); w.className = 'tscroll'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+
   // Only one drop-down open at a time; click outside or Esc closes them
   const drops = document.querySelectorAll('details.drop');
   drops.forEach(d => d.addEventListener('toggle', () => { if (d.open) drops.forEach(o => { if (o !== d) o.open = false; }); }));
