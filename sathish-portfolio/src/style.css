@@ -1207,3 +1207,7 @@ input, textarea { background: #161818; color: var(--ink); border-color: rgba(238
 @media (min-width: 1024px) { .ah-grid { grid-template-columns: 1.05fr .95fr; } }
 @media (max-width: 520px) { .ah-pill { margin-left: 0; } .ah-cards img:last-child { margin-left: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .ah-cards img { transition: none; } }
+/* AllyHive opens the page, before the introduction */
+.ah-first { padding-top: clamp(28px, 4vw, 56px); min-height: min(calc(100svh - 74px), 820px); display: flex; align-items: center; }
+.ah-first > .wrap { width: min(100% - 2 * var(--gut), var(--wrap)); }
+.ah-first .head h2 { font-size: clamp(34px, 4.6vw, 60px); }

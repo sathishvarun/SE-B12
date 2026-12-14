@@ -275,7 +275,7 @@ def test_tamil_numbers_are_spoken_as_words(browser):
 def test_allyhive_comes_first_and_demo_opens_whatsapp(browser):
     page, errors = open_page(browser, "desktop")
     order = page.evaluate("[...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert order[:6] == ["top", "allyhive", "ai", "experience", "skills", "education"], order
+    assert order[:6] == ["allyhive", "top", "ai", "experience", "skills", "education"], order
     nav = page.evaluate("[...document.querySelectorAll('nav.links a')].map(a => a.textContent.trim())")
     assert nav[:5] == ["AllyHive", "AI work", "Experience", "Skills", "Education"] and nav[-1].startswith("Contact"), nav
     demo = page.locator("#allyhive a.btn").first
