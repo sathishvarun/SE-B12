@@ -338,3 +338,6 @@ main code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:900px){.pub-top{flex-direction:row!important;flex-wrap:nowrap} .pub-links .btn:first-child{display:none} .pub-links{display:flex!important}}
 @media (max-width:560px){.pub-links .btn.ghost{display:inline-flex}}
 .tour-card header{flex-wrap:wrap} .tour-card header form{order:3;margin-top:6px}
+.inline{flex-wrap:wrap} .inline>label{min-width:0} select{max-width:100%;min-width:0}
+@media (max-width:900px){.inline>label{flex:1 1 140px} .inline>label select,.inline>label input{width:100%}}
+.inline>.tag{white-space:normal;overflow-wrap:anywhere;max-width:100%}

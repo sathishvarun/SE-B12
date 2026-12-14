@@ -31,8 +31,9 @@ def test_each_department_sees_only_its_menus(started):
     }
     for email, want in expect.items():
         assert menus(login(email)) == want, email
-    # The CEO sees the business picture only: overview and departments, no work menus or settings
-    assert menus(login("owner@skminimart.com", "OwnerPass2026")) == {"Departments"}
+    # The CEO can open every department (no System menu: that stays with IT)
+    ceo_menus = menus(login("owner@skminimart.com", "OwnerPass2026"))
+    assert {"Customers", "Sales", "Marketing", "Finance", "Payroll", "Inventory", "Legal"} <= ceo_menus and "System" not in ceo_menus
 
 
 def test_salary_request_goes_to_payroll_and_stays_private(started):

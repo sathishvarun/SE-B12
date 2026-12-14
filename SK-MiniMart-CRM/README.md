@@ -35,7 +35,7 @@ flowchart LR
     D -->|one click| C["Demo company<br/>SK Mini Mart — Demo"]
     C --> R{Role}
     R --> CEO[CEO: business overview]
-    R --> CFO[CFO: finance + payroll]
+    R --> CFO[CFO: finance + payroll + inventory]
     R --> HR[HR: logins, roles, leave]
     R --> IT[IT admin: system only]
     R --> S[Sales: leads, quotes, voice]
@@ -189,17 +189,17 @@ The exact top menus each demo login sees (taken from the running app):
 
 | Login | Role | Top menus |
 |---|---|---|
-| **CEO / Owner** | CEO · Super admin | **Home = business Overview**, My work (tasks, profile, notice board, org chart), Departments (read-only dashboards). No approvals, no settings, no picking roles. |
-| **CFO** | CXO | My work · **Finance** (overview, invoices, collections, expenses, staff claims to pay, Tally/CA export, GST & tax, products & prices) · **Payroll** (runs, employee records) · Departments |
+| **CEO / Owner** | CEO · Super admin | **Home = business Overview** plus **every department's pages to view**: Customers, Sales, Marketing, Service, Finance, Payroll, Inventory, People, Legal, IT assets, Reports. Logins & roles stay with HR, system settings with IT, approvals with the heads. |
+| **CFO** | CXO | All money: **Finance** (overview, invoices, collections, expenses, staff claims to pay, Tally/CA export, GST & tax, products & prices) · **Payroll** (runs, employee records) · **Inventory** (stock, purchases, suppliers) · Departments |
 | **COO** | CXO | My work · **Customers** · **Sales** · **Marketing** · **Service** · **Inventory** · **IT** assets · Agents · Departments · Reports |
-| **CWO** | CXO | My work · **People** (employees, logins & roles, departments & heads, joining requests, all leave, attendance register, holidays) · Departments |
+| **CWO** | CXO | The workforce: **People** (employees, logins & roles, departments & heads, joining requests, all leave, attendance register, holidays) · **Payroll** · **Legal** · Departments |
 | **Head of Sales** | Department head | My work · Customers (contacts, accounts, inbox, import) · **Sales** (leads, opportunities, quotations, targets, calls & meetings, voice desk, price list) · Agents · My department · Reports |
 | **Sales team lead** | Team lead | Same as the Sales head, but only their own team's records, and no department dashboard |
 | **Senior / Junior sales** | Senior · Junior | Customers and Sales for their own records (seniors also see people who report to them) |
 | **Head of Marketing** | Department head | Customers (contacts, inbox, import) · **Marketing** (segments, templates, journeys) · Agents · My department · Reports |
 | **Head of Support** | Department head | Customers (contacts, inbox, import) · **Service** (cases) · My department |
 | **Head of Contact management** | Department head | **Customers** (contacts, accounts, data quality, import, privacy requests) · My department |
-| **Head of Accounts** | Department head | **Finance** (all finance pages) · My department |
+| **Head of Accounts** | Department head | Everything under Accounts: **Finance** (all pages) · **Payroll** · **Inventory** · My department. Accounts juniors see Finance only. |
 | **Payroll manager** | Department head | **Payroll** (runs, employee records) · My department |
 | **HR manager** | Department head | **People** (all HR pages) · My department |
 | **HR assistant** | Assistant | People pages for day-to-day work; cannot create heads, CXOs or admins |

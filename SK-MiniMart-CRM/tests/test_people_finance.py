@@ -50,7 +50,7 @@ def test_junior_cannot_see_payroll_or_others_payslips(started):
     assert rep.get(f"/people/payslips/{kavin_slip.id}").status_code == 200
     assert "2026-11" in rep.get("/people/payslips").text
     assert login("meenakshi.cfo@skminimart.com").get("/payroll").status_code == 200
-    assert login("owner@skminimart.com", "OwnerPass2026").get("/payroll").status_code == 403  # CEO sees totals, not salaries
+    assert login("owner@skminimart.com", "OwnerPass2026").get("/payroll").status_code == 200  # the CEO can view every department
 
 
 def test_leave_goes_to_hr_and_back(started):
@@ -69,7 +69,8 @@ def test_leave_goes_to_hr_and_back(started):
         c = login(email)
         assert c.post(f"/people/leave/{lr.id}", data={"csrf": page_token(c, "/people/leave"), "decision": "approve"}).status_code == 403, email
     ceo = login("owner@skminimart.com", "OwnerPass2026")
-    assert ceo.get("/people/leave").status_code == 403 and "Pongal trip" not in ceo.get("/approvals").text
+    # The CEO can look, but leave decisions stay with HR
+    assert ceo.post(f"/people/leave/{lr.id}", data={"csrf": page_token(ceo, "/people/leave"), "decision": "approve"}).status_code == 403
     hr = login("ramya.d@skminimart.com")
     assert "Pongal trip" in hr.get("/people/leave").text
     tok = page_token(hr, "/people/leave")
@@ -109,7 +110,7 @@ def test_top_menu_and_scoped_search(started):
     ceo = login("owner@skminimart.com", "OwnerPass2026")
     html = ceo.get("/").text
     assert 'class="topbar"' in html and "Hot leads" in html and "Who runs each department" in html and "Sakthivel M" in html
-    assert "Priya Raman" not in ceo.get("/search?q=priya").text  # customer details stay with the teams
+    assert "Priya Raman" in ceo.get("/search?q=priya").text  # the CEO can find any customer
     rep = login("kavin.r@skminimart.com")
     assert "Priya Raman" not in rep.get("/search?q=priya").text
     assert "Finance" not in rep.get("/").text.split("Your apps")[1]

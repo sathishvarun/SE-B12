@@ -602,4 +602,5 @@ def data_quality(request: Request, db: Session = Depends(get_db), user: User = D
     dups = [g for g in list(by_phone.values()) + list(by_email.values()) if len(g) > 1]
     no_consent = [c for c in contacts if not c.consent_email and not c.consent_whatsapp]
     gaps = [c for c in contacts if not c.city or not c.business_type or not (c.phone or c.email)]
-    return render(request, "sales/quality.html", dups=dups, no_consent=no_consent, gaps=gaps, total=len(contacts))
+    missing = {c.id: ", ".join(x for x, ok in (("city", c.city), ("business", c.business_type), ("phone/email", c.phone or c.email)) if not ok) for c in gaps}
+    return render(request, "sales/quality.html", dups=dups, no_consent=no_consent, gaps=gaps, missing=missing, total=len(contacts))

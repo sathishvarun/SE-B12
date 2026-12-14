@@ -10,6 +10,6 @@
 <div class="grid g3">
   <section class="card"><h2>Possible duplicates</h2>{% for g in dups %}<p class="small">{% for c in g %}<a href="/contacts/{{ c.id }}">{{ c.full_name }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>{% else %}<p class="muted small">None found.</p>{% endfor %}</section>
   <section class="card"><h2>Ask for consent</h2>{% for c in no_consent[:30] %}<p class="small"><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> {{ c.city }}</p>{% else %}<p class="muted small">Everyone has given consent on at least one channel.</p>{% endfor %}</section>
-  <section class="card"><h2>Fill the gaps</h2>{% for c in gaps[:30] %}<p class="small"><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> — missing {{ ', '.join([x for x, ok in [('city', c.city), ('business', c.business_type), ('phone/email', c.phone or c.email)] if not ok]) }}</p>{% else %}<p class="muted small">Nothing missing.</p>{% endfor %}</section>
+  <section class="card"><h2>Fill the gaps</h2>{% for c in gaps[:30] %}<p class="small"><a href="/contacts/{{ c.id }}">{{ c.full_name }}</a> — missing {{ missing[c.id] }}</p>{% else %}<p class="muted small">Nothing missing.</p>{% endfor %}</section>
 </div>
 {% endblock %}
