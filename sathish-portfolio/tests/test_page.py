@@ -289,3 +289,24 @@ def test_allyhive_comes_first_and_demo_opens_whatsapp(browser):
     assert page.evaluate("[...document.querySelectorAll('#allyhive img')].every(i => i.complete && i.naturalWidth > 0)")
     assert page.locator(".ah-pill").is_visible()
     assert errors == []
+
+
+def test_ask_knows_allyhive_in_english_and_tamil(browser):
+    page, errors = open_page(browser, "desktop")
+    page.click(".ask-tab")
+    page.wait_for_selector("#panel.open")
+    for q in ("What is AllyHive?", "Does he run his own company?", "How can I book a free demo?", "Who is the founder of AllyHive?"):
+        page.fill("#ask-in", q); page.press("#ask-in", "Enter"); page.wait_for_timeout(800)
+        ans = page.locator("#log .msg.bot").last.inner_text()
+        assert "AllyHive" in ans and "founder" in ans, (q, ans)
+    page.click("#suggest .chip >> text=What is AllyHive?")
+    page.wait_for_timeout(800)
+    assert "AI chatbots" in page.locator("#log .msg.bot").last.inner_text()
+    page.fill("#ask-in", "Where does he work now?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(800)
+    assert "AllyHive" in page.locator("#log .msg.bot").last.inner_text()
+    page.click('.lg[data-lang="ta"]')
+    page.fill("#ask-in", "அவரோட சொந்த கம்பெனி என்ன?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(900)
+    assert "AllyHive" in page.locator("#log .msg.bot").last.inner_text()
+    page.fill("#ask-in", "AllyHive demo eppadi book panradhu?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(900)
+    assert "வாட்ஸ்அப்" in page.locator("#log .msg.bot").last.inner_text()
+    assert errors == []

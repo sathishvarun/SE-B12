@@ -1428,12 +1428,16 @@ window.PROFILE = {
   },
   {
    "q": "Where does Sathish work now? What is his current job or company?",
-   "a": "Right now, from 2026, Sathish works independently in Coimbatore as an AI Agent Builder for Marketing Operations, building and running his own AI products and SK Mini Mart. Before that he spent 2019 to 2026 at Visa, running global marketing automation and reporting. He is open to senior MarOps roles."
+   "a": "Right now, from 2026, Sathish works independently in Coimbatore: he is the founder of his own company, AllyHive (AI automation solutions), and works as an AI Agent Builder for Marketing Operations, building and running his own AI products and SK Mini Mart. Before that he spent 2019 to 2026 at Visa, running global marketing automation and reporting. He is open to senior MarOps roles."
   },
   {
    "q": "Which projects are live right now?",
    "a": "Live now — five major products: SK Mini Mart CRM + ERP at skcrm.sathishsakthivel.tech (try it at /demo), Kural at kural.sathishsakthivel.tech, Kalam at kalam.sathishsakthivel.tech, Kanakku at kanakku.sathishsakthivel.tech and Virundhu at virundhu.sathishsakthivel.tech. Also live: the AI Help Desk at helpdesk.sathishsakthivel.tech, the AI Customer Support Desk at support.sathishsakthivel.tech, Beldex AI at demo.sathishsakthivel.tech, a self-hosted n8n, and this portfolio."
-  }
+  },
+    {
+      "q": "What is AllyHive? Does Sathish run his own company?",
+      "a": "Sathish is the founder of AllyHive, an AI automation company in Coimbatore that serves shops, startups and growing businesses. AllyHive builds AI chatbots, AI voice agents, custom CRM and ERP apps, and automates any manual work a team does by hand. You can book a free demo on WhatsApp at +91 95001 30111, or use the Book a free demo button at the top of this page."
+    }
  ],
  "blog": [
   {

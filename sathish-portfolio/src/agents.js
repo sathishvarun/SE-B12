@@ -9,7 +9,7 @@
     should about into over than then there their also just more most very sathish sakthivel s tell me please`.split(/\s+/));
   const SYN = { mao: "marketing automation", map: "marketing automation platform", crm: "salesforce dynamics", sfdc: "salesforce",
     webinar: "on24 webinars", event: "cvent swoogo events on24", llm: "ai openai model", genai: "ai llm agents", agentic: "agents multi-agent",
-    job: "role experience", work: "experience role", company: "experience", employer: "experience", certified: "certification certifications",
+    job: "role experience", work: "experience role", company: "experience allyhive founder", business: "allyhive founder company", founder: "allyhive company", demo: "allyhive free demo whatsapp", allyhive: "allyhive founder company", employer: "experience", certified: "certification certifications",
     degree: "education", study: "education", hire: "open roles", available: "open roles", phone: "whatsapp call contact", mobile: "phone whatsapp contact", number: "phone", whatsapp: "phone contact", written: "article", wrote: "article", blog: "article", current: "independent builds ai agent builder now", currently: "independent builds ai agent builder now", now: "independent builds ai agent builder current", present: "current independent builds", today: "current now", latest: "current now", live: "live online projects" };
   const SUF = ["ations", "ation", "ions", "ion", "ings", "ing", "ies", "ed", "es", "s"];
 
@@ -89,7 +89,7 @@
     ai: ["ai agent agents rag llm langchain crewai autogen n8n vector embedding fine-tune genai model streamlit fastapi docker playwright langsmith qdrant faiss chroma neo4j", ["concept", "project"]],
     skills: ["skill skills tool tools eloqua marketo salesforce dynamics on24 cvent swoogo power bi sql certification certified know expert strong", ["skills", "credentials", "career"]],
     impact: ["result results impact achievement metric revenue growth saving reduce improve percent award", ["impact", "career"]],
-    contact: ["contact email reach hire available notice linkedin phone call interview open relocate location", ["about", "note"]],
+    contact: ["allyhive founder founded company business demo contact email reach hire available notice linkedin phone call interview open relocate location", ["about", "note"]],
     future: ["next future plan going roadmap vision will", ["next", "then_now"]],
   };
   function route(q, tr) {
@@ -112,8 +112,8 @@
       words: "project built build live demo app product github code portfolio crm erp skcrm mini mart virundhu kural kalam kanakku beldex example shipped next future plan" },
     { id: "credentials", name: "Credentials Agent", has: (c) => /^(certs|edu)$/.test(c.id),
       words: "education degree certified certification course college university study qualification master bachelor mca" },
-    { id: "personal", name: "Personal Agent", has: (c) => /^(about$|faq-[0-6]$)/.test(c.id),
-      words: "contact email phone whatsapp linkedin call location based remote relocate hire hiring open available roles looking current now who about reach interview" },
+    { id: "personal", name: "Personal Agent", has: (c) => /^(about$|faq-[0-6]$|faq-8$)/.test(c.id),
+      words: "allyhive founder company business demo contact email phone whatsapp linkedin call location based remote relocate hire hiring open available roles looking current now who about reach interview" },
     { id: "writing", name: "Writing Agent", has: (c) => c.id.startsWith("blog-"),
       words: "article blog wrote written writing post read" }
   ];
@@ -129,9 +129,11 @@
     const lf = full.toLowerCase();
     const NOWQ = /\b(now|current|currently|present|today)\b/.test(lf) && /\b(work|working|job|company|employer|role|where)\b/.test(lf) && !/\bvisa\b/.test(lf) || (/\bwhere\b/.test(lf) && /\bwork/.test(lf) && !/(remote|based|locat|relocat|remot)/.test(question.toLowerCase()) && !/\bvisa\b/.test(lf));
     const LIVEQ = /\blive\b/.test(lf) && /\bprojects?\b/.test(lf);
+    const AHQ = /ally\s?hive|founder|founded|his (own )?(company|business|firm|startup)|own company|run a (company|business)|free demo|book (a )?demo/.test(lf) && !/\bvisa\b/.test(lf);
     const adj = bm25(qt).map((sc, i) => {
       if (sc > 0 && chunks[i].id === "faq-6" && NOWQ) sc *= 8;
       if (sc > 0 && chunks[i].id === "faq-7" && LIVEQ) sc *= 3;
+      if (sc > 0 && chunks[i].id === "faq-8" && AHQ) sc *= 8;
       const title = tokenize(chunks[i].title);
       if (sc > 0 && title.length && title.every((t) => qset.has(t))) sc *= 1.6;
       return sc;
@@ -157,7 +159,7 @@
       top.push(helper.top[0]);
       tr.add(helper.sp.name, "gave one supporting passage", chunks[helper.top[0][1]].title);
     }
-    const direct = (NOWQ && "faq-6") || (LIVEQ && "faq-7") || "";
+    const direct = (AHQ && "faq-8") || (NOWQ && "faq-6") || (LIVEQ && "faq-7") || "";
     const picked = [];
     top.slice(0, 5).forEach(([, i], idx) => sentences(chunks[i].text).forEach((st, order) => {
       const ov = tokenize(st).filter((t) => qset.has(t)).length;

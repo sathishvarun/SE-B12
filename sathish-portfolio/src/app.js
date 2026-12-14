@@ -60,7 +60,7 @@
   }
   if (reduced) { steps.forEach((s2) => s2.classList.add("done")); runLog.textContent = "› 8 steps, all ok"; count.textContent = "8 / 8"; }
   else { setTimeout(() => { tick(); timer = setInterval(tick, 1300); }, 900); }
-  const TEASE = ["What did he automate at Visa?", "Which projects are live?", "How strong is he on Eloqua?", "Where has he used RAG?"];
+  const TEASE = ["What is AllyHive?", "What did he automate at Visa?", "Which projects are live?", "How strong is he on Eloqua?", "Where has he used RAG?"];
   let tq = 0; if (!reduced) setInterval(() => { tq = (tq + 1) % TEASE.length; const t = $("#ask-teaser"); t.style.opacity = 0; setTimeout(() => { t.textContent = TEASE[tq]; t.style.opacity = 1; }, 250); }, 3200);
   $(".b-ask").addEventListener("click", () => { setTimeout(() => { $("#ask-in").value = $("#ask-teaser").textContent; }, 50); });
   $("#campaign").addEventListener("click", (e) => {
