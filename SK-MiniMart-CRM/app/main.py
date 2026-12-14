@@ -63,6 +63,11 @@ async def lifespan(app: FastAPI):
     restore_ceo_login()
     from .demo import ensure_demo_company
     ensure_demo_company()
+    try:  # self-check so a missing library shows up in the server log at start, not as an error page later
+        import openpyxl
+        print(f"[startup] Excel reports ready (openpyxl {openpyxl.__version__})", flush=True)
+    except ImportError:
+        print("[startup] WARNING Excel reports unavailable: openpyxl is not installed", flush=True)
     worker = None
     if not settings.TESTING:
         worker = threading.Thread(target=_journey_loop, daemon=True)

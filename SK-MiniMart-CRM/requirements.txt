@@ -10,3 +10,4 @@ pyotp>=2.9
 psycopg[binary]>=3.2
 pytest>=8.0
 cryptography>=42
+openpyxl>=3.1
