@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+tests/screens/
+og_tmp.html
+.DS_Store
+# secrets and visitor data: never in Git
+.env
+data/
+*.db
+backups/

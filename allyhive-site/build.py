@@ -1,0 +1,518 @@
+"""Builds the AllyHive website into dist/  (plain HTML pages, one stylesheet, no JavaScript).
+
+    python3 build.py                      # uses SITE below
+    SITE=https://www.allyhive.in python3 build.py
+
+Every page is real HTML text, so Google, AI search tools and screen readers read all of it.
+"""
+import html
+import json
+import os
+import shutil
+from pathlib import Path
+from urllib.parse import quote
+
+import content as C
+import art_anim as A
+
+ROOT = Path(__file__).parent
+SRC, DIST = ROOT / "src", ROOT / "dist"
+SITE = os.environ.get("SITE", "https://www.allyhive.in").rstrip("/")
+ART = json.loads((SRC / "art.json").read_text())
+BOT, LOGO = ART["bots"], ART["logo"]
+e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+WA = f"https://wa.me/{C.PHONE_E164.lstrip('+')}?text={quote(C.WA_TEXT)}"
+WA_IC = ('<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>')
+
+
+def wordmark() -> str:
+    return '<span class="wm"><span>A</span>llyH<span>i</span>ve</span>'
+
+
+def logo(cls="") -> str:
+    return LOGO.replace("<svg ", f'<svg class="{cls}" aria-hidden="true" focusable="false" ', 1)
+
+
+def btn_demo(label="Book a free demo on WhatsApp", cls="btn btn-wa") -> str:
+    return f'<a class="{cls}" href="{WA}" target="_blank" rel="noopener">{WA_IC}{e(label)}</a>'
+
+
+NAV = [("About", "/about/"), ("Services", "/services/"), ("Our work", "/work/"), ("Industries", "/#industries"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
+
+
+def header(path: str) -> str:
+    links = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV)
+    return (f'<header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="{C.BRAND} home">{logo()}{wordmark()}</a>'
+            f'<nav class="links" aria-label="Main">{links}</nav>{btn_demo("Free demo", "btn btn-wa btn-top")}'
+            f'<details class="menu"><summary aria-label="Open menu"><i></i><i></i><i></i></summary><nav aria-label="Menu">'
+            f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}{btn_demo("Book a free demo")}</nav></details></div></header>')
+
+
+def footer() -> str:
+    svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
+    return (f'<footer><div class="wrap"><div class="foot"><div><a class="brand" href="/">{logo()}{wordmark()}</a>'
+            f'<p>AI automation for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
+            f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
+            f'<div><h2>Services</h2><ul>{svc}</ul></div>'
+            f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About the founder</a></li>'
+            f'<li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="/resources/website-launch-checklist/">Launch checklist</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
+            f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
+            f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
+            f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div></div>'
+            f'<div class="legal"><span>© 2026 {C.BRAND}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/security/">Security</a></span></div></div></footer>'
+            f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
+            + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
+
+
+def org_ld() -> dict:
+    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "alternateName": f"{C.BRAND} {C.TAGLINE}",
+            "description": "AI automation company in Coimbatore building AI chatbots, AI voice agents, custom CRM and ERP, and workflow automation for small and growing businesses.",
+            "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
+            "address": {"@type": "PostalAddress", "addressLocality": f"{C.AREA}, {C.CITY}", "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
+            "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
+            "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB]},
+            "knowsLanguage": ["en", "ta"], "sameAs": [C.PORTFOLIO, C.LINKEDIN],
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI automation services", "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"}} for s in C.SERVICES]}}
+
+
+def crumbs_ld(items) -> dict:
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
+
+
+def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website") -> None:
+    graph = [org_ld()] + (ld or [])
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    canon = SITE + path
+    doc = f'''<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1f3d2b">
+<meta name="geo.region" content="IN-TN"><meta name="geo.placename" content="{C.CITY}">
+<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{C.BRAND}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v={VERSION}">
+<script src="/agent.js?v={VERSION}" defer></script>
+<script type="application/ld+json">{ld_json}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{header(path)}
+<main id="main">
+{body}
+</main>
+{footer()}
+</body>
+</html>
+'''
+    out = DIST / path.lstrip("/") / "index.html" if path.endswith("/") else DIST / path.lstrip("/")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    PAGES.append((path, title))
+
+
+def final_cta(title="Tell us one task you do by hand.", sub="We'll show you the AI version of it on a free 20-minute call.") -> str:
+    return (f'<section><div class="wrap"><div class="final"><div><h2>{e(title)}</h2><p class="lead" style="color:#cfdcd2">{e(sub)}</p></div>'
+            f'{btn_demo()}</div></div></section>')
+
+
+def service_cards(heading=True) -> str:
+    cards = "".join(f'<a class="card" href="/services/{s["slug"]}/">{BOT[s["bot"]]}<h3>{e(s["name"])}</h3><p>{e(s["short"])}</p><span class="more">How it works →</span></a>' for s in C.SERVICES)
+    head = ('<div class="sec-head"><span class="label">Services</span><h2 id="svc-h">What we build for your business</h2>'
+            '<p>Pick one service or combine a few. Everything is built around your process, tested on your own data and handed over with training in Tamil or English. '
+            'Need something that isn\'t listed? That is what our custom solutions are for.</p></div>') if heading else ""
+    return f'<section id="services" aria-labelledby="svc-h"><div class="wrap">{head}<div class="grid g4">{cards}</div></div></section>'
+
+
+def ai_at_work() -> str:
+    tiles = "".join(f'<a class="ai-tile" href="/services/{s["slug"]}/">{A.SCENES[s["bot"]]()}<b>{e(s["name"])}</b><span>{e(A.CAPTIONS[s["bot"]])}</span></a>' for s in C.SERVICES)
+    return (f'<section id="ai-at-work" style="padding-top:0" aria-labelledby="aw-h"><div class="wrap"><div class="sec-head"><span class="label">AI at work</span>'
+            f'<h2 id="aw-h">Watch the AI do the work</h2><p>A simple picture of each service running. Tap one to see how it works for your business.</p></div>'
+            f'<div class="ai-work">{tiles}</div></div></section>')
+
+
+def faq_block(items, heading="Questions business owners ask us", sub="Straight answers, in plain English.", link=True) -> str:
+    qs = "".join(f'<details{" open" if i == 0 else ""}><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(items))
+    more = '<p style="margin-top:22px"><a class="btn btn-line" href="/faq/">See all questions</a></p>' if link else ""
+    return (f'<div class="two"><div class="sec-head"><span class="label">FAQ</span><h2>{e(heading)}</h2><p>{e(sub)}</p>{more}</div>'
+            f'<div class="faq">{qs}</div></div>')
+
+
+# ---------------------------------------------------------------- pages
+def home() -> None:
+    H, CO = C.HERO, C.COMPANY
+    before = "".join(f'<li style="--r:{r}">{e(t)}</li>' for t, r in C.BEFORE)
+    after = "".join(f'<li><span>{e(t)}</span><em>✓ {e(v)}</em></li>' for t, v in C.AFTER)
+    impact = "".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)
+    ind = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p><div class="mini-ba"><span class="b">{e(b)}</span><span class="a">{e(a)}</span></div></div>' for n, d, b, a in C.INDUSTRIES)
+    steps = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.STEPS)
+    work = "".join(f'<a class="card" href="/work/#{w["id"]}"><span class="label lbl-live">● Live</span><h3>{e(w["name"])}</h3><p>{e(w["what"])}</p><span class="more">Before and after →</span></a>' for w in C.WORK[:4])
+    pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
+    body = f'''
+<section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
+  <div><span class="label">{e(H["eyebrow"])}</span>
+  <h1 id="h1">{e(H["h1"])} <em>{e(H["h1_accent"])}</em></h1>
+  <p class="lead">{e(H["lead"])}</p>
+  <div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/services/">Explore services</a></div>
+  <p class="trust"><span>Free 20-minute demo</span><span>Fixed price in writing</span><span>Tamil and English</span></p></div>
+  <div class="hero-art">{A.hero_engine()}</div>
+</div></section>
+<section id="about" class="tint" aria-labelledby="ab-h"><div class="wrap">
+  <div class="sec-head wide"><span class="label">{e(CO["label"])}</span><h2 id="ab-h">{e(CO["h2"])}</h2></div>
+  <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p>
+  <p class="cta-row"><a class="btn btn-dark" href="/about/">More about us</a></p></div>
+  <div class="pillars">{pillars}</div></div>
+</div></section>
+{service_cards()}
+{ai_at_work()}
+<section id="before-after" style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The same Monday, with and without AllyHive</h2>
+<p>Most owners recognise the left side. The right side is what a few of our automations do together.</p></div>
+  <div class="ba">
+    <div class="side before"><div class="side-top"><h3>Today</h3><span class="small">a typical Monday</span></div><ul class="mess">{before}</ul></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="side after"><div class="side-top"><h3>With {C.BRAND}</h3><span class="small">the same Monday</span></div><ul class="auto">{after}</ul></div>
+  </div></div></section>
+<section style="padding-top:0" aria-labelledby="work-h"><div class="wrap"><div class="sec-head"><span class="label">Our work</span><h2 id="work-h">Projects that are live and open for you to try</h2>
+<p>Every product below is running today on our own servers. Open one, use it, and judge for yourself.</p></div><div class="grid g4">{work}</div>
+<p class="cta-row" style="margin-top:22px"><a class="btn btn-line" href="/work/">See all projects</a><a class="btn btn-line" href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder's portfolio ↗</a></p></div></section>
+<section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">How we work</span><h2 id="how-h">From free demo to done in weeks</h2>
+<p>No long contracts and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
+<section id="industries" style="padding-top:0" aria-labelledby="ind-h"><div class="wrap"><div class="sec-head"><span class="label">Industries</span><h2 id="ind-h">What changes in your business</h2>
+<p>A few examples of what we design for. Your free demo starts with your own version of this list.</p></div><div class="grid g3 ind">{ind}</div></div></section>
+<section style="padding-top:0" aria-label="Why AllyHive"><div class="wrap"><div class="band">{impact}</div></div></section>
+<section aria-label="Founder" style="padding-top:0"><div class="wrap"><div class="founder">{logo("mark")}<div><span class="label">Founder</span><h2 style="margin-top:10px">{C.FOUNDER}</h2>
+<p>I build every AllyHive product myself, and I bring big-company automation to businesses in {C.CITY}, with AI that speaks Tamil. When you book a demo, you talk to me.</p></div>
+<a class="btn btn-dark" href="/about/">Read my story</a></div></div></section>
+<section style="padding-top:0" aria-label="Frequently asked questions"><div class="wrap">{faq_block(C.FAQ[:6])}</div></section>
+{final_cta()}'''
+    page("/", f"{C.BRAND} | AI Automation Company in Coimbatore: Chatbots, Voice Agents, CRM",
+         "AllyHive builds AI chatbots, voice agents, workflow automation, CRM, dashboards and custom AI solutions for businesses in Coimbatore and across India. Book a free demo on WhatsApp.",
+         body, [{"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": C.BRAND, "inLanguage": "en-IN", "publisher": {"@id": f"{SITE}/#org"}},
+                {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ[:6]]}])
+
+
+def services_hub() -> None:
+    rows = "".join(f'''<a class="svc-row svc-row-art" href="/services/{s["slug"]}/"><div class="svc-scene">{A.SCENES[s["bot"]]()}</div><div><h3>{e(s["name"])}</h3><p>{e(s["short"])}</p>
+<ul class="chips">{"".join(f"<li>{e(t)}</li>" for t, _ in s["does"])}</ul></div><span class="more">Learn more →</span></a>''' for s in C.SERVICES)
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Services</p><span class="label">Services</span>
+<h1 style="margin-top:14px;max-width:920px">AI automation services, built around your business</h1>
+<p class="lead" style="margin-top:20px;max-width:740px">Eight ways we take repetitive work off your team. Most clients start with one, see the hours it saves, and add the next. If your requirement is different, our custom solutions cover it.</p>
+<div class="cta-row" style="margin-top:28px">{btn_demo()}</div></div></section>
+<section style="padding-top:0" aria-labelledby="all-h"><div class="wrap"><h2 class="sr" id="all-h">All services</h2><div class="svc-list">{rows}</div></div></section>
+{final_cta("Not sure which service you need?", "Describe the problem on WhatsApp. We'll suggest the simplest fix, even if it isn't AI.")}'''
+    page("/services/", f"AI Automation Services in Coimbatore | {C.BRAND}",
+         "AI chatbots, voice agents, workflow automation, custom CRM and ERP, marketing automation, dashboards, websites and custom AI solutions from AllyHive, Coimbatore.",
+         body, [{"@type": "ItemList", "name": "AllyHive services", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/services/{s['slug']}/", "name": s["name"]} for i, s in enumerate(C.SERVICES)]},
+                crumbs_ld([("Home", "/"), ("Services", "/services/")])])
+
+
+def service(s) -> None:
+    w = next(x for x in C.WORK if x["id"] == s["proof"][0])
+    does = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in s["does"])
+    before = "".join(f"<li>{e(x)}</li>" for x in s["before"])
+    after = "".join(f"<li>{e(x)}</li>" for x in s["after"])
+    fit = "".join(f"<li>{e(x)}</li>" for x in s["fit"])
+    cust = C.SERVICES[-1]
+    others = ([x for x in C.SERVICES if x is not s and x is not cust][:2] + [cust]) if s is not cust else C.SERVICES[:3]
+    other_cards = "".join(f'<a class="card" href="/services/{o["slug"]}/">{BOT[o["bot"]]}<h3>{e(o["name"])}</h3><p>{e(o["short"])}</p></a>' for o in others)
+    path = f'/services/{s["slug"]}/'
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["name"])}</p>
+<div class="svc-hero"><div><span class="label">{e(s["name"])}</span><h1 style="margin-top:14px">{e(s["h1"])}</h1><p class="lead">{e(s["intro"])}</p>
+<div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/work/#{w["id"]}">See a live example</a></div></div><div class="svc-art">{A.SCENES[s["bot"]]()}</div></div></div></section>
+<section style="padding-top:0" aria-labelledby="does-h"><div class="wrap"><div class="sec-head"><span class="label">What it does</span><h2 id="does-h">What you get</h2></div><div class="grid g2">{does}</div></div></section>
+<section style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The difference in a normal week</h2></div>
+<div class="cmp"><div class="side before"><h3>Before</h3><ul style="margin-top:14px">{before}</ul></div><div class="side after"><h3>After</h3><ul style="margin-top:14px">{after}</ul></div></div></div></section>
+<section style="padding-top:0" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><span class="label">Good fit for</span><h2 id="fit-h">Who it works best for</h2></div><ul class="chips">{fit}</ul>
+<p class="note" style="margin-top:28px"><b>Live example:</b> {e(s["proof"][1])} <a href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a></p></div></section>
+<section style="padding-top:0" aria-labelledby="oth-h"><div class="wrap"><div class="sec-head"><span class="label">More services</span><h2 id="oth-h">Often combined with</h2></div><div class="grid g3">{other_cards}</div></div></section>
+{final_cta(f"Want to see {s['name'].lower()} on your own business?")}'''
+    page(path, f'{s["title"]} | {C.BRAND}', s["desc"], body,
+         [{"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": f"{SITE}/#org"},
+           "areaServed": "India", "url": SITE + path}, crumbs_ld([("Home", "/"), ("Services", "/services/"), (s["name"], path)])])
+
+
+def work() -> None:
+    items = "".join(f'''<article class="wk" id="{w["id"]}"><div><span class="live">Live now</span><h3 style="margin-top:10px">{e(w["name"])}</h3>
+<p class="what" style="margin-top:6px">{e(w["what"])}</p><p class="tech" style="margin-top:12px">{e(w["tech"])}</p>
+<p style="margin-top:14px"><a class="open" href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a></p></div>
+<dl><dt class="b">Before</dt><dd>{e(w["before"])}</dd><dt class="a">After</dt><dd>{e(w["after"])}</dd></dl></article>''' for w in C.WORK)
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p><span class="label">Our work</span>
+<h1 style="margin-top:14px;max-width:900px">Real AI products, running live today</h1>
+<p class="lead" style="margin-top:20px;max-width:720px">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
+<section style="padding-top:0" aria-labelledby="wl-h"><div class="wrap"><h2 class="sr" id="wl-h">Projects</h2><div class="work">{items}</div>
+<p class="note" style="margin-top:28px">Want the full story, with the code? See the founder's portfolio at <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a> and the source on <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a>.</p></div></section>
+{final_cta("Have a problem like one of these?", "Tell us about it on WhatsApp. The first call is free.")}'''
+    page("/work/", f"Our Work: Live AI Projects | {C.BRAND}",
+         "Live AI products built by AllyHive: a CRM with 13 AI agents, a restaurant review inbox, shop accounts, a civic complaint desk and a competitor research crew. Try them.",
+         body, [{"@type": "CollectionPage", "name": "Our work", "url": SITE + "/work/",
+                 "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "SoftwareApplication", "name": w["name"], "url": w["url"], "applicationCategory": "BusinessApplication", "description": w["after"], "operatingSystem": "Web"}} for i, w in enumerate(C.WORK)]}},
+                crumbs_ld([("Home", "/"), ("Our work", "/work/")])])
+
+
+def faq() -> None:
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / FAQ</p><span class="label">FAQ</span>
+<h1 style="margin-top:14px;max-width:900px">Questions about AI automation, answered plainly</h1>
+<p class="lead" style="margin-top:20px;max-width:720px">These are the questions shop owners, doctors and factory owners ask us most. If yours isn't here, ask us on WhatsApp.</p></div></section>
+<section style="padding-top:0" aria-labelledby="fq-h"><div class="wrap"><h2 class="sr" id="fq-h">All questions</h2><div class="faq">{"".join(f'<details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in C.FAQ)}</div></div></section>
+{final_cta("Still have a question?", "Ask it on WhatsApp. You'll get a reply from a person.")}'''
+    page("/faq/", f"AI Automation FAQ for Small Businesses | {C.BRAND}",
+         "Answers to the questions business owners ask about AI chatbots, voice agents and automation: cost, Tamil support, WhatsApp, data safety and how long it takes.",
+         body, [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ]},
+                crumbs_ld([("Home", "/"), ("FAQ", "/faq/")])])
+
+
+def about() -> None:
+    A, CO = C.ABOUT, C.COMPANY
+    paras = "".join(f"<p>{e(p)}</p>" for p in A["paras"])
+    pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / About</p><span class="label">About {C.BRAND}</span>
+<h1 style="margin-top:14px;max-width:920px">{e(A["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:740px">{e(A["lead"])}</p></div></section>
+<section class="tint" aria-labelledby="who-h"><div class="wrap"><div class="sec-head wide"><span class="label">Who we are</span><h2 id="who-h">{e(CO["h2"])}</h2></div>
+<div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
+<section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.FOUNDER}</h2></div>
+<div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.FOUNDER}</h3><p>Founder, {C.BRAND}</p>
+<p><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Full portfolio ↗</a> · <a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></div>
+<div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to Sathish on WhatsApp")}</p></div></div>
+<div class="band band-tight" aria-label="What you can count on" style="margin-top:18px">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)}</div></div></section>
+{final_cta()}'''
+    page("/about/", f"About {C.BRAND}: AI Automation Company in {C.CITY}",
+         f"{C.BRAND} is an AI automation company in {C.AREA}, {C.CITY}, founded by {C.FOUNDER}, building AI chatbots, voice agents, CRM and workflow automation for local businesses.",
+         body, [{"@type": "AboutPage", "url": SITE + "/about/", "about": {"@id": f"{SITE}/#org"}},
+                {"@type": "Person", "name": C.FOUNDER, "jobTitle": f"Founder, {C.BRAND}", "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB], "worksFor": {"@id": f"{SITE}/#org"}},
+                crumbs_ld([("Home", "/"), ("About", "/about/")])])
+
+
+def noscript_form() -> str:
+    return (f'<noscript><p class="lead">This form needs JavaScript. You can reach us on <a href="{WA}">WhatsApp</a> '
+            f'or at <a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a>.</p></noscript>')
+
+
+def contact() -> None:
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Contact</p><span class="label">Contact</span>
+<h1 style="margin-top:14px;max-width:900px">Book your free demo</h1>
+<p class="lead" style="margin-top:20px;max-width:720px">Send us your details below, or message us on WhatsApp. Tell us what you do by hand today, and we'll set up a 20-minute call at a time that suits you.</p></div></section>
+<section style="padding-top:0" aria-labelledby="form-h"><div class="wrap form-wrap">
+<div class="form-card"><h2 class="sr" id="form-h">Contact form</h2><h3 style="margin-bottom:6px">Send us a message</h3><p class="lf-hint" style="margin-bottom:20px">Fields marked optional can be left empty. Everything else helps us prepare your demo.</p>
+<div data-lead-form="contact">{noscript_form()}</div></div>
+<div class="contact-side" aria-label="Other ways to reach us"><h2 class="sr">Other ways to reach us</h2>
+<a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
+<a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
+<a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
+<div class="card"><span class="label">Office</span><h3>{C.BRAND}, {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</h3><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
+</div></div></section>'''
+    page("/contact/", f"Contact {C.BRAND}: Free AI Automation Demo in {C.CITY}",
+         f"Book a free 20-minute AI automation demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
+         body, [{"@type": "ContactPage", "url": SITE + "/contact/", "about": {"@id": f"{SITE}/#org"}}, crumbs_ld([("Home", "/"), ("Contact", "/contact/")])])
+
+
+def feedback() -> None:
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Feedback</p><span class="label">Feedback</span>
+<h1 style="margin-top:14px;max-width:900px">Tell us how we did</h1>
+<p class="lead" style="margin-top:20px;max-width:720px">Had a demo, a project or just a look around this website? Your rating and a few words help us get better. It takes under a minute.</p></div></section>
+<section style="padding-top:0" aria-labelledby="fb-h"><div class="wrap form-wrap">
+<div class="form-card"><h2 class="sr" id="fb-h">Feedback form</h2><h3 style="margin-bottom:20px">Your feedback</h3><div data-lead-form="feedback">{noscript_form()}</div></div>
+<div class="contact-side"><div class="card"><span class="label">What happens next</span><h3>Every message is read by the founder</h3><p>If something went wrong, we'll put it right. If you leave your email, we'll reply personally. Your feedback is never published without your permission.</p></div>
+<a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">Prefer to talk?</span><h3>WhatsApp {e(C.PHONE)}</h3><p>Send a voice note or a message any time.</p></a></div>
+</div></section>'''
+    page("/feedback/", f"Share Your Feedback | {C.BRAND} AI Automation", f"Rate your experience with {C.BRAND} and tell us what to improve. Read by the founder.", body,
+         [crumbs_ld([("Home", "/"), ("Feedback", "/feedback/")])])
+
+
+def legal(path, h1, title, desc, sections) -> None:
+    secs = '<h2 class="sr">Details</h2>' + "".join(f'<h3>{e(h)}</h3>{"".join(f"<p>{e(p)}</p>" for p in ps)}' for h, ps in sections)
+    body = (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / {e(h1)}</p><h1>{e(h1)}</h1></div></section>'
+            f'<section style="padding-top:0"><div class="wrap"><div class="prose">{secs}</div></div></section>')
+    page(path, title, desc, body, [crumbs_ld([("Home", "/"), (h1, path)])])
+
+
+
+def security() -> None:
+    pr = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.SEC_PRINCIPLES)
+    site = "".join(f"<li>{e(x)}</li>" for x in C.SEC_SITE)
+    apps = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.SEC_APPS)
+    atk = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(d)}</td></tr>' for a, d in C.ATTACKS)
+    br = "".join(f"<li>{e(x)}</li>" for x in C.SEC_BREACH)
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Security</p><span class="label">Security and data protection</span>
+<h1 style="margin-top:14px;max-width:920px">How we keep your data private and your apps safe</h1>
+<p class="lead" style="margin-top:20px;max-width:760px">{e(C.SECURITY_INTRO)}</p></div></section>
+<section class="tint" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head wide"><span class="label">Our principles</span><h2 id="pr-h">Four rules behind every project</h2></div><div class="pillars p4">{pr}</div></div></section>
+<section aria-labelledby="st-h"><div class="wrap about-grid"><div class="sec-head"><span class="label">This website</span><h2 id="st-h">How this website is protected</h2>
+<p>We hold ourselves to the same standard we set for clients.</p></div><ul class="ticks">{site}</ul></div></section>
+<section style="padding-top:0" aria-labelledby="ap-h"><div class="wrap"><div class="sec-head"><span class="label">The apps we build</span><h2 id="ap-h">What protects your business data</h2>
+<p>Every chatbot, CRM, dashboard and workflow we deliver includes these safeguards as standard, not as an extra.</p></div><div class="grid g2">{apps}</div></div></section>
+<section style="padding-top:0" aria-labelledby="ak-h"><div class="wrap"><div class="sec-head"><span class="label">Thinking like an attacker</span><h2 id="ak-h">Common attacks, and how we stop them</h2>
+<p>Before launch, we test every app against the attacks that hit small business websites most often.</p></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Attack</th><th scope="col">How we prevent it</th></tr></thead><tbody>{atk}</tbody></table></div></div></section>
+<section style="padding-top:0" aria-labelledby="br-h"><div class="wrap about-grid"><div class="sec-head"><span class="label">If something goes wrong</span><h2 id="br-h">Our breach response plan</h2>
+<p>No system is perfect. What matters is a fast, honest response.</p></div><ol class="steps-list">{br}</ol></div></section>
+<section style="padding-top:0" aria-labelledby="rp-h"><div class="wrap"><div class="note"><h3 id="rp-h">Report a security issue</h3><p style="margin-top:8px">{e(C.SEC_REPORT)}</p>
+<p style="margin-top:10px"><a href="mailto:{C.EMAIL}?subject=Security%20report">{e(C.EMAIL)}</a> · <a href="/privacy-policy/">Privacy policy</a></p></div></div></section>
+{final_cta("Want this level of care for your business?", "Tell us what you need on WhatsApp. Security is included in every project.")}'''
+    page("/security/", f"Security and Data Protection | {C.BRAND}",
+         "How AllyHive protects client data and the apps we build: encryption, access control, secure sign-in, attack prevention, backups and our breach response plan under the DPDP Act.",
+         body, [crumbs_ld([("Home", "/"), ("Security", "/security/")])])
+
+
+def launch_checklist() -> None:
+    L = C.LAUNCH
+    groups = "".join(f'<div class="card ck"><h3>{e(g)}</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>' for g, items in L["groups"])
+    count = sum(len(i) for _, i in L["groups"])
+    path = "/resources/website-launch-checklist/"
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources / Launch checklist</p><span class="label">Free guide · {count} checks</span>
+<h1 style="margin-top:14px;max-width:920px">{e(L["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:760px">{e(L["intro"])}</p>
+<p class="small" style="margin-top:14px;color:var(--muted)">By {C.FOUNDER}, founder of {C.BRAND}. Updated {C.UPDATED}.</p></div></section>
+<section style="padding-top:0" aria-labelledby="ck-h"><div class="wrap"><h2 class="sr" id="ck-h">The checklist</h2><div class="grid g2">{groups}</div>
+<p class="note" style="margin-top:28px">Not sure if your site passes? Send us the link on WhatsApp and we'll check it against this list for free. See how we protect our own site on the <a href="/security/">Security page</a>.</p></div></section>
+{final_cta("Want us to launch it for you?", "We build, secure and launch business websites, then keep them running.")}'''
+    page(path, f'{L["title"]} | {C.BRAND}', L["desc"], body,
+         [{"@type": "Article", "headline": L["h1"], "description": L["desc"], "author": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO},
+           "publisher": {"@id": f"{SITE}/#org"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": SITE + path},
+          crumbs_ld([("Home", "/"), ("Launch checklist", path)])], og_type="article")
+
+
+def knowledge_base() -> list:
+    """Everything the Ask AllyHive assistant may answer from: only what is published on this website."""
+    kb = []
+    add = lambda t, x, u, k="info": kb.append({"t": t, "x": x, "u": u, "k": k})  # noqa: E731
+    for q, a in C.FAQ:
+        add(q, a, "/faq/", "faq")
+    add("About AllyHive", " ".join(C.COMPANY["paras"]) + " " + C.COMPANY["areas"], "/about/", "about")
+    for t, d in C.COMPANY["pillars"]:
+        add(t, d, "/about/", "pillar")
+    add(f"Founder {C.FOUNDER}", " ".join(C.ABOUT["paras"]), "/about/", "about")
+    for s in C.SERVICES:
+        u = f"/services/{s['slug']}/"
+        add(s["name"], f"{s['short']} {s['intro']}", u, "service")
+        for t, d in s["does"]:
+            add(f"{s['name']}: {t}", d, u, "detail")
+        kb.append({"t": f"{s['name']}: who it suits", "x": f"{s['name']} is a good fit for " + ", ".join(s["fit"]).lower() + ".", "u": u, "k": "service", "fit": 1})
+    add("All services", "AllyHive offers " + ", ".join(s["name"] for s in C.SERVICES) + ". If your requirement is different, we build custom AI solutions.", "/services/", "service")
+    for w in C.WORK:
+        add(f"Project: {w['name']}", f"{w['name']}: {w['what']}. Before: {w['before']} After: {w['after']} Live at {w['url']}", f"/work/#{w['id']}", "work")
+    for n, d, bb, aa in C.INDUSTRIES:
+        add(f"Industry: {n}", f"{d} Before: {bb}. After: {aa}.", "/#industries", "industry")
+    for i, (t, d) in enumerate(C.STEPS):
+        add(f"How we work, step {i + 1}: {t}", d, "/#how", "process")
+    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL}. Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment.", "/contact/", "contact")
+    for h, ps in C.PRIVACY:
+        add(f"Privacy: {h}", " ".join(ps), "/privacy-policy/", "privacy")
+    for h, ps in C.TERMS:
+        add(f"Terms: {h}", " ".join(ps), "/terms/", "terms")
+    add("Security", C.SECURITY_INTRO, "/security/", "security")
+    for t, d in C.SEC_PRINCIPLES + C.SEC_APPS:
+        add(f"Security: {t}", d, "/security/", "security")
+    add("Security: this website", " ".join(C.SEC_SITE), "/security/", "security")
+    for a, d in C.ATTACKS:
+        add(f"Attack: {a}", d, "/security/", "attack")
+    add("Breach response plan", " ".join(C.SEC_BREACH), "/security/", "security")
+    add("Report a security issue", C.SEC_REPORT, "/security/", "security")
+    add("What to check before launching a website", C.LAUNCH["intro"] + " It covers " + ", ".join(g.lower() for g, _ in C.LAUNCH["groups"]) + ".", "/resources/website-launch-checklist/", "launchmain")
+    for g, items in C.LAUNCH["groups"]:
+        add(f"Launch checklist: {g}", " ".join(items), "/resources/website-launch-checklist/", "launch")
+    return kb
+
+
+def not_found() -> None:
+    body = (f'<section class="page-hero"><div class="wrap" style="text-align:center"><span class="label">Page not found</span>'
+            f'<h1 style="margin-top:14px">This page took the day off.</h1><p class="lead" style="margin:20px auto 28px;max-width:560px">The link may be old or mistyped. Try the home page, or ask us on WhatsApp.</p>'
+            f'<div class="cta-row" style="justify-content:center"><a class="btn btn-dark" href="/">Go to the home page</a>{btn_demo("Ask on WhatsApp")}</div></div></section>')
+    page("/404.html", f"Page not found | {C.BRAND}", "This page could not be found.", body)
+
+
+# ---------------------------------------------------------------- build
+VERSION = "1"
+PAGES = []
+
+
+def build() -> None:
+    global VERSION
+    import hashlib
+    from api.lists import SERVICES as CHOICES, PLACES
+    from api import checks as CK
+    form_data = json.dumps({"services": CHOICES, "wa": C.PHONE_E164.lstrip("+"), "other": "Other / not listed",
+                            "checks": {"typos": CK.TYPOS, "disposable": sorted(CK.DISPOSABLE), "dummyDomains": sorted(CK.DUMMY_DOMAINS),
+                                       "dummyLocal": sorted(CK.DUMMY_LOCAL)}}, separators=(",", ":"))
+    agent_js = (SRC / "agent.js").read_text(encoding="utf-8").replace('"__FORM_DATA__"', form_data, 1)
+    VERSION = hashlib.md5((SRC / "style.css").read_bytes() + agent_js.encode()).hexdigest()[:8]
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir()
+    home()
+    services_hub()
+    for s in C.SERVICES:
+        service(s)
+    work(); faq(); about(); contact(); feedback()
+    legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
+    legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"The terms for using the {C.BRAND} website and our quotes and projects.", C.TERMS)
+    security(); launch_checklist()
+    not_found()
+    shutil.copy(SRC / "style.css", DIST / "style.css")
+    kb = {"brand": C.BRAND, "wa": WA, "phone": C.PHONE, "phone_e164": C.PHONE_E164, "email": C.EMAIL, "wa_number": C.PHONE_E164.lstrip("+"),
+          "services": [{"name": s["name"], "url": f"/services/{s['slug']}/", "short": s["short"], "intro": s["intro"]} for s in C.SERVICES], "chunks": knowledge_base()}
+    (DIST / "kb.js").write_text("window.__ALLYHIVE_KB=" + json.dumps(kb, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", encoding="utf-8")
+    (DIST / "agent.js").write_text(agent_js, encoding="utf-8")
+    # loaded only when a form is shown: every country/state/Indian district, and the phone-number rules
+    (DIST / "places.js").write_text("window.__ALLYHIVE_PLACES=" + json.dumps(PLACES, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    shutil.copy(SRC / "vendor" / "phone.js", DIST / "phone.js")
+    (DIST / ".well-known").mkdir(exist_ok=True)
+    (DIST / ".well-known" / "security.txt").write_text(f"Contact: mailto:{C.EMAIL}\nContact: https://wa.me/{C.PHONE_E164.lstrip('+')}\n"
+        f"Expires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en, ta\nCanonical: {SITE}/.well-known/security.txt\nPolicy: {SITE}/security/\n")
+    shutil.copytree(SRC / "fonts", DIST / "fonts")
+    for f in (SRC / "assets").iterdir():
+        shutil.copy(f, DIST / f.name)
+    urls = [p for p, _ in PAGES if p != "/404.html"]
+    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. Founder: {C.FOUNDER}. "
+                                   f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
+                                   + "".join(f"- [{t}]({SITE}{p})\n" for p, t in PAGES if p != "/404.html")
+                                   + f"\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 20-minute demo.\n")
+    if os.environ.get("PREVIEW"):
+        make_relative()
+    print(f"Built {len(PAGES)} pages into dist/ for {SITE}")
+
+
+def make_relative() -> None:
+    """PREVIEW=1: rewrite /links as relative ones (folder/index.html), so the site works when opened from a sub-folder or a file."""
+    import re as _re
+    for f in DIST.rglob("*.html"):
+        depth = len(f.relative_to(DIST).parts) - 1
+        pre = "../" * depth
+
+        def fix(m):
+            attr, path = m.group(1), m.group(2)
+            base, _, frag = path.partition("#")
+            base, _, query = base.partition("?")
+            if base == "" or base.endswith("/"):
+                base += "index.html"
+            out = pre + base.lstrip("/") + (("?" + query) if query else "") + (("#" + frag) if frag else "")
+            return f'{attr}="{out}"'
+        html_ = _re.sub(r'(href|src)="(/(?!/)[^"]*)"', fix, f.read_text(encoding="utf-8"))
+        html_ = html_.replace('<script src=', '<script data-preview="1" src=', 1)
+        f.write_text(html_, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build()
