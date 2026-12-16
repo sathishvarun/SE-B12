@@ -33,7 +33,8 @@ case "$CHOICE" in
     read -rsp "Mailbox password (not shown): " P; echo
     [ -n "$P" ] || { echo "No password typed. Nothing changed."; exit 1; }
     read -rp "Send website emails from [info@allyhive.in]: " FROM; FROM="${FROM:-info@allyhive.in}"
-    setenv SMTP_HOST smtp.hostinger.com SMTP_PORT 465 SMTP_USER "$U" SMTP_PASSWORD "$P" MAIL_FROM "AllyHive <$FROM>"; unset P ;;
+    read -rp "Send new-enquiry alerts to [$U]: " TO; TO="${TO:-$U}"
+    setenv SMTP_HOST smtp.hostinger.com SMTP_PORT 465 SMTP_USER "$U" SMTP_PASSWORD "$P" MAIL_FROM "AllyHive <$FROM>" NOTIFY_EMAIL "$TO" SEND_CONFIRMATION 1; unset P ;;
   *) echo "Nothing changed."; exit 1 ;;
 esac
 chmod 600 .env

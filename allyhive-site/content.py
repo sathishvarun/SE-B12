@@ -5,7 +5,8 @@ Edit here, then run:  python3 build.py   (and  python3 -m pytest -q  to check no
 BRAND = "AllyHive"
 TAGLINE = "AI automation solutions"
 FOUNDER = "Sathish Sakthivel"
-EMAIL = "sathish.varun@gmail.com"          # change to hello@yourdomain once the company mailbox exists
+EMAIL = "info@allyhive.in"                 # company mailbox (alias of sathish@allyhive.in)
+PRIVACY_EMAIL = "privacy@allyhive.in"      # privacy / grievance requests
 PHONE = "+91 95001 30111"
 PHONE_E164 = "+919500130111"
 WA_TEXT = "Hi AllyHive, I would like a free demo"
@@ -364,7 +365,7 @@ PRIVACY = [
     ("Children", [
         "Our services are for businesses. We do not knowingly collect personal data from anyone under 18."]),
     ("Grievance contact", [
-        f"{FOUNDER}, {BRAND}, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone and WhatsApp: {PHONE}."]),
+        f"{FOUNDER}, {BRAND}, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}."]),
     ("Changes to this policy", [
         f"If we change this policy, we will update this page and the date below. Last updated: {UPDATED}."]),
 ]
