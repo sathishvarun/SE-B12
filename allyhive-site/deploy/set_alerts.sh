@@ -20,7 +20,7 @@ PY
 }
 echo "What do you want to set up?"
 echo "  1) WhatsApp alerts (CallMeBot)"
-echo "  2) Email (thank-you emails + email alerts) from your Gmail (needs a Gmail App Password)"
+echo "  2) Email (thank-you emails + email alerts) from your Google Workspace mailbox (needs a Google App Password)"
 read -rp "Type 1 or 2: " CHOICE
 case "$CHOICE" in
   1)
@@ -29,8 +29,8 @@ case "$CHOICE" in
     [ -n "$KEY" ] || { echo "No key typed. Nothing changed."; exit 1; }
     setenv CALLMEBOT_PHONE "$PH" CALLMEBOT_APIKEY "$KEY"; unset KEY ;;
   2)
-    read -rp "Gmail address [sathish.varun@gmail.com]: " U; U="${U:-sathish.varun@gmail.com}"
-    read -rsp "Gmail App Password, 16 letters (not shown): " P; echo; P="${P// /}"
+    read -rp "Mailbox address [sathish@allyhive.in]: " U; U="${U:-sathish@allyhive.in}"
+    read -rsp "Google App Password, 16 letters (not shown): " P; echo; P="${P// /}"
     [ -n "$P" ] || { echo "No password typed. Nothing changed."; exit 1; }
     FROM="$U"
     read -rp "Send new-enquiry alerts to [$U]: " TO; TO="${TO:-$U}"

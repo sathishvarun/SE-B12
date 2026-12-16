@@ -5,8 +5,11 @@ Edit here, then run:  python3 build.py   (and  python3 -m pytest -q  to check no
 BRAND = "AllyHive"
 TAGLINE = "AI automation solutions"
 FOUNDER = "Sathish Sakthivel"
-EMAIL = "sathish.varun@gmail.com"          # main contact email shown on the site
-PRIVACY_EMAIL = EMAIL                      # privacy / grievance requests
+EMAIL = "info@allyhive.in"                 # Google Workspace alias of sathish@allyhive.in
+PRIVACY_EMAIL = "privacy@allyhive.in"      # privacy / grievance requests
+SUPPORT_EMAIL = "support@allyhive.in"      # help for existing clients, bug and security reports
+BILLING_EMAIL = "billing@allyhive.in"      # quotes, invoices, payments, GST
+CAREERS_EMAIL = "careers@allyhive.in"      # jobs and internships
 PHONE = "+91 95001 30111"
 PHONE_E164 = "+919500130111"
 WA_TEXT = "Hi AllyHive, I would like a free demo"

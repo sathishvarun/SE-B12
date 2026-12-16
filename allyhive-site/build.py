@@ -67,7 +67,9 @@ def footer() -> str:
             f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About the founder</a></li>'
             f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="/resources/website-launch-checklist/">Launch checklist</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
-            f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
+            f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
+            f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
+            f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.BRAND}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/#grievance-contact">Grievance officer</a> · <a href="/security/">Security</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
@@ -401,7 +403,7 @@ def security() -> None:
 <section style="padding-top:0" aria-labelledby="br-h"><div class="wrap about-grid"><div class="sec-head"><span class="label">If something goes wrong</span><h2 id="br-h">Our breach response plan</h2>
 <p>No system is perfect. What matters is a fast, honest response.</p></div><ol class="steps-list">{br}</ol></div></section>
 <section style="padding-top:0" aria-labelledby="rp-h"><div class="wrap"><div class="note"><h3 id="rp-h">Report a security issue</h3><p style="margin-top:8px">{e(C.SEC_REPORT)}</p>
-<p style="margin-top:10px"><a href="mailto:{C.EMAIL}?subject=Security%20report">{e(C.EMAIL)}</a> · <a href="/privacy-policy/">Privacy policy</a></p></div></div></section>
+<p style="margin-top:10px"><a href="mailto:{C.SUPPORT_EMAIL}?subject=Security%20report">{e(C.SUPPORT_EMAIL)}</a> · <a href="/privacy-policy/">Privacy policy</a></p></div></div></section>
 {final_cta("Want this level of care for your business?", "Tell us what you need on WhatsApp. Security is included in every project.")}'''
     page("/security/", f"Security and Data Protection | {C.BRAND}",
          "How AllyHive protects client data and the apps we build: encryption, access control, secure sign-in, attack prevention, backups and our breach response plan under the DPDP Act.",
@@ -494,7 +496,7 @@ def pricing() -> None:
 <section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
 <p>Put in your own numbers. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget()}</div></section>
 <section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
-<p>Working hours are Monday to Saturday, 9 am to 7 pm IST. Response times apply to clients on a care plan.</p></div>
+<p>Working hours are Monday to Saturday, 9 am to 7 pm IST. Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
 <section id="integrations" style="padding-top:0" aria-labelledby="int-h"><div class="wrap"><div class="sec-head"><span class="label">Integrations</span><h2 id="int-h">Works with the tools you already use</h2><p>{e(M.INTEGRATION_NOTE)}</p></div>
 <div class="grid g3">{integ}</div></div></section>
@@ -629,7 +631,7 @@ def knowledge_base() -> list:
         add(f"Industry: {n}", f"{d} Before: {bb}. After: {aa}.", "/#industries", "industry")
     for i, (t, d) in enumerate(C.STEPS):
         add(f"How we work, step {i + 1}: {t}", d, "/#how", "process")
-    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL}. Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment.", "/contact/", "contact")
+    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL} (general), {C.SUPPORT_EMAIL} (client support), {C.BILLING_EMAIL} (quotes, invoices, payments), {C.CAREERS_EMAIL} (jobs), {C.PRIVACY_EMAIL} (privacy). Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment.", "/contact/", "contact")
     for h, ps in C.PRIVACY:
         add(f"Privacy: {h}", " ".join(ps), "/privacy-policy/", "privacy")
     for h, ps in C.TERMS:
@@ -716,7 +718,7 @@ def build() -> None:
     (DIST / "places.js").write_text("window.__ALLYHIVE_PLACES=" + json.dumps(PLACES, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     shutil.copy(SRC / "vendor" / "phone.js", DIST / "phone.js")
     (DIST / ".well-known").mkdir(exist_ok=True)
-    (DIST / ".well-known" / "security.txt").write_text(f"Contact: mailto:{C.EMAIL}\nContact: https://wa.me/{C.PHONE_E164.lstrip('+')}\n"
+    (DIST / ".well-known" / "security.txt").write_text(f"Contact: mailto:{C.SUPPORT_EMAIL}\nContact: https://wa.me/{C.PHONE_E164.lstrip('+')}\n"
         f"Expires: 2027-12-31T23:59:59.000Z\nPreferred-Languages: en, ta\nCanonical: {SITE}/.well-known/security.txt\nPolicy: {SITE}/security/\n")
     shutil.copytree(SRC / "fonts", DIST / "fonts")
     for f in (SRC / "assets").iterdir():
