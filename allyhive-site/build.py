@@ -7,12 +7,14 @@ Every page is real HTML text, so Google, AI search tools and screen readers read
 """
 import html
 import json
+import re
 import os
 import shutil
 from pathlib import Path
 from urllib.parse import quote
 
 import content as C
+import content_more as M
 import art_anim as A
 
 ROOT = Path(__file__).parent
@@ -21,6 +23,7 @@ SITE = os.environ.get("SITE", "https://www.allyhive.in").rstrip("/")
 ART = json.loads((SRC / "art.json").read_text())
 BOT, LOGO = ART["bots"], ART["logo"]
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+lc = lambda name: " ".join(w if w.isupper() else w.lower() for w in name.split())  # "AI chatbots" stays "AI chatbots"  # noqa: E731
 WA = f"https://wa.me/{C.PHONE_E164.lstrip('+')}?text={quote(C.WA_TEXT)}"
 WA_IC = ('<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>')
 
@@ -37,15 +40,15 @@ def btn_demo(label="Book a free demo on WhatsApp", cls="btn btn-wa") -> str:
     return f'<a class="{cls}" href="{WA}" target="_blank" rel="noopener">{WA_IC}{e(label)}</a>'
 
 
-NAV = [("About", "/about/"), ("Services", "/services/"), ("Our work", "/work/"), ("Industries", "/#industries"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
+NAV = [("Services", "/services/"), ("Our work", "/work/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
 
 
 def header(path: str) -> str:
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV)
     return (f'<header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="{C.BRAND} home">{logo()}{wordmark()}</a>'
-            f'<nav class="links" aria-label="Main">{links}</nav>{btn_demo("Free demo", "btn btn-wa btn-top")}'
+            f'<nav class="links" aria-label="Main">{links}</nav><a class="lang" href="/ta/" lang="ta" hreflang="ta">தமிழ்</a>{btn_demo("Free demo", "btn btn-wa btn-top")}'
             f'<details class="menu"><summary aria-label="Open menu"><i></i><i></i><i></i></summary><nav aria-label="Menu">'
-            f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}{btn_demo("Book a free demo")}</nav></details></div></header>')
+            f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}<a href="/ta/" lang="ta">தமிழில் படிக்க</a>{btn_demo("Book a free demo")}</nav></details></div></header>')
 
 
 def footer() -> str:
@@ -55,11 +58,11 @@ def footer() -> str:
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About the founder</a></li>'
-            f'<li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="/resources/website-launch-checklist/">Launch checklist</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
+            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="/resources/website-launch-checklist/">Launch checklist</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
-            f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.BRAND}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/security/">Security</a></span></div></div></footer>'
+            f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
+            f'<div class="legal"><span>© 2026 {C.BRAND}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/#grievance-contact">Grievance officer</a> · <a href="/security/">Security</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
 
@@ -80,25 +83,26 @@ def crumbs_ld(items) -> dict:
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 
-def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website") -> None:
+def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website", lang="en-IN") -> None:
     graph = [org_ld()] + (ld or [])
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     canon = SITE + path
     doc = f'''<!DOCTYPE html>
-<html lang="en-IN">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="en-IN" href="{SITE}/"><link rel="alternate" hreflang="ta-IN" href="{SITE}/ta/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1f3d2b">
 <meta name="geo.region" content="IN-TN"><meta name="geo.placename" content="{C.CITY}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{C.BRAND}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{lang.replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -189,9 +193,12 @@ def home() -> None:
 <p class="cta-row" style="margin-top:22px"><a class="btn btn-line" href="/work/">See all projects</a><a class="btn btn-line" href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder's portfolio ↗</a></p></div></section>
 <section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">How we work</span><h2 id="how-h">From free demo to done in weeks</h2>
 <p>No long contracts and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
+{owner_questions()}
 <section id="industries" style="padding-top:0" aria-labelledby="ind-h"><div class="wrap"><div class="sec-head"><span class="label">Industries</span><h2 id="ind-h">What changes in your business</h2>
 <p>A few examples of what we design for. Your free demo starts with your own version of this list.</p></div><div class="grid g3 ind">{ind}</div></div></section>
-<section style="padding-top:0" aria-label="Why AllyHive"><div class="wrap"><div class="band">{impact}</div></div></section>
+<section style="padding-top:0" aria-label="Why AllyHive"><div class="wrap"><div class="band">{impact}</div>{testimonials()}</div></section>
+<section style="padding-top:0" aria-labelledby="roi-t"><div class="wrap"><div class="roi-teaser"><div><span class="label">ROI calculator</span><h2 id="roi-t">How much is manual work costing you?</h2>
+<p>Three people spending two hours a day on manual work costs about ₹23,400 a month. Put in your own numbers.</p></div><a class="btn btn-dark" href="/roi-calculator/">Calculate my savings</a></div></div></section>
 <section aria-label="Founder" style="padding-top:0"><div class="wrap"><div class="founder">{logo("mark")}<div><span class="label">Founder</span><h2 style="margin-top:10px">{C.FOUNDER}</h2>
 <p>I build every AllyHive product myself, and I bring big-company automation to businesses in {C.CITY}, with AI that speaks Tamil. When you book a demo, you talk to me.</p></div>
 <a class="btn btn-dark" href="/about/">Read my story</a></div></div></section>
@@ -229,32 +236,47 @@ def service(s) -> None:
     others = ([x for x in C.SERVICES if x is not s and x is not cust][:2] + [cust]) if s is not cust else C.SERVICES[:3]
     other_cards = "".join(f'<a class="card" href="/services/{o["slug"]}/">{BOT[o["bot"]]}<h3>{e(o["name"])}</h3><p>{e(o["short"])}</p></a>' for o in others)
     path = f'/services/{s["slug"]}/'
+    X = M.SERVICE_EXTRA[s["slug"]]
+    probs = "".join(f"<li>{e(x)}</li>" for x in X["problems"])
+    flow = "".join(f'<li><b>{i + 1}</b><span>{e(x)}</span></li>' for i, x in enumerate(X["flow"]))
+    model, model_note = M.PRICING_MODELS[s["slug"]]
+    sfaq = "".join(f'<details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in X["faqs"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["name"])}</p>
 <div class="svc-hero"><div><span class="label">{e(s["name"])}</span><h1 style="margin-top:14px">{e(s["h1"])}</h1><p class="lead">{e(s["intro"])}</p>
 <div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/work/#{w["id"]}">See a live example</a></div></div><div class="svc-art">{A.SCENES[s["bot"]]()}</div></div></div></section>
-<section style="padding-top:0" aria-labelledby="does-h"><div class="wrap"><div class="sec-head"><span class="label">What it does</span><h2 id="does-h">What you get</h2></div><div class="grid g2">{does}</div></div></section>
+<section style="padding-top:0" aria-labelledby="prob-h"><div class="wrap"><div class="sec-head"><span class="label">Problems it solves</span><h2 id="prob-h">Sound familiar?</h2></div><ul class="problems">{probs}</ul></div></section>
+<section style="padding-top:0" aria-labelledby="does-h"><div class="wrap"><div class="sec-head"><span class="label">Features</span><h2 id="does-h">What you get</h2></div><div class="grid g2">{does}</div></div></section>
+<section style="padding-top:0" aria-labelledby="flow-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="flow-h">The workflow, step by step</h2></div><ol class="flow">{flow}</ol></div></section>
 <section style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The difference in a normal week</h2></div>
 <div class="cmp"><div class="side before"><h3>Before</h3><ul style="margin-top:14px">{before}</ul></div><div class="side after"><h3>After</h3><ul style="margin-top:14px">{after}</ul></div></div></div></section>
 <section style="padding-top:0" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><span class="label">Good fit for</span><h2 id="fit-h">Who it works best for</h2></div><ul class="chips">{fit}</ul>
-<p class="note" style="margin-top:28px"><b>Live example:</b> {e(s["proof"][1])} <a href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a></p></div></section>
+<p class="note" style="margin-top:28px"><b>Live demo:</b> {e(s["proof"][1])} <a href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a> · <a href="/work/{w["id"]}/">Read the case study</a></p></div></section>
+<section style="padding-top:0" aria-labelledby="pr-h"><div class="wrap"><div class="two"><div><div class="sec-head"><span class="label">Pricing approach</span><h2 id="pr-h">{e(model)}</h2></div>
+<p>{e(model_note)}</p><div class="price-line"><b>{e(price_line(s["slug"]))}</b></div>
+<p class="cta-row" style="margin-top:16px"><a class="btn btn-line" href="/pricing/">See all pricing</a><a class="btn btn-line" href="/roi-calculator/">Work out your savings</a></p>
+<p class="small" style="margin-top:14px">Connects with the tools you already use. <a href="/pricing/#integrations">See the integration list</a>.</p></div>
+<div><div class="sec-head"><span class="label">FAQ</span><h2>Questions about {e(lc(s["name"]))}</h2></div><div class="faq">{sfaq}</div></div></div></div></section>
 <section style="padding-top:0" aria-labelledby="oth-h"><div class="wrap"><div class="sec-head"><span class="label">More services</span><h2 id="oth-h">Often combined with</h2></div><div class="grid g3">{other_cards}</div></div></section>
-{final_cta(f"Want to see {s['name'].lower()} on your own business?")}'''
+{final_cta(f"Want to see {lc(s['name'])} on your own business?")}'''
     page(path, f'{s["title"]} | {C.BRAND}', s["desc"], body,
          [{"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": f"{SITE}/#org"},
-           "areaServed": "India", "url": SITE + path}, crumbs_ld([("Home", "/"), ("Services", "/services/"), (s["name"], path)])])
+           "areaServed": "India", "url": SITE + path},
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in X["faqs"]]},
+          crumbs_ld([("Home", "/"), ("Services", "/services/"), (s["name"], path)])])
 
 
 def work() -> None:
     items = "".join(f'''<article class="wk" id="{w["id"]}"><div><span class="live">Live now</span><h3 style="margin-top:10px">{e(w["name"])}</h3>
 <p class="what" style="margin-top:6px">{e(w["what"])}</p><p class="tech" style="margin-top:12px">{e(w["tech"])}</p>
-<p style="margin-top:14px"><a class="open" href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a></p></div>
+<p style="margin-top:14px"><a class="open" href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a> · <a class="open" href="/work/{w["id"]}/">Case study →</a></p></div>
 <dl><dt class="b">Before</dt><dd>{e(w["before"])}</dd><dt class="a">After</dt><dd>{e(w["after"])}</dd></dl></article>''' for w in C.WORK)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p><span class="label">Our work</span>
 <h1 style="margin-top:14px;max-width:900px">Real AI products, running live today</h1>
 <p class="lead" style="margin-top:20px;max-width:720px">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
 <section style="padding-top:0" aria-labelledby="wl-h"><div class="wrap"><h2 class="sr" id="wl-h">Projects</h2><div class="work">{items}</div>
+{testimonials()}
 <p class="note" style="margin-top:28px">Want the full story, with the code? See the founder's portfolio at <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a> and the source on <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a>.</p></div></section>
 {final_cta("Have a problem like one of these?", "Tell us about it on WhatsApp. The first call is free.")}'''
     page("/work/", f"Our Work: Live AI Projects | {C.BRAND}",
@@ -290,6 +312,11 @@ def about() -> None:
 <div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.FOUNDER}</h3><p>Founder, {C.BRAND}</p>
 <p><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Full portfolio ↗</a> · <a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></div>
 <div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to Sathish on WhatsApp")}</p></div></div>
+<div class="sec-head" style="margin-top:36px"><span class="label">Expertise</span><h2>What I bring to your project</h2></div>
+<div class="grid g2">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in M.FOUNDER_EXPERTISE)}</div>
+<div class="sec-head" style="margin-top:36px"><span class="label">How we build</span><h2>Our development approach</h2></div>
+<div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in M.FOUNDER_APPROACH)}</div>
+<div class="mission"><span class="label">Our mission</span><div class="mission-text">{e(M.MISSION)}</div></div>
 <div class="band band-tight" aria-label="What you can count on" style="margin-top:18px">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)}</div></div></section>
 {final_cta()}'''
     page("/about/", f"About {C.BRAND}: AI Automation Company in {C.CITY}",
@@ -338,7 +365,8 @@ def feedback() -> None:
 
 
 def legal(path, h1, title, desc, sections) -> None:
-    secs = '<h2 class="sr">Details</h2>' + "".join(f'<h3>{e(h)}</h3>{"".join(f"<p>{e(p)}</p>" for p in ps)}' for h, ps in sections)
+    slug = lambda h: re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")  # noqa: E731
+    secs = '<h2 class="sr">Details</h2>' + "".join(f'<h3 id="{slug(h)}">{e(h)}</h3>{"".join(f"<p>{e(p)}</p>" for p in ps)}' for h, ps in sections)
     body = (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / {e(h1)}</p><h1>{e(h1)}</h1></div></section>'
             f'<section style="padding-top:0"><div class="wrap"><div class="prose">{secs}</div></div></section>')
     page(path, title, desc, body, [crumbs_ld([("Home", "/"), (h1, path)])])
@@ -391,6 +419,186 @@ def launch_checklist() -> None:
           crumbs_ld([("Home", "/"), ("Launch checklist", path)])], og_type="article")
 
 
+# ---------------------------------------------------------------- added from the Dec 2026 review
+def price_line(slug: str) -> str:
+    return f"Starting from {M.STARTING_PRICES[slug]}" if M.STARTING_PRICES.get(slug) else "Fixed quote after the free demo"
+
+
+def testimonials() -> str:
+    """Only real, permitted testimonials. With none yet, nothing is shown."""
+    if not M.TESTIMONIALS:
+        return ""
+    cards = "".join(f'<figure class="card tm"><blockquote>“{e(t["quote"])}”</blockquote><figcaption><b>{e(t["name"])}</b>, {e(t["business"])}'
+                    + (f'<span class="tm-res">{e(t["result"])}</span>' if t.get("result") else "") + "</figcaption></figure>" for t in M.TESTIMONIALS)
+    return f'<div class="sec-head" style="margin-top:36px"><span class="label">Client stories</span><h2>What clients say</h2></div><div class="grid g3">{cards}</div>'
+
+
+def owner_questions() -> str:
+    rows = "".join(f'<div class="oq"><h3>{e(q)}</h3><div class="oq-a">{e(a)}</div><a href="{u}">{e(l)} →</a></div>' for q, a, u, l in M.OWNER_QUESTIONS)
+    return (f'<section style="padding-top:0" aria-labelledby="oq-h"><div class="wrap"><div class="sec-head"><span class="label">For shop owners</span>'
+            f'<h2 id="oq-h">The questions a shop owner asks us first</h2><p>Say you run a supermarket. These are the answers you need before you call anyone.</p></div>'
+            f'<div class="oq-grid">{rows}</div></div></section>')
+
+
+def roi_widget() -> str:
+    d = M.ROI_DEFAULTS
+    def field(name, label, val, mn, mx, step, unit=""):
+        return (f'<label class="roi-f"><span>{e(label)}</span><span class="roi-in"><input type="number" inputmode="decimal" name="{name}" value="{val}" min="{mn}" max="{mx}" step="{step}" required>'
+                f'{f"<em>{e(unit)}</em>" if unit else ""}</span></label>')
+    monthly = d["people"] * d["hours"] * d["rate"] * d["days"]
+    saved = round(monthly * d["share"] / 100)
+    return f'''<form class="roi" id="roi-calc" novalidate aria-label="AI automation savings calculator">
+<div class="roi-grid">
+{field("people", "Employees doing this work", d["people"], 1, 500, 1)}
+{field("hours", "Manual hours per employee per day", d["hours"], 0.5, 12, 0.5, "hours")}
+{field("rate", "Cost of one employee hour", d["rate"], 50, 5000, 10, "₹")}
+{field("days", "Working days per month", d["days"], 1, 31, 1, "days")}
+{field("share", "Share of this work automation could take over", d["share"], 10, 90, 5, "%")}
+{field("project", "One-time project cost (optional)", "", 0, 10000000, 1000, "₹")}
+</div>
+<div class="roi-out" aria-live="polite">
+<div><span>Current monthly cost of manual work</span><b data-roi="monthly">₹{monthly:,}</b></div>
+<div><span>Possible saving per month</span><b data-roi="saved">₹{saved:,}</b></div>
+<div><span>Possible saving per year</span><b data-roi="yearly">₹{saved * 12:,}</b></div>
+<div><span>Hours freed per month</span><b data-roi="hours">{round(d["people"] * d["hours"] * d["days"] * d["share"] / 100):,}</b></div>
+<div class="roi-pay" hidden><span>Pays for itself in about</span><b data-roi="payback"></b></div>
+</div>
+<p class="small roi-note">This is an illustrative estimate, not a promise. Working days default to 26. Whether a task can be automated, and the real saving, are worked out on the free demo with your own figures.</p>
+<p class="cta-row">{btn_demo("Check this on a free demo")}</p>
+</form>'''
+
+
+def pricing() -> None:
+    rows = "".join(f'<tr><th scope="row"><a href="/services/{s["slug"]}/">{e(s["name"])}</a></th><td>{e(M.PRICING_MODELS[s["slug"]][0])}</td>'
+                   f'<td>{e(price_line(s["slug"]))}</td><td>{e(M.PRICING_MODELS[s["slug"]][1])}</td></tr>' for s in C.SERVICES)
+    incl = "".join(f"<li>{e(x)}</li>" for x in M.PRICE_INCLUDES)
+    sup = "".join(f'<tr><th scope="row">{e(a)}</th><td><b>{e(b)}</b></td><td>{e(c)}</td></tr>' for a, b, c in M.SUPPORT_PLANS)
+    integ = "".join(f'<div class="card"><h3>{e(g)}</h3><ul class="chips">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></div>' for g, items in M.INTEGRATIONS)
+    pq = [q for q in C.FAQ if any(w in q[0].lower() for w in ("cost", "price", "pay", "long", "support", "own"))][:5]
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Pricing</p><span class="label">Pricing</span>
+<h1 style="margin-top:14px;max-width:900px">Clear pricing, fixed in writing before we start</h1>
+<p class="lead" style="margin-top:20px;max-width:740px">Every business is different, so each service has a clear pricing model. After a free demo you get one fixed price for the build, plus an optional care plan. No hidden charges, no long lock-in.</p>
+<div class="cta-row" style="margin-top:28px">{btn_demo("Get a fixed quote")}<a class="btn btn-line" href="#roi">Calculate your savings</a></div></div></section>
+<section style="padding-top:0" aria-labelledby="pm-h"><div class="wrap"><div class="sec-head"><span class="label">Pricing by service</span><h2 id="pm-h">How each service is priced</h2></div>
+<div class="tbl-wrap"><table class="tbl price-tbl"><thead><tr><th scope="col">Service</th><th scope="col">Pricing model</th><th scope="col">Price</th><th scope="col">What decides the price</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="two" style="margin-top:28px"><div><h3>Every quote includes</h3><ul class="ticks">{incl}</ul></div>
+<div class="note"><b>Care plan.</b> After launch, an optional monthly or yearly care plan covers hosting, backups, security updates, monitoring and small changes. You can cancel it with 30 days' notice and take your data and code with you.</div></div></div></section>
+<section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
+<p>Put in your own numbers. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget()}</div></section>
+<section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
+<p>Working hours are Monday to Saturday, 9 am to 7 pm IST. Response times apply to clients on a care plan.</p></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
+<section id="integrations" style="padding-top:0" aria-labelledby="int-h"><div class="wrap"><div class="sec-head"><span class="label">Integrations</span><h2 id="int-h">Works with the tools you already use</h2><p>{e(M.INTEGRATION_NOTE)}</p></div>
+<div class="grid g3">{integ}</div></div></section>
+<section style="padding-top:0" aria-label="Pricing questions"><div class="wrap">{faq_block(pq, "Questions about cost", "Straight answers about money.")}</div></section>
+{final_cta("Want an exact price?", "Tell us the task on WhatsApp. After a free 20-minute demo you get a fixed quote in writing.")}'''
+    page("/pricing/", f"Pricing: AI Chatbots, Voice Agents, Automation | {C.BRAND}",
+         "How AllyHive prices AI chatbots, voice agents, workflow automation, CRM, dashboards and websites, with an ROI calculator, support times and integrations.",
+         body, [{"@type": "WebPage", "name": "Pricing", "url": SITE + "/pricing/"},
+                {"@type": "OfferCatalog", "name": "AllyHive services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"},
+                 "description": M.PRICING_MODELS[s["slug"]][0], "seller": {"@id": f"{SITE}/#org"}} for s in C.SERVICES]},
+                {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pq]},
+                crumbs_ld([("Home", "/"), ("Pricing", "/pricing/")])])
+
+
+def roi_page() -> None:
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/pricing/">Pricing</a> / ROI calculator</p><span class="label">ROI calculator</span>
+<h1 style="margin-top:14px;max-width:900px">AI automation savings calculator</h1>
+<p class="lead" style="margin-top:20px;max-width:740px">See what one repetitive task costs your business each month, and what automating part of it could save. It takes 30 seconds.</p></div></section>
+<section style="padding-top:0" aria-label="Calculator"><div class="wrap">{roi_widget()}</div></section>
+<section style="padding-top:0" aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">How we calculate it</h2></div>
+<div class="prose"><p><b>Monthly cost</b> = employees × manual hours per day × cost per hour × working days. With 3 people, 2 hours, ₹150 and 26 days, that is ₹23,400 a month.</p>
+<p><b>Possible saving</b> = monthly cost × the share automation could take over. Not every step can be automated; on the free demo we check which ones can, using your real figures.</p>
+<p>Not sure which task to start with? Read <a href="/resources/is-this-task-worth-automating/">Is this task worth automating?</a></p></div></div></section>
+{final_cta("Want the real number for your business?", "Show us the task on a free 20-minute demo. We'll measure it with you.")}'''
+    page("/roi-calculator/", f"AI Automation ROI Calculator: Savings for Your Business | {C.BRAND}",
+         "Free calculator: see what manual work costs your business each month and what AI automation could save. Built for shops, clinics, restaurants and factories.",
+         body, [{"@type": "WebApplication", "name": "AI automation savings calculator", "url": SITE + "/roi-calculator/", "applicationCategory": "BusinessApplication",
+                 "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}},
+                crumbs_ld([("Home", "/"), ("Pricing", "/pricing/"), ("ROI calculator", "/roi-calculator/")])])
+
+
+def case_study(w) -> None:
+    c = M.CASES[w["id"]]
+    path = f"/work/{w['id']}/"
+    svc = next((s for s in C.SERVICES if s["proof"][0] == w["id"]), C.SERVICES[-1])
+    lst = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/work/">Our work</a> / {e(w["name"])}</p><span class="label lbl-live">● Live product</span>
+<h1 style="margin-top:14px;max-width:900px">{e(w["name"])}: {e(w["what"].lower())}</h1>
+<p class="lead" style="margin-top:20px;max-width:740px">Built for: {e(c["who"])}.</p>
+<div class="cta-row" style="margin-top:28px"><a class="btn btn-dark" href="{w["url"]}" target="_blank" rel="noopener">Open the live demo ↗</a>{btn_demo("Want one like this?")}</div></div></section>
+<section style="padding-top:0" aria-labelledby="ch-h"><div class="wrap"><h2 class="sr" id="ch-h">The problem and what we built</h2><div class="cmp"><div class="side before"><h3>The problem</h3><ul style="margin-top:14px">{lst(c["challenge"])}</ul></div>
+<div class="side after"><h3>What we built</h3><ul style="margin-top:14px">{lst(c["how"])}</ul></div></div></div></section>
+<section style="padding-top:0" aria-labelledby="ft-h"><div class="wrap"><div class="sec-head"><span class="label">Features</span><h2 id="ft-h">What's inside</h2></div><ul class="chips">{lst(c["features"])}</ul>
+<p class="small" style="margin-top:14px">Built with {e(w["tech"])}, deployed on our own secure servers with HTTPS, logins and backups.</p></div></section>
+<section style="padding-top:0" aria-labelledby="rs-h"><div class="wrap"><div class="sec-head"><span class="label">Results</span><h2 id="rs-h">Before and after</h2></div>
+<div class="cmp"><div class="side before"><h3>Before</h3><p style="margin-top:10px">{e(w["before"])}</p></div><div class="side after"><h3>After</h3><p style="margin-top:10px">{e(w["after"])}</p></div></div>
+<p class="note" style="margin-top:22px">{e(M.CASE_RESULTS_NOTE)} <a href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a></p>
+<p style="margin-top:16px">Related service: <a href="/services/{svc["slug"]}/">{e(svc["name"])}</a></p></div></section>
+{final_cta(f"Have a problem like this?", "Tell us about it on WhatsApp. The first call is free.")}'''
+    ttl = f"{w['name']} Case Study: {w['what']} | {C.BRAND}"
+    page(path, ttl if len(ttl) <= 90 else f"{w['name']} Case Study: B2B CRM with AI Agents | {C.BRAND}" if w["id"] == "skcrm" else f"{w['name']} Case Study | {C.BRAND}", f"{w['name']} by AllyHive: {w['what'].lower()}. {w['after']}"[:200],
+         body, [{"@type": "SoftwareApplication", "name": w["name"], "url": w["url"], "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+                 "description": w["after"], "creator": {"@id": f"{SITE}/#org"}},
+                crumbs_ld([("Home", "/"), ("Our work", "/work/"), (w["name"], path)])], og_type="article")
+
+
+def resources_hub() -> None:
+    cards = "".join(f'<a class="card" href="/resources/{a["slug"]}/"><span class="label">Guide</span><h3 style="margin-top:10px">{e(a["title"])}</h3><p>{e(a["desc"])}</p><span class="more">Read →</span></a>' for a in M.ARTICLES)
+    cards += ('<a class="card" href="/resources/website-launch-checklist/"><span class="label">Checklist</span><h3 style="margin-top:10px">Website launch checklist</h3>'
+              '<p>Everything to check before a business website goes live: security, speed, SEO, legal and backups.</p><span class="more">Read →</span></a>'
+              '<a class="card" href="/roi-calculator/"><span class="label">Tool</span><h3 style="margin-top:10px">ROI calculator</h3><p>See what manual work costs you each month, and what automation could save.</p><span class="more">Open →</span></a>')
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources</p><span class="label">Resources</span>
+<h1 style="margin-top:14px;max-width:900px">Practical guides on AI for small businesses</h1>
+<p class="lead" style="margin-top:20px;max-width:740px">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
+<section style="padding-top:0" aria-label="Guides"><div class="wrap"><div class="grid g3">{cards}</div>
+<div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 20-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
+{final_cta()}'''
+    page("/resources/", f"Resources: AI Automation Guides for Small Businesses | {C.BRAND}",
+         "Practical guides from AllyHive: which task to automate first, AI for restaurants, WhatsApp automation for clinics, a website launch checklist and an ROI calculator.",
+         body, [{"@type": "CollectionPage", "name": "Resources", "url": SITE + "/resources/"}, crumbs_ld([("Home", "/"), ("Resources", "/resources/")])])
+
+
+def article(a) -> None:
+    path = f"/resources/{a['slug']}/"
+    parts = "".join(f"<h2>{e(t)}</h2>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Guide</p><span class="label">Guide</span>
+<h1 style="margin-top:14px;max-width:900px">{e(a["title"])}</h1><p class="small" style="margin-top:14px">By {C.FOUNDER} · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
+<section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:22px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
+    page(path, f"{a['title']} | {C.BRAND}", a["desc"], body,
+         [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en-IN",
+           "author": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO}, "publisher": {"@id": f"{SITE}/#org"}, "mainEntityOfPage": SITE + path},
+          crumbs_ld([("Home", "/"), ("Resources", "/resources/"), (a["title"], path)])], og_type="article")
+
+
+def tamil() -> None:
+    T = M.TA
+    svc = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in T["services"])
+    how = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in T["how"])
+    body = f'''
+<section class="page-hero"><div class="wrap"><span class="label">தமிழ்</span>
+<h1 style="margin-top:14px;max-width:900px">{e(T["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:740px">{e(T["lead"])}</p>
+<div class="cta-row" style="margin-top:28px">{btn_demo(T["cta"])}<a class="btn btn-line" href="/" lang="en" hreflang="en">Read in English</a></div></div></section>
+<section style="padding-top:0" aria-labelledby="ta-s"><div class="wrap"><div class="sec-head"><span class="label">சேவைகள்</span><h2 id="ta-s">நாங்கள் உருவாக்குவது</h2></div><div class="grid g3">{svc}</div></div></section>
+<section style="padding-top:0" aria-labelledby="ta-h"><div class="wrap"><div class="sec-head"><span class="label">எப்படி</span><h2 id="ta-h">நாங்கள் எப்படி வேலை செய்கிறோம்</h2></div><div class="grid g4">{how}</div>
+<p class="note" style="margin-top:24px">{e(T["note"])}</p></div></section>
+<section><div class="wrap"><div class="final"><div><h2>இலவச 20 நிமிட டெமோ</h2><p class="lead" style="color:#cfdcd2">நீங்கள் கையால் செய்யும் ஒரு வேலையைச் சொல்லுங்கள். அதன் AI வடிவத்தைக் காட்டுகிறோம்.</p></div>{btn_demo(T["cta"])}</div></div></section>'''
+    page("/ta/", T["title"], T["desc"], body, [crumbs_ld([("Home", "/"), ("தமிழ்", "/ta/")])], lang="ta-IN")
+
+
+def redirect_page(path: str, to: str) -> None:
+    """A tiny page for old or guessed addresses (nginx also sends a 301 for these)."""
+    out = DIST / path.lstrip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f'<!DOCTYPE html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}{to}">'
+                   f'<meta http-equiv="refresh" content="0; url={to}"><title>Moved</title></head><body><p>This page has moved: <a href="{to}">{SITE}{to}</a></p></body></html>', encoding="utf-8")
+
+
 def knowledge_base() -> list:
     """Everything the Ask AllyHive assistant may answer from: only what is published on this website."""
     kb = []
@@ -427,6 +635,24 @@ def knowledge_base() -> list:
         add(f"Attack: {a}", d, "/security/", "attack")
     add("Breach response plan", " ".join(C.SEC_BREACH), "/security/", "security")
     add("Report a security issue", C.SEC_REPORT, "/security/", "security")
+    add("Pricing", "Each service has a clear pricing model. After a free 20-minute demo you get one fixed price in writing for the build, plus an optional care plan. "
+        + " ".join(f"{sv['name']}: {M.PRICING_MODELS[sv['slug']][0]}, {price_line(sv['slug']).lower()}." for sv in C.SERVICES), "/pricing/", "pricing")
+    for sv in C.SERVICES:
+        add(f"Price of {sv['name']}", f"{sv['name']} is priced as: {M.PRICING_MODELS[sv['slug']][0]}. {M.PRICING_MODELS[sv['slug']][1]} {price_line(sv['slug'])}.", "/pricing/", "pricing")
+    add("What every quote includes", " ".join(M.PRICE_INCLUDES) + ".", "/pricing/", "pricing")
+    add("Support and response times", "Working hours are Monday to Saturday, 9 am to 7 pm IST. " + " ".join(f"{a_}: {b_}. {c_}" for a_, b_, c_ in M.SUPPORT_PLANS), "/pricing/#support", "support")
+    add("Integrations: which software do you connect with", M.INTEGRATION_NOTE + " " + " ".join(f"{g}: {', '.join(items)}." for g, items in M.INTEGRATIONS), "/pricing/#integrations", "integrations")
+    add("ROI calculator: how much can I save", "Our free ROI calculator works out what manual work costs each month: employees × manual hours per day × cost per hour × working days. "
+        "For example 3 people, 2 hours a day, ₹150 an hour and 26 days is ₹23,400 a month. It then shows what automating part of it could save.", "/roi-calculator/", "roi")
+    for q_, a_, u_, _l in M.OWNER_QUESTIONS:
+        add(q_, a_, u_, "owner")
+    for w in C.WORK:
+        cs = M.CASES[w["id"]]
+        add(f"Case study: {w['name']}", f"Built for {cs['who']}. Problem: {' '.join(cs['challenge'])} What we built: {' '.join(cs['how'])}", f"/work/{w['id']}/", "case")
+    for art in M.ARTICLES:
+        add(f"Guide: {art['title']}", art["desc"] + " " + " ".join(t for k_, t in art["body"] if k_ == "p")[:600], f"/resources/{art['slug']}/", "guide")
+    add("Founder expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
+    add("Tamil website", "Yes, there is a Tamil page: AllyHive தமிழ். Our AI and our team work in Tamil and English.", "/ta/", "info")
     add("What to check before launching a website", C.LAUNCH["intro"] + " It covers " + ", ".join(g.lower() for g, _ in C.LAUNCH["groups"]) + ".", "/resources/website-launch-checklist/", "launchmain")
     for g, items in C.LAUNCH["groups"]:
         add(f"Launch checklist: {g}", " ".join(items), "/resources/website-launch-checklist/", "launch")
@@ -466,6 +692,13 @@ def build() -> None:
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"The terms for using the {C.BRAND} website and our quotes and projects.", C.TERMS)
     security(); launch_checklist()
+    pricing(); roi_page(); resources_hub(); tamil()
+    for w in C.WORK:
+        case_study(w)
+    for art in M.ARTICLES:
+        article(art)
+    for old, new in (("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/")):
+        redirect_page(old, new)
     not_found()
     shutil.copy(SRC / "style.css", DIST / "style.css")
     kb = {"brand": C.BRAND, "wa": WA, "phone": C.PHONE, "phone_e164": C.PHONE_E164, "email": C.EMAIL, "wa_number": C.PHONE_E164.lstrip("+"),

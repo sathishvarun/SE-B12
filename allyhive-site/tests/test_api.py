@@ -375,3 +375,46 @@ def test_nginx_lets_through_every_form_the_app_accepts():
     for path in posts:
         sample = re.sub(r"\{[^}]+\}", "7", path)
         assert any(p.match(sample) for p in pats), f"nginx blocks POST {path}"
+
+
+# ---------------- anonymous action counts (/api/event)
+def ev(c, name, path="/", origin="https://allyhive.in"):
+    import json
+    return c.post("/api/event", content=json.dumps({"e": name, "p": path}), headers={"Origin": origin, "Content-Type": "application/json"})
+
+
+def counts(main):
+    return {(r["name"], r["path"]): r["count"] for r in main.db().execute("SELECT name, path, count FROM events")}
+
+
+def test_events_count_only_known_actions_and_store_nothing_personal(env):
+    c, main, _ = env
+    assert ev(c, "whatsapp", "/pricing/").status_code == 204
+    ev(c, "whatsapp", "/pricing/"); ev(c, "roi_used", "/roi-calculator/")
+    assert ev(c, "drop table", "/").status_code == 204                     # unknown action: ignored, same answer
+    ev(c, "view", "/<script>alert(1)</script>")                            # odd path: stored as /other
+    ev(c, "form_sent", "/")                                                # only the server counts real forms
+    ev(c, "view", "/", origin="https://evil.example")                      # other websites can't add counts
+    got = counts(main)
+    assert got == {("whatsapp", "/pricing/"): 2, ("roi_used", "/roi-calculator/"): 1, ("view", "/other"): 1}
+    cols = [r[1] for r in main.db().execute("PRAGMA table_info(events)")]
+    assert cols == ["day", "name", "path", "count"]                        # no IP, no ID, no cookie, no user agent
+    assert c.post("/api/event", content="x" * 500, headers=H).status_code == 204
+
+
+def test_event_flood_is_capped(env):
+    c, main, _ = env
+    for _ in range(main.EV_LIMIT + 30):
+        ev(c, "view", "/")
+    assert counts(main)[("view", "/")] == main.EV_LIMIT
+
+
+def test_sent_form_is_counted_and_shown_to_admin(env):
+    c, main, _ = env
+    post(c, GOOD)
+    ev(c, "whatsapp", "/services/ai-chatbots/")
+    assert counts(main)[("form_sent", "/")] == 1
+    sign_in(c)
+    page = c.get("/admin/").text
+    assert "Website activity, last 30 days" in page and "Demo and contact forms sent" in page and "WhatsApp button presses" in page
+    assert "/services/ai-chatbots/ (1)" in page

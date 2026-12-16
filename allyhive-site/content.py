@@ -248,7 +248,7 @@ FAQ = [
      "No. Most of our work is for shops, clinics, restaurants and workshops with 2 to 50 people. Small teams feel the benefit fastest, "
      "because one automated task can free up a whole person's day."),
     ("How much does it cost?",
-     "It depends on what you need, so we don't quote blind. After the free demo you get a fixed price in writing for the build, "
+     "Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the build, "
      "plus a monthly plan for hosting and support. There are no hidden charges and no long lock-in."),
     ("How long does it take to build?",
      "A WhatsApp chatbot or a single workflow usually goes live in one to two weeks. A custom CRM or ERP takes four to eight weeks, "
@@ -323,7 +323,8 @@ PRIVACY = [
         "This policy explains what personal data this website collects and what we do with it, as required by India's "
         "Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025."]),
     ("What this website collects", [
-        "Browsing this website does not ask for any personal data. It has no sign-up, no cookies and no tracking or advertising scripts.",
+        "Browsing this website does not ask for any personal data. It has no sign-up, no cookies and no third-party tracking or advertising scripts.",
+        "To know which buttons and pages help visitors, our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button, use of the ROI calculator, or a form being sent. Each count holds only the action, the page and the day: no name, no IP address, no device ID and no cookie, so it cannot identify you.",
         "We collect personal data only when you choose to fill in one of our forms: the free demo request (also shown inside the Ask AllyHive assistant), the contact form or the feedback form."]),
     ("What our forms collect and why", [
         "The demo and contact forms ask for your first name, last name, email address, phone number, district, state, the services you are interested in and an optional message. "

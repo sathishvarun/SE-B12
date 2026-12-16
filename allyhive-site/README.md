@@ -38,7 +38,13 @@ Every "Book a free demo" button opens WhatsApp with a ready message.
 - Secrets live only in `.env`, which is never committed.
 
 ## Change the words
-All text lives in **`content.py`**. Form choices: services in **`api/lists.py`**, countries/states/districts in **`api/places.json`**. Colours and type scale: top of `src/style.css`.
+All text lives in **`content.py`** and **`content_more.py`** (pricing, ROI calculator, support times, integrations, case studies, resources, the Tamil page).
+
+- **Prices:** add approved figures to `STARTING_PRICES` in `content_more.py`, e.g. `"ai-chatbots": "₹15,000 + ₹2,000/month"`. Services without one show "Fixed quote after the free demo".
+- **Testimonials:** add only real ones, with the client's written permission, to `TESTIMONIALS`. While the list is empty, the section is not shown.
+- **Case-study results:** publish only real, permitted figures.
+
+Form choices: services in **`api/lists.py`**, countries/states/districts in **`api/places.json`**. Colours and type scale: top of `src/style.css`.
 
 ## Run it on your Mac (first time, step by step)
 ```bash

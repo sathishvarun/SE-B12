@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import html
+import json
 import os
 import re
 import secrets
@@ -28,7 +29,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from . import checks, notify
@@ -75,6 +76,8 @@ def init_db() -> None:
             interest TEXT, message TEXT, rating INTEGER, page TEXT, ip_hash TEXT, status TEXT DEFAULT 'new',
             email_sent INTEGER DEFAULT 0, whatsapp_sent INTEGER DEFAULT 0, confirmation_sent INTEGER DEFAULT 0, notes TEXT,
             email_verified INTEGER DEFAULT 0, country TEXT, area TEXT)""")
+        con.execute("""CREATE TABLE IF NOT EXISTS events (day TEXT NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL,
+            count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, name, path))""")
         cols = {r[1] for r in con.execute("PRAGMA table_info(leads)")}
         for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT")):
             if col not in cols:                           # older database: add the new columns
@@ -163,6 +166,33 @@ def allowed_origin(request: Request) -> bool:
     host = request.headers.get("host", "")
     allowed |= {f"https://{host}", f"http://{host}"}
     return origin in allowed
+
+
+# ---------------------------------------------------------------- anonymous action counts (no cookie, no IP, no ID)
+EVENTS = {"view", "whatsapp", "call", "email", "ask_open", "pricing_click", "roi_click", "roi_used", "form_sent"}
+_ev_hits: dict = defaultdict(deque)
+EV_LIMIT, EV_WINDOW = 120, 600                                  # per address per 10 minutes; extra events are ignored
+
+
+def count_event(name: str, path: str) -> None:
+    day = datetime.now(IST).date().isoformat()
+    with closing(db()) as con, con:
+        con.execute("INSERT INTO events (day, name, path, count) VALUES (?, ?, ?, 1) "
+                    "ON CONFLICT(day, name, path) DO UPDATE SET count = count + 1", (day, name, path))
+        if datetime.now().minute == 0:                          # now and then, drop counts older than ~13 months
+            con.execute("DELETE FROM events WHERE day < ?", ((datetime.now(IST) - timedelta(days=400)).date().isoformat(),))
+
+
+def _ev_flood(key: str) -> bool:
+    now = time.time()
+    with _lock:
+        q = _ev_hits[key]
+        while q and now - q[0] > EV_WINDOW:
+            q.popleft()
+        if len(q) >= EV_LIMIT:
+            return True
+        q.append(now)
+        return False
 
 
 # ---------------------------------------------------------------- app
@@ -274,6 +304,30 @@ def health():
     return {"ok": True}
 
 
+@app.post("/api/event", status_code=204)
+async def event(request: Request):
+    """Counts one anonymous action. Always answers 204, so it tells a caller nothing."""
+    if not allowed_origin(request):
+        return Response(status_code=204)
+    raw = await request.body()
+    if len(raw) > 400:
+        return Response(status_code=204)
+    try:
+        data = json.loads(raw)
+        name, path = str(data.get("e", "")), str(data.get("p", "/"))
+    except Exception:
+        return Response(status_code=204)
+    if name not in EVENTS or name == "form_sent":            # form_sent is counted by the server itself
+        return Response(status_code=204)
+    path = path if re.fullmatch(r"/[a-z0-9\-/]{0,118}", path) else "/other"
+    ip = (request.headers.get("x-real-ip") or (request.client.host if request.client else "")).strip()
+    if _ev_flood(ip_hash(ip)):
+        return Response(status_code=204)
+    import asyncio
+    await asyncio.to_thread(count_event, name, path)
+    return Response(status_code=204)
+
+
 @app.post("/api/leads")
 async def create_lead(request: Request, background: BackgroundTasks):
     if not allowed_origin(request):
@@ -314,6 +368,8 @@ async def create_lead(request: Request, background: BackgroundTasks):
                            ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip)))
         lead_id = cur.lastrowid
     background.add_task(notify.send_all, lead_id)
+    page = lead.page if re.fullmatch(r"/[a-z0-9\-/]{0,118}", lead.page or "") else "/other"
+    background.add_task(count_event, "form_sent" if lead.kind != "feedback" else "feedback_sent", page)
     return {"ok": True, "id": lead_id, "ref": f"AH-{lead_id:05d}"}
 
 

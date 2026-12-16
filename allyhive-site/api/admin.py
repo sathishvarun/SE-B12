@@ -211,6 +211,25 @@ def admin_root():
     return RedirectResponse("/admin/", 308)
 
 
+EVENT_LABELS = {"view": "Page visits", "whatsapp": "WhatsApp button presses", "call": "Call button presses", "email": "Email link presses",
+                "ask_open": "Ask AllyHive opened", "pricing_click": "Pricing link presses", "roi_click": "ROI calculator link presses",
+                "roi_used": "ROI calculator used", "form_sent": "Demo and contact forms sent", "feedback_sent": "Feedback forms sent"}
+
+
+def activity_rows() -> str:
+    from datetime import datetime as _dt, timedelta as _td
+    from .main import db
+    since = (_dt.now() - _td(days=30)).date().isoformat()
+    with closing(db()) as con:
+        tot = con.execute("SELECT name, SUM(count) c FROM events WHERE day >= ? GROUP BY name ORDER BY c DESC", (since,)).fetchall()
+        rows = []
+        for r in tot:
+            pages = con.execute("SELECT path, SUM(count) c FROM events WHERE day >= ? AND name = ? GROUP BY path ORDER BY c DESC LIMIT 3", (since, r["name"])).fetchall()
+            rows.append(f'<tr><td data-l="Action">{e(EVENT_LABELS.get(r["name"], r["name"]))}</td><td data-l="Count">{r["c"]}</td>'
+                        f'<td data-l="Top pages">{e(" · ".join("%s (%s)" % (p["path"], p["c"]) for p in pages))}</td></tr>')
+    return "".join(rows) or '<tr><td colspan="3">No activity counted yet.</td></tr>'
+
+
 @router.get("/admin/", response_class=HTMLResponse)
 def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
     sess = admin_session(request)
@@ -255,6 +274,9 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
 <a class="btn" href="/admin/export.csv?kind={e(kind)}&status={e(status)}&q={e(q)}">Download Excel (CSV)</a></form>
 <table><thead><tr><th>Ref</th><th>Type</th><th>Name</th><th>Phone</th><th>Email</th><th>Place</th><th>Interest</th><th>Message</th><th>Alerts</th><th>Status</th></tr></thead>
 <tbody>{table}</tbody></table>
+<h2 style="font:700 18px Georgia,serif;margin:26px 0 10px">Website activity, last 30 days</h2>
+<p style="color:#6b746e;margin:0 0 10px;font-size:14px">Anonymous counts only: no cookies, no names, no IP addresses.</p>
+<table><thead><tr><th>Action</th><th>Count</th><th>Top pages</th></tr></thead><tbody>{activity_rows()}</tbody></table>
 <h2 style="font:700 18px Georgia,serif;margin:26px 0 10px">Recent admin activity</h2>
 <table><thead><tr><th>When</th><th>What</th><th>Detail</th><th>From (hashed)</th></tr></thead><tbody>{log_rows}</tbody></table></main></body></html>"""
     return HTMLResponse(page, headers={"Content-Security-Policy": PAGE_CSP, "Cache-Control": "no-store"})

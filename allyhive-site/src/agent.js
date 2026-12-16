@@ -725,3 +725,66 @@
     const p = PAGES.find(([, url]) => u.split("#")[0] === url); return p ? p[2] : "Home";
   }
 })();
+
+/* ROI calculator and cookie-free counting of a few anonymous actions.
+   - The calculator runs only in the browser; nothing typed into it is sent anywhere.
+   - Counting sends just {e: action, p: page path} to our own server (/api/event): no cookie, no ID, no IP stored. */
+(() => {
+  "use strict";
+  if (!document.querySelector) return;
+  const PREVIEW = !!document.querySelector("script[data-preview]");
+  const sent = new Set();
+  const track = (e, once) => {
+    if (PREVIEW || location.protocol === "file:") return;
+    if (once && sent.has(e)) return;
+    sent.add(e);
+    const body = JSON.stringify({ e, p: location.pathname.slice(0, 120) });
+    try {
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/event", new Blob([body], { type: "application/json" }));
+      else fetch("/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    } catch (_) { /* counting must never break the page */ }
+  };
+  window.__allyhiveTrack = track;
+  track("view", true);
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest && ev.target.closest("a, button");
+    if (!a) return;
+    const h = a.getAttribute("href") || "";
+    if (h.includes("wa.me/")) track("whatsapp");
+    else if (h.startsWith("tel:")) track("call");
+    else if (h.startsWith("mailto:")) track("email");
+    else if (a.classList.contains("ask-launch")) track("ask_open");
+    else if (h === "/pricing/" || h === "/roi-calculator/") track(h === "/pricing/" ? "pricing_click" : "roi_click");
+  }, { capture: true, passive: true });
+
+  const roi = document.getElementById("roi-calc");
+  if (!roi) return;
+  const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+  const out = (k) => roi.querySelector(`[data-roi="${k}"]`);
+  const num = (name) => {
+    const el = roi.elements[name];
+    const v = parseFloat(el.value);
+    const min = parseFloat(el.min), max = parseFloat(el.max);
+    if (!isFinite(v)) return null;
+    return Math.min(Math.max(v, min), max);
+  };
+  const calc = () => {
+    const people = num("people"), hours = num("hours"), rate = num("rate"), days = num("days"), share = num("share");
+    if ([people, hours, rate, days, share].some((v) => v === null)) return;
+    const monthly = people * hours * rate * days;
+    const saved = monthly * share / 100;
+    out("monthly").textContent = inr(monthly);
+    out("saved").textContent = inr(saved);
+    out("yearly").textContent = inr(saved * 12);
+    out("hours").textContent = Math.round(people * hours * days * share / 100).toLocaleString("en-IN");
+    const project = num("project"), pay = roi.querySelector(".roi-pay");
+    if (project && project > 0 && saved > 0) {
+      const months = project / saved;
+      out("payback").textContent = months < 1 ? "less than a month" : `${months < 10 ? months.toFixed(1) : Math.round(months)} months`;
+      pay.hidden = false;
+    } else pay.hidden = true;
+  };
+  roi.addEventListener("input", () => { calc(); track("roi_used", true); });
+  roi.addEventListener("submit", (ev) => ev.preventDefault());
+  calc();
+})();

@@ -3,6 +3,7 @@
     pip install pytest playwright && python -m playwright install chromium
     python3 build.py && python3 -m pytest -q
 """
+import html
 import json
 import re
 import socket
@@ -19,8 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 import content as C  # noqa: E402
+import content_more as M  # noqa: E402
 
-PAGES = sorted("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html"))
+REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/"}          # tiny pages that only point to the new address
+PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
 WA = "https://wa.me/919500130111?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
 
@@ -98,7 +101,7 @@ def test_seo_basics(path):
     assert 20 <= len(title) <= 95, title
     assert 60 <= len(desc) <= 200 or path == "/404.html", desc
     assert len(re.findall(r"<h1[ >]", h)) == 1
-    for tag in ('rel="canonical"', 'property="og:image"', 'lang="en-IN"', 'name="viewport"'):
+    for tag in ('rel="canonical"', 'property="og:image"', 'lang="ta-IN"' if path == "/ta/" else 'lang="en-IN"', 'name="viewport"'):
         assert tag in h, tag
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
     assert any(x["@type"] == "ProfessionalService" for x in ld["@graph"])
@@ -560,6 +563,7 @@ def test_nothing_scrolls_sideways_on_any_page(browser, base, width):
     """Phones and tablets: every block stacks downward; no row, chip strip or table scrolls sideways, nothing pokes past the edge."""
     import glob, os
     pages = sorted({("/" + os.path.relpath(p, DIST).replace("index.html", "")).replace("//", "/") for p in glob.glob(str(DIST / "**/index.html"), recursive=True)})
+    pages = [x for x in pages if x not in REDIRECTS]
     ctx = browser.new_context(viewport={"width": width, "height": 820}, is_mobile=True, has_touch=True, reduced_motion="reduce")
     page = ctx.new_page()
     try:
@@ -583,3 +587,72 @@ def test_nothing_scrolls_sideways_on_any_page(browser, base, width):
             assert not bad, f"{width}px {path}: {bad}"
     finally:
         ctx.close()
+
+
+# ---------------- added from the Dec 2026 website review
+def test_new_pages_exist_and_are_linked():
+    for p in ["/pricing/", "/roi-calculator/", "/resources/", "/ta/"] + [f"/work/{w['id']}/" for w in C.WORK] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
+        assert p in PAGES, p
+    home = text_of("/")
+    for link in ('href="/pricing/"', 'href="/resources/"', 'href="/ta/"', 'href="/roi-calculator/"', 'href="/privacy-policy/#grievance-contact"'):
+        assert link in home, link
+    sitemap = (DIST / "sitemap.xml").read_text()
+    assert "/pricing/" in sitemap and "/work/virundhu/" in sitemap and "/privacy/" not in sitemap
+
+
+def test_redirect_pages_point_to_the_real_ones():
+    for old, new in (("privacy", "/privacy-policy/"), ("terms-of-service", "/terms/"), ("blog", "/resources/")):
+        h = (DIST / old / "index.html").read_text()
+        assert f'url={new}' in h and 'name="robots" content="noindex"' in h
+
+
+def test_service_pages_have_every_section_the_review_asked_for():
+    for s in C.SERVICES:
+        h = text_of(f"/services/{s['slug']}/")
+        for part in ("Problems it solves", "Features", "How it works", "Good fit for", "Live demo:", "Pricing approach", "See the integration list", "Book a free demo"):
+            assert part in h, (s["slug"], part)
+        ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', h, re.S).group(1))
+        assert {"Service", "FAQPage", "BreadcrumbList"} <= {x["@type"] for x in ld["@graph"]}
+
+
+def test_no_invented_testimonials_or_prices():
+    if not M.TESTIMONIALS:
+        for p in ("/", "/work/"):
+            assert "What clients say" not in text_of(p)
+    pricing = text_of("/pricing/")
+    for s in C.SERVICES:
+        if not M.STARTING_PRICES.get(s["slug"]):
+            assert "Fixed quote after the free demo" in pricing
+    for w in C.WORK:
+        assert html.escape(M.CASE_RESULTS_NOTE.split(".")[0], quote=True) in text_of(f"/work/{w['id']}/")
+
+
+def test_tamil_page_is_tamil():
+    h = text_of("/ta/")
+    assert '<html lang="ta-IN">' in h and "இலவச" in h and 'hreflang="ta-IN"' in text_of("/")
+
+
+@pytest.mark.parametrize("size", ["iphone", "desktop"])
+def test_roi_calculator_works(browser, base, size):
+    page, errors = open_page(browser, base, "/roi-calculator/", size)
+    val = lambda k: page.text_content(f'[data-roi="{k}"]')  # noqa: E731
+    assert val("monthly") == "₹23,400" and val("saved") == "₹11,700" and val("yearly") == "₹1,40,400" and val("hours") == "78"
+    assert not page.is_visible(".roi-pay")
+    page.fill('#roi-calc input[name="people"]', "5")
+    page.fill('#roi-calc input[name="project"]', "117000")
+    assert val("monthly") == "₹39,000" and val("saved") == "₹19,500"
+    assert page.is_visible(".roi-pay") and val("payback") == "6.0 months"
+    page.fill('#roi-calc input[name="hours"]', "999")                  # silly input is capped, never breaks the page
+    assert val("monthly") == "₹2,34,000"
+    assert errors == []
+    page.context.close()
+
+
+def test_pricing_page_has_calculator_support_and_integrations(browser, base):
+    page, errors = open_page(browser, base, "/pricing/", "desktop")
+    assert page.text_content('[data-roi="monthly"]') == "₹23,400"
+    for sel in ("#support table", "#integrations .card", ".price-tbl tbody tr"):
+        assert page.locator(sel).count() >= 1, sel
+    assert page.locator(".price-tbl tbody tr").count() == len(C.SERVICES)
+    assert errors == []
+    page.context.close()
