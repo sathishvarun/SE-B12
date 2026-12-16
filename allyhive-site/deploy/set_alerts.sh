@@ -20,7 +20,7 @@ PY
 }
 echo "What do you want to set up?"
 echo "  1) WhatsApp alerts (CallMeBot)"
-echo "  2) Email (thank-you emails + email alerts) from your Hostinger mailbox"
+echo "  2) Email (thank-you emails + email alerts) from your Gmail (needs a Gmail App Password)"
 read -rp "Type 1 or 2: " CHOICE
 case "$CHOICE" in
   1)
@@ -29,12 +29,12 @@ case "$CHOICE" in
     [ -n "$KEY" ] || { echo "No key typed. Nothing changed."; exit 1; }
     setenv CALLMEBOT_PHONE "$PH" CALLMEBOT_APIKEY "$KEY"; unset KEY ;;
   2)
-    read -rp "Mailbox address [sathish@allyhive.in]: " U; U="${U:-sathish@allyhive.in}"
-    read -rsp "Mailbox password (not shown): " P; echo
+    read -rp "Gmail address [sathish.varun@gmail.com]: " U; U="${U:-sathish.varun@gmail.com}"
+    read -rsp "Gmail App Password, 16 letters (not shown): " P; echo; P="${P// /}"
     [ -n "$P" ] || { echo "No password typed. Nothing changed."; exit 1; }
-    read -rp "Send website emails from [info@allyhive.in]: " FROM; FROM="${FROM:-info@allyhive.in}"
+    FROM="$U"
     read -rp "Send new-enquiry alerts to [$U]: " TO; TO="${TO:-$U}"
-    setenv SMTP_HOST smtp.hostinger.com SMTP_PORT 465 SMTP_USER "$U" SMTP_PASSWORD "$P" MAIL_FROM "AllyHive <$FROM>" NOTIFY_EMAIL "$TO" SEND_CONFIRMATION 1; unset P ;;
+    setenv SMTP_HOST smtp.gmail.com SMTP_PORT 465 SMTP_USER "$U" SMTP_PASSWORD "$P" MAIL_FROM "AllyHive <$FROM>" NOTIFY_EMAIL "$TO" SEND_CONFIRMATION 1; unset P ;;
   *) echo "Nothing changed."; exit 1 ;;
 esac
 chmod 600 .env
