@@ -26,15 +26,15 @@ ALT=""; for d in "${DOMAINS[@]:1}"; do ALT="${ALT:+$ALT || }Host(\`$d\`)"; done
 ALLRULE="$RULE${ALT:+ || $ALT}"
 
 step "1/6  Finding Traefik"
-TRAEFIK="$(docker ps --format '{{.Names}} {{.Image}}' | awk 'tolower($2) ~ /traefik/ {print $1; exit}')"
+TRAEFIK="$(docker ps --format '{{.Names}} {{.Image}}' | awk 'tolower($2) ~ /traefik/ {print $1; exit}' || true)"
 [ -z "$TRAEFIK" ] && { echo "No running Traefik container found on this server."; exit 1; }
 ARGS="$(docker inspect -f '{{join .Config.Cmd "\n"}}{{"\n"}}{{join .Args "\n"}}' "$TRAEFIK" 2>/dev/null || true)"
 LABELS="$(docker ps -q | xargs -r docker inspect -f '{{range $k,$v := .Config.Labels}}{{$k}}={{$v}}{{"\n"}}{{end}}' | grep '^traefik\.' || true)"
-RESOLVER="$(printf '%s\n' "$LABELS" | sed -n 's/.*\.tls\.certresolver=//p' | head -1)"
-[ -z "$RESOLVER" ] && RESOLVER="$(printf '%s\n' "$ARGS" | sed -n 's/^--certificatesresolvers\.\([^.]*\)\..*/\1/p' | head -1)"
-EP_SECURE="$(printf '%s\n' "$ARGS" | sed -n 's/^--entrypoints\.\([^.]*\)\.address=:443$/\1/p' | head -1)"; EP_SECURE="${EP_SECURE:-websecure}"
-EP_WEB="$(printf '%s\n' "$ARGS" | sed -n 's/^--entrypoints\.\([^.]*\)\.address=:80$/\1/p' | head -1)"; EP_WEB="${EP_WEB:-web}"
-NETWORK="$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{"\n"}}{{end}}' "$TRAEFIK" | grep -v '^$' | grep -vx bridge | head -1)"
+RESOLVER="$(printf '%s\n' "$LABELS" | sed -n 's/.*\.tls\.certresolver=//p' | head -1 || true)"
+[ -z "$RESOLVER" ] && RESOLVER="$(printf '%s\n' "$ARGS" | sed -n 's/^--certificatesresolvers\.\([^.]*\)\..*/\1/p' | head -1 || true)"
+EP_SECURE="$(printf '%s\n' "$ARGS" | sed -n 's/^--entrypoints\.\([^.]*\)\.address=:443$/\1/p' | head -1 || true)"; EP_SECURE="${EP_SECURE:-websecure}"
+EP_WEB="$(printf '%s\n' "$ARGS" | sed -n 's/^--entrypoints\.\([^.]*\)\.address=:80$/\1/p' | head -1 || true)"; EP_WEB="${EP_WEB:-web}"
+NETWORK="$(docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{"\n"}}{{end}}' "$TRAEFIK" | grep -v '^$' | grep -vx bridge | head -1 || true)"
 NETWORK="${NETWORK:-bridge}"; [ "$NETWORK" = host ] && NETWORK=bridge
 echo "    Traefik: $TRAEFIK · network: $NETWORK · https entrypoint: $EP_SECURE · certificate: ${RESOLVER:-default}"
 
@@ -98,9 +98,9 @@ printf '15 2 * * * root bash %s/deploy/backup_leads.sh >> /var/log/allyhive-back
 chmod 644 /etc/cron.d/allyhive-backup
 
 step "6/6  Checking it works"
-ok=""; for _ in $(seq 1 30); do sleep 2; docker exec $NAME wget -qO- http://127.0.0.1:$APP_PORT/ 2>/dev/null | grep -q "AllyHive" && { ok=1; break; }; done
+ok=""; for _ in $(seq 1 30); do sleep 2; PAGE="$(docker exec $NAME wget -qO- http://127.0.0.1:$APP_PORT/ 2>/dev/null || true)"; case "$PAGE" in *AllyHive*) ok=1; break;; esac; done
 [ -z "$ok" ] && { echo "The website did not start. Last log lines:"; docker logs --tail 40 $NAME; exit 1; }
-docker exec $NAME wget -qO- http://127.0.0.1:$APP_PORT/api/health 2>/dev/null | grep -q '"ok"' && echo "    Forms reach the backend." || echo "    WARNING: the website can't reach the backend."
+case "$(docker exec $NAME wget -qO- http://127.0.0.1:$APP_PORT/api/health 2>/dev/null || true)" in *'"ok"'*) echo "    Forms reach the backend.";; *) echo "    WARNING: the website can't reach the backend.";; esac
 CODE=000; for _ in $(seq 1 20); do CODE="$(curl -sk -o /dev/null -w '%{http_code}' --max-time 5 --resolve "${DOMAINS[0]}:443:127.0.0.1" "https://${DOMAINS[0]}/" || true)"; [ "$CODE" = 200 ] && break; sleep 3; done
 echo
 echo "============================================================"
