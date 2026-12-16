@@ -1436,7 +1436,7 @@ window.PROFILE = {
   },
     {
       "q": "What is AllyHive? Does Sathish run his own company?",
-      "a": "Sathish is the founder of AllyHive, an AI automation company in Coimbatore that serves shops, startups and growing businesses. AllyHive builds AI chatbots, AI voice agents, custom CRM and ERP apps, and automates any manual work a team does by hand. You can book a free demo on WhatsApp at +91 95001 30111, or use the Book a free demo button at the top of this page."
+      "a": "Sathish is the founder of AllyHive, an AI automation company in Coimbatore that serves shops, startups and growing businesses. AllyHive builds AI chatbots, AI voice agents, custom CRM and ERP apps, and automates any manual work a team does by hand. You can book a free demo on WhatsApp at +91 95001 30111, or use the Book a free demo button at the top of this page. The company website is www.allyhive.in."
     }
  ],
  "blog": [

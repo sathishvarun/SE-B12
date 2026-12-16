@@ -308,7 +308,7 @@ def jsonld() -> str:
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": x} for x in P["credentials"]["certifications"]],
          "worksFor": {"@type": "Organization", "name": "Visa"}},
         {"@type": "Organization", "@id": f"{SITE}/#allyhive", "name": "AllyHive", "description": "AI automation solutions: AI chatbots, AI voice agents, custom CRM and ERP, and automation for manual work.",
-         "url": SITE + "/#allyhive", "founder": {"@id": f"{SITE}/#me"}, "areaServed": "IN",
+         "url": "https://www.allyhive.in/", "sameAs": ["https://www.allyhive.in/"], "founder": {"@id": f"{SITE}/#me"}, "areaServed": "IN",
          "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": "Sathish Sakthivel", "inLanguage": "en"},
         {"@type": "ProfilePage", "url": SITE + "/", "mainEntity": {"@id": f"{SITE}/#me"}, "dateModified": date.today().isoformat()},
