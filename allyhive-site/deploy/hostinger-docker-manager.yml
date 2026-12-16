@@ -1,0 +1,24 @@
+# AllyHive deploy job: fetch allyhive-site from GitHub (SE-B12), keep/create the server's private .env,
+# build and start allyhive-site + allyhive-api behind Traefik for www.allyhive.in (allyhive.in redirects to www).
+# Carries no secrets. Safe to run again to update the site.
+services:
+  deploy:
+    image: docker:27-cli
+    restart: "no"
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/allyhive-site:/root/allyhive-site
+      - /etc/cron.d:/etc/cron.d
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        apk add -q --no-cache bash git curl >/dev/null
+        rm -rf /tmp/r && git clone -q --depth 1 --filter=blob:none --sparse https://github.com/sathishvarun/SE-B12 /tmp/r
+        cd /tmp/r && git sparse-checkout set allyhive-site
+        cp -a /tmp/r/allyhive-site/. /root/allyhive-site/
+        cd /root/allyhive-site
+        bash deploy/make_env.sh https://www.allyhive.in
+        bash deploy/connect_domain_traefik.sh www.allyhive.in allyhive.in
+        echo ALLYHIVE DEPLOYED
