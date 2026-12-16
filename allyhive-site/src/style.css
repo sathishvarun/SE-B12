@@ -571,6 +571,8 @@ svg.bot circle[cy="11"] { animation: bot-glow 1.8s ease-in-out infinite; }
 .lang { display: none; text-decoration: none; font-size: 15px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
 .lang:hover { color: var(--ink); border-color: var(--orange); }
 @media (min-width: 1000px) { .lang { display: inline-block; } }
+.lang-show { display: inline-block; margin-left: auto; }
+@media (min-width: 1000px) { .lang-show { margin-left: 0; } }
 @media (min-width: 1000px) and (max-width: 1239px) { .links { gap: 16px; } .links a { font-size: 15px; } .nav .btn-top { padding-left: 14px; padding-right: 14px; } }
 .problems { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 @media (min-width: 760px) { .problems { grid-template-columns: repeat(3, 1fr); } }

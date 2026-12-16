@@ -43,12 +43,19 @@ def btn_demo(label="Book a free demo on WhatsApp", cls="btn btn-wa") -> str:
 NAV = [("Services", "/services/"), ("Our work", "/work/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
 
 
+def lang_link(path: str, menu: bool = False) -> str:
+    """The other language: Tamil on English pages, English on the Tamil page."""
+    if path == "/ta/":
+        return f'<a class="{"" if menu else "lang lang-show"}" href="/" lang="en" hreflang="en">{"Read in English" if menu else "English"}</a>'
+    return f'<a class="{"" if menu else "lang"}" href="/ta/" lang="ta" hreflang="ta">{"தமிழில் படிக்க" if menu else "தமிழ்"}</a>'
+
+
 def header(path: str) -> str:
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV)
     return (f'<header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="{C.BRAND} home">{logo()}{wordmark()}</a>'
-            f'<nav class="links" aria-label="Main">{links}</nav><a class="lang" href="/ta/" lang="ta" hreflang="ta">தமிழ்</a>{btn_demo("Free demo", "btn btn-wa btn-top")}'
+            f'<nav class="links" aria-label="Main">{links}</nav>{lang_link(path)}{btn_demo("Free demo", "btn btn-wa btn-top")}'
             f'<details class="menu"><summary aria-label="Open menu"><i></i><i></i><i></i></summary><nav aria-label="Menu">'
-            f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}<a href="/ta/" lang="ta">தமிழில் படிக்க</a>{btn_demo("Book a free demo")}</nav></details></div></header>')
+            f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}{lang_link(path, menu=True)}{btn_demo("Book a free demo")}</nav></details></div></header>')
 
 
 def footer() -> str:
