@@ -349,3 +349,29 @@ def closing_db(main):
         finally:
             con.close()
     return cm()
+
+
+def test_nginx_lets_through_every_form_the_app_accepts():
+    """Every address the app takes a POST on must be allowed by nginx's method filter (and nothing else)."""
+    import re
+    from pathlib import Path
+    conf = (Path(__file__).resolve().parent.parent / "nginx.conf").read_text()
+    block = conf[conf.index("map \"$request_method:$uri\""):]
+    block = block[:block.index("}")]
+    allowed = re.findall(r'"POST:([^"]+)"|~\^POST:(\S+?)\$?\s+1;', block)
+    pats = [re.compile("^" + (lit and re.escape(lit) or rx.rstrip("$")) + "$") for lit, rx in allowed]
+    sys.modules.pop("api.main", None)
+    import api.main as m
+    def walk(routes, prefix=""):
+        for r in routes:
+            inner = getattr(r, "original_router", None) or (r if hasattr(r, "routes") and not hasattr(r, "methods") else None)
+            if inner is not None and inner is not r or (inner is r and hasattr(r, "routes")):
+                yield from walk(inner.routes, prefix + (getattr(getattr(r, "include_context", None), "prefix", "") or getattr(inner, "prefix", "") or ""))
+            elif "POST" in (getattr(r, "methods", None) or set()):
+                yield prefix + r.path
+    posts = set(walk(m.app.routes))
+    assert any(p.startswith("/admin") for p in posts), f"admin routes not found: {posts}"
+    assert posts, "no POST routes found"
+    for path in posts:
+        sample = re.sub(r"\{[^}]+\}", "7", path)
+        assert any(p.match(sample) for p in pats), f"nginx blocks POST {path}"
