@@ -13,6 +13,10 @@ CAREERS_EMAIL = "careers@allyhive.in"      # jobs and internships
 BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2BerWx0QiBF4AsGyMF8gog1BVbX96q_eOcfVJ5I0cYbyLhiwwJcIV39QxRj48n0ArYXW9jJlwd"  # Google Calendar booking page (30-min demo)
 PHONE = "+91 95001 30111"
 PHONE_E164 = "+919500130111"
+UDYAM = "UDYAM-TN-03-0371851"              # MSME (Udyam) registration, Micro enterprise, Services, registered 17 Dec 2026
+LEGAL_FORM = "a sole proprietorship of Sathish Sakthivel"
+DOMAINS = ["allyhive.in", "www.allyhive.in"]   # the only official website addresses
+TM_CLASS = "42"                            # trademark application filed with the Trade Marks Registry, India (Chennai), 17 Dec 2026
 WA_TEXT = "Hi AllyHive, I would like a free demo"
 CITY = "Coimbatore"
 AREA = "Ganapathy"
@@ -21,7 +25,7 @@ STATE = "Tamil Nadu"
 PORTFOLIO = "https://www.sathishsakthivel.tech"
 LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"
 GITHUB = "https://github.com/sathishvarun"
-UPDATED = "14 December 2026"
+UPDATED = "17 December 2026"
 
 # ---------------------------------------------------------------- home
 HERO = {
@@ -411,6 +415,33 @@ TERMS = [
                 "Our total liability under any project is limited to the fees you paid us in the previous 12 months. We are not liable for indirect losses such as lost profit."]),
     ("Ending the work", ["Either side can end the agreement with 30 days' written notice. Within 15 days of the final payment, we hand over your data, your code and the transfer code for your domain, "
                          "and we remove our access to your accounts."]),
+    ("Intellectual property", [
+        f"All content on this website, including text, design, layout, graphics, logos, illustrations, screenshots, code and the {BRAND} knowledge base, "
+        f"is owned by {FOUNDER} trading as {BRAND}, or used with permission, and is protected under the Copyright Act, 1957 and other Indian laws.",
+        "You may read, share links to and print pages for your own reference. You may not copy, republish, scrape, sell or reuse our content, design or code, "
+        "in full or in part, on another website, app or product without our written permission.",
+        "Code, designs and documents we build for a client are owned as set out in that client's signed agreement."]),
+    ("Trademark and brand use", [
+        f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} "
+        f"has been filed with the Trade Marks Registry, India, in Class {TM_CLASS}.",
+        f"No one may use the {BRAND} name, logo or any confusingly similar name, logo, domain, social media handle, app name or email address "
+        f"to offer software, AI, automation or IT services, or in a way that suggests a link with us, without our written permission. "
+        "This includes using it in ads, keywords, business names or listings.",
+        f"If you would like to mention {BRAND}, for example in a review, a news article or a case study, you may use our name in plain text, "
+        "as long as it is accurate and does not suggest that we endorse you. For logo files or any other use, email us first."]),
+    ("Official website, domains and impersonation", [
+        f"Our only official website is https://www.allyhive.in (also reached at https://allyhive.in). Official emails come only from addresses ending in @allyhive.in, "
+        f"and our only official WhatsApp and phone number is {PHONE}.",
+        f"{BRAND} of {CITY}, India is not connected with any other website, domain, app or business using the name {BRAND} or a similar name. "
+        "If you see a site, profile, message or invoice that claims to be us but uses a different domain or number, please do not share personal details or make any payment, "
+        f"and report it to {SUPPORT_EMAIL}.",
+        "We will take action, including legal action, against anyone who copies our content, uses our name or brand without permission, or registers domains, "
+        "handles or listings meant to mislead people into thinking they are us."]),
+    ("Business details", [
+        f"{BRAND} is {LEGAL_FORM}, registered as a Micro enterprise with the Ministry of MSME, Government of India, Udyam Registration No. {UDYAM}. "
+        f"Address: No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone: {PHONE}."]),
+    ("Reporting misuse", [
+        f"To report copying, impersonation or misuse of the {BRAND} name, email {SUPPORT_EMAIL} with links or screenshots. We aim to reply within 2 working days."]),
     ("Law", [f"These terms are governed by the laws of India, and the courts of {CITY}, {STATE} have jurisdiction. Last updated: {UPDATED}."]),
 ]
 

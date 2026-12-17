@@ -78,13 +78,14 @@ def footer() -> str:
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.BRAND}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/privacy-policy/#grievance-contact">Grievance officer</a> · <a href="/security/">Security</a></span></div></div></footer>'
+            f'<div class="legal"><span>© 2026 {C.BRAND}™ ({e(C.LEGAL_FORM)}). All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/privacy-policy/#grievance-contact">Grievance officer</a> · <a href="/security/">Security</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
 
 
 def org_ld() -> dict:
-    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "alternateName": f"{C.BRAND} {C.TAGLINE}",
+    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": f"{C.BRAND} ({C.LEGAL_FORM})",
+            "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": C.UDYAM}, "alternateName": f"{C.BRAND} {C.TAGLINE}",
             "description": "AI automation company in Coimbatore building AI chatbots, AI voice agents, custom CRM and ERP, and workflow automation for small and growing businesses.",
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "addressLocality": f"{C.AREA}, {C.CITY}", "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
@@ -711,7 +712,7 @@ def build() -> None:
         service(s)
     work(); faq(); about(); contact(); feedback()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
-    legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"The terms for using the {C.BRAND} website and our quotes and projects.", C.TERMS)
+    legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and Udyam registration details.", C.TERMS)
     security(); launch_checklist()
     pricing(); roi_page(); resources_hub(); tamil()
     for w in C.WORK:

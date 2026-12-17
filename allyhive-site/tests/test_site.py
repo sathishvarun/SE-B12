@@ -656,3 +656,15 @@ def test_pricing_page_has_calculator_support_and_integrations(browser, base):
     assert page.locator(".price-tbl tbody tr").count() == len(C.SERVICES)
     assert errors == []
     page.context.close()
+
+
+def test_business_identity_and_brand_protection_are_published():
+    import content as C
+    for path in ("/", "/terms/", "/contact/", "/ta/"):
+        h = html_of(path) if "html_of" in globals() else (DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html").read_text()
+        assert C.UDYAM in h and "AllyHive™" in h and "/terms/#trademark-and-brand-use" in h, path
+    t = (DIST / "terms" / "index.html").read_text()
+    for anchor in ("intellectual-property", "trademark-and-brand-use", "official-website-domains-and-impersonation", "business-details", "reporting-misuse"):
+        assert f'id="{anchor}"' in t, anchor
+    assert "Copyright Act, 1957" in t and "Trade Marks Registry" in t and "allyhive.in" in t
+    assert '"legalName"' in t and C.UDYAM in t
