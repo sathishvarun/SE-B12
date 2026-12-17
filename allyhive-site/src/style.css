@@ -220,7 +220,10 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-co
 
 /* legal and prose */
 .prose { max-width: 780px; }
-.prose h3 { margin: 40px 0 10px; }
+.prose h3, .prose h2:not(.sr) { margin: 40px 0 10px; }
+.prose h2:not(.sr) { font-family: "Onest", system-ui, sans-serif; font-size: var(--t-h3); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+article.prose > p:first-child { font-size: clamp(17px, 1.35vw, 19px); color: var(--ink); margin-top: 0; }
+article.prose .cta-row { margin-top: 36px !important; }
 .prose > h2.sr + h3 { margin-top: 8px; }
 .prose ul { margin: 10px 0 0; padding-left: 22px; color: var(--muted); }
 .prose li { font-size: var(--t-body); }
