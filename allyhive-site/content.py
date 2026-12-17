@@ -10,6 +10,7 @@ PRIVACY_EMAIL = "privacy@allyhive.in"      # privacy / grievance requests
 SUPPORT_EMAIL = "support@allyhive.in"      # help for existing clients, bug and security reports
 BILLING_EMAIL = "billing@allyhive.in"      # quotes, invoices, payments, GST
 CAREERS_EMAIL = "careers@allyhive.in"      # jobs and internships
+BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2BerWx0QiBF4AsGyMF8gog1BVbX96q_eOcfVJ5I0cYbyLhiwwJcIV39QxRj48n0ArYXW9jJlwd"  # Google Calendar booking page (30-min demo)
 PHONE = "+91 95001 30111"
 PHONE_E164 = "+919500130111"
 WA_TEXT = "Hi AllyHive, I would like a free demo"

@@ -40,6 +40,13 @@ def btn_demo(label="Book a free demo on WhatsApp", cls="btn btn-wa") -> str:
     return f'<a class="{cls}" href="{WA}" target="_blank" rel="noopener">{WA_IC}{e(label)}</a>'
 
 
+CAL_IC = ('<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v9h14v-9zM5 8h14V6H5v2zm2 4h4v4H7v-4z"/></svg>')
+
+
+def btn_book(label="Pick a time for your free demo", cls="btn btn-dark") -> str:
+    return f'<a class="{cls}" href="{C.BOOKING_URL}" target="_blank" rel="noopener">{CAL_IC}{e(label)}</a>'
+
+
 NAV = [("Services", "/services/"), ("Our work", "/work/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
 
 
@@ -178,7 +185,7 @@ def home() -> None:
   <div><span class="label">{e(H["eyebrow"])}</span>
   <h1 id="h1">{e(H["h1"])} <em>{e(H["h1_accent"])}</em></h1>
   <p class="lead">{e(H["lead"])}</p>
-  <div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/services/">Explore services</a></div>
+  <div class="cta-row">{btn_demo()}{btn_book()}<a class="btn btn-line" href="/services/">Explore services</a></div>
   <p class="trust"><span>Free 20-minute demo</span><span>Fixed price in writing</span><span>Tamil and English</span></p></div>
   <div class="hero-art">{A.hero_engine()}</div>
 </div></section>
@@ -344,11 +351,13 @@ def contact() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Contact</p><span class="label">Contact</span>
 <h1 style="margin-top:14px;max-width:900px">Book your free demo</h1>
-<p class="lead" style="margin-top:20px;max-width:720px">Send us your details below, or message us on WhatsApp. Tell us what you do by hand today, and we'll set up a 20-minute call at a time that suits you.</p></div></section>
+<p class="lead" style="margin-top:20px;max-width:720px">Send us your details below, or message us on WhatsApp. Tell us what you do by hand today, and we'll set up a call at a time that suits you. Or pick a free slot yourself right now.</p>
+<div class="cta-row" style="margin-top:24px">{btn_book("Pick a time for your free demo")}{btn_demo("WhatsApp us")}</div></div></section>
 <section style="padding-top:0" aria-labelledby="form-h"><div class="wrap form-wrap">
 <div class="form-card"><h2 class="sr" id="form-h">Contact form</h2><h3 style="margin-bottom:6px">Send us a message</h3><p class="lf-hint" style="margin-bottom:20px">Fields marked optional can be left empty. Everything else helps us prepare your demo.</p>
 <div data-lead-form="contact">{noscript_form()}</div></div>
 <div class="contact-side" aria-label="Other ways to reach us"><h2 class="sr">Other ways to reach us</h2>
+<a class="card" href="{C.BOOKING_URL}" target="_blank" rel="noopener"><span class="label">Book online</span><h3>Pick a demo slot</h3><p>30-minute Google Meet call, Monday to Saturday, 9 am to 5 pm IST. You get a calendar invite right away.</p></a>
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
@@ -488,7 +497,7 @@ def pricing() -> None:
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Pricing</p><span class="label">Pricing</span>
 <h1 style="margin-top:14px;max-width:900px">Clear pricing, fixed in writing before we start</h1>
 <p class="lead" style="margin-top:20px;max-width:740px">Every business is different, so each service has a clear pricing model. After a free demo you get one fixed price for the build, plus an optional care plan. No hidden charges, no long lock-in.</p>
-<div class="cta-row" style="margin-top:28px">{btn_demo("Get a fixed quote")}<a class="btn btn-line" href="#roi">Calculate your savings</a></div></div></section>
+<div class="cta-row" style="margin-top:28px">{btn_demo("Get a fixed quote")}{btn_book("Book a free demo call")}<a class="btn btn-line" href="#roi">Calculate your savings</a></div></div></section>
 <section style="padding-top:0" aria-labelledby="pm-h"><div class="wrap"><div class="sec-head"><span class="label">Pricing by service</span><h2 id="pm-h">How each service is priced</h2></div>
 <div class="tbl-wrap"><table class="tbl price-tbl"><thead><tr><th scope="col">Service</th><th scope="col">Pricing model</th><th scope="col">Price</th><th scope="col">What decides the price</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="two" style="margin-top:28px"><div><h3>Every quote includes</h3><ul class="ticks">{incl}</ul></div>
@@ -631,7 +640,7 @@ def knowledge_base() -> list:
         add(f"Industry: {n}", f"{d} Before: {bb}. After: {aa}.", "/#industries", "industry")
     for i, (t, d) in enumerate(C.STEPS):
         add(f"How we work, step {i + 1}: {t}", d, "/#how", "process")
-    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL} (general), {C.SUPPORT_EMAIL} (client support), {C.BILLING_EMAIL} (quotes, invoices, payments), {C.CAREERS_EMAIL} (jobs), {C.PRIVACY_EMAIL} (privacy). Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment.", "/contact/", "contact")
+    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL} (general), {C.SUPPORT_EMAIL} (client support), {C.BILLING_EMAIL} (quotes, invoices, payments), {C.CAREERS_EMAIL} (jobs), {C.PRIVACY_EMAIL} (privacy). Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment. Book a free 30-minute demo call online: {C.BOOKING_URL}", "/contact/", "contact")
     for h, ps in C.PRIVACY:
         add(f"Privacy: {h}", " ".join(ps), "/privacy-policy/", "privacy")
     for h, ps in C.TERMS:
