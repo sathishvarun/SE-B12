@@ -599,7 +599,7 @@
       return bot(done() ? "Welcome back! Your demo request is with us. Ask me anything about AllyHive meanwhile." :
         "Hi! I'm the AllyHive assistant. Ask me about our services, cost, security or how we work.");
     }
-    bot("Vanakkam! Let's set up your free 20-minute demo. Tell us a little about you first, so Sathish can call you back. It takes 30 seconds.");
+    bot("Vanakkam! Let's set up your free 30-minute demo. Tell us a little about you first, so Sathish can call you back. It takes 30 seconds.");
     showForm();
   }
   async function showForm() {
@@ -655,7 +655,7 @@
   function startBooking() {
     if (done()) return bot("Your demo request is already with us. If you'd like to add anything, message us on WhatsApp.", [link("WhatsApp us", KB.wa, { primary: true, blank: true })]);
     if (!FD) return bot("Message us on WhatsApp and we'll set up your free demo.", [link("Book on WhatsApp", KB.wa, { primary: true, blank: true })]);
-    bot("Happy to set up your free 20-minute demo. Just fill in these two short steps.");
+    bot("Happy to set up your free 30-minute demo. Just fill in these two short steps.");
     showForm();
   }
   const nums = (t) => (t.match(/\d+(\.\d+)?/g) || []).map(Number);
@@ -755,6 +755,11 @@
     else if (h.startsWith("mailto:")) track("email");
     else if (a.classList.contains("ask-launch")) track("ask_open");
     else if (h === "/pricing/" || h === "/roi-calculator/") track(h === "/pricing/" ? "pricing_click" : "roi_click");
+    else if (h.includes("calendar.google.com")) track("book_click");
+    // every button and link is also counted by its own label, so the admin page shows which one people press
+    const label = (a.getAttribute("aria-label") || a.textContent || "").trim().toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40).replace(/_+$/, "");
+    if (label) track("btn_" + label);
   }, { capture: true, passive: true });
 
   const roi = document.getElementById("roi-calc");

@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import html
+import asyncio
 import json
 import os
 import re
@@ -169,7 +170,9 @@ def allowed_origin(request: Request) -> bool:
 
 
 # ---------------------------------------------------------------- anonymous action counts (no cookie, no IP, no ID)
-EVENTS = {"view", "whatsapp", "call", "email", "ask_open", "pricing_click", "roi_click", "roi_used", "form_sent"}
+EVENTS = {"view", "whatsapp", "call", "email", "ask_open", "pricing_click", "roi_click", "roi_used", "form_sent", "book_click"}
+BTN_RE = re.compile(r"btn_[a-z0-9_]{1,40}")                     # any button or link, named from its label: btn_pick_a_time_for_your_free_demo
+BTN_MAX_NAMES = 200                                            # most different button names counted per day (stops junk names filling the table)
 _ev_hits: dict = defaultdict(deque)
 EV_LIMIT, EV_WINDOW = 120, 600                                  # per address per 10 minutes; extra events are ignored
 
@@ -181,6 +184,16 @@ def count_event(name: str, path: str) -> None:
                     "ON CONFLICT(day, name, path) DO UPDATE SET count = count + 1", (day, name, path))
         if datetime.now().minute == 0:                          # now and then, drop counts older than ~13 months
             con.execute("DELETE FROM events WHERE day < ?", ((datetime.now(IST) - timedelta(days=400)).date().isoformat(),))
+
+
+def _btn_name_ok(name: str) -> bool:
+    """A button name already counted today is fine; a new one only while today has fewer than BTN_MAX_NAMES."""
+    day = datetime.now(IST).date().isoformat()
+    with closing(db()) as con:
+        if con.execute("SELECT 1 FROM events WHERE day = ? AND name = ? LIMIT 1", (day, name)).fetchone():
+            return True
+        n = con.execute("SELECT COUNT(DISTINCT name) FROM events WHERE day = ? AND name LIKE 'btn\\_%' ESCAPE '\\'", (day,)).fetchone()[0]
+    return n < BTN_MAX_NAMES
 
 
 def _ev_flood(key: str) -> bool:
@@ -317,13 +330,14 @@ async def event(request: Request):
         name, path = str(data.get("e", "")), str(data.get("p", "/"))
     except Exception:
         return Response(status_code=204)
-    if name not in EVENTS or name == "form_sent":            # form_sent is counted by the server itself
+    if name == "form_sent" or (name not in EVENTS and not BTN_RE.fullmatch(name)):   # form_sent is counted by the server itself
+        return Response(status_code=204)
+    if name.startswith("btn_") and not await asyncio.to_thread(_btn_name_ok, name):
         return Response(status_code=204)
     path = path if re.fullmatch(r"/[a-z0-9\-/]{0,118}", path) else "/other"
     ip = (request.headers.get("x-real-ip") or (request.client.host if request.client else "")).strip()
     if _ev_flood(ip_hash(ip)):
         return Response(status_code=204)
-    import asyncio
     await asyncio.to_thread(count_event, name, path)
     return Response(status_code=204)
 

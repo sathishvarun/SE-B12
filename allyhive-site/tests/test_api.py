@@ -418,3 +418,26 @@ def test_sent_form_is_counted_and_shown_to_admin(env):
     page = c.get("/admin/").text
     assert "Website activity, last 30 days" in page and "Demo and contact forms sent" in page and "WhatsApp button presses" in page
     assert "/services/ai-chatbots/ (1)" in page
+
+
+def test_every_button_is_counted_by_its_label_and_shown_to_admin(env):
+    c, main, _ = env
+    ev(c, "btn_pick_a_time_for_your_free_demo", "/"); ev(c, "btn_pick_a_time_for_your_free_demo", "/")
+    ev(c, "book_click", "/contact/")
+    ev(c, "btn_Bad-Name!", "/"); ev(c, "btn_" + "x" * 60, "/"); ev(c, "btn_", "/")   # junk names are ignored
+    got = counts(main)
+    assert got[("btn_pick_a_time_for_your_free_demo", "/")] == 2 and got[("book_click", "/contact/")] == 1
+    assert not any(n.startswith("btn_") and n != "btn_pick_a_time_for_your_free_demo" for n, _ in got)
+    sign_in(c)
+    page = c.get("/admin/").text
+    assert "Button: \u201cpick a time for your free demo\u201d" in page and "Book-a-demo (calendar) button presses" in page
+
+
+def test_button_names_per_day_are_capped(env, monkeypatch):
+    c, main, _ = env
+    monkeypatch.setattr(main, "BTN_MAX_NAMES", 3)
+    for i in range(6):
+        ev(c, f"btn_b{i}", "/")
+    ev(c, "btn_b0", "/")                                                   # a name already counted today still counts
+    names = {n for n, _ in counts(main) if n.startswith("btn_")}
+    assert names == {"btn_b0", "btn_b1", "btn_b2"} and counts(main)[("btn_b0", "/")] == 2

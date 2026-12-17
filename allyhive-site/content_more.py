@@ -25,14 +25,14 @@ PRICING_MODELS = {   # how each service is priced (shown even before the figures
 }
 
 PRICE_INCLUDES = [
-    "Free 20-minute demo built around one task from your business",
+    "Free 30-minute demo built around one task from your business",
     "A written, fixed quote before any work starts, with no hidden charges",
     "Third-party costs (WhatsApp, phone lines, AI usage, domains) shown separately at actuals",
     "Testing on your own data before go-live, and training for your team",
     "30 days of free fixes after launch",
 ]
 
-SUPPORT_PLANS = [  # what "support" means; times are working hours, Mon-Sat 9 am to 7 pm IST
+SUPPORT_PLANS = [  # what "support" means; times are working hours, Mon-Fri 9 am to 5 pm IST
     ("Reply to any question", "Within 1 working day", "WhatsApp, email or the contact form."),
     ("System down or not responding", "Started within 4 working hours", "We fix it, then tell you what happened and what we changed."),
     ("Small changes (wording, prices, a new FAQ)", "Within 3 working days", "Included in the monthly or yearly care plan."),
@@ -63,7 +63,7 @@ OWNER_QUESTIONS = [
     ("How much will it cost?", "A fixed written quote after a free demo. Pricing models and an ROI calculator are on the pricing page.", "/pricing/", "Pricing"),
     ("Is my data safe?", "Encrypted connections, strict logins, nightly encrypted backups. Your data is never sold.", "/security/", "Security"),
     ("Will I get support?", "Yes, with clear response times. Small changes are part of the care plan.", "/pricing/#support", "Support & response times"),
-    ("Can I see a demo first?", "Yes. A free 20-minute demo on WhatsApp or Google Meet, built around one task from your shop.", "/contact/", "Book a demo"),
+    ("Can I see a demo first?", "Yes. A free 30-minute demo on WhatsApp or Google Meet, built around one task from your shop.", "/contact/", "Book a demo"),
 ]
 
 # ---------------------------------------------------------------- testimonials: REAL ones only, with written permission
@@ -179,7 +179,7 @@ ARTICLES = [
          ("p", "Some tasks are worth automating mainly because people make mistakes on them: wrong totals, missed follow-ups, forgotten reminders. Count those too."),
          ("h2", "4. Start with one"),
          ("p", "Automate one task, measure the hours it saves for a month, then decide on the next. Small, proven steps beat one big project."),
-         ("p", "Want us to run this check with you? Book the free 1-task automation audit: a 20-minute call where we pick your best first task together."),
+         ("p", "Want us to run this check with you? Book the free 1-task automation audit: a 30-minute call where we pick your best first task together."),
      ]},
     {"slug": "ai-for-restaurants-coimbatore", "title": "AI for restaurants in Coimbatore: reviews, orders and calls",
      "desc": "Three practical uses of AI for restaurants and cloud kitchens: review replies, WhatsApp orders and phone orders.",

@@ -143,7 +143,7 @@ def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website"
     PAGES.append((path, title))
 
 
-def final_cta(title="Tell us one task you do by hand.", sub="We'll show you the AI version of it on a free 20-minute call.") -> str:
+def final_cta(title="Tell us one task you do by hand.", sub="We'll show you the AI version of it on a free 30-minute call.") -> str:
     return (f'<section><div class="wrap"><div class="final"><div><h2>{e(title)}</h2><p class="lead" style="color:#cfdcd2">{e(sub)}</p></div>'
             f'{btn_demo()}</div></div></section>')
 
@@ -186,7 +186,7 @@ def home() -> None:
   <h1 id="h1">{e(H["h1"])} <em>{e(H["h1_accent"])}</em></h1>
   <p class="lead">{e(H["lead"])}</p>
   <div class="cta-row">{btn_demo()}{btn_book()}<a class="btn btn-line" href="/services/">Explore services</a></div>
-  <p class="trust"><span>Free 20-minute demo</span><span>Fixed price in writing</span><span>Tamil and English</span></p></div>
+  <p class="trust"><span>Free 30-minute demo</span><span>Fixed price in writing</span><span>Tamil and English</span></p></div>
   <div class="hero-art">{A.hero_engine()}</div>
 </div></section>
 <section id="about" class="tint" aria-labelledby="ab-h"><div class="wrap">
@@ -357,14 +357,14 @@ def contact() -> None:
 <div class="form-card"><h2 class="sr" id="form-h">Contact form</h2><h3 style="margin-bottom:6px">Send us a message</h3><p class="lf-hint" style="margin-bottom:20px">Fields marked optional can be left empty. Everything else helps us prepare your demo.</p>
 <div data-lead-form="contact">{noscript_form()}</div></div>
 <div class="contact-side" aria-label="Other ways to reach us"><h2 class="sr">Other ways to reach us</h2>
-<a class="card" href="{C.BOOKING_URL}" target="_blank" rel="noopener"><span class="label">Book online</span><h3>Pick a demo slot</h3><p>30-minute Google Meet call, Monday to Saturday, 9 am to 5 pm IST. You get a calendar invite right away.</p></a>
+<a class="card" href="{C.BOOKING_URL}" target="_blank" rel="noopener"><span class="label">Book online</span><h3>Pick a demo slot</h3><p>30-minute Google Meet call, Monday to Friday, 9 am to 5 pm IST. You get a calendar invite right away.</p></a>
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
 <div class="card"><span class="label">Office</span><h3>{C.BRAND}, {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</h3><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
     page("/contact/", f"Contact {C.BRAND}: Free AI Automation Demo in {C.CITY}",
-         f"Book a free 20-minute AI automation demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
+         f"Book a free 30-minute AI automation demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
          body, [{"@type": "ContactPage", "url": SITE + "/contact/", "about": {"@id": f"{SITE}/#org"}}, crumbs_ld([("Home", "/"), ("Contact", "/contact/")])])
 
 
@@ -505,12 +505,12 @@ def pricing() -> None:
 <section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
 <p>Put in your own numbers. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget()}</div></section>
 <section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
-<p>Working hours are Monday to Saturday, 9 am to 7 pm IST. Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
+<p>Working hours are Monday to Friday, 9 am to 5 pm IST (Saturday and Sunday off). Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
 <section id="integrations" style="padding-top:0" aria-labelledby="int-h"><div class="wrap"><div class="sec-head"><span class="label">Integrations</span><h2 id="int-h">Works with the tools you already use</h2><p>{e(M.INTEGRATION_NOTE)}</p></div>
 <div class="grid g3">{integ}</div></div></section>
 <section style="padding-top:0" aria-label="Pricing questions"><div class="wrap">{faq_block(pq, "Questions about cost", "Straight answers about money.")}</div></section>
-{final_cta("Want an exact price?", "Tell us the task on WhatsApp. After a free 20-minute demo you get a fixed quote in writing.")}'''
+{final_cta("Want an exact price?", "Tell us the task on WhatsApp. After a free 30-minute demo you get a fixed quote in writing.")}'''
     page("/pricing/", f"Pricing: AI Chatbots, Voice Agents, Automation | {C.BRAND}",
          "How AllyHive prices AI chatbots, voice agents, workflow automation, CRM, dashboards and websites, with an ROI calculator, support times and integrations.",
          body, [{"@type": "WebPage", "name": "Pricing", "url": SITE + "/pricing/"},
@@ -530,7 +530,7 @@ def roi_page() -> None:
 <div class="prose"><p><b>Monthly cost</b> = employees × manual hours per day × cost per hour × working days. With 3 people, 2 hours, ₹150 and 26 days, that is ₹23,400 a month.</p>
 <p><b>Possible saving</b> = monthly cost × the share automation could take over. Not every step can be automated; on the free demo we check which ones can, using your real figures.</p>
 <p>Not sure which task to start with? Read <a href="/resources/is-this-task-worth-automating/">Is this task worth automating?</a></p></div></div></section>
-{final_cta("Want the real number for your business?", "Show us the task on a free 20-minute demo. We'll measure it with you.")}'''
+{final_cta("Want the real number for your business?", "Show us the task on a free 30-minute demo. We'll measure it with you.")}'''
     page("/roi-calculator/", f"AI Automation ROI Calculator: Savings for Your Business | {C.BRAND}",
          "Free calculator: see what manual work costs your business each month and what AI automation could save. Built for shops, clinics, restaurants and factories.",
          body, [{"@type": "WebApplication", "name": "AI automation savings calculator", "url": SITE + "/roi-calculator/", "applicationCategory": "BusinessApplication",
@@ -574,7 +574,7 @@ def resources_hub() -> None:
 <h1 style="margin-top:14px;max-width:900px">Practical guides on AI for small businesses</h1>
 <p class="lead" style="margin-top:20px;max-width:740px">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
 <section style="padding-top:0" aria-label="Guides"><div class="wrap"><div class="grid g3">{cards}</div>
-<div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 20-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
+<div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
 {final_cta()}'''
     page("/resources/", f"Resources: AI Automation Guides for Small Businesses | {C.BRAND}",
          "Practical guides from AllyHive: which task to automate first, AI for restaurants, WhatsApp automation for clinics, a website launch checklist and an ROI calculator.",
@@ -653,12 +653,12 @@ def knowledge_base() -> list:
         add(f"Attack: {a}", d, "/security/", "attack")
     add("Breach response plan", " ".join(C.SEC_BREACH), "/security/", "security")
     add("Report a security issue", C.SEC_REPORT, "/security/", "security")
-    add("Pricing", "Each service has a clear pricing model. After a free 20-minute demo you get one fixed price in writing for the build, plus an optional care plan. "
+    add("Pricing", "Each service has a clear pricing model. After a free 30-minute demo you get one fixed price in writing for the build, plus an optional care plan. "
         + " ".join(f"{sv['name']}: {M.PRICING_MODELS[sv['slug']][0]}, {price_line(sv['slug']).lower()}." for sv in C.SERVICES), "/pricing/", "pricing")
     for sv in C.SERVICES:
         add(f"Price of {sv['name']}", f"{sv['name']} is priced as: {M.PRICING_MODELS[sv['slug']][0]}. {M.PRICING_MODELS[sv['slug']][1]} {price_line(sv['slug'])}.", "/pricing/", "pricing")
     add("What every quote includes", " ".join(M.PRICE_INCLUDES) + ".", "/pricing/", "pricing")
-    add("Support and response times", "Working hours are Monday to Saturday, 9 am to 7 pm IST. " + " ".join(f"{a_}: {b_}. {c_}" for a_, b_, c_ in M.SUPPORT_PLANS), "/pricing/#support", "support")
+    add("Support and response times", "Working hours are Monday to Friday, 9 am to 5 pm IST; Saturday and Sunday off. " + " ".join(f"{a_}: {b_}. {c_}" for a_, b_, c_ in M.SUPPORT_PLANS), "/pricing/#support", "support")
     add("Integrations: which software do you connect with", M.INTEGRATION_NOTE + " " + " ".join(f"{g}: {', '.join(items)}." for g, items in M.INTEGRATIONS), "/pricing/#integrations", "integrations")
     add("ROI calculator: how much can I save", "Our free ROI calculator works out what manual work costs each month: employees × manual hours per day × cost per hour × working days. "
         "For example 3 people, 2 hours a day, ₹150 an hour and 26 days is ₹23,400 a month. It then shows what automating part of it could save.", "/roi-calculator/", "roi")
@@ -739,7 +739,7 @@ def build() -> None:
     (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. Founder: {C.FOUNDER}. "
                                    f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
                                    + "".join(f"- [{t}]({SITE}{p})\n" for p, t in PAGES if p != "/404.html")
-                                   + f"\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 20-minute demo.\n")
+                                   + f"\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 30-minute demo.\n")
     if os.environ.get("PREVIEW"):
         make_relative()
     print(f"Built {len(PAGES)} pages into dist/ for {SITE}")

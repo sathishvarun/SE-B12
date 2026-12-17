@@ -186,7 +186,7 @@ COMPANY = {
     "areas": "We work with businesses in Coimbatore, Tiruppur, Erode, Salem, Pollachi and across Tamil Nadu, and online with clients across India and abroad.",
 }
 
-IMPACT = [("20 min", "free demo, built around one task from your own business"),
+IMPACT = [("30 min", "free demo, built around one task from your own business"),
           ("Fixed price", "agreed in writing before any work starts"),
           ("Tamil + English", "AI that talks to your customers in both"),
           ("24/7", "AI agents that don't take leave or lunch breaks")]
@@ -206,7 +206,7 @@ INDUSTRIES = [
      "Fee follow-up by phone, one parent at a time", "Reminders and receipts sent automatically"),
 ]
 
-STEPS = [("Free demo", "A 20-minute call on WhatsApp or Google Meet. You show me the work you do by hand; I show you what AI can take off your plate."),
+STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show me the work you do by hand; I show you what AI can take off your plate."),
          ("Map the work", "I write down every manual step, how long it takes and what it costs you each month. You get a fixed quote in writing."),
          ("Build and test", "Your chatbot, voice agent, workflow or app is built and tested on your own data. You try it before anything goes live."),
          ("Go live and support", "We launch on secure servers, train your team, and stay on call. Small changes are part of the monthly plan.")]
@@ -405,7 +405,7 @@ TERMS = [
     ("Testing, changes and support", [
         "You get a test link before launch. Please check it within 7 days; if no issues are raised, the work counts as accepted.",
         "Anything outside the agreed statement of work is a change request, which we quote before starting.",
-        "Support hours are Monday to Saturday, 10 am to 7 pm India time, with response times set in your care plan. We fix bugs in what we built at no extra cost during the support period."]),
+        "Support hours are Monday to Friday, 9 am to 5 pm India time (Saturday and Sunday off), with response times set in your care plan. We fix bugs in what we built at no extra cost during the support period."]),
     ("What we promise", ["We test everything on your data before launch. AI can make mistakes, so we design every system to hand uncertain cases to a person."]),
     ("Limits", ["We are not responsible for outages or changes at third-party services such as WhatsApp, Google, hosting providers or your billing software, but we will help you work around them.",
                 "Our total liability under any project is limited to the fees you paid us in the previous 12 months. We are not liable for indirect losses such as lost profit."]),

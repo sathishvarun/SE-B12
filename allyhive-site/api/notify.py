@@ -91,6 +91,9 @@ def _layout(title: str, inner: str) -> str:
 </table></td></tr></table></body></html>'''
 
 
+BOOKING_URL = os.environ.get("BOOKING_URL") or "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2BerWx0QiBF4AsGyMF8gog1BVbX96q_eOcfVJ5I0cYbyLhiwwJcIV39QxRj48n0ArYXW9jJlwd"
+
+
 def _button(text, url):
     return (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0"><tr><td style="background:{ORANGE};border-radius:999px">'
             f'<a href="{e(url)}" style="display:inline-block;padding:13px 24px;font:700 15px Arial,sans-serif;color:#fff;text-decoration:none">{e(text)}</a></td></tr></table>')
@@ -115,12 +118,14 @@ def visitor_html(lead) -> str:
     else:
         interest = f" about <b>{e(lead['interest'])}</b>" if lead.get("interest") else ""
         body = (f"Thank you for contacting AllyHive{interest}. We have received your request (reference <b>{ref(lead)}</b>) "
-                "and Sathish will get in touch with you soon to fix a time for your free 20-minute demo.")
+                "and Sathish will get in touch with you soon to fix a time for your free 30-minute demo.")
     from .main import verify_url
+    book = (f'<p style="margin:0">Want to choose the time yourself? Pick a free slot (Monday to Friday, 9 am to 5 pm IST):</p>{_button("Pick a time for your demo", BOOKING_URL)}'
+            if lead["kind"] != "feedback" else "")
     confirm = (f'<p style="margin:0">Please confirm this is your email address, so our reply reaches you:</p>{_button("Confirm my email", verify_url(lead["id"], lead["email"]))}'
                if lead.get("email") and lead["kind"] != "feedback" else "")
     return _layout("Thank you", f'<p style="margin:6px 0 12px">Hi {name},</p><p style="margin:0 0 12px">{body}</p>{confirm}'
-                   f'<p style="margin:0">Want to talk sooner? <a href="{e(wa)}" style="color:{GREEN};font-weight:700">Message us on WhatsApp</a>.</p>'
+                   f'{book}<p style="margin:0">Want to talk sooner? <a href="{e(wa)}" style="color:{GREEN};font-weight:700">Message us on WhatsApp</a>.</p>'
                    f'<p style="margin:18px 0 4px">Thank you so much,<br><b>Team AllyHive</b></p>'
                    f'<p style="margin:14px 0 0;font-style:italic;color:#6b746e">"{e(quote)}"</p>')
 

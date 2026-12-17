@@ -213,7 +213,14 @@ def admin_root():
 
 EVENT_LABELS = {"view": "Page visits", "whatsapp": "WhatsApp button presses", "call": "Call button presses", "email": "Email link presses",
                 "ask_open": "Ask AllyHive opened", "pricing_click": "Pricing link presses", "roi_click": "ROI calculator link presses",
-                "roi_used": "ROI calculator used", "form_sent": "Demo and contact forms sent", "feedback_sent": "Feedback forms sent"}
+                "roi_used": "ROI calculator used", "form_sent": "Demo and contact forms sent", "feedback_sent": "Feedback forms sent",
+                "book_click": "Book-a-demo (calendar) button presses"}
+
+
+def event_label(name: str) -> str:
+    if name.startswith("btn_"):
+        return "Button: \u201c" + name[4:].replace("_", " ") + "\u201d"
+    return EVENT_LABELS.get(name, name)
 
 
 def activity_rows() -> str:
@@ -225,7 +232,7 @@ def activity_rows() -> str:
         rows = []
         for r in tot:
             pages = con.execute("SELECT path, SUM(count) c FROM events WHERE day >= ? AND name = ? GROUP BY path ORDER BY c DESC LIMIT 3", (since, r["name"])).fetchall()
-            rows.append(f'<tr><td data-l="Action">{e(EVENT_LABELS.get(r["name"], r["name"]))}</td><td data-l="Count">{r["c"]}</td>'
+            rows.append(f'<tr><td data-l="Action">{e(event_label(r["name"]))}</td><td data-l="Count">{r["c"]}</td>'
                         f'<td data-l="Top pages">{e(" · ".join("%s (%s)" % (p["path"], p["c"]) for p in pages))}</td></tr>')
     return "".join(rows) or '<tr><td colspan="3">No activity counted yet.</td></tr>'
 
