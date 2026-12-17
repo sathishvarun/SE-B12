@@ -91,6 +91,9 @@ def org_ld() -> dict:
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
             "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB]},
             "knowsLanguage": ["en", "ta"], "sameAs": [C.PORTFOLIO, C.LINKEDIN],
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                                           "opens": "09:00", "closes": "17:00"}],
+            "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI automation services", "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"}} for s in C.SERVICES]}}
 
