@@ -616,11 +616,11 @@ def resources_hub() -> None:
 
 def article(a) -> None:
     path = f"/resources/{a['slug']}/"
-    parts = "".join(f"<h2>{e(t)}</h2>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
+    parts = '<h2 class="sr">Guide</h2>' + "".join(f"<h3>{e(t)}</h3>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Guide</p><span class="label">Guide</span>
 <h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By {C.FOUNDER} · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
-<section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:22px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
+<section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:36px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
     page(path, f"{a['title']} | {C.BRAND}", a["desc"], body,
          [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en-IN",
            "author": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO}, "publisher": {"@id": f"{SITE}/#org"}, "mainEntityOfPage": SITE + path},
