@@ -176,7 +176,7 @@ SERVICES = [
 # ---------------------------------------------------------------- about the company (home page, right after the hero)
 COMPANY = {
     "label": "About AllyHive",
-    "h2": "A small AI team in Coimbatore that builds what your business actually needs",
+    "h2": "An AI automation studio in Coimbatore that builds what your business actually needs",
     "paras": [
         "AllyHive is an AI automation company based in Ganapathy, Coimbatore. We help shops, clinics, restaurants, factories and growing companies hand their repetitive work to AI, so their people can spend the day on customers.",
         "We don't sell one fixed product. We listen to how your business runs, find the tasks that eat the most hours, and build the chatbot, voice agent, workflow, app or report that fits. If what you need isn't on our list, we build that too.",
@@ -306,14 +306,14 @@ FAQ = [
      "Yes. Many of our projects start as a custom requirement: reading a particular kind of document, connecting two systems, or an assistant for one team. "
      "Tell us the problem, we'll check if it can be done, show you a small working version, and then quote for the full build."),
     ("Do you also build websites and run marketing campaigns?",
-     "Yes. We build business websites and web apps, and we set up marketing automation for email, WhatsApp and SMS follow-ups. Our team has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo."),
+     "Yes. We build business websites and web apps, and we set up marketing automation for email, WhatsApp and SMS follow-ups. Our founder has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo."),
     ("What should I prepare for the free demo?",
      "Just think of one task your team does by hand every day or week. A screenshot or a sample bill helps, but it isn't required."),
 ]
 
 ABOUT = {
     "h1": "About AllyHive: AI automation, built in Coimbatore",
-    "lead": "We are a small, hands-on team that turns the repetitive work of growing businesses into AI that runs on its own. We build it, explain it in plain words, and stay with you after launch.",
+    "lead": "We are a hands-on AI automation studio that turns the repetitive work of growing businesses into AI that runs on its own. We build it, explain it in plain words, and stay with you after launch.",
     "founder_h": "Our founder",
     "paras": [
         ("I'm Sathish Sakthivel, the founder of AllyHive. My work has always been the same: find the task a team repeats "

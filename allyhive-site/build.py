@@ -147,7 +147,7 @@ def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website"
     PAGES.append((path, title))
 
 
-def final_cta(title="Tell us one task you do by hand.", sub="We'll show you the AI version of it on a free 30-minute call.") -> str:
+def final_cta(title="Tell us one task you do by hand.", sub="We'll show you how it could run on its own, on a free 30-minute call.") -> str:
     return (f'<section><div class="wrap"><div class="final"><div><h2>{e(title)}</h2><p class="lead" style="color:#cfdcd2">{e(sub)}</p></div>'
             f'{btn_demo()}</div></div></section>')
 
@@ -163,7 +163,7 @@ def service_cards(heading=True) -> str:
 def ai_at_work() -> str:
     tiles = "".join(f'<a class="ai-tile" href="/services/{s["slug"]}/">{A.SCENES[s["bot"]]()}<b>{e(s["name"])}</b><span>{e(A.CAPTIONS[s["bot"]])}</span></a>' for s in C.SERVICES)
     return (f'<section id="ai-at-work" style="padding-top:0" aria-labelledby="aw-h"><div class="wrap"><div class="sec-head"><span class="label">AI at work</span>'
-            f'<h2 id="aw-h">Watch the AI do the work</h2><p>A simple picture of each service running. Tap one to see how it works for your business.</p></div>'
+            f'<h2 id="aw-h">Watch the AI do the work</h2><p>See each service at work. Tap one to see what it would do in your business.</p></div>'
             f'<div class="ai-work">{tiles}</div></div></section>')
 
 
@@ -182,7 +182,7 @@ def home() -> None:
     impact = "".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)
     ind = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p><div class="mini-ba"><span class="b">{e(b)}</span><span class="a">{e(a)}</span></div></div>' for n, d, b, a in C.INDUSTRIES)
     steps = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.STEPS)
-    work = "".join(f'<a class="card" href="/work/#{w["id"]}"><span class="label lbl-live">● Live</span><h3>{e(w["name"])}</h3><p>{e(w["what"])}</p><span class="more">Before and after →</span></a>' for w in C.WORK[:4])
+    work = "".join(f'<a class="card" href="/work/#{w["id"]}"><span class="label lbl-live">● Live</span><h3>{e(w["name"])}</h3><p>{e(w["what"])}</p><span class="more">Case study →</span></a>' for w in C.WORK[:4])
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
     body = f'''
 <section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
@@ -636,7 +636,7 @@ def tamil() -> None:
 <section style="padding-top:0" aria-labelledby="ta-s"><div class="wrap"><div class="sec-head"><span class="label">சேவைகள்</span><h2 id="ta-s">நாங்கள் உருவாக்குவது</h2></div><div class="grid g3">{svc}</div></div></section>
 <section style="padding-top:0" aria-labelledby="ta-h"><div class="wrap"><div class="sec-head"><span class="label">எப்படி</span><h2 id="ta-h">நாங்கள் எப்படி வேலை செய்கிறோம்</h2></div><div class="grid g4">{how}</div>
 <p class="note" style="margin-top:24px">{e(T["note"])}</p></div></section>
-<section><div class="wrap"><div class="final"><div><h2>இலவச 20 நிமிட டெமோ</h2><p class="lead" style="color:#cfdcd2">நீங்கள் கையால் செய்யும் ஒரு வேலையைச் சொல்லுங்கள். அதன் AI வடிவத்தைக் காட்டுகிறோம்.</p></div>{btn_demo(T["cta"])}</div></div></section>'''
+<section><div class="wrap"><div class="final"><div><h2>இலவச 30 நிமிட டெமோ</h2><p class="lead" style="color:#cfdcd2">நீங்கள் கையால் செய்யும் ஒரு வேலையைச் சொல்லுங்கள். அதன் AI வடிவத்தைக் காட்டுகிறோம்.</p></div>{btn_demo(T["cta"])}</div></div></section>'''
     page("/ta/", T["title"], T["desc"], body, [crumbs_ld([("Home", "/"), ("தமிழ்", "/ta/")])], lang="ta-IN")
 
 
