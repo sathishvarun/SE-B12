@@ -682,3 +682,9 @@ def test_legal_pages_like_large_company_sites():
     assert "50% to start" not in terms and "quote and signed agreement" in terms and 'id="using-this-website"' in terms
     assert "does not use cookies" in (DIST / "cookie-policy" / "index.html").read_text()
     assert "WCAG" in (DIST / "accessibility" / "index.html").read_text()
+
+
+def test_trademark_application_number_published():
+    import content as C
+    for p in ("legal", "terms"):
+        assert "Application No. 8191095" in (DIST / p / "index.html").read_text(), p

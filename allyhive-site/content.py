@@ -16,7 +16,9 @@ PHONE_E164 = "+919500130111"
 UDYAM = "UDYAM-TN-03-0371851"              # MSME (Udyam) registration, Micro enterprise, Services, registered 17 Dec 2026
 LEGAL_FORM = "a sole proprietorship of Sathish Sakthivel"
 DOMAINS = ["allyhive.in", "www.allyhive.in"]   # the only official website addresses
-TM_CLASS = "42"                            # trademark application filed with the Trade Marks Registry, India (Chennai), 17 Dec 2026
+TM_CLASS = "42"
+TM_APP_NO = "8191095"
+TM_FILED = "17 December 2026"                            # trademark application filed with the Trade Marks Registry, India (Chennai), 17 Dec 2026
 WA_TEXT = "Hi AllyHive, I would like a free demo"
 CITY = "Coimbatore"
 AREA = "Ganapathy"
@@ -428,7 +430,7 @@ TERMS = [
         "Code, designs and documents we build for a client are owned as set out in that client's signed agreement."]),
     ("Trademark and brand use", [
         f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} "
-        f"has been filed with the Trade Marks Registry, India, in Class {TM_CLASS}.",
+        f"has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
         f"No one may use the {BRAND} name, logo or any confusingly similar name, logo, domain, social media handle, app name or email address "
         f"to offer software, AI, automation or IT services, or in a way that suggests a link with us, without our written permission. "
         "This includes using it in ads, keywords, business names or listings.",
@@ -470,7 +472,7 @@ GRIEVANCE = [
     "If you are not satisfied with our reply about personal data, you may complain to the Data Protection Board of India.",
 ]
 TM_NOTICE = [
-    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS}.",
+    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
     "Other product and company names mentioned on this website, such as WhatsApp, Google, Microsoft, Salesforce, Zoho or Tally, are trademarks of their owners. "
     "We mention them only to say which tools our work connects with; it does not mean they endorse us.",
 ]
