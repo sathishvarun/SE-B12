@@ -72,7 +72,7 @@ def footer() -> str:
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About the founder</a></li>'
-            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="/resources/website-launch-checklist/">Launch checklist</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
+            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
@@ -570,9 +570,7 @@ def case_study(w) -> None:
 
 def resources_hub() -> None:
     cards = "".join(f'<a class="card" href="/resources/{a["slug"]}/"><span class="label">Guide</span><h3 style="margin-top:10px">{e(a["title"])}</h3><p>{e(a["desc"])}</p><span class="more">Read →</span></a>' for a in M.ARTICLES)
-    cards += ('<a class="card" href="/resources/website-launch-checklist/"><span class="label">Checklist</span><h3 style="margin-top:10px">Website launch checklist</h3>'
-              '<p>Everything to check before a business website goes live: security, speed, SEO, legal and backups.</p><span class="more">Read →</span></a>'
-              '<a class="card" href="/roi-calculator/"><span class="label">Tool</span><h3 style="margin-top:10px">ROI calculator</h3><p>See what manual work costs you each month, and what automation could save.</p><span class="more">Open →</span></a>')
+    cards += ('<a class="card" href="/roi-calculator/"><span class="label">Tool</span><h3 style="margin-top:10px">ROI calculator</h3><p>See what manual work costs you each month, and what automation could save.</p><span class="more">Open →</span></a>')
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources</p><span class="label">Resources</span>
 <h1 style="margin-top:14px;max-width:900px">Practical guides on AI for small businesses</h1>
@@ -581,7 +579,7 @@ def resources_hub() -> None:
 <div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
 {final_cta()}'''
     page("/resources/", f"Resources: AI Automation Guides for Small Businesses | {C.BRAND}",
-         "Practical guides from AllyHive: which task to automate first, AI for restaurants, WhatsApp automation for clinics, a website launch checklist and an ROI calculator.",
+         "Practical guides from AllyHive: which task to automate first, AI for restaurants, WhatsApp automation for clinics and an ROI calculator.",
          body, [{"@type": "CollectionPage", "name": "Resources", "url": SITE + "/resources/"}, crumbs_ld([("Home", "/"), ("Resources", "/resources/")])])
 
 
@@ -675,9 +673,6 @@ def knowledge_base() -> list:
         add(f"Guide: {art['title']}", art["desc"] + " " + " ".join(t for k_, t in art["body"] if k_ == "p")[:600], f"/resources/{art['slug']}/", "guide")
     add("Founder expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
     add("Tamil website", "Yes, there is a Tamil page: AllyHive தமிழ். Our AI and our team work in Tamil and English.", "/ta/", "info")
-    add("What to check before launching a website", C.LAUNCH["intro"] + " It covers " + ", ".join(g.lower() for g, _ in C.LAUNCH["groups"]) + ".", "/resources/website-launch-checklist/", "launchmain")
-    for g, items in C.LAUNCH["groups"]:
-        add(f"Launch checklist: {g}", " ".join(items), "/resources/website-launch-checklist/", "launch")
     return kb
 
 
@@ -713,13 +708,13 @@ def build() -> None:
     work(); faq(); about(); contact(); feedback()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and Udyam registration details.", C.TERMS)
-    security(); launch_checklist()
+    security()
     pricing(); roi_page(); resources_hub(); tamil()
     for w in C.WORK:
         case_study(w)
     for art in M.ARTICLES:
         article(art)
-    for old, new in (("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/")):
+    for old, new in (("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/"), ("/resources/website-launch-checklist/", "/resources/")):
         redirect_page(old, new)
     not_found()
     shutil.copy(SRC / "style.css", DIST / "style.css")

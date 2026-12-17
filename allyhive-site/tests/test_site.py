@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 import content as C  # noqa: E402
 import content_more as M  # noqa: E402
 
-REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/"}          # tiny pages that only point to the new address
+REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/"}          # tiny pages that only point to the new address
 PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
 WA = "https://wa.me/919500130111?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
@@ -89,7 +89,7 @@ def open_page(browser, base, path, size="desktop"):
 
 # ---------------- every page: SEO, structure, links
 def test_all_pages_exist():
-    for p in ["/", "/services/", "/security/", "/resources/website-launch-checklist/", "/work/", "/faq/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/404.html"] + [f"/services/{s['slug']}/" for s in C.SERVICES]:
+    for p in ["/", "/services/", "/security/", "/work/", "/faq/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/404.html"] + [f"/services/{s['slug']}/" for s in C.SERVICES]:
         assert p in PAGES, p
 
 
@@ -252,8 +252,7 @@ def test_security_page_and_security_txt():
         assert must in h, must
     txt = (DIST / ".well-known" / "security.txt").read_text()
     assert "Contact: mailto:" in txt and "Expires:" in txt and "Policy:" in txt
-    lc = text_of("/resources/website-launch-checklist/")
-    assert lc.count("<li>") >= 35 and "Search Console" in lc and "DPDP" in lc
+    assert "website-launch-checklist" not in text_of("/") and "Launch checklist" not in text_of("/resources/")
 
 
 # ---------------- the Ask AllyHive agent

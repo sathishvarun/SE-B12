@@ -41,7 +41,7 @@
     tally: "tally zoho billing software", zoho: "tally zoho", busy: "billing software", vyapar: "billing software",
     founder: "founder sathish", sathish: "founder sathish", who: "founder about", company: "about allyhive", allyhive: "about allyhive",
     support: "support after live", maintenance: "support after live", outside: "outside coimbatore", abroad: "outside india", location: "office coimbatore", address: "office coimbatore", office: "office coimbatore",
-    chatgpt: "chatgpt different", wrong: "wrong answer", mistake: "wrong answer", technical: "technical knowledge", launch: "launch checklist", checklist: "launch checklist",
+    chatgpt: "chatgpt different", wrong: "wrong answer", mistake: "wrong answer", technical: "technical knowledge",
     enna: "what", eppadi: "how", venum: "need", panna: "do", pannuveenga: "do", seiveenga: "do",
   };
   const SYNONE = {};
@@ -116,7 +116,7 @@
   const PAGES = [
     [/privacy/, "/privacy-policy/", "Privacy policy"], [/security|secure/, "/security/", "Security"], [/terms/, "/terms/", "Terms"],
     [/faq|questions/, "/faq/", "FAQ"], [/work|projects|portfolio/, "/work/", "Our work"], [/about|founder/, "/about/", "About"],
-    [/contact/, "/contact/", "Contact"], [/checklist|launch/, "/resources/website-launch-checklist/", "Launch checklist"],
+    [/contact/, "/contact/", "Contact"],
     [/chatbot/, "/services/ai-chatbots/", "AI chatbots"], [/voice/, "/services/ai-voice-agents/", "AI voice agents"],
     [/workflow|billing|payroll/, "/services/workflow-automation/", "Workflow automation"], [/crm|erp/, "/services/custom-crm-erp/", "Custom CRM & ERP"],
     [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
