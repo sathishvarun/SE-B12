@@ -381,6 +381,12 @@ PRIVACY = [
 TERMS = [
     ("About these terms", [f"These terms apply to the {BRAND} website, the quotes we send and the services we provide. "
                            "Each project also has a signed agreement and a statement of work; where they differ from this page, the signed documents apply."]),
+    ("Using this website", [
+        "You may browse this website, share links to it and contact us through it. Please do not try to break into it, overload it, copy it in bulk with automated tools, "
+        "or send anything unlawful, harmful or misleading through its forms.",
+        "We keep the information on this website accurate and up to date, but it is general information, not advice or a binding offer. "
+        "Prices, timelines and savings shown are examples; your quote and agreement set the actual terms.",
+        "Links to other websites, such as WhatsApp or Google, are for your convenience. Those sites have their own terms and privacy policies."]),
     ("Free demo", ["The free demo is a no-obligation call. Ideas and estimates shared on the demo are guidance, not a contract."]),
     ("Two ways we can work with you", [
         "Option A, we handle everything: we register your domain, set up your business email and host your website or app on our server. "
@@ -393,9 +399,8 @@ TERMS = [
         "Domain, email and hosting charges are billed at the provider's price, plus our setup fee where the quote says so. We buy or renew them only after you have paid for them.",
         "We remind you 30, 15 and 7 days before anything expires. If a renewal is not paid in time, the provider may suspend or release the service, and we are not responsible for that loss."]),
     ("Quotes and payment", [
-        "Every project gets a fixed written quote, valid for 15 days. Work starts after you sign the agreement and pay the advance.",
-        "Unless your quote says otherwise, payment is 50% to start, 30% when you review the test version and 20% at go-live. Invoices are due within 7 days.",
-        "If an invoice stays unpaid 15 days after a written reminder, we may pause work and care-plan services until it is paid. Prices are in Indian rupees; GST is added where it applies."]),
+        "Every project gets a fixed written quote before any work starts. The payment schedule, milestones and due dates are set out in your quote and signed agreement.",
+        "Prices are in Indian rupees. GST is added where it applies."]),
     ("Yearly care plan", [
         "After go-live, a yearly care plan keeps your system running: domain, email and hosting renewals, backups, security updates, uptime checks and the support hours stated in your plan.",
         "Care plans are paid yearly in advance and renew each year unless either side gives 30 days' notice before the renewal date."]),
@@ -445,6 +450,60 @@ TERMS = [
     ("Law", [f"These terms are governed by the laws of India, and the courts of {CITY}, {STATE} have jurisdiction. Last updated: {UPDATED}."]),
 ]
 
+
+# ---------------------------------------------------------------- legal & company information page
+ADDRESS = f"No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India"
+LEGAL_INFO = [
+    ("Business name", f"{BRAND}\u2122"),
+    ("Legal form", "Sole proprietorship"),
+    ("Proprietor", FOUNDER),
+    ("MSME (Udyam) registration", f"{UDYAM}, Micro enterprise, Services"),
+    ("Registered address", ADDRESS),
+    ("Phone and WhatsApp", PHONE),
+    ("General email", EMAIL),
+    ("Business hours", "Monday to Friday, 9 am to 5 pm IST (Saturday and Sunday closed)"),
+    ("Official website", "https://www.allyhive.in"),
+]
+GRIEVANCE = [
+    f"If you have a question or complaint about how we handle personal data, about this website or about our services, please contact our Grievance Officer.",
+    f"Grievance Officer: {FOUNDER}, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 5 pm IST.",
+    "Please include your name, how to reach you and the details of your request. We acknowledge every request within 2 working days and reply in full within 7 days. "
+    "If you are not satisfied with our reply about personal data, you may complain to the Data Protection Board of India.",
+]
+TM_NOTICE = [
+    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS}.",
+    "Other product and company names mentioned on this website, such as WhatsApp, Google, Microsoft, Salesforce, Zoho or Tally, are trademarks of their owners. "
+    "We mention them only to say which tools our work connects with; it does not mean they endorse us.",
+]
+
+COOKIES = [
+    ("Summary", ["This website does not use cookies. It has no advertising, no analytics service and no tracking scripts, so there is no cookie banner: there is nothing to accept or refuse."]),
+    ("What your browser stores", [
+        "After you send the free demo form, your browser keeps one yes-or-no note for that tab (session storage), so the Ask AllyHive assistant does not ask you again. "
+        "It holds no personal details and is deleted when you close the tab.",
+        "Your browser may also keep ordinary copies of our pages, styles and fonts (its cache) so the site loads faster next time. This is standard browser behaviour and holds no personal data."]),
+    ("Anonymous counts", ["Our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button. Each count holds only the action, the page and the day: "
+                          "no cookie, no IP address and no device ID."]),
+    ("Other websites we link to", ["When you press a WhatsApp button or open our Google booking page, you leave this website. WhatsApp (Meta) and Google may use their own cookies, "
+                                   "under their own cookie and privacy policies."]),
+    ("Changes", [f"If we ever add cookies, we will update this page and ask for your consent first where the law requires it. Questions: {PRIVACY_EMAIL}. Last updated: {UPDATED}."]),
+]
+
+ACCESSIBILITY = [
+    ("Our aim", [f"We want everyone to be able to use the {BRAND} website, including people who use a screen reader, a keyboard instead of a mouse, or larger text. "
+                 "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA."]),
+    ("What we have done", [
+        "Every page has a \"Skip to content\" link, a clear heading order and named landmarks, so screen readers and keyboards can move around easily.",
+        "All buttons, links and forms work with a keyboard, and the focused item is clearly outlined.",
+        "Images have text descriptions, form fields have visible labels and error messages say what to fix.",
+        "Text and background colours are chosen for strong contrast, and pages still work when zoomed to 200%.",
+        "Animations are reduced or switched off if your device is set to reduce motion.",
+        "Key information is also available in Tamil on our Tamil page."]),
+    ("Known limits", ["Some downloadable files, such as our visiting card PDF, are images and may not be fully readable by screen readers. "
+                      "The same details are written on our Contact and Legal pages."]),
+    ("Tell us if something does not work", [f"If any part of this website is hard to use, email {EMAIL} or WhatsApp {PHONE}. "
+                                            f"Tell us the page and the problem, and we will reply within 3 working days and offer the information in another way. Last reviewed: {UPDATED}."]),
+]
 
 # ---------------------------------------------------------------- security and data protection page
 SECURITY_INTRO = ("Every app we build holds something valuable: customer phone numbers, bills, payments, staff records. "
@@ -503,6 +562,14 @@ SEC_BREACH = [
     "We tell you, and the people affected, without delay and in plain language.",
     "We report it to the Data Protection Board of India as the DPDP Act and Rules require.",
     "We fix the cause, write down what we learned and add a test so it can't happen the same way again.",
+]
+
+DISCLOSURE = [
+    "In scope: www.allyhive.in, allyhive.in and the apps we run for our clients (with the client's agreement).",
+    "Please do: tell us privately first, give us enough detail to reproduce the problem, and give us reasonable time to fix it before sharing it publicly.",
+    "Please don't: access, change or delete other people's data, run tests that slow down or break the service (no flooding or load tests), use social engineering or phishing, or test physical premises.",
+    "If you follow these rules and act in good faith, we will not take legal action against you for your research, and we will tell you when the issue is fixed.",
+    "We do not run a paid bug bounty, but we are happy to thank you publicly if you would like.",
 ]
 
 SEC_REPORT = ("Found a security problem on this website or in something we built? Please tell us privately on WhatsApp or email before sharing it publicly. "

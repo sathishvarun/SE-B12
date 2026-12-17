@@ -78,7 +78,7 @@ def footer() -> str:
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/privacy-policy/#grievance-contact">Grievance officer</a> · <a href="/security/">Security</a></span></div></div></footer>'
+            f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
 
@@ -395,6 +395,26 @@ def legal(path, h1, title, desc, sections) -> None:
 
 
 
+def legal_info() -> None:
+    rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in C.LEGAL_INFO)
+    pols = [("Privacy policy", "/privacy-policy/"), ("Terms of service", "/terms/"), ("Cookie policy", "/cookie-policy/"),
+            ("Trademark and brand use", "/terms/#trademark-and-brand-use"), ("Security and responsible disclosure", "/security/"), ("Accessibility statement", "/accessibility/")]
+    pl = "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in pols)
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Legal</p><h1>Legal and company information</h1>
+<p class="lead" style="margin-top:20px;max-width:760px">Who runs {e(C.BRAND)}, how to reach us officially, and where to find our policies.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose">
+<h2 id="company-details">Company details</h2><div class="tbl-wrap"><table class="tbl"><tbody>{rows}</tbody></table></div>
+<h2 id="grievance-officer">Grievance Officer</h2>{"".join(f"<p>{e(x)}</p>" for x in C.GRIEVANCE)}
+<h2 id="trademark-notice">Trademark notice</h2>{"".join(f"<p>{e(x)}</p>" for x in C.TM_NOTICE)}
+<h2 id="official-channels">Official channels</h2><p>Our only official website is www.allyhive.in. Official emails end in @allyhive.in and our only official phone and WhatsApp number is {e(C.PHONE)}. If anyone contacts you as {e(C.BRAND)} from any other address or number, please do not pay or share details, and report it to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a>.</p>
+<h2 id="policies">Our policies</h2><ul>{pl}</ul>
+<p>Last updated: {e(C.UPDATED)}.</p></div></div></section>'''
+    page("/legal/", f"Legal and Company Information | {C.BRAND}",
+         f"{C.BRAND} company details: sole proprietorship of {C.FOUNDER}, Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
+         body, [crumbs_ld([("Home", "/"), ("Legal", "/legal/")])])
+
+
 def security() -> None:
     pr = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.SEC_PRINCIPLES)
     site = "".join(f"<li>{e(x)}</li>" for x in C.SEC_SITE)
@@ -415,7 +435,8 @@ def security() -> None:
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Attack</th><th scope="col">How we prevent it</th></tr></thead><tbody>{atk}</tbody></table></div></div></section>
 <section style="padding-top:0" aria-labelledby="br-h"><div class="wrap about-grid"><div class="sec-head"><span class="label">If something goes wrong</span><h2 id="br-h">Our breach response plan</h2>
 <p>No system is perfect. What matters is a fast, honest response.</p></div><ol class="steps-list">{br}</ol></div></section>
-<section style="padding-top:0" aria-labelledby="rp-h"><div class="wrap"><div class="note"><h3 id="rp-h">Report a security issue</h3><p style="margin-top:8px">{e(C.SEC_REPORT)}</p>
+<section style="padding-top:0" aria-labelledby="responsible-disclosure"><div class="wrap"><div class="note"><h3 id="responsible-disclosure">Report a security issue (responsible disclosure)</h3><p style="margin-top:8px">{e(C.SEC_REPORT)}</p>
+<ul class="ticks" style="margin-top:12px">{"".join(f"<li>{e(x)}</li>" for x in C.DISCLOSURE)}</ul>
 <p style="margin-top:10px"><a href="mailto:{C.SUPPORT_EMAIL}?subject=Security%20report">{e(C.SUPPORT_EMAIL)}</a> · <a href="/privacy-policy/">Privacy policy</a></p></div></div></section>
 {final_cta("Want this level of care for your business?", "Tell us what you need on WhatsApp. Security is included in every project.")}'''
     page("/security/", f"Security and Data Protection | {C.BRAND}",
@@ -654,7 +675,14 @@ def knowledge_base() -> list:
     for a, d in C.ATTACKS:
         add(f"Attack: {a}", d, "/security/", "attack")
     add("Breach response plan", " ".join(C.SEC_BREACH), "/security/", "security")
-    add("Report a security issue", C.SEC_REPORT, "/security/", "security")
+    add("Report a security issue (responsible disclosure)", C.SEC_REPORT + " " + " ".join(C.DISCLOSURE), "/security/#responsible-disclosure", "security")
+    add("Legal and company details", " ".join(f"{k}: {v}." for k, v in C.LEGAL_INFO), "/legal/", "legal")
+    add("Grievance Officer", " ".join(C.GRIEVANCE), "/legal/#grievance-officer", "legal")
+    add("Trademark notice", " ".join(C.TM_NOTICE), "/legal/#trademark-notice", "legal")
+    for h, ps in C.COOKIES:
+        add(f"Cookies: {h}", " ".join(ps), "/cookie-policy/", "cookies")
+    for h, ps in C.ACCESSIBILITY:
+        add(f"Accessibility: {h}", " ".join(ps), "/accessibility/", "accessibility")
     add("Pricing", "Each service has a clear pricing model. After a free 30-minute demo you get one fixed price in writing for the build, plus an optional care plan. "
         + " ".join(f"{sv['name']}: {M.PRICING_MODELS[sv['slug']][0]}, {price_line(sv['slug']).lower()}." for sv in C.SERVICES), "/pricing/", "pricing")
     for sv in C.SERVICES:
@@ -708,6 +736,9 @@ def build() -> None:
     work(); faq(); about(); contact(); feedback()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and Udyam registration details.", C.TERMS)
+    legal("/cookie-policy/", "Cookie policy", f"Cookie Policy | {C.BRAND}", f"{C.BRAND} uses no cookies, no analytics and no tracking. What your browser stores and why.", C.COOKIES)
+    legal("/accessibility/", "Accessibility statement", f"Accessibility Statement | {C.BRAND}", f"How the {C.BRAND} website supports screen readers, keyboards and larger text, and how to report a problem.", C.ACCESSIBILITY)
+    legal_info()
     security()
     pricing(); roi_page(); resources_hub(); tamil()
     for w in C.WORK:

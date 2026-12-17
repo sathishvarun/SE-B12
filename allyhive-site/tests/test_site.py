@@ -593,7 +593,7 @@ def test_new_pages_exist_and_are_linked():
     for p in ["/pricing/", "/roi-calculator/", "/resources/", "/ta/"] + [f"/work/{w['id']}/" for w in C.WORK] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
         assert p in PAGES, p
     home = text_of("/")
-    for link in ('href="/pricing/"', 'href="/resources/"', 'href="/ta/"', 'href="/roi-calculator/"', 'href="/privacy-policy/#grievance-contact"'):
+    for link in ('href="/pricing/"', 'href="/resources/"', 'href="/ta/"', 'href="/roi-calculator/"', 'href="/legal/#grievance-officer"', 'href="/cookie-policy/"', 'href="/accessibility/"', 'href="/legal/"'):
         assert link in home, link
     sitemap = (DIST / "sitemap.xml").read_text()
     assert "/pricing/" in sitemap and "/work/virundhu/" in sitemap and "/privacy/" not in sitemap
@@ -667,3 +667,18 @@ def test_business_identity_and_brand_protection_are_published():
         assert f'id="{anchor}"' in t, anchor
     assert "Copyright Act, 1957" in t and "Trade Marks Registry" in t and "allyhive.in" in t
     assert '"legalName"' in t and C.UDYAM in t
+
+
+def test_legal_pages_like_large_company_sites():
+    import content as C
+    for p in ("/legal/", "/cookie-policy/", "/accessibility/"):
+        assert p in PAGES, p
+    lg = (DIST / "legal" / "index.html").read_text()
+    for anchor in ("company-details", "grievance-officer", "trademark-notice", "official-channels", "policies"):
+        assert f'id="{anchor}"' in lg, anchor
+    assert C.UDYAM in lg and C.PRIVACY_EMAIL in lg and "Sole proprietorship" in lg and "GSTIN" not in lg
+    assert 'id="responsible-disclosure"' in (DIST / "security" / "index.html").read_text()
+    terms = (DIST / "terms" / "index.html").read_text()
+    assert "50% to start" not in terms and "quote and signed agreement" in terms and 'id="using-this-website"' in terms
+    assert "does not use cookies" in (DIST / "cookie-policy" / "index.html").read_text()
+    assert "WCAG" in (DIST / "accessibility" / "index.html").read_text()
