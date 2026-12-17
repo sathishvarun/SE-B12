@@ -405,6 +405,7 @@ def legal(path, h1, title, desc, sections) -> None:
 
 def legal_info() -> None:
     rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in C.LEGAL_INFO)
+    regs = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in C.REGISTRATIONS)
     pols = [("Privacy policy", "/privacy-policy/"), ("Terms of service", "/terms/"), ("Cookie policy", "/cookie-policy/"),
             ("Trademark and brand use", "/terms/#trademark-and-brand-use"), ("Security and responsible disclosure", "/security/"), ("Accessibility statement", "/accessibility/")]
     pl = "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in pols)
@@ -413,6 +414,7 @@ def legal_info() -> None:
 <p class="lead">Who runs {e(C.BRAND)}, how to reach us officially, and where to find our policies.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="prose"><h2 class="sr">Details</h2>
 <h3 id="company-details">Company details</h3><div class="tbl-wrap"><table class="tbl"><tbody>{rows}</tbody></table></div>
+<h3 id="registrations">Registrations</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Registration</th><th scope="col">Number</th><th scope="col">Date</th></tr></thead><tbody>{regs}</tbody></table></div>
 <h3 id="grievance-officer">Grievance Officer</h3>{"".join(f"<p>{e(x)}</p>" for x in C.GRIEVANCE)}
 <h3 id="trademark-notice">Trademark notice</h3>{"".join(f"<p>{e(x)}</p>" for x in C.TM_NOTICE)}
 <h3 id="official-channels">Official channels</h3><p>Our only official website is www.allyhive.in. Official emails end in @allyhive.in and our only official phone and WhatsApp number is {e(C.PHONE)}. If anyone contacts you as {e(C.BRAND)} from any other address or number, please do not pay or share details, and report it to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a>.</p>

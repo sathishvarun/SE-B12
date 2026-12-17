@@ -458,12 +458,17 @@ ADDRESS = f"No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {ST
 LEGAL_INFO = [
     ("Business name", f"{BRAND}\u2122"),
     ("Founder", FOUNDER),
-    ("MSME (Udyam) registration", f"{UDYAM}, Micro enterprise, Services"),
+    ("Nature of business", "IT and software services: AI chatbots, AI voice agents, workflow automation, custom CRM and ERP, marketing automation, dashboards, websites and apps"),
+    ("Business started", "16 December 2026"),
     ("Registered address", ADDRESS),
     ("Phone and WhatsApp", PHONE),
     ("General email", EMAIL),
     ("Business hours", "Monday to Friday, 9 am to 5 pm IST (Saturday and Sunday closed)"),
     ("Official website", "https://www.allyhive.in"),
+]
+REGISTRATIONS = [
+    ("Udyam (MSME)", f"{UDYAM} (Micro enterprise, Services)", "17 December 2026"),
+    (f"Trademark {BRAND.upper()} (Class {TM_CLASS})", f"Application No. {TM_APP_NO}", TM_FILED),
 ]
 GRIEVANCE = [
     f"If you have a question or complaint about how we handle personal data, about this website or about our services, please contact our Grievance Officer.",
