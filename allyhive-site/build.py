@@ -235,8 +235,8 @@ def services_hub() -> None:
 <ul class="chips">{"".join(f"<li>{e(t)}</li>" for t, _ in s["does"])}</ul></div><span class="more">Learn more →</span></a>''' for s in C.SERVICES)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Services</p><span class="label">Services</span>
-<h1 style="margin-top:14px;max-width:920px">AI automation services, built around your business</h1>
-<p class="lead" style="margin-top:20px;max-width:740px">Eight ways we take repetitive work off your team. Most clients start with one, see the hours it saves, and add the next. If your requirement is different, our custom solutions cover it.</p>
+<h1>AI automation services, built around your business</h1>
+<p class="lead">Eight ways we take repetitive work off your team. Most clients start with one, see the hours it saves, and add the next. If your requirement is different, our custom solutions cover it.</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo()}</div></div></section>
 <section style="padding-top:0" aria-labelledby="all-h"><div class="wrap"><h2 class="sr" id="all-h">All services</h2><div class="svc-list">{rows}</div></div></section>
 {final_cta("Not sure which service you need?", "Describe the problem on WhatsApp. We'll suggest the simplest fix, even if it isn't AI.")}'''
@@ -263,7 +263,7 @@ def service(s) -> None:
     sfaq = "".join(f'<details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in X["faqs"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["name"])}</p>
-<div class="svc-hero"><div><span class="label">{e(s["name"])}</span><h1 style="margin-top:14px">{e(s["h1"])}</h1><p class="lead">{e(s["intro"])}</p>
+<div class="svc-hero"><div><span class="label">{e(s["name"])}</span><h1>{e(s["h1"])}</h1><p class="lead">{e(s["intro"])}</p>
 <div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/work/#{w["id"]}">See a live example</a></div></div><div class="svc-art">{A.SCENES[s["bot"]]()}</div></div></div></section>
 <section style="padding-top:0" aria-labelledby="prob-h"><div class="wrap"><div class="sec-head"><span class="label">Problems it solves</span><h2 id="prob-h">Sound familiar?</h2></div><ul class="problems">{probs}</ul></div></section>
 <section style="padding-top:0" aria-labelledby="does-h"><div class="wrap"><div class="sec-head"><span class="label">Features</span><h2 id="does-h">What you get</h2></div><div class="grid g2">{does}</div></div></section>
@@ -293,8 +293,8 @@ def work() -> None:
 <dl><dt class="b">Before</dt><dd>{e(w["before"])}</dd><dt class="a">After</dt><dd>{e(w["after"])}</dd></dl></article>''' for w in C.WORK)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Our work</p><span class="label">Our work</span>
-<h1 style="margin-top:14px;max-width:900px">Real AI products, running live today</h1>
-<p class="lead" style="margin-top:20px;max-width:720px">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
+<h1>Real AI products, running live today</h1>
+<p class="lead">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
 <section style="padding-top:0" aria-labelledby="wl-h"><div class="wrap"><h2 class="sr" id="wl-h">Projects</h2><div class="work">{items}</div>
 {testimonials()}
 <p class="note" style="margin-top:28px">Want the full story, with the code? See the founder's portfolio at <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a> and the source on <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a>.</p></div></section>
@@ -309,8 +309,8 @@ def work() -> None:
 def faq() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / FAQ</p><span class="label">FAQ</span>
-<h1 style="margin-top:14px;max-width:900px">Questions about AI automation, answered plainly</h1>
-<p class="lead" style="margin-top:20px;max-width:720px">These are the questions shop owners, doctors and factory owners ask us most. If yours isn't here, ask us on WhatsApp.</p></div></section>
+<h1>Questions about AI automation, answered plainly</h1>
+<p class="lead">These are the questions shop owners, doctors and factory owners ask us most. If yours isn't here, ask us on WhatsApp.</p></div></section>
 <section style="padding-top:0" aria-labelledby="fq-h"><div class="wrap"><h2 class="sr" id="fq-h">All questions</h2><div class="faq">{"".join(f'<details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in C.FAQ)}</div></div></section>
 {final_cta("Still have a question?", "Ask it on WhatsApp. You'll get a reply from a person.")}'''
     page("/faq/", f"AI Automation FAQ for Small Businesses | {C.BRAND}",
@@ -325,7 +325,7 @@ def about() -> None:
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / About</p><span class="label">About {C.BRAND}</span>
-<h1 style="margin-top:14px;max-width:920px">{e(A["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:740px">{e(A["lead"])}</p></div></section>
+<h1>{e(A["h1"])}</h1><p class="lead">{e(A["lead"])}</p></div></section>
 <section class="tint" aria-labelledby="who-h"><div class="wrap"><div class="sec-head wide"><span class="label">Who we are</span><h2 id="who-h">{e(CO["h2"])}</h2></div>
 <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
 <section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.FOUNDER}</h2></div>
@@ -354,8 +354,8 @@ def noscript_form() -> str:
 def contact() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Contact</p><span class="label">Contact</span>
-<h1 style="margin-top:14px;max-width:900px">Book your free demo</h1>
-<p class="lead" style="margin-top:20px;max-width:720px">Send us your details below, or message us on WhatsApp. Tell us what you do by hand today, and we'll set up a call at a time that suits you. Or pick a free slot yourself right now.</p>
+<h1>Book your free demo</h1>
+<p class="lead">Send us your details below, or message us on WhatsApp. Tell us what you do by hand today, and we'll set up a call at a time that suits you. Or pick a free slot yourself right now.</p>
 <div class="cta-row" style="margin-top:24px">{btn_book("Pick a time for your free demo")}{btn_demo("WhatsApp us")}</div></div></section>
 <section style="padding-top:0" aria-labelledby="form-h"><div class="wrap form-wrap">
 <div class="form-card"><h2 class="sr" id="form-h">Contact form</h2><h3 style="margin-bottom:6px">Send us a message</h3><p class="lf-hint" style="margin-bottom:20px">Fields marked optional can be left empty. Everything else helps us prepare your demo.</p>
@@ -375,8 +375,8 @@ def contact() -> None:
 def feedback() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Feedback</p><span class="label">Feedback</span>
-<h1 style="margin-top:14px;max-width:900px">Tell us how we did</h1>
-<p class="lead" style="margin-top:20px;max-width:720px">Had a demo, a project or just a look around this website? Your rating and a few words help us get better. It takes under a minute.</p></div></section>
+<h1>Tell us how we did</h1>
+<p class="lead">Had a demo, a project or just a look around this website? Your rating and a few words help us get better. It takes under a minute.</p></div></section>
 <section style="padding-top:0" aria-labelledby="fb-h"><div class="wrap form-wrap">
 <div class="form-card"><h2 class="sr" id="fb-h">Feedback form</h2><h3 style="margin-bottom:20px">Your feedback</h3><div data-lead-form="feedback">{noscript_form()}</div></div>
 <div class="contact-side"><div class="card"><span class="label">What happens next</span><h3>Every message is read by the founder</h3><p>If something went wrong, we'll put it right. If you leave your email, we'll reply personally. Your feedback is never published without your permission.</p></div>
@@ -386,10 +386,18 @@ def feedback() -> None:
          [crumbs_ld([("Home", "/"), ("Feedback", "/feedback/")])])
 
 
+LEADS = {
+    "/privacy-policy/": "What personal data this website collects, why, and how you can see, correct or delete it.",
+    "/terms/": "The rules for using this website and for working with us on a project.",
+    "/cookie-policy/": "This website uses no cookies and no tracking. Here is exactly what your browser keeps, and why.",
+    "/accessibility/": "How we make this website easy to use for everyone, and how to tell us if something does not work.",
+}
+
+
 def legal(path, h1, title, desc, sections) -> None:
     slug = lambda h: re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")  # noqa: E731
     secs = '<h2 class="sr">Details</h2>' + "".join(f'<h3 id="{slug(h)}">{e(h)}</h3>{"".join(f"<p>{e(p)}</p>" for p in ps)}' for h, ps in sections)
-    body = (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / {e(h1)}</p><h1>{e(h1)}</h1></div></section>'
+    body = (f'<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/legal/">Legal</a> / {e(h1)}</p><span class="label">Legal</span><h1>{e(h1)}</h1><p class="lead">{e(LEADS[path])}</p></div></section>'
             f'<section style="padding-top:0"><div class="wrap"><div class="prose">{secs}</div></div></section>')
     page(path, title, desc, body, [crumbs_ld([("Home", "/"), (h1, path)])])
 
@@ -401,14 +409,14 @@ def legal_info() -> None:
             ("Trademark and brand use", "/terms/#trademark-and-brand-use"), ("Security and responsible disclosure", "/security/"), ("Accessibility statement", "/accessibility/")]
     pl = "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in pols)
     body = f'''
-<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Legal</p><h1>Legal and company information</h1>
-<p class="lead" style="margin-top:20px;max-width:760px">Who runs {e(C.BRAND)}, how to reach us officially, and where to find our policies.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="prose">
-<h2 id="company-details">Company details</h2><div class="tbl-wrap"><table class="tbl"><tbody>{rows}</tbody></table></div>
-<h2 id="grievance-officer">Grievance Officer</h2>{"".join(f"<p>{e(x)}</p>" for x in C.GRIEVANCE)}
-<h2 id="trademark-notice">Trademark notice</h2>{"".join(f"<p>{e(x)}</p>" for x in C.TM_NOTICE)}
-<h2 id="official-channels">Official channels</h2><p>Our only official website is www.allyhive.in. Official emails end in @allyhive.in and our only official phone and WhatsApp number is {e(C.PHONE)}. If anyone contacts you as {e(C.BRAND)} from any other address or number, please do not pay or share details, and report it to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a>.</p>
-<h2 id="policies">Our policies</h2><ul>{pl}</ul>
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Legal</p><span class="label">Legal</span><h1>Legal and company information</h1>
+<p class="lead">Who runs {e(C.BRAND)}, how to reach us officially, and where to find our policies.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="prose"><h2 class="sr">Details</h2>
+<h3 id="company-details">Company details</h3><div class="tbl-wrap"><table class="tbl"><tbody>{rows}</tbody></table></div>
+<h3 id="grievance-officer">Grievance Officer</h3>{"".join(f"<p>{e(x)}</p>" for x in C.GRIEVANCE)}
+<h3 id="trademark-notice">Trademark notice</h3>{"".join(f"<p>{e(x)}</p>" for x in C.TM_NOTICE)}
+<h3 id="official-channels">Official channels</h3><p>Our only official website is www.allyhive.in. Official emails end in @allyhive.in and our only official phone and WhatsApp number is {e(C.PHONE)}. If anyone contacts you as {e(C.BRAND)} from any other address or number, please do not pay or share details, and report it to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a>.</p>
+<h3 id="policies">Our policies</h3><ul>{pl}</ul>
 <p>Last updated: {e(C.UPDATED)}.</p></div></div></section>'''
     page("/legal/", f"Legal and Company Information | {C.BRAND}",
          f"{C.BRAND} company details: sole proprietorship of {C.FOUNDER}, Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
@@ -423,8 +431,8 @@ def security() -> None:
     br = "".join(f"<li>{e(x)}</li>" for x in C.SEC_BREACH)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Security</p><span class="label">Security and data protection</span>
-<h1 style="margin-top:14px;max-width:920px">How we keep your data private and your apps safe</h1>
-<p class="lead" style="margin-top:20px;max-width:760px">{e(C.SECURITY_INTRO)}</p></div></section>
+<h1>How we keep your data private and your apps safe</h1>
+<p class="lead">{e(C.SECURITY_INTRO)}</p></div></section>
 <section class="tint" aria-labelledby="pr-h"><div class="wrap"><div class="sec-head wide"><span class="label">Our principles</span><h2 id="pr-h">Four rules behind every project</h2></div><div class="pillars p4">{pr}</div></div></section>
 <section aria-labelledby="st-h"><div class="wrap about-grid"><div class="sec-head"><span class="label">This website</span><h2 id="st-h">How this website is protected</h2>
 <p>We hold ourselves to the same standard we set for clients.</p></div><ul class="ticks">{site}</ul></div></section>
@@ -451,7 +459,7 @@ def launch_checklist() -> None:
     path = "/resources/website-launch-checklist/"
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources / Launch checklist</p><span class="label">Free guide · {count} checks</span>
-<h1 style="margin-top:14px;max-width:920px">{e(L["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:760px">{e(L["intro"])}</p>
+<h1>{e(L["h1"])}</h1><p class="lead">{e(L["intro"])}</p>
 <p class="small" style="margin-top:14px;color:var(--muted)">By {C.FOUNDER}, founder of {C.BRAND}. Updated {C.UPDATED}.</p></div></section>
 <section style="padding-top:0" aria-labelledby="ck-h"><div class="wrap"><h2 class="sr" id="ck-h">The checklist</h2><div class="grid g2">{groups}</div>
 <p class="note" style="margin-top:28px">Not sure if your site passes? Send us the link on WhatsApp and we'll check it against this list for free. See how we protect our own site on the <a href="/security/">Security page</a>.</p></div></section>
@@ -520,8 +528,8 @@ def pricing() -> None:
     pq = [q for q in C.FAQ if any(w in q[0].lower() for w in ("cost", "price", "pay", "long", "support", "own"))][:5]
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Pricing</p><span class="label">Pricing</span>
-<h1 style="margin-top:14px;max-width:900px">Clear pricing, fixed in writing before we start</h1>
-<p class="lead" style="margin-top:20px;max-width:740px">Every business is different, so each service has a clear pricing model. After a free demo you get one fixed price for the build, plus an optional care plan. No hidden charges, no long lock-in.</p>
+<h1>Clear pricing, fixed in writing before we start</h1>
+<p class="lead">Every business is different, so each service has a clear pricing model. After a free demo you get one fixed price for the build, plus an optional care plan. No hidden charges, no long lock-in.</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo("Get a fixed quote")}{btn_book("Book a free demo call")}<a class="btn btn-line" href="#roi">Calculate your savings</a></div></div></section>
 <section style="padding-top:0" aria-labelledby="pm-h"><div class="wrap"><div class="sec-head"><span class="label">Pricing by service</span><h2 id="pm-h">How each service is priced</h2></div>
 <div class="tbl-wrap"><table class="tbl price-tbl"><thead><tr><th scope="col">Service</th><th scope="col">Pricing model</th><th scope="col">Price</th><th scope="col">What decides the price</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -548,8 +556,8 @@ def pricing() -> None:
 def roi_page() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/pricing/">Pricing</a> / ROI calculator</p><span class="label">ROI calculator</span>
-<h1 style="margin-top:14px;max-width:900px">AI automation savings calculator</h1>
-<p class="lead" style="margin-top:20px;max-width:740px">See what one repetitive task costs your business each month, and what automating part of it could save. It takes 30 seconds.</p></div></section>
+<h1>AI automation savings calculator</h1>
+<p class="lead">See what one repetitive task costs your business each month, and what automating part of it could save. It takes 30 seconds.</p></div></section>
 <section style="padding-top:0" aria-label="Calculator"><div class="wrap">{roi_widget()}</div></section>
 <section style="padding-top:0" aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">How we calculate it</h2></div>
 <div class="prose"><p><b>Monthly cost</b> = employees × manual hours per day × cost per hour × working days. With 3 people, 2 hours, ₹150 and 26 days, that is ₹23,400 a month.</p>
@@ -570,8 +578,8 @@ def case_study(w) -> None:
     lst = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/work/">Our work</a> / {e(w["name"])}</p><span class="label lbl-live">● Live product</span>
-<h1 style="margin-top:14px;max-width:900px">{e(w["name"])}: {e(w["what"].lower())}</h1>
-<p class="lead" style="margin-top:20px;max-width:740px">Built for: {e(c["who"])}.</p>
+<h1>{e(w["name"])}: {e(w["what"].lower())}</h1>
+<p class="lead">Built for: {e(c["who"])}.</p>
 <div class="cta-row" style="margin-top:28px"><a class="btn btn-dark" href="{w["url"]}" target="_blank" rel="noopener">Open the live demo ↗</a>{btn_demo("Want one like this?")}</div></div></section>
 <section style="padding-top:0" aria-labelledby="ch-h"><div class="wrap"><h2 class="sr" id="ch-h">The problem and what we built</h2><div class="cmp"><div class="side before"><h3>The problem</h3><ul style="margin-top:14px">{lst(c["challenge"])}</ul></div>
 <div class="side after"><h3>What we built</h3><ul style="margin-top:14px">{lst(c["how"])}</ul></div></div></div></section>
@@ -594,8 +602,8 @@ def resources_hub() -> None:
     cards += ('<a class="card" href="/roi-calculator/"><span class="label">Tool</span><h3 style="margin-top:10px">ROI calculator</h3><p>See what manual work costs you each month, and what automation could save.</p><span class="more">Open →</span></a>')
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources</p><span class="label">Resources</span>
-<h1 style="margin-top:14px;max-width:900px">Practical guides on AI for small businesses</h1>
-<p class="lead" style="margin-top:20px;max-width:740px">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
+<h1>Practical guides on AI for small businesses</h1>
+<p class="lead">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
 <section style="padding-top:0" aria-label="Guides"><div class="wrap"><div class="grid g3">{cards}</div>
 <div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
 {final_cta()}'''
@@ -609,7 +617,7 @@ def article(a) -> None:
     parts = "".join(f"<h2>{e(t)}</h2>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Guide</p><span class="label">Guide</span>
-<h1 style="margin-top:14px;max-width:900px">{e(a["title"])}</h1><p class="small" style="margin-top:14px">By {C.FOUNDER} · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
+<h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By {C.FOUNDER} · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
 <section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:22px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
     page(path, f"{a['title']} | {C.BRAND}", a["desc"], body,
          [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en-IN",
@@ -623,7 +631,7 @@ def tamil() -> None:
     how = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in T["how"])
     body = f'''
 <section class="page-hero"><div class="wrap"><span class="label">தமிழ்</span>
-<h1 style="margin-top:14px;max-width:900px">{e(T["h1"])}</h1><p class="lead" style="margin-top:20px;max-width:740px">{e(T["lead"])}</p>
+<h1>{e(T["h1"])}</h1><p class="lead">{e(T["lead"])}</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo(T["cta"])}<a class="btn btn-line" href="/" lang="en" hreflang="en">Read in English</a></div></div></section>
 <section style="padding-top:0" aria-labelledby="ta-s"><div class="wrap"><div class="sec-head"><span class="label">சேவைகள்</span><h2 id="ta-s">நாங்கள் உருவாக்குவது</h2></div><div class="grid g3">{svc}</div></div></section>
 <section style="padding-top:0" aria-labelledby="ta-h"><div class="wrap"><div class="sec-head"><span class="label">எப்படி</span><h2 id="ta-h">நாங்கள் எப்படி வேலை செய்கிறோம்</h2></div><div class="grid g4">{how}</div>
@@ -706,7 +714,7 @@ def knowledge_base() -> list:
 
 def not_found() -> None:
     body = (f'<section class="page-hero"><div class="wrap" style="text-align:center"><span class="label">Page not found</span>'
-            f'<h1 style="margin-top:14px">This page took the day off.</h1><p class="lead" style="margin:20px auto 28px;max-width:560px">The link may be old or mistyped. Try the home page, or ask us on WhatsApp.</p>'
+            f'<h1>This page took the day off.</h1><p class="lead" style="margin:20px auto 28px;max-width:560px">The link may be old or mistyped. Try the home page, or ask us on WhatsApp.</p>'
             f'<div class="cta-row" style="justify-content:center"><a class="btn btn-dark" href="/">Go to the home page</a>{btn_demo("Ask on WhatsApp")}</div></div></section>')
     page("/404.html", f"Page not found | {C.BRAND}", "This page could not be found.", body)
 
