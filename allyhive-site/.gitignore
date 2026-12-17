@@ -9,3 +9,6 @@ og_tmp.html
 data/
 *.db
 backups/
+
+qa/report/
+.venv-qa/

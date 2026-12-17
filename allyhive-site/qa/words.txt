@@ -1,0 +1,7 @@
+# Words the spell checker doesn't know but are correct on this site (one per line or space-separated).
+# British/Indian spellings
+behaviour colours colour centres centre categorises recognise organise licence analyse judgement enrol cheque
+# product and tech words
+actuals admin admins app apps automations bot bots cafe chatbot chatbots config inbox logins multi screenshots tech timelines timestamp uptime webinars workflow workflows www txt https kg qs hsts csp ssh csrf xss sql api apis json csv xml ocr crm erp seo sms upi gst tds dpdp aes rag llm
+allyhive tanglish whatsapp gmail outlook instagram zoho tally razorpay shopify paytm hostinger panchayats
+yourshop analytics else's other's sathishsakthivel lemy rkiye

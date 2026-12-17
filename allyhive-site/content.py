@@ -113,7 +113,7 @@ SERVICES = [
      "proof": ("skcrm", "SK Mini Mart CRM runs leads, WhatsApp, payments and purchase requests with 13 AI agents.")},
 {"slug": "marketing-automation", "bot": "mkt", "name": "Marketing automation",
      "short": "Email, WhatsApp and SMS campaigns that find leads, follow up and report results.",
-     "title": "Marketing Automation Services: Email, WhatsApp and Lead Nurturing",
+     "title": "Marketing Automation: Email, WhatsApp and Lead Nurturing",
      "desc": "AllyHive sets up marketing automation for growing businesses: lead capture, email and WhatsApp follow-ups, lead scoring and campaign reports, by a team experienced in Eloqua and Marketo.",
      "h1": "Marketing that follows up with every lead, automatically",
      "intro": ("Most leads don't buy on the first day. They need a reminder, an offer, a reason to come back. "
@@ -159,7 +159,7 @@ SERVICES = [
      "proof": ("virundhu", "Virundhu is a full web app with Google sign-in, subscriptions, GST invoices and an admin console.")},
     {"slug": "custom-ai-solutions", "bot": "custom", "name": "Custom AI solutions",
      "short": "Something different in mind? Tell us the requirement and we'll build it.",
-     "title": "Custom AI Solutions and AI Agent Development for Your Business",
+     "title": "Custom AI Solutions and AI Agents for Your Business",
      "desc": "Have a requirement that doesn't fit a standard product? AllyHive designs and builds custom AI agents, document readers, integrations and tools around your exact process.",
      "h1": "Your requirement, built as a working AI solution",
      "intro": ("Some problems don't fit any product on the market. Reading hundreds of invoices, checking job cards, matching payments, "

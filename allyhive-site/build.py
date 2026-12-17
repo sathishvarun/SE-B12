@@ -103,7 +103,18 @@ def crumbs_ld(items) -> dict:
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 
+def fit_desc(text: str, limit: int = 160) -> str:
+    """Search engines show about 160 characters; end on a whole sentence or word instead of cutting mid-word."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = cut.rfind(". ")
+    return cut[:end + 1] if end >= 70 else cut[:cut.rfind(" ")].rstrip(",;:") + "…"
+
+
 def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website", lang="en-IN") -> None:
+    desc = fit_desc(desc)
     graph = [org_ld()] + (ld or [])
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     canon = SITE + path
@@ -126,7 +137,7 @@ def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website"
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={VERSION}">
 <script src="/agent.js?v={VERSION}" defer></script>
 <script type="application/ld+json">{ld_json}</script>
@@ -224,7 +235,7 @@ def home() -> None:
 <a class="btn btn-dark" href="/about/">Read my story</a></div></div></section>
 <section style="padding-top:0" aria-label="Frequently asked questions"><div class="wrap">{faq_block(C.FAQ[:6])}</div></section>
 {final_cta()}'''
-    page("/", f"{C.BRAND} | AI Automation Company in Coimbatore: Chatbots, Voice Agents, CRM",
+    page("/", f"{C.BRAND} | AI Automation in Coimbatore: Chatbots, Voice Agents, CRM",
          "AllyHive builds AI chatbots, voice agents, workflow automation, CRM, dashboards and custom AI solutions for businesses in Coimbatore and across India. Book a free demo on WhatsApp.",
          body, [{"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": C.BRAND, "inLanguage": "en-IN", "publisher": {"@id": f"{SITE}/#org"}},
                 {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ[:6]]}])
