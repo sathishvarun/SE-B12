@@ -676,7 +676,7 @@ def test_legal_pages_like_large_company_sites():
     lg = (DIST / "legal" / "index.html").read_text()
     for anchor in ("company-details", "grievance-officer", "trademark-notice", "official-channels", "policies"):
         assert f'id="{anchor}"' in lg, anchor
-    assert C.UDYAM in lg and C.PRIVACY_EMAIL in lg and "Sole proprietorship" in lg and "GSTIN" not in lg
+    assert C.UDYAM in lg and C.PRIVACY_EMAIL in lg and "propriet" not in lg.lower() and "GSTIN" not in lg
     assert 'id="responsible-disclosure"' in (DIST / "security" / "index.html").read_text()
     terms = (DIST / "terms" / "index.html").read_text()
     assert "50% to start" not in terms and "quote and signed agreement" in terms and 'id="using-this-website"' in terms

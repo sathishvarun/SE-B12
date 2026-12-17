@@ -443,7 +443,7 @@ TERMS = [
         "We will take action, including legal action, against anyone who copies our content, uses our name or brand without permission, or registers domains, "
         "handles or listings meant to mislead people into thinking they are us."]),
     ("Business details", [
-        f"{BRAND} is {LEGAL_FORM}, registered as a Micro enterprise with the Ministry of MSME, Government of India, Udyam Registration No. {UDYAM}. "
+        f"{BRAND} is registered as a Micro enterprise with the Ministry of MSME, Government of India, Udyam Registration No. {UDYAM}. "
         f"Address: No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone: {PHONE}."]),
     ("Reporting misuse", [
         f"To report copying, impersonation or misuse of the {BRAND} name, email {SUPPORT_EMAIL} with links or screenshots. We aim to reply within 2 working days."]),
@@ -455,8 +455,7 @@ TERMS = [
 ADDRESS = f"No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India"
 LEGAL_INFO = [
     ("Business name", f"{BRAND}\u2122"),
-    ("Legal form", "Sole proprietorship"),
-    ("Proprietor", FOUNDER),
+    ("Founder", FOUNDER),
     ("MSME (Udyam) registration", f"{UDYAM}, Micro enterprise, Services"),
     ("Registered address", ADDRESS),
     ("Phone and WhatsApp", PHONE),

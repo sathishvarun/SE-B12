@@ -84,7 +84,7 @@ def footer() -> str:
 
 
 def org_ld() -> dict:
-    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": f"{C.BRAND} ({C.LEGAL_FORM})",
+    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": C.BRAND,
             "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": C.UDYAM}, "alternateName": f"{C.BRAND} {C.TAGLINE}",
             "description": "AI automation company in Coimbatore building AI chatbots, AI voice agents, custom CRM and ERP, and workflow automation for small and growing businesses.",
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
@@ -419,7 +419,7 @@ def legal_info() -> None:
 <h3 id="policies">Our policies</h3><ul>{pl}</ul>
 <p>Last updated: {e(C.UPDATED)}.</p></div></div></section>'''
     page("/legal/", f"Legal and Company Information | {C.BRAND}",
-         f"{C.BRAND} company details: sole proprietorship of {C.FOUNDER}, Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
+         f"{C.BRAND} company details: founder {C.FOUNDER}, Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
          body, [crumbs_ld([("Home", "/"), ("Legal", "/legal/")])])
 
 
