@@ -212,10 +212,10 @@ INDUSTRIES = [
      "Fee follow-up by phone, one parent at a time", "Reminders and receipts sent automatically"),
 ]
 
-STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show me the work you do by hand; I show you what AI can take off your plate."),
-         ("Map the work", "I write down every manual step, how long it takes and what it costs you each month. You get a fixed quote in writing."),
+STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show us the work you do by hand; we show you what AI can take off your plate."),
+         ("Map the work", "We write down every manual step, how long it takes and what it costs you each month. You get a fixed quote in writing."),
          ("Build and test", "Your chatbot, voice agent, workflow or app is built and tested on your own data. You try it before anything goes live."),
-         ("Go live and support", "We launch on secure servers, train your team, and stay on call. Small changes are part of the monthly plan.")]
+         ("Go live and support", "We launch on secure servers, train your team, and stay on call. Small changes are part of the care plan.")]
 
 WORK = [
     {"id": "skcrm", "name": "SK Mini Mart CRM", "url": "https://skcrm.sathishsakthivel.tech/demo",

@@ -105,7 +105,7 @@ SERVICE_EXTRA = {
     "dashboards-reports": {
         "problems": ["Reports take hours in Excel every week", "Figures differ between people", "Owners decide on gut feel because data comes late"],
         "flow": ["Data is pulled from your billing, sheets and apps", "It is cleaned and checked automatically", "A dashboard updates on its own", "A short summary reaches you every morning"],
-        "faqs": [("Which tools?", "Power BI, Looker Studio, or a simple web dashboard, whichever suits you and your budget."),
+        "faqs": [("Which dashboard tools do you use?", "Power BI, Looker Studio, or a simple web dashboard, whichever suits you and your budget."),
                  ("How fresh is the data?", "From live to daily, depending on your sources."),
                  ("Can it explain the numbers?", "Yes, an AI summary can describe what changed and why, in plain words.")]},
     "websites-apps": {
@@ -117,7 +117,7 @@ SERVICE_EXTRA = {
     "custom-ai-solutions": {
         "problems": ["Your task doesn't fit any ready-made tool", "You have data but no time to use it", "You want AI but don't know where to start"],
         "flow": ["Free demo: you show us the task", "We write a plan with a fixed price", "We build and test it on your data", "Launch, train your team and support"],
-        "faqs": [("What kind of things?", "Document reading, research agents, quality checks, quoting tools, internal assistants: anything repetitive with clear rules."),
+        "faqs": [("What kind of things can you build?", "Document reading, research agents, quality checks, quoting tools, internal assistants: anything repetitive with clear rules."),
                  ("How do you keep AI accurate?", "It works from your data, shows its sources, and hands uncertain cases to a person."),
                  ("How long does it take?", "Small tools in 1 to 2 weeks; larger systems in milestones over a few weeks.")]},
 }
@@ -141,7 +141,7 @@ CASES = {
               "how": ["Citizens type or speak in Tamil, English or Hindi.", "AI finds the right ward and department.", "Repeat reports are merged into one case.", "Deadlines are set and late cases are escalated."],
               "features": ["Multilingual intake", "Ward detection", "Duplicate merging", "Deadlines and escalation", "Status for citizens"]},
     "kalam": {"who": "Founders and shop owners planning a new business or branch",
-              "challenge": ["Competitor research meant a few Google searches and guesses.", "Prices and complaints of competitors were unknown.", "Plans were made without sources."],
+              "challenge": ["Competitor research meant a few Google searches and guesses.", "Competitors' prices and customer complaints were unknown.", "Plans were made without sources."],
               "how": ["You type your business idea and city.", "A manager agent briefs four specialist agents.", "They research competitors, prices, reviews and gaps.", "You get a six-part report with a source for every number."],
               "features": ["Multi-agent research", "Competitor prices", "Customer complaints", "Market gaps", "Sources for every figure"]},
 }
@@ -212,22 +212,24 @@ ARTICLES = [
 
 # ---------------------------------------------------------------- Tamil overview page (/ta/)
 TA = {
-    "title": "AllyHive | கோயம்புத்தூரில் AI ஆட்டோமேஷன் நிறுவனம்",
-    "desc": "AllyHive: WhatsApp AI சாட்பாட், குரல் AI, வேலை ஆட்டோமேஷன், CRM, டாஷ்போர்டு. கோயம்புத்தூர் மற்றும் தமிழ்நாட்டு தொழில்களுக்கு. இலவச டெமோ.",
-    "h1": "கையால் செய்யும் வேலையை நிறுத்துங்கள். AI செய்யட்டும்.",
-    "lead": "கடைகள், மருத்துவமனைகள், உணவகங்கள், தொழிற்சாலைகள் தினமும் திரும்பத் திரும்ப செய்யும் வேலைகளை AI மூலம் தானாக நடக்கச் செய்கிறோம். தமிழிலும் ஆங்கிலத்திலும் பேசும் AI.",
+    "title": "AllyHive | கோயம்புத்தூரில் ஒரு AI ஆட்டோமேஷன் நிறுவனம்",
+    "desc": "AllyHive: WhatsApp AI சாட்பாட், AI குரல் உதவியாளர், பணி ஆட்டோமேஷன், CRM, டாஷ்போர்டு. கோயம்புத்தூர் மற்றும் தமிழ்நாடு முழுவதும் உள்ள தொழில்களுக்கு. இலவச டெமோ.",
+    "h1": "கையால் செய்யும் வேலைகளை இனி AI செய்யட்டும்.",
+    "lead": "கடைகள், கிளினிக்குகள், உணவகங்கள், தொழிற்சாலைகள் தினமும் திரும்பத் திரும்பச் செய்யும் வேலைகளை, AI மூலம் தானாகவே நடக்கும்படி செய்கிறோம். தமிழிலும் ஆங்கிலத்திலும் பேசும் AI.",
     "services": [
-        ("AI சாட்பாட்", "WhatsApp மற்றும் இணையதளத்தில் வாடிக்கையாளர் கேள்விகளுக்கு இரவு பகல் பதில், ஆர்டர் மற்றும் முன்பதிவு."),
-        ("குரல் AI (Voice agent)", "தொலைபேசி அழைப்புகளை எடுத்து, ஆர்டர் மற்றும் முன்பதிவுகளை தமிழில் பதிவு செய்யும்."),
-        ("வேலை ஆட்டோமேஷன்", "பில், படிவம், பணம் வந்ததும் தானாக Excel, மென்பொருள், WhatsApp செய்தி."),
-        ("CRM மற்றும் ERP", "லீட், வாடிக்கையாளர், ஆர்டர், பணம் எல்லாம் ஒரே இடத்தில்."),
-        ("டாஷ்போர்டு மற்றும் அறிக்கைகள்", "தினசரி விற்பனை, ஸ்டாக் அறிக்கை தானாக, காலையில் உங்கள் போனில்."),
-        ("தனிப்பயன் AI", "உங்கள் தேவை பட்டியலில் இல்லையா? அதையும் உருவாக்குவோம்."),
+        ("AI சாட்பாட்", "WhatsApp-இலும் இணையதளத்திலும் வாடிக்கையாளர்களின் கேள்விகளுக்கு இரவு பகல் பாராமல் பதில் சொல்லும்; ஆர்டர்களையும் முன்பதிவுகளையும் எடுக்கும்."),
+        ("AI குரல் உதவியாளர்", "தொலைபேசி அழைப்புகளுக்குப் பதில் அளித்து, ஆர்டர்களையும் முன்பதிவுகளையும் தமிழிலேயே பதிவு செய்யும்."),
+        ("பணி ஆட்டோமேஷன்", "பில், படிவம் அல்லது பணம் வந்தவுடன், Excel, உங்கள் மென்பொருள், WhatsApp செய்தி எல்லாம் தானாகவே அப்டேட் ஆகும்."),
+        ("CRM மற்றும் ERP", "லீட்கள், வாடிக்கையாளர்கள், ஆர்டர்கள், பணவரவு அனைத்தும் ஒரே இடத்தில், உங்கள் வேலைமுறைக்கு ஏற்ப."),
+        ("மார்க்கெட்டிங் ஆட்டோமேஷன்", "மின்னஞ்சல், WhatsApp, SMS மூலம் ஒவ்வொரு லீடையும் சரியான நேரத்தில் தொடர்ந்து, முடிவுகளை அறிக்கையாகத் தரும்."),
+        ("டாஷ்போர்டு மற்றும் அறிக்கைகள்", "விற்பனை, ஸ்டாக், பணம் பற்றிய அறிக்கைகள் ஒவ்வொரு காலையும் தானாகவே உங்கள் போனுக்கு வரும்."),
+        ("இணையதளம் மற்றும் வணிக ஆப்கள்", "முன்பதிவு, பில்லிங், AI வசதிகளுடன் கூடிய வேகமான இணையதளங்களும் வெப் ஆப்களும்."),
+        ("உங்களுக்கான தனி AI தீர்வு", "உங்களுக்குத் தேவையானது இந்தப் பட்டியலில் இல்லையா? அதையும் உருவாக்கித் தருவோம்."),
     ],
-    "how": [("இலவச டெமோ", "30 நிமிட அழைப்பு. நீங்கள் கையால் செய்யும் ஒரு வேலையைக் காட்டுங்கள்."),
-            ("நிலையான விலை", "வேலை தொடங்கும் முன் எழுத்துப்பூர்வமான விலை. மறைமுகக் கட்டணம் இல்லை."),
-            ("உங்கள் தரவில் சோதனை", "நேரலைக்கு முன் உங்கள் சொந்த தரவில் சோதித்துப் பார்க்கலாம்."),
-            ("தொடர் ஆதரவு", "தொடங்கிய பிறகும் உங்களுடன் இருப்போம்.")],
-    "cta": "WhatsApp-ல் இலவச டெமோ பதிவு செய்யுங்கள்",
-    "note": "மேலும் விவரங்கள் தற்போது ஆங்கிலத்தில் உள்ளன. உங்கள் கேள்விகளை தமிழில் WhatsApp-ல் கேட்கலாம்.",
+    "how": [("இலவச டெமோ", "30 நிமிட இலவச அழைப்பு. நீங்கள் கையால் செய்யும் ஒரு வேலையை எங்களிடம் காட்டுங்கள்."),
+            ("எழுத்தில் நிலையான விலை", "வேலை தொடங்கும் முன்பே விலையை எழுத்தில் தருவோம். மறைமுகக் கட்டணம் எதுவும் இல்லை."),
+            ("உங்கள் தரவில் சோதனை", "பயன்பாட்டுக்கு வருவதற்கு முன், உங்கள் சொந்தத் தரவிலேயே சோதித்துப் பார்க்கலாம்."),
+            ("தொடர் ஆதரவு", "பயன்பாட்டுக்கு வந்த பிறகும் உங்களுடனேயே இருந்து உதவுவோம்.")],
+    "cta": "WhatsApp-இல் இலவச டெமோவுக்கு முன்பதிவு செய்யுங்கள்",
+    "note": "மேலும் விவரங்கள் தற்போது ஆங்கிலப் பக்கங்களில் உள்ளன. உங்கள் கேள்விகளைத் தமிழிலேயே WhatsApp-இல் கேட்கலாம்.",
 }

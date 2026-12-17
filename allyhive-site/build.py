@@ -163,7 +163,7 @@ def service_cards(heading=True) -> str:
 def ai_at_work() -> str:
     tiles = "".join(f'<a class="ai-tile" href="/services/{s["slug"]}/">{A.SCENES[s["bot"]]()}<b>{e(s["name"])}</b><span>{e(A.CAPTIONS[s["bot"]])}</span></a>' for s in C.SERVICES)
     return (f'<section id="ai-at-work" style="padding-top:0" aria-labelledby="aw-h"><div class="wrap"><div class="sec-head"><span class="label">AI at work</span>'
-            f'<h2 id="aw-h">Watch the AI do the work</h2><p>See each service at work. Tap one to see what it would do in your business.</p></div>'
+            f'<h2 id="aw-h">Watch the AI do the work</h2><p>Tap a service to see what it would do in your business.</p></div>'
             f'<div class="ai-work">{tiles}</div></div></section>')
 
 
@@ -278,7 +278,7 @@ def service(s) -> None:
 <p class="small" style="margin-top:14px">Connects with the tools you already use. <a href="/pricing/#integrations">See the integration list</a>.</p></div>
 <div><div class="sec-head"><span class="label">FAQ</span><h2>Questions about {e(lc(s["name"]))}</h2></div><div class="faq">{sfaq}</div></div></div></div></section>
 <section style="padding-top:0" aria-labelledby="oth-h"><div class="wrap"><div class="sec-head"><span class="label">More services</span><h2 id="oth-h">Often combined with</h2></div><div class="grid g3">{other_cards}</div></div></section>
-{final_cta(f"Want to see {lc(s['name'])} on your own business?")}'''
+{final_cta(f"Want to see {lc(s['name'])} working for your business?")}'''
     page(path, f'{s["title"]} | {C.BRAND}', s["desc"], body,
          [{"@type": "Service", "name": s["name"], "serviceType": s["name"], "description": s["desc"], "provider": {"@id": f"{SITE}/#org"},
            "areaServed": "India", "url": SITE + path},
@@ -580,7 +580,7 @@ def case_study(w) -> None:
     lst = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/work/">Our work</a> / {e(w["name"])}</p><span class="label lbl-live">● Live product</span>
-<h1>{e(w["name"])}: {e(w["what"].lower())}</h1>
+<h1>{e(w["name"])}: {e(lc(w["what"]))}</h1>
 <p class="lead">Built for: {e(c["who"])}.</p>
 <div class="cta-row" style="margin-top:28px"><a class="btn btn-dark" href="{w["url"]}" target="_blank" rel="noopener">Open the live demo ↗</a>{btn_demo("Want one like this?")}</div></div></section>
 <section style="padding-top:0" aria-labelledby="ch-h"><div class="wrap"><h2 class="sr" id="ch-h">The problem and what we built</h2><div class="cmp"><div class="side before"><h3>The problem</h3><ul style="margin-top:14px">{lst(c["challenge"])}</ul></div>
@@ -593,7 +593,7 @@ def case_study(w) -> None:
 <p style="margin-top:16px">Related service: <a href="/services/{svc["slug"]}/">{e(svc["name"])}</a></p></div></section>
 {final_cta(f"Have a problem like this?", "Tell us about it on WhatsApp. The first call is free.")}'''
     ttl = f"{w['name']} Case Study: {w['what']} | {C.BRAND}"
-    page(path, ttl if len(ttl) <= 90 else f"{w['name']} Case Study: B2B CRM with AI Agents | {C.BRAND}" if w["id"] == "skcrm" else f"{w['name']} Case Study | {C.BRAND}", f"{w['name']} by AllyHive: {w['what'].lower()}. {w['after']}"[:200],
+    page(path, ttl if len(ttl) <= 90 else f"{w['name']} Case Study: B2B CRM with AI Agents | {C.BRAND}" if w["id"] == "skcrm" else f"{w['name']} Case Study | {C.BRAND}", f"{w['name']} by AllyHive: {lc(w['what'])}. {w['after']}"[:200],
          body, [{"@type": "SoftwareApplication", "name": w["name"], "url": w["url"], "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
                  "description": w["after"], "creator": {"@id": f"{SITE}/#org"}},
                 crumbs_ld([("Home", "/"), ("Our work", "/work/"), (w["name"], path)])], og_type="article")
@@ -635,10 +635,10 @@ def tamil() -> None:
 <section class="page-hero"><div class="wrap"><span class="label">தமிழ்</span>
 <h1>{e(T["h1"])}</h1><p class="lead">{e(T["lead"])}</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo(T["cta"])}<a class="btn btn-line" href="/" lang="en" hreflang="en">Read in English</a></div></div></section>
-<section style="padding-top:0" aria-labelledby="ta-s"><div class="wrap"><div class="sec-head"><span class="label">சேவைகள்</span><h2 id="ta-s">நாங்கள் உருவாக்குவது</h2></div><div class="grid g3">{svc}</div></div></section>
-<section style="padding-top:0" aria-labelledby="ta-h"><div class="wrap"><div class="sec-head"><span class="label">எப்படி</span><h2 id="ta-h">நாங்கள் எப்படி வேலை செய்கிறோம்</h2></div><div class="grid g4">{how}</div>
+<section style="padding-top:0" aria-labelledby="ta-s"><div class="wrap"><div class="sec-head"><span class="label">சேவைகள்</span><h2 id="ta-s">நாங்கள் உருவாக்கும் தீர்வுகள்</h2></div><div class="grid g2">{svc}</div></div></section>
+<section style="padding-top:0" aria-labelledby="ta-h"><div class="wrap"><div class="sec-head"><span class="label">செயல்முறை</span><h2 id="ta-h">நாங்கள் எப்படி வேலை செய்கிறோம்</h2></div><div class="grid g4">{how}</div>
 <p class="note" style="margin-top:24px">{e(T["note"])}</p></div></section>
-<section><div class="wrap"><div class="final"><div><h2>இலவச 30 நிமிட டெமோ</h2><p class="lead" style="color:#cfdcd2">நீங்கள் கையால் செய்யும் ஒரு வேலையைச் சொல்லுங்கள். அதன் AI வடிவத்தைக் காட்டுகிறோம்.</p></div>{btn_demo(T["cta"])}</div></div></section>'''
+<section><div class="wrap"><div class="final"><div><h2>இலவச 30 நிமிட டெமோ</h2><p class="lead" style="color:#cfdcd2">நீங்கள் கையால் செய்யும் ஒரு வேலையைச் சொல்லுங்கள். அது தானாக எப்படி நடக்கும் என்று காட்டுகிறோம்.</p></div>{btn_demo(T["cta"])}</div></div></section>'''
     page("/ta/", T["title"], T["desc"], body, [crumbs_ld([("Home", "/"), ("தமிழ்", "/ta/")])], lang="ta-IN")
 
 
