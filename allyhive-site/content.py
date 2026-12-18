@@ -25,8 +25,9 @@ AREA = "Ganapathy"
 PIN = "641006"
 STATE = "Tamil Nadu"
 PORTFOLIO = "https://www.sathishsakthivel.tech"
-LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's personal profile
+LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's personal profile: NOT shown on the site
 COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive company page
+EMAIL_FOUNDER = "sathish@allyhive.in"   # the only personal contact shown on the site
 GITHUB = "https://github.com/sathishvarun"
 UPDATED = "17 December 2026"
 

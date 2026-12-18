@@ -90,7 +90,7 @@ def org_ld() -> dict:
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "addressLocality": f"{C.AREA}, {C.CITY}", "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
-            "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB]},
+            "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO]},
             "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.PORTFOLIO],
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                                            "opens": "09:00", "closes": "17:00"}],
@@ -308,7 +308,7 @@ def work() -> None:
 <p class="lead">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
 <section style="padding-top:0" aria-labelledby="wl-h"><div class="wrap"><h2 class="sr" id="wl-h">Projects</h2><div class="work">{items}</div>
 {testimonials()}
-<p class="note" style="margin-top:28px">Want the full story, with the code? See the founder's portfolio at <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a> and the source on <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a>.</p></div></section>
+<p class="note" style="margin-top:28px">Want to see more of the work? Ask us for a walkthrough at <a href="mailto:{C.EMAIL_FOUNDER}">{C.EMAIL_FOUNDER}</a>, or see the live demos on <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a>.</p></div></section>
 {final_cta("Have a problem like one of these?", "Tell us about it on WhatsApp. The first call is free.")}'''
     page("/work/", f"Our Work: Live AI Projects | {C.BRAND}",
          "Live AI products built by AllyHive: a CRM with 13 AI agents, a restaurant review inbox, shop accounts, a civic complaint desk and a competitor research crew. Try them.",
@@ -341,7 +341,7 @@ def about() -> None:
 <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
 <section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.FOUNDER}</h2></div>
 <div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.FOUNDER}</h3><p>Founder, {C.BRAND}</p>
-<p><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Full portfolio ↗</a> · <a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></p></div></div>
+<p><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Full portfolio ↗</a> · <a href="mailto:{C.EMAIL_FOUNDER}">{C.EMAIL_FOUNDER}</a></p></div></div>
 <div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to Sathish on WhatsApp")}</p></div></div>
 <div class="sec-head" style="margin-top:36px"><span class="label">Expertise</span><h2>What I bring to your project</h2></div>
 <div class="grid g2">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in M.FOUNDER_EXPERTISE)}</div>
@@ -353,7 +353,7 @@ def about() -> None:
     page("/about/", f"About {C.BRAND}: AI Automation Company in {C.CITY}",
          f"{C.BRAND} is an AI automation company in {C.AREA}, {C.CITY}, founded by {C.FOUNDER}, building AI chatbots, voice agents, CRM and workflow automation for local businesses.",
          body, [{"@type": "AboutPage", "url": SITE + "/about/", "about": {"@id": f"{SITE}/#org"}},
-                {"@type": "Person", "name": C.FOUNDER, "jobTitle": f"Founder, {C.BRAND}", "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB], "worksFor": {"@id": f"{SITE}/#org"}},
+                {"@type": "Person", "name": C.FOUNDER, "jobTitle": f"Founder, {C.BRAND}", "url": C.PORTFOLIO, "email": C.EMAIL_FOUNDER, "sameAs": [C.PORTFOLIO], "worksFor": {"@id": f"{SITE}/#org"}},
                 crumbs_ld([("Home", "/"), ("About", "/about/")])])
 
 

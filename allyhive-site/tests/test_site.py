@@ -695,3 +695,10 @@ def test_footer_links_to_company_linkedin_page():
     for p in ("", "about", "contact", "ta"):
         h = (DIST / p / "index.html").read_text() if p else (DIST / "index.html").read_text()
         assert C.COMPANY_LINKEDIN in h, p
+
+
+def test_no_personal_linkedin_or_github_anywhere():
+    import glob
+    for f in glob.glob(str(DIST / "**" / "*.html"), recursive=True):
+        h = open(f, encoding="utf-8").read()
+        assert "linkedin.com/in/" not in h and "github.com/sathishvarun" not in h and "gmail.com" not in h, f
