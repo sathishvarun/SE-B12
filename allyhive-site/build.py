@@ -88,7 +88,7 @@ def org_ld() -> dict:
             "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": C.UDYAM}, "alternateName": f"{C.BRAND} {C.TAGLINE}",
             "description": "AI automation company in Coimbatore building AI chatbots, AI voice agents, custom CRM and ERP, and workflow automation for small and growing businesses.",
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
-            "address": {"@type": "PostalAddress", "addressLocality": f"{C.AREA}, {C.CITY}", "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
+            "address": {"@type": "PostalAddress", "streetAddress": "18, Ambigai Nagar, Chinnavedampatti", "addressLocality": C.CITY, "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
             "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO]},
             "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.PORTFOLIO],
@@ -785,7 +785,7 @@ def build() -> None:
         shutil.copy(f, DIST / f.name)
     urls = [p for p, _ in PAGES if p != "/404.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+                                      + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. Founder: {C.FOUNDER}. "
                                    f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
