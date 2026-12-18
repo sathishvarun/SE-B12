@@ -21,8 +21,8 @@ TM_APP_NO = "8191095"
 TM_FILED = "17 December 2026"                            # trademark application filed with the Trade Marks Registry, India (Chennai), 17 Dec 2026
 WA_TEXT = "Hi AllyHive, I would like a free demo"
 CITY = "Coimbatore"
-AREA = "Ganapathy"
-PIN = "641006"
+AREA = "Chinnavedampatti"
+PIN = "641049"
 STATE = "Tamil Nadu"
 PORTFOLIO = "https://www.sathishsakthivel.tech"
 LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's personal profile: NOT shown on the site
@@ -182,7 +182,7 @@ COMPANY = {
     "label": "About AllyHive",
     "h2": "An AI automation studio in Coimbatore that builds what your business actually needs",
     "paras": [
-        "AllyHive is an AI automation company based in Ganapathy, Coimbatore. We help shops, clinics, restaurants, factories and growing companies hand their repetitive work to AI, so their people can spend the day on customers.",
+        "AllyHive is an AI automation company based in Chinnavedampatti, Coimbatore. We help shops, clinics, restaurants, factories and growing companies hand their repetitive work to AI, so their people can spend the day on customers.",
         "We don't sell one fixed product. We listen to how your business runs, find the tasks that eat the most hours, and build the chatbot, voice agent, workflow, app or report that fits. If what you need isn't on our list, we build that too.",
     ],
     "pillars": [
@@ -448,7 +448,7 @@ TERMS = [
         "handles or listings meant to mislead people into thinking they are us."]),
     ("Business details", [
         f"{BRAND} is registered as a Micro enterprise with the Ministry of MSME, Government of India, Udyam Registration No. {UDYAM}. "
-        f"Address: No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone: {PHONE}."]),
+        f"Address: 18, Ambigai Nagar, {AREA}, Coimbatore North, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone: {PHONE}."]),
     ("Reporting misuse", [
         f"To report copying, impersonation or misuse of the {BRAND} name, email {SUPPORT_EMAIL} with links or screenshots. We aim to reply within 2 working days."]),
     ("Law", [f"These terms are governed by the laws of India, and the courts of {CITY}, {STATE} have jurisdiction. Last updated: {UPDATED}."]),
@@ -456,7 +456,7 @@ TERMS = [
 
 
 # ---------------------------------------------------------------- legal & company information page
-ADDRESS = f"No 2, Balamurugan Nagar, 1st Cross Street, {AREA}, {CITY} {PIN}, {STATE}, India"
+ADDRESS = f"18, Ambigai Nagar, {AREA}, Coimbatore North, {CITY} {PIN}, {STATE}, India"
 LEGAL_INFO = [
     ("Business name", f"{BRAND}\u2122"),
     ("Founder", FOUNDER),

@@ -87,7 +87,7 @@ def _layout(title: str, inner: str) -> str:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:{PAPER};border:1px solid #ddd2bf;border-radius:18px">
 <tr><td style="padding:24px 26px 8px">{logo}</td></tr><tr><td style="padding:8px 26px 26px;font-size:16px;line-height:1.6">{inner}</td></tr>
-<tr><td style="padding:16px 26px;border-top:1px solid #e9e1d3;font-size:12px;color:#6b746e">AllyHive · AI automation solutions · Ganapathy, Coimbatore, Tamil Nadu</td></tr>
+<tr><td style="padding:16px 26px;border-top:1px solid #e9e1d3;font-size:12px;color:#6b746e">AllyHive · AI automation solutions · Chinnavedampatti, Coimbatore, Tamil Nadu</td></tr>
 </table></td></tr></table></body></html>'''
 
 
