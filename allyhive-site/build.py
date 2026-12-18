@@ -77,7 +77,7 @@ def footer() -> str:
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
-            f'<li><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
+            f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
@@ -91,7 +91,7 @@ def org_ld() -> dict:
             "address": {"@type": "PostalAddress", "addressLocality": f"{C.AREA}, {C.CITY}", "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
             "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO, C.LINKEDIN, C.GITHUB]},
-            "knowsLanguage": ["en", "ta"], "sameAs": [C.PORTFOLIO, C.LINKEDIN],
+            "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.PORTFOLIO],
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                                            "opens": "09:00", "closes": "17:00"}],
             "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},

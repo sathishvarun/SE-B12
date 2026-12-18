@@ -688,3 +688,10 @@ def test_trademark_application_number_published():
     import content as C
     for p in ("legal", "terms"):
         assert "Application No. 8191095" in (DIST / p / "index.html").read_text(), p
+
+
+def test_footer_links_to_company_linkedin_page():
+    import content as C
+    for p in ("", "about", "contact", "ta"):
+        h = (DIST / p / "index.html").read_text() if p else (DIST / "index.html").read_text()
+        assert C.COMPANY_LINKEDIN in h, p
