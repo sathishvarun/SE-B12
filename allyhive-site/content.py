@@ -28,7 +28,6 @@ PORTFOLIO = "https://www.sathishsakthivel.tech"
 LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's personal profile: NOT shown on the site
 COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive company page
 EMAIL_FOUNDER = "sathish@allyhive.in"   # the only personal contact shown on the site
-GITHUB = "https://github.com/sathishvarun"
 UPDATED = "17 December 2026"
 
 # ---------------------------------------------------------------- home
@@ -544,7 +543,7 @@ SEC_APPS = [
     ("Sign-in and passwords", "Passwords are stored only as one-way hashes. Sign in with Google is available. Repeated failed logins are slowed down and locked. Reset links work once and expire within an hour."),
     ("Who sees what", "Each role and each customer account sees only its own data. We test this automatically, so one shop can never see another shop's records."),
     ("Data in transit and at rest", "HTTPS everywhere. Sensitive values such as access tokens are encrypted in the database. Backups are encrypted and kept off the main server."),
-    ("Secrets and keys", "API keys and passwords live in server settings, never in the code, the browser or GitHub. Each project gets its own keys, rotated when someone leaves."),
+    ("Secrets and keys", "API keys and passwords live in server settings, never in the code, the browser or any shared code repository. Each project gets its own keys, rotated when someone leaves."),
     ("Payments", "Card details never touch our servers. Payments go through the payment provider's own page, and every payment is confirmed directly with the provider."),
     ("Logs and alerts", "Sign-ins, password changes, exports and deletions are logged. Unusual activity, such as many failed logins, sends an alert."),
     ("Updates", "Operating system, libraries and containers are kept up to date, and known security issues in dependencies are checked before every release."),
@@ -607,7 +606,7 @@ LAUNCH = {
             "Add security headers: HTTPS-only (HSTS), Content Security Policy, no framing and no content sniffing.",
             "Remove test pages, demo accounts and default passwords before launch.",
             "Change every admin password that was ever written in a document or chat.",
-            "Keep API keys out of the code and out of GitHub.",
+            "Keep API keys out of the code and out of shared code repositories.",
             "Limit login attempts and protect contact forms from spam bots.",
             "Publish a security.txt file so people know how to report a problem.",
         ]),

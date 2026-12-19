@@ -702,3 +702,13 @@ def test_no_personal_linkedin_or_github_anywhere():
     for f in glob.glob(str(DIST / "**" / "*.html"), recursive=True):
         h = open(f, encoding="utf-8").read()
         assert "linkedin.com/in/" not in h and "github.com/sathishvarun" not in h and "gmail.com" not in h, f
+
+
+def test_no_github_mention_on_public_site():
+    import glob
+    exts = ("*.html", "*.js", "*.json", "*.xml", "*.txt", "*.css", "*.webmanifest")
+    for ext in exts:
+        for f in glob.glob(str(DIST / "**" / ext), recursive=True):
+            if "/fonts/" in f:  # third-party font licence files must stay as published
+                continue
+            assert "github" not in open(f, encoding="utf-8", errors="ignore").read().lower(), f
