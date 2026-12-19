@@ -29,7 +29,7 @@ WA_IC = ('<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="f
 
 
 def wordmark() -> str:
-    return '<span class="wm"><span>A</span>llyH<span>i</span>ve</span>'
+    return '<span class="wm"><span>A</span>llyH<span>i</span>ve<sup class="tm" title="Trademark applied for">&trade;</sup></span>'
 
 
 def logo(cls="") -> str:

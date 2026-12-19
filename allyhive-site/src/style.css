@@ -60,6 +60,7 @@ p { margin: 0; font-size: var(--t-body); }
 .brand svg { width: 40px; height: 40px; }
 .wm { font: 700 24px/1 "Onest", sans-serif; letter-spacing: -.02em; color: var(--ink); }
 .wm span { color: var(--orange); }
+.wm .tm { font-size: .42em; font-weight: 600; vertical-align: super; margin-left: 2px; color: inherit; opacity: .85; letter-spacing: 0; }
 .links { display: none; margin-left: auto; gap: 26px; }
 .links a { text-decoration: none; font-size: 15.5px; color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; }
 .links a:hover, .links a[aria-current="page"] { color: var(--ink); border-color: var(--orange); }
