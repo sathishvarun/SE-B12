@@ -743,3 +743,14 @@ def test_lead_from_instagram_link_is_tagged_instagram(browser, base, data_dir):
     r = leads(data_dir)[-1]
     assert (r["first_name"], r["source"]) == ("Divya", "instagram")
     assert errors == []
+
+
+def test_area_pages_and_new_guides_are_listed():
+    import re as _re
+    sm = (ROOT / "dist" / "sitemap.xml").read_text()
+    for city in ("coimbatore", "tiruppur", "erode", "salem"):
+        assert f"/ai-automation-{city}/" in sm
+        html = (ROOT / "dist" / f"ai-automation-{city}" / "index.html").read_text()
+        assert "Book a free demo" in html and "+91 76039 60020" in html and "Sathish" not in html
+    for slug in ("whatsapp-chatbot-cost-factors", "ai-voice-agent-tamil-calls", "custom-crm-or-ready-made", "automate-billing-and-invoices"):
+        assert f"/resources/{slug}/" in sm and "22 December 2026" in (ROOT / "dist" / "resources" / slug / "index.html").read_text()

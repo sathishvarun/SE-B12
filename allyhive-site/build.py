@@ -69,7 +69,8 @@ def footer() -> str:
     svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
     return (f'<footer><div class="wrap"><div class="foot"><div><a class="brand" href="/">{logo()}{wordmark()}</a>'
             f'<p>AI automation for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
-            f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
+            f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p>'
+            f'<p class="small">Areas we serve: ' + " · ".join(f'<a href="/ai-automation-{a["slug"]}/">{e(a["city"])}</a>' for a in M.AREAS) + '</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About us</a></li>'
             f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
@@ -628,12 +629,38 @@ def article(a) -> None:
     parts = '<h2 class="sr">Guide</h2>' + "".join(f"<h3>{e(t)}</h3>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Guide</p><span class="label">Guide</span>
-<h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By the {C.BRAND} team · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
+<h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By the {C.BRAND} team · <time datetime="{a["date"]}">{_nice_date(a["date"])}</time></p></div></section>
 <section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:36px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
     page(path, f"{a['title']} | {C.BRAND}", a["desc"], body,
          [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en-IN",
            "author": {"@type": "Organization", "name": C.BRAND, "url": SITE + "/"}, "publisher": {"@id": f"{SITE}/#org"}, "mainEntityOfPage": SITE + path},
           crumbs_ld([("Home", "/"), ("Resources", "/resources/"), (a["title"], path)])], og_type="article")
+
+
+def _nice_date(d: str) -> str:
+    import datetime as _dt
+    x = _dt.date.fromisoformat(d)
+    return f"{x.day} {x.strftime('%B')} {x.year}"
+
+
+def area(a) -> None:
+    path = f"/ai-automation-{a['slug']}/"
+    cards = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in a["industries"])
+    svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
+    others = " · ".join(f'<a href="/ai-automation-{o["slug"]}/">{e(o["city"])}</a>' for o in M.AREAS if o is not a)
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Areas we serve / {e(a["city"])}</p><span class="label">Areas we serve</span>
+<h1>AI automation for businesses in {e(a["city"])}</h1><p class="lead">{e(a["intro"])}</p>
+<p class="cta-row">{btn_demo("Book a free demo")}<a class="btn btn-line" href="{WA}">WhatsApp {e(C.PHONE)}</a></p></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>What we automate for {e(a["city"])} businesses</h2><div class="grid g2" style="margin-top:20px">{cards}</div>
+<div class="prose" style="margin-top:36px"><h3>Our services</h3><ul>{svc}</ul>
+<h3>How we work with you</h3><p>{e(a["note"])} Every project starts with a free 30-minute demo built around one task from your business, followed by a fixed price before any work begins. We work in Tamil and English, Monday to Friday, 9 am to 6 pm.</p>
+<p class="small">Also serving: {others}</p></div></div></section>'''
+    page(path, f"AI Automation in {a['city']}: Chatbots, Voice Agents, CRM | {C.BRAND}",
+         f"{C.BRAND} builds WhatsApp chatbots, AI voice agents, custom CRM and workflow automation for businesses in {a['city']}. Tamil and English. Book a free demo.", body,
+         [{"@type": "Service", "name": f"AI automation in {a['city']}", "provider": {"@id": f"{SITE}/#org"},
+           "areaServed": {"@type": "City", "name": a["city"]}, "url": SITE + path},
+          crumbs_ld([("Home", "/"), (f"AI automation in {a['city']}", path)])])
 
 
 def tamil() -> None:
@@ -764,6 +791,8 @@ def build() -> None:
         case_study(w)
     for art in M.ARTICLES:
         article(art)
+    for ar in M.AREAS:
+        area(ar)
     for old, new in (("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/"), ("/resources/website-launch-checklist/", "/resources/")):
         redirect_page(old, new)
     not_found()
