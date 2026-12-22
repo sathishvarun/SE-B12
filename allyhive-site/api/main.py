@@ -180,7 +180,9 @@ def allowed_origin(request: Request) -> bool:
 EVENTS = {"view", "whatsapp", "call", "email", "ask_open", "pricing_click", "roi_click", "roi_used", "form_sent", "book_click"}
 # where a visitor came from: set by the browser from ?utm_source= or the referring site, never free text
 SOURCES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "google": "Google", "whatsapp": "WhatsApp",
-           "youtube": "YouTube", "x": "X (Twitter)", "bing": "Bing", "email": "Email", "direct": "Direct / typed", "other": "Other website"}
+           "youtube": "YouTube", "x": "X (Twitter)", "bing": "Bing", "email": "Email",
+           "chatgpt": "ChatGPT", "gemini": "Gemini", "claude": "Claude", "perplexity": "Perplexity", "copilot": "Copilot",
+           "justdial": "JustDial", "indiamart": "IndiaMART", "sulekha": "Sulekha", "clutch": "Clutch", "goodfirms": "GoodFirms", "direct": "Direct / typed", "other": "Other website"}
 EVENTS |= {f"from_{k}" for k in SOURCES if k != "direct"}
 BTN_RE = re.compile(r"btn_[a-z0-9_]{1,40}")                     # any button or link, named from its label: btn_pick_a_time_for_your_free_demo
 BTN_MAX_NAMES = 200                                            # most different button names counted per day (stops junk names filling the table)

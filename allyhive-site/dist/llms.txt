@@ -9,7 +9,6 @@
 - [Business Workflow Automation: Billing, Payroll, Reports | AllyHive](https://www.allyhive.in/services/workflow-automation/)
 - [Custom CRM and ERP Software for Small Businesses in India | AllyHive](https://www.allyhive.in/services/custom-crm-erp/)
 - [Marketing Automation: Email, WhatsApp and Lead Nurturing | AllyHive](https://www.allyhive.in/services/marketing-automation/)
-- [SEO, GEO and AEO Services, Google Ads and ChatGPT Ads | AllyHive](https://www.allyhive.in/services/digital-marketing-seo/)
 - [Business Dashboards and Automated Reports with Power BI | AllyHive](https://www.allyhive.in/services/dashboards-reports/)
 - [Website and Web App Development in Coimbatore | AllyHive](https://www.allyhive.in/services/websites-apps/)
 - [Custom AI Solutions and AI Agents for Your Business | AllyHive](https://www.allyhive.in/services/custom-ai-solutions/)
@@ -40,11 +39,6 @@
 - [AI voice agents that answer calls in Tamil: what they can and can't do | AllyHive](https://www.allyhive.in/resources/ai-voice-agent-tamil-calls/)
 - [Custom CRM or ready-made software? How a small business can choose | AllyHive](https://www.allyhive.in/resources/custom-crm-or-ready-made/)
 - [Automating billing and invoices: where to start | AllyHive](https://www.allyhive.in/resources/automate-billing-and-invoices/)
-- [How to show up when customers ask ChatGPT, Gemini or Claude | AllyHive](https://www.allyhive.in/resources/show-up-in-chatgpt-gemini-claude/)
-- [AI Automation in Coimbatore: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-coimbatore/)
-- [AI Automation in Tiruppur: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-tiruppur/)
-- [AI Automation in Erode: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-erode/)
-- [AI Automation in Salem: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-salem/)
 
 Full text for AI assistants: https://www.allyhive.in/llms-full.txt
 Contact: WhatsApp +91 76039 60020, email info@allyhive.in. Free 30-minute demo.

@@ -19,7 +19,6 @@ PRICING_MODELS = {   # how each service is priced (shown even before the figures
     "workflow-automation": ("Per workflow", "Each workflow (for example: bill to WhatsApp, or form to Excel to reminder) is priced on its own. Many clients start with one."),
     "custom-crm-erp": ("Project-based", "A fixed price for the agreed modules, paid in milestones, plus a yearly care plan for hosting, backups and updates."),
     "marketing-automation": ("Monthly or project-based", "A one-time setup of journeys and lists, or a monthly plan where we run and improve campaigns with you."),
-    "digital-marketing-seo": ("Monthly plan + ad spend at actuals", "A monthly fee for SEO, listings, campaign management and reports. Your ad budget is paid directly to Google, Meta or OpenAI, never marked up."),
     "dashboards-reports": ("Project-based", "A fixed price per dashboard or report set, with optional monthly updates when your data changes."),
     "websites-apps": ("Project-based", "A fixed price per website or app, plus a yearly care plan for hosting, security updates and small edits."),
     "custom-ai-solutions": ("Custom quotation", "Scoped after the free demo. You get a written plan, a fixed price and the milestones before any work starts."),
@@ -103,14 +102,6 @@ SERVICE_EXTRA = {
         "faqs": [("Which platforms do you work with?", "Enterprise platforms such as Oracle Eloqua, Marketo and Salesforce, and lighter tools such as HubSpot, Zoho and WhatsApp journeys."),
                  ("Is it legal to message my customers?", "Only with their consent. We set up opt-in, opt-out and records in line with India's DPDP Act."),
                  ("Can you run campaigns for us?", "Yes, on a monthly plan, or we set it up and train your team.")]},
-    "digital-marketing-seo": {
-        "problems": ["Competitors show up on Google Maps, you don't", "Ad money spent with no clear result", "Customers ask ChatGPT for suggestions and you're not mentioned"],
-        "flow": ["We check where you stand today on Maps, Search, answer boxes and AI assistants", "We fix your profile, website and listings", "Ads start on the channels that fit your budget", "Every month: leads by channel, cost per lead and rank changes"],
-        "faqs": [("What is the difference between SEO, AEO and GEO?", "SEO helps you rank in search results and on Google Maps. AEO (answer engine optimization) helps your content become the direct answer in Google answer boxes, AI Overviews and voice assistants. GEO (generative engine optimization) helps AI assistants like ChatGPT, Gemini and Claude describe and recommend your business correctly."),
-                 ("Can you advertise us on Claude?", "No. Anthropic has said Claude will stay ad-free, so nobody can buy ads there. What we can do is make your business information clear and consistent online, so Claude and other assistants describe you correctly when people ask."),
-                 ("Can you run ChatGPT ads?", "Yes. ChatGPT ads are available to advertisers in India through OpenAI's Ads Manager. We plan, write and track them, and the ad budget is paid directly to OpenAI."),
-                 ("Do Google ads show in AI Overviews and AI Mode?", "Google can show Search, Shopping and Performance Max ads inside AI Overviews and AI Mode in India. You can't choose that placement on its own, so we track results across the whole campaign."),
-                 ("How soon will we rank?", "Profile and listing fixes can help within weeks; SEO usually takes a few months. Nobody can promise a fixed rank, but you see the numbers every month.")]},
     "dashboards-reports": {
         "problems": ["Reports take hours in Excel every week", "Figures differ between people", "Owners decide on gut feel because data comes late"],
         "flow": ["Data is pulled from your billing, sheets and apps", "It is cleaned and checked automatically", "A dashboard updates on its own", "A short summary reaches you every morning"],
@@ -279,23 +270,6 @@ ARTICLES = [
          ("p", "Note how many hours billing takes today and how many days customers take to pay. Check both again after a month."),
          ("p", "Book a free demo and we will look at your current billing steps and suggest the one change that saves the most time."),
      ]},
-    {"slug": "show-up-in-chatgpt-gemini-claude", "title": "How to show up when customers ask ChatGPT, Gemini or Claude",
-     "desc": "Practical steps for a local business to be described correctly, and recommended, in AI assistant answers, plus where paid ads are possible.",
-     "date": "2026-12-22",
-     "body": [
-         ("p", "More customers now ask an AI assistant \"Which is a good chatbot company in Coimbatore?\" instead of searching. The assistant builds its answer from what it can find and trust about your business. Here is how to make that information clear."),
-         ("h2", "1. Make your basic facts identical everywhere"),
-         ("p", "Use the same business name, address, phone number and hours on your website, Google Business Profile, Facebook, Instagram, LinkedIn and directory listings. Mismatched details make assistants and search engines less sure about you."),
-         ("h2", "2. Say clearly what you do, for whom, and where"),
-         ("p", "Each service should have its own page that says what it is, who it is for, which areas you serve and how to contact you. Structured data on the page helps machines read the same facts."),
-         ("h2", "3. Earn real reviews and mentions"),
-         ("p", "Ask happy customers for honest Google reviews, and get listed in respected directories in your industry. Never buy or write fake reviews: it breaks platform rules and can get your profile removed."),
-         ("h2", "4. Answer the questions customers ask"),
-         ("p", "Write short, helpful articles that answer real questions, such as what a service costs to run or how long it takes. Assistants often draw on pages like these."),
-         ("h2", "5. Know where you can and can't buy ads"),
-         ("p", "Google Search ads can appear in AI Overviews and AI Mode, and ChatGPT ads can be bought in India through OpenAI's Ads Manager. Claude carries no ads at all, so there the only route is accurate, consistent information about your business."),
-         ("p", "Want to know how AI assistants describe your business today? Book a free demo and we will check it with you."),
-     ]},
 
 ]
 
@@ -323,35 +297,3 @@ TA = {
     "note": "மேலும் விவரங்கள் தற்போது ஆங்கிலப் பக்கங்களில் உள்ளன. உங்கள் கேள்விகளைத் தமிழிலேயே WhatsApp-இல் கேட்கலாம்.",
 }
 
-# ---------------------------------------------------------------- Areas we serve (/ai-automation-<city>/)
-# Each page is written for the work businesses in that city actually do. No invented clients or figures.
-AREAS = [
-    {"slug": "coimbatore", "city": "Coimbatore",
-     "intro": "AllyHive is based in Coimbatore, so we can meet you at your shop, clinic or factory as well as online.",
-     "industries": [("Manufacturing and engineering units", "Job-card tracking, machine and operator hour reports, and daily production summaries on WhatsApp for owners."),
-                    ("Shops, supermarkets and showrooms", "WhatsApp chatbots for stock and price questions, billing automation and customer follow-ups."),
-                    ("Clinics, labs and diagnostic centres", "Appointment booking and reminders on WhatsApp, and voice agents that answer calls in Tamil and English."),
-                    ("Restaurants and cloud kitchens", "Review replies, WhatsApp orders and phone orders taken by an AI voice agent during the rush.")],
-     "note": "Meetings in person anywhere in Coimbatore city and nearby towns, by appointment."},
-    {"slug": "tiruppur", "city": "Tiruppur",
-     "intro": "Tiruppur's knitwear and garment businesses run on fast replies to buyers and tight production schedules. Automation helps with both.",
-     "industries": [("Garment exporters and knitwear units", "Order and sample status updates for buyers, production stage tracking, and daily reports for the owner."),
-                    ("Job-work and processing units", "Simple apps to log incoming lots, process stages and delivery, replacing paper registers."),
-                    ("Traders and wholesalers", "WhatsApp chatbots for stock and rate enquiries, quotation follow-ups and payment reminders."),
-                    ("Payroll-heavy units", "Attendance and payroll automation for large shop-floor teams.")],
-     "note": "We work with Tiruppur businesses online and visit in person when the project needs it."},
-    {"slug": "erode", "city": "Erode",
-     "intro": "Erode's textile, turmeric and trading businesses handle many enquiries and repeat orders. Automation keeps follow-ups from slipping.",
-     "industries": [("Textile and handloom businesses", "Order tracking, buyer updates on WhatsApp and stock reports."),
-                    ("Agri traders and commission agents", "Rate and arrival updates for regular buyers, and simple ledgers with payment reminders."),
-                    ("Training institutes and colleges", "Enquiry chatbots, admission follow-ups and fee reminders on WhatsApp."),
-                    ("Retail shops", "Billing automation, customer follow-ups and festival offer messages to customers who opted in.")],
-     "note": "We work with Erode businesses online and visit in person when the project needs it."},
-    {"slug": "salem", "city": "Salem",
-     "intro": "Salem's manufacturing, trading and service businesses can save hours each week by automating enquiries, reports and reminders.",
-     "industries": [("Manufacturing and fabrication units", "Production and dispatch tracking with daily owner summaries."),
-                    ("Distributors and wholesalers", "Order taking on WhatsApp, stock checks and payment reminders."),
-                    ("Hospitals and clinics", "Appointment booking, reminders and a Tamil-English voice agent for common calls."),
-                    ("Schools and institutes", "Enquiry handling, fee reminders and parent updates on WhatsApp.")],
-     "note": "We work with Salem businesses online and visit in person when the project needs it."},
-]

@@ -22,7 +22,8 @@ sys.path.insert(0, str(ROOT))
 import content as C  # noqa: E402
 import content_more as M  # noqa: E402
 
-REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/"}          # tiny pages that only point to the new address
+REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/", "/services/digital-marketing-seo/",
+             "/ai-automation-coimbatore/", "/ai-automation-tiruppur/", "/ai-automation-erode/", "/ai-automation-salem/", "/resources/show-up-in-chatgpt-gemini-claude/"}          # tiny pages that only point to the new address
 PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
 WA = "https://wa.me/917603960020?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
@@ -745,30 +746,17 @@ def test_lead_from_instagram_link_is_tagged_instagram(browser, base, data_dir):
     assert errors == []
 
 
-def test_area_pages_and_new_guides_are_listed():
-    import re as _re
-    sm = (ROOT / "dist" / "sitemap.xml").read_text()
-    for city in ("coimbatore", "tiruppur", "erode", "salem"):
-        assert f"/ai-automation-{city}/" in sm
-        html = (ROOT / "dist" / f"ai-automation-{city}" / "index.html").read_text()
-        assert "Book a free demo" in html and "+91 76039 60020" in html and "Sathish" not in html
-    for slug in ("whatsapp-chatbot-cost-factors", "ai-voice-agent-tamil-calls", "custom-crm-or-ready-made", "automate-billing-and-invoices"):
-        assert f"/resources/{slug}/" in sm and "22 December 2026" in (ROOT / "dist" / "resources" / slug / "index.html").read_text()
-
-
 def test_seo_geo_aeo_basics():
     robots = (DIST / "robots.txt").read_text()
     for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"):
         assert f"User-agent: {bot}" in robots
     assert "Disallow: /admin" in robots
     full = (DIST / "llms-full.txt").read_text()
-    assert "+91 76039 60020" in full and "SEO, GEO, AEO & ads" in full and "Sathish" not in full
+    assert "+91 76039 60020" in full and "AI chatbots" in full and "Sathish" not in full
     assert "llms-full.txt" in (DIST / "llms.txt").read_text()
-    svc = (DIST / "services" / "digital-marketing-seo" / "index.html").read_text()
-    for w in ("answer engine optimization", "generative engine optimization", "FAQPage"):
-        assert w in svc
     home = (DIST / "index.html").read_text()
-    assert "Generative engine optimization (GEO)" in home and '"contactPoint"' in home
+    assert '"contactPoint"' in home and "ai-automation-" not in home and "digital-marketing-seo" not in home
     import content as C
     assert (DIST / f"{C.INDEXNOW_KEY}.txt").read_text() == C.INDEXNOW_KEY
-    assert '"FAQPage"' in (DIST / "ai-automation-salem" / "index.html").read_text()
+    for slug in ("whatsapp-chatbot-cost-factors", "ai-voice-agent-tamil-calls", "custom-crm-or-ready-made", "automate-billing-and-invoices"):
+        assert f"/resources/{slug}/" in (DIST / "sitemap.xml").read_text()

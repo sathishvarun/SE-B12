@@ -99,6 +99,7 @@ def test_everything_else_is_refused(site):
 
 
 def test_old_addresses_redirect(site):
-    for old, new in (("/privacy", "/privacy-policy/"), ("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/")):
+    for old, new in (("/privacy", "/privacy-policy/"), ("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/"),
+                     ("/ai-automation-salem/", "/"), ("/services/digital-marketing-seo/", "/services/")):
         st, h, _ = req(site, "GET", old)
         assert st == 301 and h["Location"].endswith(new), old

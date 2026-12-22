@@ -218,6 +218,9 @@ EVENT_LABELS = {"view": "Page visits", "whatsapp": "WhatsApp button presses", "c
                 "ask_open": "Ask AllyHive opened", "pricing_click": "Pricing link presses", "roi_click": "ROI calculator link presses",
                 "roi_used": "ROI calculator used", "form_sent": "Demo and contact forms sent", "feedback_sent": "Feedback forms sent",
                 "book_click": "Book-a-demo (calendar) button presses",
+                "from_chatgpt": "Visits from ChatGPT", "from_gemini": "Visits from Gemini", "from_claude": "Visits from Claude",
+                "from_perplexity": "Visits from Perplexity", "from_copilot": "Visits from Copilot", "from_justdial": "Visits from JustDial",
+                "from_indiamart": "Visits from IndiaMART", "from_sulekha": "Visits from Sulekha", "from_clutch": "Visits from Clutch", "from_goodfirms": "Visits from GoodFirms",
                 "from_facebook": "Visits from Facebook", "from_instagram": "Visits from Instagram", "from_linkedin": "Visits from LinkedIn",
                 "from_google": "Visits from Google", "from_whatsapp": "Visits from WhatsApp", "from_youtube": "Visits from YouTube",
                 "from_x": "Visits from X (Twitter)", "from_bing": "Visits from Bing", "from_email": "Visits from email links", "from_other": "Visits from other websites"}

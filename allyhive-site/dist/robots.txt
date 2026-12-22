@@ -1,4 +1,4 @@
-# Search engines and AI assistants are welcome to read this site (SEO, AEO, GEO).
+# Search engines and AI assistants are welcome to read this site.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User

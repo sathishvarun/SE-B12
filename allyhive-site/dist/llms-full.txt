@@ -3,7 +3,6 @@
 AllyHive is an AI automation company based in Chinnavedampatti, Coimbatore, Tamil Nadu, India, serving businesses across India.
 Phone and WhatsApp: +91 76039 60020. Email: info@allyhive.in. Website: https://www.allyhive.in/. Hours: Monday to Friday, 9 am to 6 pm IST.
 Languages: Tamil and English. Every project starts with a free 30-minute demo, then a fixed price before work begins.
-Areas served: Coimbatore, Tiruppur, Erode, Salem, the rest of Tamil Nadu and India (online).
 
 ## Services
 
@@ -76,25 +75,6 @@ Q: Is it legal to message my customers?
 A: Only with their consent. We set up opt-in, opt-out and records in line with India's DPDP Act.
 Q: Can you run campaigns for us?
 A: Yes, on a monthly plan, or we set it up and train your team.
-
-### SEO, GEO, AEO & ads
-URL: https://www.allyhive.in/services/digital-marketing-seo/
-Customers find businesses in three ways now: search results and Google Maps (SEO), direct answers in Google, voice assistants and answer boxes (AEO), and recommendations from AI assistants such as ChatGPT, Gemini and Claude (GEO). We work on all three, run paid ads where they pay back, and track every enquiry to the channel that brought it.
-- SEO: search and Google Maps: Google Business Profile, local rankings across your area, fast pages, structured data, city pages and helpful articles written for what your customers search.
-- AEO: answer engine optimization: Short, direct answers to the questions customers ask, with FAQ markup, so Google answer boxes, AI Overviews and voice assistants can quote you.
-- GEO: generative engine optimization: Clear, consistent facts about your business on your site, listings and profiles, plus AI-readable files such as llms.txt, so ChatGPT, Gemini, Claude and Perplexity describe and recommend you accurately.
-- Paid ads: Google, Meta and ChatGPT: Google Search ads (which can also appear in AI Overviews and AI Mode), Facebook and Instagram ads, and ChatGPT ads where they fit your budget.
-- Tracking and monthly reports: Every link and ad is tagged, so each enquiry shows its channel. One report each month: leads, cost per lead, rankings and how AI assistants describe you.
-Q: What is the difference between SEO, AEO and GEO?
-A: SEO helps you rank in search results and on Google Maps. AEO (answer engine optimization) helps your content become the direct answer in Google answer boxes, AI Overviews and voice assistants. GEO (generative engine optimization) helps AI assistants like ChatGPT, Gemini and Claude describe and recommend your business correctly.
-Q: Can you advertise us on Claude?
-A: No. Anthropic has said Claude will stay ad-free, so nobody can buy ads there. What we can do is make your business information clear and consistent online, so Claude and other assistants describe you correctly when people ask.
-Q: Can you run ChatGPT ads?
-A: Yes. ChatGPT ads are available to advertisers in India through OpenAI's Ads Manager. We plan, write and track them, and the ad budget is paid directly to OpenAI.
-Q: Do Google ads show in AI Overviews and AI Mode?
-A: Google can show Search, Shopping and Performance Max ads inside AI Overviews and AI Mode in India. You can't choose that placement on its own, so we track results across the whole campaign.
-Q: How soon will we rank?
-A: Profile and listing fixes can help within weeks; SEO usually takes a few months. Nobody can promise a fixed rank, but you see the numbers every month.
 
 ### Dashboards & reports
 URL: https://www.allyhive.in/services/dashboards-reports/
@@ -278,19 +258,4 @@ Automation prepares and sends documents; it does not replace your accountant or 
 ## Measure it
 Note how many hours billing takes today and how many days customers take to pay. Check both again after a month.
 Book a free demo and we will look at your current billing steps and suggest the one change that saves the most time.
-
-### How to show up when customers ask ChatGPT, Gemini or Claude
-URL: https://www.allyhive.in/resources/show-up-in-chatgpt-gemini-claude/
-More customers now ask an AI assistant "Which is a good chatbot company in Coimbatore?" instead of searching. The assistant builds its answer from what it can find and trust about your business. Here is how to make that information clear.
-## 1. Make your basic facts identical everywhere
-Use the same business name, address, phone number and hours on your website, Google Business Profile, Facebook, Instagram, LinkedIn and directory listings. Mismatched details make assistants and search engines less sure about you.
-## 2. Say clearly what you do, for whom, and where
-Each service should have its own page that says what it is, who it is for, which areas you serve and how to contact you. Structured data on the page helps machines read the same facts.
-## 3. Earn real reviews and mentions
-Ask happy customers for honest Google reviews, and get listed in respected directories in your industry. Never buy or write fake reviews: it breaks platform rules and can get your profile removed.
-## 4. Answer the questions customers ask
-Write short, helpful articles that answer real questions, such as what a service costs to run or how long it takes. Assistants often draw on pages like these.
-## 5. Know where you can and can't buy ads
-Google Search ads can appear in AI Overviews and AI Mode, and ChatGPT ads can be bought in India through OpenAI's Ads Manager. Claude carries no ads at all, so there the only route is accurate, consistent information about your business.
-Want to know how AI assistants describe your business today? Book a free demo and we will check it with you.
 

@@ -467,3 +467,11 @@ def test_visit_source_counted_as_event(env):
         c.post("/api/event", content=json.dumps({"e": e_, "p": "/"}), headers=H)
     names = {r[0] for r in main.db().execute("SELECT name FROM events")}
     assert {"from_facebook", "from_linkedin"} <= names and "from_nowhere" not in names
+
+
+def test_ai_assistant_and_directory_sources(env):
+    c, main, _ = env
+    for i, src in enumerate(("chatgpt", "gemini", "claude", "perplexity", "justdial")):
+        post(c, {**GOOD, "email": f"p{i}.k@gmail.com", "phone": f"9843{i}12345", "source": src})
+    got = [r[0] for r in main.db().execute("SELECT source FROM leads ORDER BY id")]
+    assert got == ["chatgpt", "gemini", "claude", "perplexity", "justdial"]
