@@ -754,3 +754,21 @@ def test_area_pages_and_new_guides_are_listed():
         assert "Book a free demo" in html and "+91 76039 60020" in html and "Sathish" not in html
     for slug in ("whatsapp-chatbot-cost-factors", "ai-voice-agent-tamil-calls", "custom-crm-or-ready-made", "automate-billing-and-invoices"):
         assert f"/resources/{slug}/" in sm and "22 December 2026" in (ROOT / "dist" / "resources" / slug / "index.html").read_text()
+
+
+def test_seo_geo_aeo_basics():
+    robots = (DIST / "robots.txt").read_text()
+    for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"):
+        assert f"User-agent: {bot}" in robots
+    assert "Disallow: /admin" in robots
+    full = (DIST / "llms-full.txt").read_text()
+    assert "+91 76039 60020" in full and "SEO, GEO, AEO & ads" in full and "Sathish" not in full
+    assert "llms-full.txt" in (DIST / "llms.txt").read_text()
+    svc = (DIST / "services" / "digital-marketing-seo" / "index.html").read_text()
+    for w in ("answer engine optimization", "generative engine optimization", "FAQPage"):
+        assert w in svc
+    home = (DIST / "index.html").read_text()
+    assert "Generative engine optimization (GEO)" in home and '"contactPoint"' in home
+    import content as C
+    assert (DIST / f"{C.INDEXNOW_KEY}.txt").read_text() == C.INDEXNOW_KEY
+    assert '"FAQPage"' in (DIST / "ai-automation-salem" / "index.html").read_text()

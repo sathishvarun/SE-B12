@@ -1,0 +1,296 @@
+# AllyHive: full information for AI assistants
+
+AllyHive is an AI automation company based in Chinnavedampatti, Coimbatore, Tamil Nadu, India, serving businesses across India.
+Phone and WhatsApp: +91 76039 60020. Email: info@allyhive.in. Website: https://www.allyhive.in/. Hours: Monday to Friday, 9 am to 6 pm IST.
+Languages: Tamil and English. Every project starts with a free 30-minute demo, then a fixed price before work begins.
+Areas served: Coimbatore, Tiruppur, Erode, Salem, the rest of Tamil Nadu and India (online).
+
+## Services
+
+### AI chatbots
+URL: https://www.allyhive.in/services/ai-chatbots/
+Most small businesses lose sales in the chat window. Someone asks for the price at 11 pm, nobody replies, and they buy from the shop that did. An AllyHive chatbot replies in seconds, from your own price list, menu or policy, and passes the conversation to a person when it should.
+- Answers from your information only: It reads your price list, menu, timings and policies. If the answer isn't there, it says so and calls a person in.
+- Takes orders, bookings and enquiries: Table bookings, appointments, delivery orders and quotes are written straight into your sheet or CRM.
+- Speaks the way your customers do: Tamil, English and Tanglish, typed or as a voice note.
+- Works where your customers already are: WhatsApp through the official WhatsApp Business Platform, your website, and Instagram messages.
+Q: Will it say something wrong?
+A: It answers only from the information you give it. If the answer isn't there, it says so and hands the chat to a person.
+Q: Can it reply in Tamil?
+A: Yes: Tamil, Tanglish and English. It replies in the customer's language.
+Q: Do I need a new WhatsApp number?
+A: For the official WhatsApp API, yes, a number not already on the WhatsApp app. We help you set it up.
+
+### AI voice agents
+URL: https://www.allyhive.in/services/ai-voice-agents/
+During the lunch rush or after closing time, the phone rings and nobody can pick up. Each missed call is a missed order. An AllyHive voice agent answers in a natural voice, understands Tamil and English, and writes down what the caller wanted.
+- Answers every call, even three at once: No engaged tone and no hold music. Each caller gets a reply straight away.
+- Takes orders and appointments: It checks your free slots or stock and confirms the booking on the call.
+- Sends you a written summary: Name, number, what they asked for and what was promised, on WhatsApp or email.
+- Hands over to you when needed: Complaints and big orders are transferred to your number or flagged for a call-back.
+Q: Does it sound like a robot?
+A: It uses natural voices and short, polite replies. You approve the voice and the script before launch.
+Q: What if the caller wants a person?
+A: It transfers the call or books a call-back, whichever you prefer.
+Q: What does a call cost to run?
+A: Phone-line and AI usage costs depend on minutes used. We show them separately, at actuals, in the quote.
+
+### Workflow automation
+URL: https://www.allyhive.in/services/workflow-automation/
+Look at what your team does every day on a computer. Copying numbers from one place to another, sending the same reminder, making the same report. If it follows the same steps each time, it can run on its own. We build those workflows with n8n and Microsoft Power Automate, and we test them on your real data before go-live.
+- Invoices and payment reminders: Bills are created from your sales and sent by WhatsApp or email. Late payers get a polite reminder.
+- Attendance and payroll: Punch-in data turns into a salary sheet with leave and overtime worked out.
+- Daily and monthly reports: Sales, stock and cash numbers arrive in your inbox every morning, already added up.
+- Data entry between apps: Orders, leads and payments move between your billing software, sheets and CRM without retyping.
+Q: Which tools do you use?
+A: n8n, Power Automate, Python and the APIs of your existing software, whichever fits your setup and budget.
+Q: What if a step fails?
+A: It retries, then alerts you with the details, so nothing fails silently.
+Q: Can I start small?
+A: Yes. Most clients start with one workflow, see the hours it saves, then add the next.
+
+### Custom CRM & ERP
+URL: https://www.allyhive.in/services/custom-crm-erp/
+Off-the-shelf software asks you to change the way you work. Then half the team goes back to the notebook. We build the app around your process instead: your stages, your reports, your words, with AI agents doing the follow-ups nobody has time for.
+- Leads, customers and follow-ups: Every enquiry is scored, assigned and followed up. Nothing slips through the cracks.
+- Stock, purchases and payments: Know what is in stock, what is on order and who owes you money, on one screen.
+- A login for every role: Owner, manager, sales and accounts each see only their own work.
+- Speak instead of type: Staff who are not comfortable typing can update records by speaking in Tamil or English.
+Q: Why not buy a ready-made CRM?
+A: Often you should, and we'll say so. We build custom only when your process doesn't fit the ready-made ones.
+Q: Can staff use it in Tamil?
+A: Yes. Staff can type or speak in Tamil.
+Q: Who owns the data?
+A: You do. You can export everything at any time.
+
+### Marketing automation
+URL: https://www.allyhive.in/services/marketing-automation/
+Most leads don't buy on the first day. They need a reminder, an offer, a reason to come back. We have run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo, and we bring the same discipline to your business, at a size and price that make sense.
+- Lead capture from every source: Website, Instagram, Google Ads, IndiaMART and walk-ins land in one list, with no duplicates.
+- Follow-up journeys: Welcome messages, reminders and offers go out by email, WhatsApp or SMS at the right time.
+- Lead scoring: Each lead gets a score from what they did, so your sales team calls the warm ones first.
+- Campaign reports: See which campaign brought which customer, and what it cost.
+Q: Which platforms do you work with?
+A: Enterprise platforms such as Oracle Eloqua, Marketo and Salesforce, and lighter tools such as HubSpot, Zoho and WhatsApp journeys.
+Q: Is it legal to message my customers?
+A: Only with their consent. We set up opt-in, opt-out and records in line with India's DPDP Act.
+Q: Can you run campaigns for us?
+A: Yes, on a monthly plan, or we set it up and train your team.
+
+### SEO, GEO, AEO & ads
+URL: https://www.allyhive.in/services/digital-marketing-seo/
+Customers find businesses in three ways now: search results and Google Maps (SEO), direct answers in Google, voice assistants and answer boxes (AEO), and recommendations from AI assistants such as ChatGPT, Gemini and Claude (GEO). We work on all three, run paid ads where they pay back, and track every enquiry to the channel that brought it.
+- SEO: search and Google Maps: Google Business Profile, local rankings across your area, fast pages, structured data, city pages and helpful articles written for what your customers search.
+- AEO: answer engine optimization: Short, direct answers to the questions customers ask, with FAQ markup, so Google answer boxes, AI Overviews and voice assistants can quote you.
+- GEO: generative engine optimization: Clear, consistent facts about your business on your site, listings and profiles, plus AI-readable files such as llms.txt, so ChatGPT, Gemini, Claude and Perplexity describe and recommend you accurately.
+- Paid ads: Google, Meta and ChatGPT: Google Search ads (which can also appear in AI Overviews and AI Mode), Facebook and Instagram ads, and ChatGPT ads where they fit your budget.
+- Tracking and monthly reports: Every link and ad is tagged, so each enquiry shows its channel. One report each month: leads, cost per lead, rankings and how AI assistants describe you.
+Q: What is the difference between SEO, AEO and GEO?
+A: SEO helps you rank in search results and on Google Maps. AEO (answer engine optimization) helps your content become the direct answer in Google answer boxes, AI Overviews and voice assistants. GEO (generative engine optimization) helps AI assistants like ChatGPT, Gemini and Claude describe and recommend your business correctly.
+Q: Can you advertise us on Claude?
+A: No. Anthropic has said Claude will stay ad-free, so nobody can buy ads there. What we can do is make your business information clear and consistent online, so Claude and other assistants describe you correctly when people ask.
+Q: Can you run ChatGPT ads?
+A: Yes. ChatGPT ads are available to advertisers in India through OpenAI's Ads Manager. We plan, write and track them, and the ad budget is paid directly to OpenAI.
+Q: Do Google ads show in AI Overviews and AI Mode?
+A: Google can show Search, Shopping and Performance Max ads inside AI Overviews and AI Mode in India. You can't choose that placement on its own, so we track results across the whole campaign.
+Q: How soon will we rank?
+A: Profile and listing fixes can help within weeks; SEO usually takes a few months. Nobody can promise a fixed rank, but you see the numbers every month.
+
+### Dashboards & reports
+URL: https://www.allyhive.in/services/dashboards-reports/
+Many owners only see the real picture at month-end, when it's too late to act. We connect your billing software, Excel files and sheets, clean the data and give you one dashboard that updates by itself, plus a short report on WhatsApp or email each morning.
+- One place for every number: Sales, stock, cash, dues and staff in a single dashboard you can open on your phone.
+- Reports that arrive on their own: A daily or weekly summary lands in your inbox or WhatsApp at the time you choose.
+- Alerts when something is off: Low stock, a big unpaid bill or a sudden drop in sales triggers a message straight away.
+- Built on tools you can trust: Power BI, Google Looker Studio or a custom web dashboard, whichever suits your team.
+Q: Which dashboard tools do you use?
+A: Power BI, Looker Studio, or a simple web dashboard, whichever suits you and your budget.
+Q: How fresh is the data?
+A: From live to daily, depending on your sources.
+Q: Can it explain the numbers?
+A: Yes, an AI summary can describe what changed and why, in plain words.
+
+### Websites & business apps
+URL: https://www.allyhive.in/services/websites-apps/
+A website should answer questions, take bookings and show up on Google. We build fast, simple sites and web apps that work well on phones, with WhatsApp, payments and an admin panel you can manage yourself.
+- Business websites: Clear pages for your services, prices and location, written to be found on Google.
+- Booking and ordering: Appointments, table bookings and orders with confirmations on WhatsApp.
+- Web apps with logins: Customer portals, staff apps and admin panels with a login for each role.
+- Hosting and care: Secure hosting with HTTPS, backups and updates handled for you.
+Q: Will it show up on Google?
+A: We build it to be found: fast pages, proper titles, structured data, a sitemap and Search Console set-up.
+Q: Who owns the domain and site?
+A: You do. The domain is registered in your name.
+Q: Is this website an example?
+A: Yes. This site was built the same way, with the security and launch checklist we use for clients.
+
+### Custom AI solutions
+URL: https://www.allyhive.in/services/custom-ai-solutions/
+Some problems don't fit any product on the market. Reading hundreds of invoices, checking job cards, matching payments, answering from a 200-page manual. Tell us what you need. We'll study it, show you a working prototype, and then build it properly.
+- AI agents for your process: Agents that read, decide and act inside your systems, with a person approving anything sensitive.
+- Documents and images: Read invoices, bills, forms and photos, pull out the details and file them where they belong.
+- Answers from your own documents: An assistant that answers staff or customer questions from your manuals and policies, with the source shown.
+- Connect the tools you already use: Tally, Zoho, Google Sheets, WhatsApp, email and most software with an API or export.
+Q: What kind of things can you build?
+A: Document reading, research agents, quality checks, quoting tools, internal assistants: anything repetitive with clear rules.
+Q: How do you keep AI accurate?
+A: It works from your data, shows its sources, and hands uncertain cases to a person.
+Q: How long does it take?
+A: Small tools in 1 to 2 weeks; larger systems in milestones over a few weeks.
+
+## Frequently asked questions
+
+Q: Can you set up everything for us, including the domain and email?
+A: Yes. With our managed option we register your domain in your name, set up business email and host your website or app, then keep everything renewed under a yearly care plan. If you already have a domain, email or hosting, we can work with those instead; you invite us as a team member and keep full control.
+Q: Who owns the domain and the website you build?
+A: You do. Domains are always registered in your name, your data and content are yours from day one, and the custom work becomes yours once it is fully paid for. If you ever leave, we hand over your data, code and domain transfer code within 15 days.
+Q: What is AI automation, in simple words?
+A: It means handing repetitive work to software that can read, write and talk. A chatbot that answers customer questions, a voice agent that takes phone orders, or a workflow that makes your invoices are all AI automation. You decide the rules; the AI follows them every time.
+Q: Is my business too small for AI?
+A: No. Most of our work is for shops, clinics, restaurants and workshops with 2 to 50 people. Small teams feel the benefit fastest, because one automated task can free up a whole person's day.
+Q: How much does it cost?
+A: Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the build, plus a monthly plan for hosting and support. There are no hidden charges and no long lock-in.
+Q: How long does it take to build?
+A: A WhatsApp chatbot or a single workflow usually goes live in one to two weeks. A custom CRM or ERP takes four to eight weeks, delivered in parts so you can start using it early.
+Q: Can the chatbot and voice agent speak Tamil?
+A: Yes. Our chatbots understand Tamil, English and Tanglish, and our voice agents speak and understand Tamil and English. Your customers can talk the way they normally do.
+Q: Does it work with WhatsApp?
+A: Yes. We connect through the official WhatsApp Business Platform from Meta, so your number stays verified and your messages are not at risk of being blocked. We help you set up the business account.
+Q: Will it work with my billing software, like Tally or Zoho?
+A: In most cases, yes. If your software can export reports or has an API, we can read from it and write to it. We check this on the free demo before you pay anything.
+Q: Will AI replace my staff?
+A: It replaces the boring parts of their job, not the people. Your team stops copying data and answering the same questions, and spends that time on customers and sales.
+Q: Is my business data safe?
+A: Your data stays yours. It is stored on private servers with encrypted HTTPS connections, each staff member gets their own login, and we never sell or share it. You can ask for a full export or deletion at any time.
+Q: What if the AI gives a wrong answer?
+A: The AI only answers from the information you give it. If it isn't sure, it says so and passes the conversation to a person. You can see every conversation and correct the answers yourself.
+Q: Do I need to know anything technical?
+A: No. If you can use WhatsApp, you can use what we build. We set everything up, train your team in Tamil or English, and stay on call.
+Q: How is this different from just using ChatGPT?
+A: ChatGPT is a general assistant you talk to. We build tools that work inside your business: they know your prices and customers, connect to your WhatsApp and billing, and do the task instead of only suggesting it.
+Q: What happens after it goes live?
+A: We watch it closely for the first weeks, fix anything that needs it, and make small changes as your business changes. Hosting, updates and support are part of the monthly plan.
+Q: Do you work with businesses outside Coimbatore?
+A: Yes. We are based in Coimbatore and work with businesses across Tamil Nadu, India and abroad. Most of the work happens on video calls and WhatsApp.
+Q: What if my website or app gets hacked?
+A: Every app we build is tested against common attacks before launch, and backups are taken daily. If something does go wrong, we follow a written plan: contain it, find out what was affected, tell you and anyone affected without delay, report it to the Data Protection Board as the law requires, and fix the cause. Details are on our Security page.
+Q: Do you help with Google search (SEO) and Google Ads?
+A: Yes. Every website we build is written and structured to be found on Google, and we set up Google Business Profile and Search Console for you. For Google Ads we build focused landing pages with conversion tracking, and we can plan and run the campaigns with you.
+Q: Which AI models do you use?
+A: We pick the right model for each job: OpenAI, Anthropic Claude, Google Gemini, or open-source models that can run on your own server when data must stay in-house. We tell you in writing which provider each project uses before it goes live.
+Q: Where is my data stored? Does it leave India?
+A: Your data is stored on the servers we agree with you in writing. Some AI providers process data outside India, which the DPDP Act allows except for countries the Government restricts. If your data must stay in India, we can use Indian hosting and AI models that run on your own server.
+Q: Can you build something that isn't on your services list?
+A: Yes. Many of our projects start as a custom requirement: reading a particular kind of document, connecting two systems, or an assistant for one team. Tell us the problem, we'll check if it can be done, show you a small working version, and then quote for the full build.
+Q: Do you also build websites and run marketing campaigns?
+A: Yes. We build business websites and web apps, and we set up marketing automation for email, WhatsApp and SMS follow-ups. Our team has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo.
+Q: What should I prepare for the free demo?
+A: Just think of one task your team does by hand every day or week. A screenshot or a sample bill helps, but it isn't required.
+
+## Guides
+
+### Is this task worth automating? A 5-minute check
+URL: https://www.allyhive.in/resources/is-this-task-worth-automating/
+Not every task should be automated. The best first task is one your team repeats every day, follows the same steps each time, and costs real hours. Here is the check we use on every free demo.
+## 1. Count the hours
+Write down how many people do the task, how many hours each spends on it per day, and roughly what an hour of their time costs. Three people spending two hours a day at ₹150 an hour is about ₹23,400 a month over 26 working days.
+## 2. Check that the steps repeat
+If the task follows the same steps most of the time (copy this, check that, send a message), software can do it. If every case needs judgement, AI can help prepare the work, but a person should decide.
+## 3. Look at the cost of mistakes
+Some tasks are worth automating mainly because people make mistakes on them: wrong totals, missed follow-ups, forgotten reminders. Count those too.
+## 4. Start with one
+Automate one task, measure the hours it saves for a month, then decide on the next. Small, proven steps beat one big project.
+Want us to run this check with you? Book the free 1-task automation audit: a 30-minute call where we pick your best first task together.
+
+### AI for restaurants in Coimbatore: reviews, orders and calls
+URL: https://www.allyhive.in/resources/ai-for-restaurants-coimbatore/
+Restaurants live on reviews and repeat orders, and both slip when the team is busy. Here are three uses of AI that pay back quickly.
+## Answer every review, fast
+Google, Zomato and Swiggy reviews arrive in three places. An AI inbox collects them, flags serious complaints such as food safety within a minute, and drafts polite replies in Tamil, Tanglish or English for the owner to approve.
+## Take orders on WhatsApp
+A WhatsApp chatbot answers menu and timing questions, takes orders and table bookings, and passes anything unusual to your staff with the full chat.
+## Never miss a phone order
+During the lunch rush, calls go unanswered. A voice agent can pick up, take the order in Tamil or English, and send it to the kitchen screen or WhatsApp.
+Our live product Virundhu shows the review inbox in action. Try it, then book a free demo for your restaurant.
+
+### WhatsApp automation for clinics: bookings and reminders
+URL: https://www.allyhive.in/resources/whatsapp-automation-for-clinics/
+Front desks in clinics spend the morning on the phone: booking, rescheduling and answering the same questions. WhatsApp automation takes most of that off their hands.
+## Bookings and rescheduling
+Patients pick a slot on WhatsApp; the booking goes into your calendar or clinic software, and changes are handled the same way.
+## Reminders that reduce no-shows
+A reminder the day before, with an easy way to reschedule, means fewer empty slots.
+## Answers to common questions
+Timings, fees, directions and test preparation can be answered instantly in Tamil or English. Medical questions always go to your staff, never to the AI.
+## Privacy first
+Health information is sensitive. Patients opt in, only the minimum data is stored, and access is logged, in line with India's DPDP Act.
+
+### What decides the cost of a WhatsApp chatbot for your business
+URL: https://www.allyhive.in/resources/whatsapp-chatbot-cost-factors/
+Two WhatsApp chatbot quotes can differ a lot, and the reason is usually what each one actually includes. These five things decide the cost.
+## 1. How many questions it must handle
+A bot that answers timings, prices and directions is quick to build. One that takes orders, checks stock or books appointments needs more work, because it has to talk to your other systems.
+## 2. Which systems it connects to
+Connecting to a Google Sheet is simple. Connecting to billing software, a CRM or a booking calendar takes longer, and depends on whether that software has an API or an export.
+## 3. Languages
+Customers in Tamil Nadu write in Tamil, English and Tanglish. A bot that understands all three needs more testing than an English-only bot, and it is worth it.
+## 4. WhatsApp's own message charges
+Meta charges businesses for some kinds of WhatsApp messages through the official WhatsApp Business Platform. These charges are separate from the build cost and change over time, so check Meta's current rate card and ask any vendor to show them as a separate line.
+## 5. Support after launch
+Menus, prices and questions change. Ask what happens when you need an answer updated, and how fast someone responds if the bot stops working.
+When you compare quotes, ask each vendor to list these five points separately. Book a free 30-minute demo and we will scope your bot against them, with a fixed price before any work starts.
+
+### AI voice agents that answer calls in Tamil: what they can and can't do
+URL: https://www.allyhive.in/resources/ai-voice-agent-tamil-calls/
+An AI voice agent picks up your business phone, talks to the caller in Tamil or English, and either answers or passes the call on. Here is where it helps and where it does not.
+## What it does well
+Answering the same questions all day: timings, location, prices, order status. Taking simple bookings and orders. Picking up after hours and during rush time, so no caller hears an unanswered ring.
+## What it should hand over
+Complaints, negotiations, medical or legal questions, and anything the caller is upset about should go to a person. A good voice agent knows when to say, "Let me connect you to our team", and sends you a summary of the call.
+## Accents and mixed language
+Callers switch between Tamil and English in one sentence. Test any voice agent with real callers from your area before you rely on it, and listen to the recordings in the first weeks.
+## Privacy
+Tell callers when a call is answered by AI or recorded, keep recordings only as long as you need them, and limit who can listen to them.
+Want to hear one answer your own business questions? Book a free demo and we will set up a short test call.
+
+### Custom CRM or ready-made software? How a small business can choose
+URL: https://www.allyhive.in/resources/custom-crm-or-ready-made/
+Every growing business reaches the point where leads and customers no longer fit in a notebook or one spreadsheet. The next step is a CRM, and the first question is whether to buy one ready-made or have one built.
+## Ready-made is enough when
+Your process looks like everyone else's: a lead comes in, someone calls, a quote goes out, the deal closes. Popular CRM products handle this well, and you can start this week.
+## A custom CRM pays off when
+Your process is your advantage, or the ready-made tool forces your team to work around it. Examples are follow-ups that depend on your products or seasons, leads arriving on WhatsApp in Tamil, or staff who need a much simpler screen than a big CRM offers.
+## Questions to ask first
+How many people will use it every day? Where do leads come from today? Which reports does the owner actually look at? Who will own the data, and can you export it at any time? The answers usually make the choice obvious.
+## A middle path
+Many businesses keep a ready-made CRM and add small automations around it: WhatsApp alerts for new leads, automatic follow-up reminders and a simple owner dashboard.
+Not sure which fits you? In a free 30-minute call we look at how your leads move today and tell you honestly whether you need custom software at all.
+
+### Automating billing and invoices: where to start
+URL: https://www.allyhive.in/resources/automate-billing-and-invoices/
+Billing is often the most repeated task in a small business: the same invoice format, the same reminders, the same check of who has paid. That makes it a good first thing to automate.
+## Start with the reminders
+Before changing how invoices are made, automate the follow-up. A polite WhatsApp or email reminder before and after the due date, sent automatically, often brings payments in faster without anyone chasing.
+## Then the invoices themselves
+If invoice details already sit in a sheet, order system or CRM, the invoice can be created and sent from there, with the right tax fields, instead of being typed again.
+## Keep your accountant in the loop
+Automation prepares and sends documents; it does not replace your accountant or CA. Have them check the invoice format and tax fields once before you switch on automatic sending.
+## Measure it
+Note how many hours billing takes today and how many days customers take to pay. Check both again after a month.
+Book a free demo and we will look at your current billing steps and suggest the one change that saves the most time.
+
+### How to show up when customers ask ChatGPT, Gemini or Claude
+URL: https://www.allyhive.in/resources/show-up-in-chatgpt-gemini-claude/
+More customers now ask an AI assistant "Which is a good chatbot company in Coimbatore?" instead of searching. The assistant builds its answer from what it can find and trust about your business. Here is how to make that information clear.
+## 1. Make your basic facts identical everywhere
+Use the same business name, address, phone number and hours on your website, Google Business Profile, Facebook, Instagram, LinkedIn and directory listings. Mismatched details make assistants and search engines less sure about you.
+## 2. Say clearly what you do, for whom, and where
+Each service should have its own page that says what it is, who it is for, which areas you serve and how to contact you. Structured data on the page helps machines read the same facts.
+## 3. Earn real reviews and mentions
+Ask happy customers for honest Google reviews, and get listed in respected directories in your industry. Never buy or write fake reviews: it breaks platform rules and can get your profile removed.
+## 4. Answer the questions customers ask
+Write short, helpful articles that answer real questions, such as what a service costs to run or how long it takes. Assistants often draw on pages like these.
+## 5. Know where you can and can't buy ads
+Google Search ads can appear in AI Overviews and AI Mode, and ChatGPT ads can be bought in India through OpenAI's Ads Manager. Claude carries no ads at all, so there the only route is accurate, consistent information about your business.
+Want to know how AI assistants describe your business today? Book a free demo and we will check it with you.
+

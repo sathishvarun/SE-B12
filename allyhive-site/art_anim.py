@@ -203,4 +203,4 @@ CAPTIONS = {"chat": "Chatbot answers a customer in Tamil and books the order",
             "dash": "Your sales chart draws itself from your billing data",
             "web": "Your website, built and live in days",
             "custom": "AI reads a bill and fills in every field",
-            "seo": "Your business shows up first on Google and in AI answers"}
+            "seo": "Found first on Google, in answer boxes and in AI answers"}

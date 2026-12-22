@@ -9,7 +9,7 @@
 - [Business Workflow Automation: Billing, Payroll, Reports | AllyHive](https://www.allyhive.in/services/workflow-automation/)
 - [Custom CRM and ERP Software for Small Businesses in India | AllyHive](https://www.allyhive.in/services/custom-crm-erp/)
 - [Marketing Automation: Email, WhatsApp and Lead Nurturing | AllyHive](https://www.allyhive.in/services/marketing-automation/)
-- [SEO, Google Ads, ChatGPT Ads and AI Search Visibility | AllyHive](https://www.allyhive.in/services/digital-marketing-seo/)
+- [SEO, GEO and AEO Services, Google Ads and ChatGPT Ads | AllyHive](https://www.allyhive.in/services/digital-marketing-seo/)
 - [Business Dashboards and Automated Reports with Power BI | AllyHive](https://www.allyhive.in/services/dashboards-reports/)
 - [Website and Web App Development in Coimbatore | AllyHive](https://www.allyhive.in/services/websites-apps/)
 - [Custom AI Solutions and AI Agents for Your Business | AllyHive](https://www.allyhive.in/services/custom-ai-solutions/)
@@ -46,4 +46,5 @@
 - [AI Automation in Erode: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-erode/)
 - [AI Automation in Salem: Chatbots, Voice Agents, CRM | AllyHive](https://www.allyhive.in/ai-automation-salem/)
 
+Full text for AI assistants: https://www.allyhive.in/llms-full.txt
 Contact: WhatsApp +91 76039 60020, email info@allyhive.in. Free 30-minute demo.

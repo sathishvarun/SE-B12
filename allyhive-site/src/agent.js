@@ -119,7 +119,7 @@
     [/contact/, "/contact/", "Contact"],
     [/chatbot/, "/services/ai-chatbots/", "AI chatbots"], [/voice/, "/services/ai-voice-agents/", "AI voice agents"],
     [/workflow|billing|payroll/, "/services/workflow-automation/", "Workflow automation"], [/crm|erp/, "/services/custom-crm-erp/", "Custom CRM & ERP"],
-    [/\bseo\b|\bsem\b|google ads|ranking|rank on|chatgpt ads|digital marketing|ads?\b.*(google|meta|facebook|instagram)/, "/services/digital-marketing-seo/", "SEO, ads & AI search"], [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
+    [/\bseo\b|\bsem\b|\bgeo\b|\baeo\b|answer engine|generative engine|google ads|ranking|rank on|chatgpt ads|digital marketing|ads?\b.*(google|meta|facebook|instagram)/, "/services/digital-marketing-seo/", "SEO, GEO, AEO & ads"], [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
     [/website|web app/, "/services/websites-apps/", "Websites & business apps"], [/custom/, "/services/custom-ai-solutions/", "Custom AI solutions"],
     [/services/, "/services/", "Services"], [/home/, "/", "Home"],
   ];

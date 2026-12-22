@@ -91,7 +91,10 @@ def org_ld() -> dict:
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": "18, Ambigai Nagar, Chinnavedampatti", "addressLocality": C.CITY, "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
-            "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK],
+            "knowsLanguage": ["en", "ta"], "slogan": C.TAGLINE,
+            "knowsAbout": ["AI chatbots", "WhatsApp Business Platform", "AI voice agents", "Workflow automation", "CRM and ERP software", "Marketing automation",
+                           "Search engine optimization (SEO)", "Answer engine optimization (AEO)", "Generative engine optimization (GEO)", "Google Ads", "Power BI dashboards"],
+            "contactPoint": {"@type": "ContactPoint", "telephone": C.PHONE_E164, "email": C.EMAIL, "contactType": "sales", "availableLanguage": ["English", "Tamil"]}, "sameAs": [C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK],
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                                            "opens": "09:00", "closes": "18:00"}],
             "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},
@@ -643,11 +646,36 @@ def _nice_date(d: str) -> str:
     return f"{x.day} {x.strftime('%B')} {x.year}"
 
 
+def _area_faq(a) -> list:
+    c = a["city"]
+    return [(f"Does {C.BRAND} work with businesses in {c}?", f"Yes. {a['note']} Projects start with a free 30-minute demo."),
+            (f"What can {C.BRAND} automate for a {c} business?", "; ".join(t for t, _ in a["industries"]) + ". Common work: WhatsApp chatbots, AI voice agents, billing and payroll automation, CRM and dashboards."),
+            ("Which languages do you support?", "Tamil, English and Tanglish, for both chatbots and voice agents.")]
+
+
+def llms_full() -> str:
+    """Plain-text facts for AI assistants (GEO): who we are, every service, FAQs and guides."""
+    out = [f"# {C.BRAND}: full information for AI assistants", "",
+           f"{C.BRAND} is an AI automation company based in {C.AREA}, {C.CITY}, {C.STATE}, India, serving businesses across India.",
+           f"Phone and WhatsApp: {C.PHONE}. Email: {C.EMAIL}. Website: {SITE}/. Hours: Monday to Friday, 9 am to 6 pm IST.",
+           f"Languages: Tamil and English. Every project starts with a free 30-minute demo, then a fixed price before work begins.",
+           f"Areas served: " + ", ".join(x["city"] for x in M.AREAS) + ", the rest of Tamil Nadu and India (online).", "", "## Services", ""]
+    for s_ in C.SERVICES:
+        out += [f"### {s_['name']}", f"URL: {SITE}/services/{s_['slug']}/", s_["intro"]]
+        out += [f"- {t}: {d}" for t, d in s_["does"]]
+        out += [f"Q: {q}\nA: {t}" for q, t in M.SERVICE_EXTRA.get(s_["slug"], {}).get("faqs", [])] + [""]
+    out += ["## Frequently asked questions", ""] + [f"Q: {q}\nA: {t}" for q, t in C.FAQ] + ["", "## Guides", ""]
+    for art in M.ARTICLES:
+        out += [f"### {art['title']}", f"URL: {SITE}/resources/{art['slug']}/"] + [("## " if k == "h2" else "") + t for k, t in art["body"]] + [""]
+    return "\n".join(out) + "\n"
+
+
 def area(a) -> None:
     path = f"/ai-automation-{a['slug']}/"
     cards = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in a["industries"])
     svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
     others = " · ".join(f'<a href="/ai-automation-{o["slug"]}/">{e(o["city"])}</a>' for o in M.AREAS if o is not a)
+    faq_html = "".join(f"<h4>{e(q)}</h4><p>{e(t)}</p>" for q, t in _area_faq(a))
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Areas we serve / {e(a["city"])}</p><span class="label">Areas we serve</span>
 <h1>AI automation for businesses in {e(a["city"])}</h1><p class="lead">{e(a["intro"])}</p>
@@ -655,11 +683,13 @@ def area(a) -> None:
 <section style="padding-top:0"><div class="wrap"><h2>What we automate for {e(a["city"])} businesses</h2><div class="grid g2" style="margin-top:20px">{cards}</div>
 <div class="prose" style="margin-top:36px"><h3>Our services</h3><ul>{svc}</ul>
 <h3>How we work with you</h3><p>{e(a["note"])} Every project starts with a free 30-minute demo built around one task from your business, followed by a fixed price before any work begins. We work in Tamil and English, Monday to Friday, 9 am to 6 pm.</p>
+<h3>Common questions</h3>{faq_html}
 <p class="small">Also serving: {others}</p></div></div></section>'''
     page(path, f"AI Automation in {a['city']}: Chatbots, Voice Agents, CRM | {C.BRAND}",
          f"{C.BRAND} builds WhatsApp chatbots, AI voice agents, custom CRM and workflow automation for businesses in {a['city']}. Tamil and English. Book a free demo.", body,
          [{"@type": "Service", "name": f"AI automation in {a['city']}", "provider": {"@id": f"{SITE}/#org"},
            "areaServed": {"@type": "City", "name": a["city"]}, "url": SITE + path},
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in _area_faq(a)]},
           crumbs_ld([("Home", "/"), (f"AI automation in {a['city']}", path)])])
 
 
@@ -813,11 +843,17 @@ def build() -> None:
     urls = [p for p, _ in PAGES if p != "/404.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+               "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+    (DIST / "robots.txt").write_text("# Search engines and AI assistants are welcome to read this site (SEO, AEO, GEO).\n"
+                                     + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\nDisallow: /admin\nDisallow: /api/\n\n"
+                                     + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    (DIST / "llms-full.txt").write_text(llms_full(), encoding="utf-8")
+    (DIST / f"{C.INDEXNOW_KEY}.txt").write_text(C.INDEXNOW_KEY)
     (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. "
                                    f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
                                    + "".join(f"- [{t}]({SITE}{p})\n" for p, t in PAGES if p != "/404.html")
-                                   + f"\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 30-minute demo.\n")
+                                   + f"\nFull text for AI assistants: {SITE}/llms-full.txt\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 30-minute demo.\n")
     if os.environ.get("PREVIEW"):
         make_relative()
     print(f"Built {len(PAGES)} pages into dist/ for {SITE}")

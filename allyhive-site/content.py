@@ -130,19 +130,19 @@ SERVICES = [
      "after": ["Every lead followed up within minutes", "Messages based on what each person did", "A clear report of cost per customer"],
      "fit": ["Education and coaching", "Real estate", "B2B suppliers and manufacturers", "Retail with repeat customers"],
      "proof": ("skcrm", "SK Mini Mart CRM scores every lead as MQL or SQL and replies on WhatsApp and email by itself.")},
-    {"slug": "digital-marketing-seo", "bot": "seo", "name": "SEO, ads & AI search",
-     "short": "Get found on Google Maps, Google Search and in ChatGPT and Gemini answers, with every lead tracked.",
-     "title": "SEO, Google Ads, ChatGPT Ads and AI Search Visibility",
-     "desc": "AllyHive runs local SEO, Google Business Profile, Google Ads, Meta ads, ChatGPT ads and AI search visibility for businesses in Coimbatore and Tamil Nadu, with tracking that shows which channel brought each lead.",
-     "h1": "Be the business customers find first, on Google and in AI answers",
-     "intro": ("Customers now find businesses three ways: Google Maps, Google Search, and AI assistants such as ChatGPT and Gemini. "
-               "We set up all three, run paid ads where they pay back, and track every enquiry to the channel that brought it, "
-               "so you spend only on what works."),
-     "does": [("Local SEO and Google Business Profile", "The right categories, services, photos, posts and reviews so you show up in the Google Maps results near your customers. We check your rank across your area every month."),
-              ("Website SEO", "Fast pages, structured data, helpful articles and city pages written for what your customers actually search."),
+    {"slug": "digital-marketing-seo", "bot": "seo", "name": "SEO, GEO, AEO & ads",
+     "short": "Get found on Google, in voice and answer boxes, and in ChatGPT, Gemini and Claude answers, with every lead tracked.",
+     "title": "SEO, GEO and AEO Services, Google Ads and ChatGPT Ads",
+     "desc": "AllyHive does SEO, GEO (generative engine optimization) and AEO (answer engine optimization), plus Google, Meta and ChatGPT ads, for businesses in Coimbatore and Tamil Nadu, with tracking for every lead.",
+     "h1": "Be the business customers find first: on Google, in answers and in AI",
+     "intro": ("Customers find businesses in three ways now: search results and Google Maps (SEO), direct answers in Google, voice assistants and answer boxes (AEO), "
+               "and recommendations from AI assistants such as ChatGPT, Gemini and Claude (GEO). We work on all three, run paid ads where they pay back, "
+               "and track every enquiry to the channel that brought it."),
+     "does": [("SEO: search and Google Maps", "Google Business Profile, local rankings across your area, fast pages, structured data, city pages and helpful articles written for what your customers search."),
+              ("AEO: answer engine optimization", "Short, direct answers to the questions customers ask, with FAQ markup, so Google answer boxes, AI Overviews and voice assistants can quote you."),
+              ("GEO: generative engine optimization", "Clear, consistent facts about your business on your site, listings and profiles, plus AI-readable files such as llms.txt, so ChatGPT, Gemini, Claude and Perplexity describe and recommend you accurately."),
               ("Paid ads: Google, Meta and ChatGPT", "Google Search ads (which can also appear in AI Overviews and AI Mode), Facebook and Instagram ads, and ChatGPT ads where they fit your budget."),
-              ("AI search visibility", "Clear facts about your business across your website, listings and profiles, so assistants like ChatGPT, Gemini and Claude can describe and recommend you accurately."),
-              ("Tracking and monthly reports", "Every link and ad is tagged, so each enquiry shows the channel it came from. One report each month: leads, cost per lead and rankings.")],
+              ("Tracking and monthly reports", "Every link and ad is tagged, so each enquiry shows its channel. One report each month: leads, cost per lead, rankings and how AI assistants describe you.")],
      "before": ["Not on Google Maps for your own area", "Ads running, but no idea which brings customers", "AI assistants don't know your business exists"],
      "after": ["Ranked in the map results around your shop", "Cost per lead for every channel", "Your business described correctly in AI answers"],
      "fit": ["Shops, clinics and restaurants", "Coaching centres and colleges", "Manufacturers and B2B suppliers", "New businesses launching"],
@@ -663,3 +663,6 @@ LAUNCH = {
         ]),
     ],
 }
+
+# IndexNow (Bing, Yandex and others; Bing feeds ChatGPT search and Copilot): public key, served at /<key>.txt
+INDEXNOW_KEY = "2f12be5f296ec3d923e69b644c0f5dba"
