@@ -24,7 +24,7 @@ echo "  2) Email (thank-you emails + email alerts) from your Google Workspace ma
 read -rp "Type 1 or 2: " CHOICE
 case "$CHOICE" in
   1)
-    read -rp "Your WhatsApp number with country code, digits only [919500130111]: " PH; PH="${PH:-919500130111}"
+    read -rp "Your WhatsApp number with country code, digits only [917603960020]: " PH; PH="${PH:-917603960020}"
     read -rsp "CallMeBot API key (not shown): " KEY; echo
     [ -n "$KEY" ] || { echo "No key typed. Nothing changed."; exit 1; }
     setenv CALLMEBOT_PHONE "$PH" CALLMEBOT_APIKEY "$KEY"; unset KEY ;;
