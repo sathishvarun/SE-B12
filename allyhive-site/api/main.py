@@ -252,7 +252,7 @@ def place_problem(lead: "Lead", need: bool):
     elif len(lead.district) < 2 or not checks.NAME_RE.match(lead.district):
         return "district", "Please enter your city or town."
     if need and (len(lead.area) < 2 or re.search(r"[<>{}\[\]=`|\\]", lead.area)):
-        return "area", "Please enter your area or locality, like Ganapathy."
+        return "area", "Please enter your area or locality, like Chinnavedampatti."
     return None
 
 

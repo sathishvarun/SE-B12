@@ -131,10 +131,10 @@
   /* ---------------- lead forms: demo (in the assistant), contact page, feedback page ----------------
      Details go to our own server (/api/leads), which saves them and alerts the owner by email and WhatsApp.
      If the server can't be reached, the visitor gets a one-tap WhatsApp message with the same details instead. */
-  const FD = {"services":["AI chatbots","AI voice agents","Workflow automation","Custom CRM & ERP","Marketing automation","Dashboards & reports","Websites & business apps","Custom AI solutions","Not sure yet"],"wa":"919500130111","other":"Other / not listed","checks":{"typos":{"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmal.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","gmail.in":"gmail.com","gnail.com":"gmail.com","gmaill.com":"gmail.com","gmail.comm":"gmail.com","gmali.com":"gmail.com","gemail.com":"gmail.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahooo.com":"yahoo.com","yahoo.con":"yahoo.com","yhoo.com":"yahoo.com","yahoo.co.i":"yahoo.co.in","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmail.co":"hotmail.com","outlok.com":"outlook.com","outlook.co":"outlook.com","outllok.com":"outlook.com","rediffmial.com":"rediffmail.com","rediff.com":"rediffmail.com","icloud.co":"icloud.com","iclod.com":"icloud.com"},"disposable":["10minutemail.com","10minutemail.net","burnermail.io","discard.email","dispostable.com","emailondeck.com","fakeinbox.com","fakemail.net","getnada.com","guerrillamail.com","guerrillamail.info","inboxkitten.com","mail.tm","maildrop.cc","mailinator.com","mailnesia.com","mailpoof.com","mintemail.com","moakt.com","mohmal.com","nada.email","sharklasers.com","spamgourmet.com","temp-mail.io","temp-mail.org","tempinbox.com","tempmail.com","tempmail.net","tempmailo.com","throwawaymail.com","tmail.ws","trashmail.com","yopmail.com","yopmail.net"],"dummyDomains":["abc.com","asdf.com","demo.com","domain.com","email.test","example.com","example.in","example.org","noemail.com","none.com","qwerty.com","sample.com","test.com","test.in","xyz.com"],"dummyLocal":["abc","asdf","dummy","fake","na","no","noemail","none","qwerty","sample","test","testing","xyz"]}};                       // build.py puts the services, states and districts here
+  const FD = {"services":["AI chatbots","AI voice agents","Workflow automation","Custom CRM & ERP","Marketing automation","Dashboards & reports","Websites & business apps","Custom AI solutions","Not sure yet"],"wa":"917603960020","other":"Other / not listed","checks":{"typos":{"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmal.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","gmail.in":"gmail.com","gnail.com":"gmail.com","gmaill.com":"gmail.com","gmail.comm":"gmail.com","gmali.com":"gmail.com","gemail.com":"gmail.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahooo.com":"yahoo.com","yahoo.con":"yahoo.com","yhoo.com":"yahoo.com","yahoo.co.i":"yahoo.co.in","hotmial.com":"hotmail.com","hotmai.com":"hotmail.com","hotmail.co":"hotmail.com","outlok.com":"outlook.com","outlook.co":"outlook.com","outllok.com":"outlook.com","rediffmial.com":"rediffmail.com","rediff.com":"rediffmail.com","icloud.co":"icloud.com","iclod.com":"icloud.com"},"disposable":["10minutemail.com","10minutemail.net","burnermail.io","discard.email","dispostable.com","emailondeck.com","fakeinbox.com","fakemail.net","getnada.com","guerrillamail.com","guerrillamail.info","inboxkitten.com","mail.tm","maildrop.cc","mailinator.com","mailnesia.com","mailpoof.com","mintemail.com","moakt.com","mohmal.com","nada.email","sharklasers.com","spamgourmet.com","temp-mail.io","temp-mail.org","tempinbox.com","tempmail.com","tempmail.net","tempmailo.com","throwawaymail.com","tmail.ws","trashmail.com","yopmail.com","yopmail.net"],"dummyDomains":["abc.com","asdf.com","demo.com","domain.com","email.test","example.com","example.in","example.org","noemail.com","none.com","qwerty.com","sample.com","test.com","test.in","xyz.com"],"dummyLocal":["abc","asdf","dummy","fake","na","no","noemail","none","qwerty","sample","test","testing","xyz"]}};                       // build.py puts the services, states and districts here
   const LS = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
   const done = () => { try { return LS && LS.getItem("ah_sent"); } catch (e) { return null; } };
-  const WA_NO = (FD && FD.wa) || "919500130111";
+  const WA_NO = (FD && FD.wa) || "917603960020";
   const API = PREVIEW ? null : "/api/leads";
   const FIELD_MSG = {
     first_name: "Please enter your first name.", email: "Please enter a valid email, like name@gmail.com.",
@@ -231,7 +231,7 @@
       if (india) sS.value = "Tamil Nadu";
       dW.hidden = !india; cityW.hidden = india;
       cityW.querySelector("input").value = "";
-      aW.querySelector("input").placeholder = india ? "For example: Ganapathy" : "For example: Al Barsha";
+      aW.querySelector("input").placeholder = india ? "For example: Chinnavedampatti" : "For example: Al Barsha";
       fillDistricts();
       form.dispatchEvent(new CustomEvent("countrychange", { detail: code }));
     };
@@ -686,7 +686,7 @@
     if (!q) return;
     me(q);
     const g = guard(q); if (g) return bot(g);
-    try { await load(); } catch { return bot(`Sorry, I couldn't load my notes. You can reach us on WhatsApp at ${KB ? KB.phone : "+91 95001 30111"}.`); }
+    try { await load(); } catch { return bot(`Sorry, I couldn't load my notes. You can reach us on WhatsApp at ${KB ? KB.phone : "+91 76039 60020"}.`); }
     if (flow && !/^(stop|cancel|exit)$/i.test(q)) return savingsStep(q);
     if (flow) { flow = null; return bot("No problem, cancelled. What else can I help with?"); }
     const intent = route(q);

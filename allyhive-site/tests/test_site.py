@@ -25,7 +25,7 @@ import content_more as M  # noqa: E402
 REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/"}          # tiny pages that only point to the new address
 PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
-WA = "https://wa.me/919500130111?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
+WA = "https://wa.me/917603960020?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
 
 
 def text_of(path):
@@ -153,7 +153,7 @@ def test_every_demo_button_opens_whatsapp(path):
 def test_contact_details_everywhere():
     for path in PAGES:
         h = text_of(path)
-        assert C.EMAIL in h and "+91 95001 30111" in h and "/privacy-policy/" in h and C.PORTFOLIO in h, path
+        assert C.EMAIL in h and "+91 76039 60020" in h and "/privacy-policy/" in h and C.PORTFOLIO in h, path
 
 
 def test_privacy_policy_covers_the_law():
@@ -302,7 +302,7 @@ def fill_about(scope, first="Priya", last="Raman", email="priya.raman@gmail.com"
     scope.locator('[name="email"]').fill(email)
 
 
-def fill_place(scope, country="IN", state="Tamil Nadu", district="Coimbatore", city="", area="Ganapathy", phone="94432 18765"):
+def fill_place(scope, country="IN", state="Tamil Nadu", district="Coimbatore", city="", area="Chinnavedampatti", phone="94432 18765"):
     scope.locator('[name="country"]').select_option(country)
     if state:
         scope.locator('[name="state"]').select_option(state)
@@ -360,7 +360,7 @@ def test_assistant_opens_with_the_demo_form_and_saves_it(browser, base, data_dir
     assert len(rows) == before + 1
     r = rows[-1]
     assert (r["kind"], r["first_name"], r["last_name"], r["email"], r["phone"], r["country"], r["state"], r["district"], r["area"]) == \
-        ("demo", "Priya", "Raman", "priya.raman@gmail.com", "+919443218765", "IN", "Tamil Nadu", "Coimbatore", "Ganapathy")
+        ("demo", "Priya", "Raman", "priya.raman@gmail.com", "+919443218765", "IN", "Tamil Nadu", "Coimbatore", "Chinnavedampatti")
     assert r["interest"] == "AI chatbots, Custom CRM & ERP" and r["page"] == "/"
     page.click(".ask-x"); page.click(".ask-launch")                         # not asked twice in the same visit
     assert not page.locator(".ask-panel .lf-demo").count() and "Welcome back" in page.inner_text(".ask-log")
@@ -421,8 +421,8 @@ def test_if_the_server_is_down_the_details_go_on_whatsapp(browser, base):
     m = page.locator(".msg.bot", has_text="couldn't reach our server")
     from urllib.parse import unquote
     href = unquote(m.locator("a.msg-btn.primary").get_attribute("href"))
-    assert href.startswith("https://wa.me/919500130111?text=") and "Priya Raman" in href and "AI voice agents" in href
-    assert "Ganapathy, Coimbatore, Tamil Nadu, India" in href and "Phone: +91 94432 18765" in href
+    assert href.startswith("https://wa.me/917603960020?text=") and "Priya Raman" in href and "AI voice agents" in href
+    assert "Chinnavedampatti, Coimbatore, Tamil Nadu, India" in href and "Phone: +91 94432 18765" in href
     assert [e for e in errors if "api/leads" not in e and "ERR_FAILED" not in e] == []
 
 

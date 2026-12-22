@@ -134,7 +134,7 @@
   const FD = "__FORM_DATA__";                       // build.py puts the services, states and districts here
   const LS = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
   const done = () => { try { return LS && LS.getItem("ah_sent"); } catch (e) { return null; } };
-  const WA_NO = (FD && FD.wa) || "919500130111";
+  const WA_NO = (FD && FD.wa) || "917603960020";
   const API = PREVIEW ? null : "/api/leads";
   const FIELD_MSG = {
     first_name: "Please enter your first name.", email: "Please enter a valid email, like name@gmail.com.",
@@ -231,7 +231,7 @@
       if (india) sS.value = "Tamil Nadu";
       dW.hidden = !india; cityW.hidden = india;
       cityW.querySelector("input").value = "";
-      aW.querySelector("input").placeholder = india ? "For example: Ganapathy" : "For example: Al Barsha";
+      aW.querySelector("input").placeholder = india ? "For example: Chinnavedampatti" : "For example: Al Barsha";
       fillDistricts();
       form.dispatchEvent(new CustomEvent("countrychange", { detail: code }));
     };
@@ -686,7 +686,7 @@
     if (!q) return;
     me(q);
     const g = guard(q); if (g) return bot(g);
-    try { await load(); } catch { return bot(`Sorry, I couldn't load my notes. You can reach us on WhatsApp at ${KB ? KB.phone : "+91 95001 30111"}.`); }
+    try { await load(); } catch { return bot(`Sorry, I couldn't load my notes. You can reach us on WhatsApp at ${KB ? KB.phone : "+91 76039 60020"}.`); }
     if (flow && !/^(stop|cancel|exit)$/i.test(q)) return savingsStep(q);
     if (flow) { flow = null; return bot("No problem, cancelled. What else can I help with?"); }
     const intent = route(q);

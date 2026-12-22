@@ -21,7 +21,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_PASSWORD_HASH", make("correct horse battery"))
     monkeypatch.setenv("SMTP_HOST", "smtp.test"); monkeypatch.setenv("SMTP_USER", "u@test.in"); monkeypatch.setenv("SMTP_PASSWORD", "x")
     monkeypatch.setenv("MAIL_FROM", "AllyHive <hello@allyhive.in>"); monkeypatch.setenv("NOTIFY_EMAIL", "owner@test.in")
-    monkeypatch.setenv("CALLMEBOT_PHONE", "919500130111"); monkeypatch.setenv("CALLMEBOT_APIKEY", "123")
+    monkeypatch.setenv("CALLMEBOT_PHONE", "917603960020"); monkeypatch.setenv("CALLMEBOT_APIKEY", "123")
     import api
     for m in ("main", "notify", "admin", "security"):                 # fresh copies, so settings and counters start clean
         sys.modules.pop("api." + m, None)
@@ -40,7 +40,7 @@ def env(tmp_path, monkeypatch):
 
 
 GOOD = {"kind": "demo", "first_name": "Priya", "last_name": "Raman", "email": "priya.raman@gmail.com", "phone": "94432 18765",
-        "country": "IN", "state": "Tamil Nadu", "district": "Coimbatore", "area": "Ganapathy", "phone_country": "IN", "interest": ["AI chatbots", "Custom CRM & ERP"], "message": "We answer 100 WhatsApp enquiries a day.",
+        "country": "IN", "state": "Tamil Nadu", "district": "Coimbatore", "area": "Chinnavedampatti", "phone_country": "IN", "interest": ["AI chatbots", "Custom CRM & ERP"], "message": "We answer 100 WhatsApp enquiries a day.",
         "consent": True, "page": "/", "website": "", "elapsed_ms": 9000}
 H = {"Origin": "https://allyhive.in", "Content-Type": "application/json"}
 

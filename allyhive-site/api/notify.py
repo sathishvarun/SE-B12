@@ -112,7 +112,7 @@ def owner_html(lead) -> str:
 def visitor_html(lead) -> str:
     name = e(lead.get("first_name") or "there")
     quote = QUOTES[lead["id"] % len(QUOTES)]
-    wa = f"https://wa.me/{_env('OWNER_WHATSAPP', '919500130111')}?text=" + urllib.parse.quote(f"Hi AllyHive, about my request {ref(lead)}")
+    wa = f"https://wa.me/{_env('OWNER_WHATSAPP', '917603960020')}?text=" + urllib.parse.quote(f"Hi AllyHive, about my request {ref(lead)}")
     if lead["kind"] == "feedback":
         body = "Thank you for your feedback. We read every message, and it helps us make AllyHive better for everyone."
     else:
