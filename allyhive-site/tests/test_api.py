@@ -477,28 +477,29 @@ def test_ai_assistant_and_directory_sources(env):
     assert got == ["chatgpt", "gemini", "claude", "perplexity", "justdial"]
 
 
-def test_leads_are_pushed_to_crm_signed(env, monkeypatch):
-    import hashlib
-    import hmac
-    import json as _j
+def test_utm_tags_saved_cleaned_and_signed_to_crm(env, monkeypatch):
     c, main, sent = env
-    notify = sys.modules["api.notify"]
-    got = []
+    r = post(c, {**GOOD, "source": "google", "utm_source": "Google", "utm_medium": "cpc", "utm_campaign": "AI Launch 2027",
+                 "utm_term": "ai automation", "utm_content": "banner_01<script>"})
+    assert r.status_code == 200
+    row = main.db().execute("SELECT utm_source, utm_medium, utm_campaign, utm_term, utm_content FROM leads ORDER BY id DESC").fetchone()
+    assert tuple(row) == ("google", "cpc", "ai_launch_2027", "ai_automation", "banner_01script")
+    import hashlib, hmac, json
+    import api.notify as notify
+    seen = {}
 
     class R:
         status = 200
         def __enter__(self): return self
         def __exit__(self, *a): return False
 
-    def fake_urlopen(req, timeout=20):
-        got.append(req)
+    def fake_open(req, timeout=20):
+        seen["sig"], seen["body"] = req.headers.get("X-allyhive-signature"), req.data
         return R()
-    monkeypatch.setenv("CRM_INTAKE_URL", "https://crm.allyhive.in/api/intake")
-    monkeypatch.setenv("CRM_INTAKE_SECRET", "s3")
-    monkeypatch.setattr(notify.urllib.request, "urlopen", fake_urlopen)
-    post(c, {**GOOD, "source": "instagram"})
-    req = [r for r in got if "crm.allyhive.in" in r.full_url][0]
-    body = req.data
-    assert req.headers["X-allyhive-signature"] == "sha256=" + hmac.new(b"s3", body, hashlib.sha256).hexdigest()
-    d = _j.loads(body)
-    assert d["email"] == "priya.raman@gmail.com" and d["source"] == "instagram" and d["ref"] == "AH-00001" and d["city"] == "Coimbatore"
+    monkeypatch.setenv("WEBHOOK_URL", "https://crm.example.in/webhooks/intake/allyhive")
+    monkeypatch.setenv("WEBHOOK_SECRET", "s3cret")
+    monkeypatch.setattr(notify.urllib.request, "urlopen", fake_open)
+    lead = dict(main.db().execute("SELECT * FROM leads ORDER BY id DESC").fetchone())
+    assert notify.webhook(lead)
+    assert seen["sig"] == "sha256=" + hmac.new(b"s3cret", seen["body"], hashlib.sha256).hexdigest()
+    assert json.loads(seen["body"])["utm_campaign"] == "ai_launch_2027"

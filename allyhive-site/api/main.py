@@ -80,7 +80,8 @@ def init_db() -> None:
         con.execute("""CREATE TABLE IF NOT EXISTS events (day TEXT NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL,
             count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, name, path))""")
         cols = {r[1] for r in con.execute("PRAGMA table_info(leads)")}
-        for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT"), ("source", "TEXT")):
+        for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT"), ("source", "TEXT"),
+                          ("utm_source", "TEXT"), ("utm_medium", "TEXT"), ("utm_campaign", "TEXT"), ("utm_term", "TEXT"), ("utm_content", "TEXT")):
             if col not in cols:                           # older database: add the new columns
                 con.execute(f"ALTER TABLE leads ADD COLUMN {col} {kind}")
 
@@ -114,6 +115,17 @@ class Lead(BaseModel):
     website: str = Field("", max_length=200)          # honeypot: people never see it, bots fill it in
     elapsed_ms: int = Field(0, ge=0)                  # time spent on the form; bots submit instantly
     source: str = Field("", max_length=20, validate_default=True)  # facebook, instagram, linkedin, google ... (see SOURCES)
+    # the five UTM tags of the link the visitor came in on (small letters, digits, _ . -)
+    utm_source: str = Field("", max_length=60)
+    utm_medium: str = Field("", max_length=60)
+    utm_campaign: str = Field("", max_length=60)
+    utm_term: str = Field("", max_length=60)
+    utm_content: str = Field("", max_length=60)
+
+    @field_validator("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", mode="before")
+    @classmethod
+    def _utm(cls, v):
+        return re.sub(r"[^a-z0-9_.\-]", "", str(v or "").strip().lower().replace(" ", "_"))[:60]
 
     @field_validator("source", mode="before")
     @classmethod
@@ -389,10 +401,12 @@ async def create_lead(request: Request, background: BackgroundTasks):
         if dup:
             return {"ok": True, "id": dup["id"], "ref": f"AH-{dup['id']:05d}"}
     with closing(db()) as con, con:
-        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash, source)
-                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash, source,
+                             utm_source, utm_medium, utm_campaign, utm_term, utm_content)
+                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                           (now, lead.kind, lead.first_name, lead.last_name, lead.email, lead.phone, lead.country, lead.state, lead.district, lead.area,
-                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source))
+                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source,
+                           lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_term, lead.utm_content))
         lead_id = cur.lastrowid
     background.add_task(notify.send_all, lead_id)
     page = lead.page if re.fullmatch(r"/[a-z0-9\-/]{0,118}", lead.page or "") else "/other"

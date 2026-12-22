@@ -372,6 +372,7 @@
       message: val(form, "message"), rating: Number((form.querySelector('[name="rating"]:checked') || {}).value) || null,
       consent: !!(form.querySelector('[name="consent"]') || {}).checked, page: location.pathname.slice(0, 120),
       website: val(form, "website"), elapsed_ms: Date.now() - started, source: window.__allyhiveSource || "",
+      ...(window.__allyhiveUtm || {}),
     };
   }
   function waFallback(d) {
@@ -772,6 +773,19 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tag); else tag();
   }
   window.__allyhiveSource = src;
+  // the five UTM tags of the link the visitor came in on (utm_source … utm_content); they ride along in this site's own links too
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+  const utm = {};
+  try { const q = new URLSearchParams(location.search); UTM_KEYS.forEach((k) => { const v = (q.get(k) || "").toLowerCase().replace(/[^a-z0-9_.\- ]/g, "").trim().replace(/ +/g, "_").slice(0, 60); if (v) utm[k] = v; }); } catch (_) {}
+  window.__allyhiveUtm = utm;
+  if (Object.keys(utm).length) {
+    const carry = () => document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const h = a.getAttribute("href"); if (/[?&]utm_/.test(h) || /\.(pdf|png|jpg|svg|txt|xml)(#|$)/.test(h)) return;
+      const [path, hash] = h.split("#"); const extra = UTM_KEYS.filter((k) => utm[k]).map((k) => k + "=" + encodeURIComponent(utm[k])).join("&");
+      a.setAttribute("href", path + (path.includes("?") ? "&" : "?") + extra + (hash !== undefined ? "#" + hash : ""));
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", carry); else carry();
+  }
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest && ev.target.closest("a, button");
     if (!a) return;
