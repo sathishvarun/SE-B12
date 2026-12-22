@@ -712,3 +712,12 @@ def test_no_github_mention_on_public_site():
             if "/fonts/" in f:  # third-party font licence files must stay as published
                 continue
             assert "github" not in open(f, encoding="utf-8", errors="ignore").read().lower(), f
+
+
+def test_social_pages_linked_in_footer_and_schema():
+    for p in ("", "about", "contact", "ta"):
+        h = (DIST / p / "index.html").read_text() if p else (DIST / "index.html").read_text()
+        for u in (C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK):
+            assert h.count(u) >= 1, (p, u)
+    h = (DIST / "index.html").read_text()
+    assert '"sameAs": ["https://www.linkedin.com/company/allyhive/", "https://www.instagram.com/allyhive.in/"' in h

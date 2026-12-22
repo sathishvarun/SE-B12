@@ -27,6 +27,8 @@ STATE = "Tamil Nadu"
 PORTFOLIO = "https://www.sathishsakthivel.tech"
 LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's personal profile: NOT shown on the site
 COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive company page
+COMPANY_INSTAGRAM = "https://www.instagram.com/allyhive.in/"
+COMPANY_FACEBOOK = "https://www.facebook.com/profile.php?id=61598044312881"
 EMAIL_FOUNDER = "sathish@allyhive.in"   # the only personal contact shown on the site
 UPDATED = "17 December 2026"
 
