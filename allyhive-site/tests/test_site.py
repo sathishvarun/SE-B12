@@ -153,7 +153,7 @@ def test_every_demo_button_opens_whatsapp(path):
 def test_contact_details_everywhere():
     for path in PAGES:
         h = text_of(path)
-        assert C.EMAIL in h and "+91 76039 60020" in h and "/privacy-policy/" in h and C.PORTFOLIO in h, path
+        assert C.EMAIL in h and "+91 76039 60020" in h and "/privacy-policy/" in h, path
 
 
 def test_privacy_policy_covers_the_law():
@@ -353,7 +353,7 @@ def test_assistant_opens_with_the_demo_form_and_saves_it(browser, base, data_dir
     f.locator('[name="message"]').fill("We answer 100 WhatsApp enquiries a day")
     f.locator('[name="consent"]').check()
     f.locator("button.lf-send", has_text="Send my request").click()
-    page.wait_for_selector(".msg.bot >> text=has reached Sathish")
+    page.wait_for_selector(".msg.bot >> text=has reached our team")
     assert "+91 94432 18765" in page.inner_text(".ask-log")
     assert page.locator("#ask-in").is_visible() and page.locator(".ask-chips").is_visible()   # now the chat opens
     rows = leads(data_dir)
@@ -384,7 +384,7 @@ def test_visitor_from_another_country(browser, base, data_dir):
     f.locator(".lf-next:visible").click()
     f.locator(".lf-pill", has_text="AI voice agents").click(); f.locator('[name="consent"]').check()
     f.locator("button.lf-send", has_text="Send my request").click()
-    page.wait_for_selector(".msg.bot >> text=has reached Sathish")
+    page.wait_for_selector(".msg.bot >> text=has reached our team")
     r = leads(data_dir)[-1]
     assert (r["country"], r["state"], r["district"], r["area"], r["phone"]) == ("AE", "Dubai", "Dubai", "Al Barsha", "+971501234567")
     assert errors == []

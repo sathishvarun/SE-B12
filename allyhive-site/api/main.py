@@ -306,7 +306,7 @@ def verify_email(lead_id: int, token: str):
             con.execute("UPDATE leads SET email_verified=1 WHERE id=?", (lead_id,))
     page = VERIFIED_PAGE.format(title="Email confirmed" if ok else "Link not valid", icon="✓" if ok else "!",
                                 color="#2e7d32" if ok else "#b42318",
-                                text=(f"Thank you{', ' + html.escape(row['first_name']) if row['first_name'] else ''}. Your email is confirmed and Sathish will be in touch soon."
+                                text=(f"Thank you{', ' + html.escape(row['first_name']) if row['first_name'] else ''}. Your email is confirmed and the AllyHive team will be in touch soon."
                                       if ok else "This confirmation link is not valid or has expired. You can always message us on WhatsApp."))
     return HTMLResponse(page, status_code=200 if ok else 400,
                         headers={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"})

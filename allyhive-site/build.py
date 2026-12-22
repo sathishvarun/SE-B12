@@ -71,8 +71,8 @@ def footer() -> str:
             f'<p>AI automation for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
-            f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About the founder</a></li>'
-            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li><li><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder\'s portfolio ↗</a></li></ul></div>'
+            f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About us</a></li>'
+            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
@@ -90,8 +90,7 @@ def org_ld() -> dict:
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": "18, Ambigai Nagar, Chinnavedampatti", "addressLocality": C.CITY, "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
-            "founder": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO, "sameAs": [C.PORTFOLIO]},
-            "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK, C.PORTFOLIO],
+            "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK],
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                                            "opens": "09:00", "closes": "17:00"}],
             "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},
@@ -221,7 +220,7 @@ def home() -> None:
   </div></div></section>
 <section style="padding-top:0" aria-labelledby="work-h"><div class="wrap"><div class="sec-head"><span class="label">Our work</span><h2 id="work-h">Projects that are live and open for you to try</h2>
 <p>Every product below is running today on our own servers. Open one, use it, and judge for yourself.</p></div><div class="grid g4">{work}</div>
-<p class="cta-row" style="margin-top:22px"><a class="btn btn-line" href="/work/">See all projects</a><a class="btn btn-line" href="{C.PORTFOLIO}" target="_blank" rel="noopener">Founder's portfolio ↗</a></p></div></section>
+<p class="cta-row" style="margin-top:22px"><a class="btn btn-line" href="/work/">See all projects</a></p></div></section>
 <section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">How we work</span><h2 id="how-h">From free demo to done in weeks</h2>
 <p>No long contracts and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
 {owner_questions()}
@@ -230,9 +229,9 @@ def home() -> None:
 <section style="padding-top:0" aria-label="Why AllyHive"><div class="wrap"><div class="band">{impact}</div>{testimonials()}</div></section>
 <section style="padding-top:0" aria-labelledby="roi-t"><div class="wrap"><div class="roi-teaser"><div><span class="label">ROI calculator</span><h2 id="roi-t">How much is manual work costing you?</h2>
 <p>Three people spending two hours a day on manual work costs about ₹23,400 a month. Put in your own numbers.</p></div><a class="btn btn-dark" href="/roi-calculator/">Calculate my savings</a></div></div></section>
-<section aria-label="Founder" style="padding-top:0"><div class="wrap"><div class="founder">{logo("mark")}<div><span class="label">Founder</span><h2 style="margin-top:10px">{C.FOUNDER}</h2>
-<p>I build every AllyHive product myself, and I bring big-company automation to businesses in {C.CITY}, with AI that speaks Tamil. When you book a demo, you talk to me.</p></div>
-<a class="btn btn-dark" href="/about/">Read my story</a></div></div></section>
+<section aria-label="About AllyHive" style="padding-top:0"><div class="wrap"><div class="founder">{logo("mark")}<div><span class="label">The team</span><h2 style="margin-top:10px">{C.BRAND}</h2>
+<p>We build every AllyHive product ourselves, and we bring big-company automation to businesses in {C.CITY}, with AI that speaks Tamil. When you book a demo, you talk to the people who build it.</p></div>
+<a class="btn btn-dark" href="/about/">Read our story</a></div></div></section>
 <section style="padding-top:0" aria-label="Frequently asked questions"><div class="wrap">{faq_block(C.FAQ[:6])}</div></section>
 {final_cta()}'''
     page("/", f"{C.BRAND} | AI Automation in Coimbatore: Chatbots, Voice Agents, CRM",
@@ -308,7 +307,7 @@ def work() -> None:
 <p class="lead">We don't show mock-ups. Each project below is a working product on our own servers, with real AI agents, secure logins and HTTPS. Open them and try them.</p></div></section>
 <section style="padding-top:0" aria-labelledby="wl-h"><div class="wrap"><h2 class="sr" id="wl-h">Projects</h2><div class="work">{items}</div>
 {testimonials()}
-<p class="note" style="margin-top:28px">Want to see more of the work? Ask us for a walkthrough at <a href="mailto:{C.EMAIL_FOUNDER}">{C.EMAIL_FOUNDER}</a>, or see the live demos on <a href="{C.PORTFOLIO}" target="_blank" rel="noopener">sathishsakthivel.tech ↗</a>.</p></div></section>
+<p class="note" style="margin-top:28px">Want to see more of the work? Ask us for a walkthrough at <a href="mailto:{C.EMAIL_FOUNDER}">{C.EMAIL_FOUNDER}</a>, or ask for a live demo of any project.</p></div></section>
 {final_cta("Have a problem like one of these?", "Tell us about it on WhatsApp. The first call is free.")}'''
     page("/work/", f"Our Work: Live AI Projects | {C.BRAND}",
          "Live AI products built by AllyHive: a CRM with 13 AI agents, a restaurant review inbox, shop accounts, a civic complaint desk and a competitor research crew. Try them.",
@@ -339,11 +338,11 @@ def about() -> None:
 <h1>{e(A["h1"])}</h1><p class="lead">{e(A["lead"])}</p></div></section>
 <section class="tint" aria-labelledby="who-h"><div class="wrap"><div class="sec-head wide"><span class="label">Who we are</span><h2 id="who-h">{e(CO["h2"])}</h2></div>
 <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
-<section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.FOUNDER}</h2></div>
-<div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.FOUNDER}</h3><p>Founder, {C.BRAND}</p>
-<p><a href="{C.PORTFOLIO}" target="_blank" rel="noopener">Full portfolio ↗</a> · <a href="mailto:{C.EMAIL_FOUNDER}">{C.EMAIL_FOUNDER}</a></p></div></div>
-<div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to Sathish on WhatsApp")}</p></div></div>
-<div class="sec-head" style="margin-top:36px"><span class="label">Expertise</span><h2>What I bring to your project</h2></div>
+<section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.BRAND}</h2></div>
+<div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.BRAND}</h3><p>AI Automation Solutions</p>
+<p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p></div></div>
+<div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to us on WhatsApp")}</p></div></div>
+<div class="sec-head" style="margin-top:36px"><span class="label">Expertise</span><h2>What we bring to your project</h2></div>
 <div class="grid g2">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in M.FOUNDER_EXPERTISE)}</div>
 <div class="sec-head" style="margin-top:36px"><span class="label">How we build</span><h2>Our development approach</h2></div>
 <div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in M.FOUNDER_APPROACH)}</div>
@@ -351,9 +350,8 @@ def about() -> None:
 <div class="band band-tight" aria-label="What you can count on" style="margin-top:18px">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)}</div></div></section>
 {final_cta()}'''
     page("/about/", f"About {C.BRAND}: AI Automation Company in {C.CITY}",
-         f"{C.BRAND} is an AI automation company in {C.AREA}, {C.CITY}, founded by {C.FOUNDER}, building AI chatbots, voice agents, CRM and workflow automation for local businesses.",
+         f"{C.BRAND} is an AI automation company in {C.AREA}, {C.CITY}, building AI chatbots, voice agents, CRM and workflow automation for local businesses.",
          body, [{"@type": "AboutPage", "url": SITE + "/about/", "about": {"@id": f"{SITE}/#org"}},
-                {"@type": "Person", "name": C.FOUNDER, "jobTitle": f"Founder, {C.BRAND}", "url": C.PORTFOLIO, "email": C.EMAIL_FOUNDER, "sameAs": [C.PORTFOLIO], "worksFor": {"@id": f"{SITE}/#org"}},
                 crumbs_ld([("Home", "/"), ("About", "/about/")])])
 
 
@@ -390,10 +388,10 @@ def feedback() -> None:
 <p class="lead">Had a demo, a project or just a look around this website? Your rating and a few words help us get better. It takes under a minute.</p></div></section>
 <section style="padding-top:0" aria-labelledby="fb-h"><div class="wrap form-wrap">
 <div class="form-card"><h2 class="sr" id="fb-h">Feedback form</h2><h3 style="margin-bottom:20px">Your feedback</h3><div data-lead-form="feedback">{noscript_form()}</div></div>
-<div class="contact-side"><div class="card"><span class="label">What happens next</span><h3>Every message is read by the founder</h3><p>If something went wrong, we'll put it right. If you leave your email, we'll reply personally. Your feedback is never published without your permission.</p></div>
+<div class="contact-side"><div class="card"><span class="label">What happens next</span><h3>Every message is read by our team</h3><p>If something went wrong, we'll put it right. If you leave your email, we'll reply personally. Your feedback is never published without your permission.</p></div>
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">Prefer to talk?</span><h3>WhatsApp {e(C.PHONE)}</h3><p>Send a voice note or a message any time.</p></a></div>
 </div></section>'''
-    page("/feedback/", f"Share Your Feedback | {C.BRAND} AI Automation", f"Rate your experience with {C.BRAND} and tell us what to improve. Read by the founder.", body,
+    page("/feedback/", f"Share Your Feedback | {C.BRAND} AI Automation", f"Rate your experience with {C.BRAND} and tell us what to improve. Read by our team.", body,
          [crumbs_ld([("Home", "/"), ("Feedback", "/feedback/")])])
 
 
@@ -432,7 +430,7 @@ def legal_info() -> None:
 <h3 id="policies">Our policies</h3><ul>{pl}</ul>
 <p>Last updated: {e(C.UPDATED)}.</p></div></div></section>'''
     page("/legal/", f"Legal and Company Information | {C.BRAND}",
-         f"{C.BRAND} company details: founder {C.FOUNDER}, Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
+         f"{C.BRAND} company details: Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
          body, [crumbs_ld([("Home", "/"), ("Legal", "/legal/")])])
 
 
@@ -473,12 +471,12 @@ def launch_checklist() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources / Launch checklist</p><span class="label">Free guide · {count} checks</span>
 <h1>{e(L["h1"])}</h1><p class="lead">{e(L["intro"])}</p>
-<p class="small" style="margin-top:14px;color:var(--muted)">By {C.FOUNDER}, founder of {C.BRAND}. Updated {C.UPDATED}.</p></div></section>
+<p class="small" style="margin-top:14px;color:var(--muted)">By the {C.BRAND} team. Updated {C.UPDATED}.</p></div></section>
 <section style="padding-top:0" aria-labelledby="ck-h"><div class="wrap"><h2 class="sr" id="ck-h">The checklist</h2><div class="grid g2">{groups}</div>
 <p class="note" style="margin-top:28px">Not sure if your site passes? Send us the link on WhatsApp and we'll check it against this list for free. See how we protect our own site on the <a href="/security/">Security page</a>.</p></div></section>
 {final_cta("Want us to launch it for you?", "We build, secure and launch business websites, then keep them running.")}'''
     page(path, f'{L["title"]} | {C.BRAND}', L["desc"], body,
-         [{"@type": "Article", "headline": L["h1"], "description": L["desc"], "author": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO},
+         [{"@type": "Article", "headline": L["h1"], "description": L["desc"], "author": {"@type": "Organization", "name": C.BRAND, "url": SITE + "/"},
            "publisher": {"@id": f"{SITE}/#org"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": SITE + path},
           crumbs_ld([("Home", "/"), ("Launch checklist", path)])], og_type="article")
 
@@ -630,11 +628,11 @@ def article(a) -> None:
     parts = '<h2 class="sr">Guide</h2>' + "".join(f"<h3>{e(t)}</h3>" if k == "h2" else f"<p>{e(t)}</p>" for k, t in a["body"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Guide</p><span class="label">Guide</span>
-<h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By {C.FOUNDER} · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
+<h1>{e(a["title"])}</h1><p class="small" style="margin-top:14px">By the {C.BRAND} team · <time datetime="{a["date"]}">16 December 2026</time></p></div></section>
 <section style="padding-top:0"><div class="wrap"><article class="prose">{parts}<p class="cta-row" style="margin-top:36px">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/roi-calculator/">Try the ROI calculator</a></p></article></div></section>'''
     page(path, f"{a['title']} | {C.BRAND}", a["desc"], body,
          [{"@type": "Article", "headline": a["title"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "en-IN",
-           "author": {"@type": "Person", "name": C.FOUNDER, "url": C.PORTFOLIO}, "publisher": {"@id": f"{SITE}/#org"}, "mainEntityOfPage": SITE + path},
+           "author": {"@type": "Organization", "name": C.BRAND, "url": SITE + "/"}, "publisher": {"@id": f"{SITE}/#org"}, "mainEntityOfPage": SITE + path},
           crumbs_ld([("Home", "/"), ("Resources", "/resources/"), (a["title"], path)])], og_type="article")
 
 
@@ -670,7 +668,7 @@ def knowledge_base() -> list:
     add("About AllyHive", " ".join(C.COMPANY["paras"]) + " " + C.COMPANY["areas"], "/about/", "about")
     for t, d in C.COMPANY["pillars"]:
         add(t, d, "/about/", "pillar")
-    add(f"Founder {C.FOUNDER}", " ".join(C.ABOUT["paras"]), "/about/", "about")
+    add(f"About {C.BRAND}", " ".join(C.ABOUT["paras"]), "/about/", "about")
     for s in C.SERVICES:
         u = f"/services/{s['slug']}/"
         add(s["name"], f"{s['short']} {s['intro']}", u, "service")
@@ -720,7 +718,7 @@ def knowledge_base() -> list:
         add(f"Case study: {w['name']}", f"Built for {cs['who']}. Problem: {' '.join(cs['challenge'])} What we built: {' '.join(cs['how'])}", f"/work/{w['id']}/", "case")
     for art in M.ARTICLES:
         add(f"Guide: {art['title']}", art["desc"] + " " + " ".join(t for k_, t in art["body"] if k_ == "p")[:600], f"/resources/{art['slug']}/", "guide")
-    add("Founder expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
+    add("Team expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
     add("Tamil website", "Yes, there is a Tamil page: AllyHive தமிழ். Our AI and our team work in Tamil and English.", "/ta/", "info")
     return kb
 
@@ -787,7 +785,7 @@ def build() -> None:
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
-    (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. Founder: {C.FOUNDER}. "
+    (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. "
                                    f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
                                    + "".join(f"- [{t}]({SITE}{p})\n" for p, t in PAGES if p != "/404.html")
                                    + f"\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 30-minute demo.\n")

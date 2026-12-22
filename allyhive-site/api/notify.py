@@ -118,7 +118,7 @@ def visitor_html(lead) -> str:
     else:
         interest = f" about <b>{e(lead['interest'])}</b>" if lead.get("interest") else ""
         body = (f"Thank you for contacting AllyHive{interest}. We have received your request (reference <b>{ref(lead)}</b>) "
-                "and Sathish will get in touch with you soon to fix a time for your free 30-minute demo.")
+                "and the AllyHive team will get in touch with you soon to fix a time for your free 30-minute demo.")
     from .main import verify_url
     book = (f'<p style="margin:0">Want to choose the time yourself? Pick a free slot (Monday to Friday, 9 am to 5 pm IST):</p>{_button("Pick a time for your demo", BOOKING_URL)}'
             if lead["kind"] != "feedback" else "")

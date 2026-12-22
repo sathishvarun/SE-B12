@@ -1,6 +1,6 @@
 # AllyHive
 
-> AI automation company in Chinnavedampatti, Coimbatore, Tamil Nadu, India. Founder: Sathish Sakthivel. Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.
+> AI automation company in Chinnavedampatti, Coimbatore, Tamil Nadu, India. Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.
 
 - [AllyHive | AI Automation in Coimbatore: Chatbots, Voice Agents, CRM](https://www.allyhive.in/)
 - [AI Automation Services in Coimbatore | AllyHive](https://www.allyhive.in/services/)

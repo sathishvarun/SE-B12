@@ -4,7 +4,7 @@ Edit here, then run:  python3 build.py   (and  python3 -m pytest -q  to check no
 
 BRAND = "AllyHive"
 TAGLINE = "AI automation solutions"
-FOUNDER = "Sathish Sakthivel"
+FOUNDER = "AllyHive Team"  # public-facing name; no personal name shown on the site
 EMAIL = "info@allyhive.in"                 # Google Workspace alias of sathish@allyhive.in
 PRIVACY_EMAIL = "privacy@allyhive.in"      # privacy / grievance requests
 SUPPORT_EMAIL = "support@allyhive.in"      # help for existing clients, bug and security reports
@@ -14,7 +14,7 @@ BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZss
 PHONE = "+91 76039 60020"
 PHONE_E164 = "+917603960020"
 UDYAM = "UDYAM-TN-03-0371851"              # MSME (Udyam) registration, Micro enterprise, Services, registered 17 Dec 2026
-LEGAL_FORM = "a sole proprietorship of Sathish Sakthivel"
+LEGAL_FORM = "an MSME registered under Udyam"
 DOMAINS = ["allyhive.in", "www.allyhive.in"]   # the only official website addresses
 TM_CLASS = "42"
 TM_APP_NO = "8191095"
@@ -29,7 +29,7 @@ LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's pers
 COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive company page
 COMPANY_INSTAGRAM = "https://www.instagram.com/allyhive.in/"
 COMPANY_FACEBOOK = "https://www.facebook.com/profile.php?id=61598044312881"
-EMAIL_FOUNDER = "sathish@allyhive.in"   # the only personal contact shown on the site
+EMAIL_FOUNDER = "sathish@allyhive.in"   # main contact address shown on the site
 UPDATED = "17 December 2026"
 
 # ---------------------------------------------------------------- home
@@ -311,7 +311,7 @@ FAQ = [
      "Yes. Many of our projects start as a custom requirement: reading a particular kind of document, connecting two systems, or an assistant for one team. "
      "Tell us the problem, we'll check if it can be done, show you a small working version, and then quote for the full build."),
     ("Do you also build websites and run marketing campaigns?",
-     "Yes. We build business websites and web apps, and we set up marketing automation for email, WhatsApp and SMS follow-ups. Our founder has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo."),
+     "Yes. We build business websites and web apps, and we set up marketing automation for email, WhatsApp and SMS follow-ups. Our team has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo."),
     ("What should I prepare for the free demo?",
      "Just think of one task your team does by hand every day or week. A screenshot or a sample bill helps, but it isn't required."),
 ]
@@ -319,21 +319,21 @@ FAQ = [
 ABOUT = {
     "h1": "About AllyHive: AI automation, built in Coimbatore",
     "lead": "We are a hands-on AI automation studio that turns the repetitive work of growing businesses into AI that runs on its own. We build it, explain it in plain words, and stay with you after launch.",
-    "founder_h": "Our founder",
+    "founder_h": "Our team",
     "paras": [
-        ("I'm Sathish Sakthivel, the founder of AllyHive. My work has always been the same: find the task a team repeats "
-         "every day, and build a system that does it for them, from campaigns and follow-ups to reports and the tools behind them."),
+        ("Our work has always been the same: find the task a team repeats every day, and build a system that does it "
+         "for them, from campaigns and follow-ups to reports and the tools behind them."),
         ("Big companies have whole teams for this. A shop in Gandhipuram or a clinic in Saravanampatti doesn't, "
-         "yet they lose the same hours to the same kind of work. I started AllyHive to bring that automation to them, "
+         "yet they lose the same hours to the same kind of work. AllyHive was started to bring that automation to them, "
          "at a size and price that makes sense, with AI that speaks Tamil."),
-        ("Everything we sell, I have built myself first. You can open my live products, try them, and read the code. "
-         "When you book a demo, you talk to me, not a sales team."),
+        ("Everything we sell, we have built and run ourselves first. You can open our live products and try them. "
+         "When you book a demo, you talk to the people who build it, not a sales team."),
     ],
 }
 
 PRIVACY = [
     ("Who we are", [
-        f"{BRAND} is an AI automation business run by {FOUNDER} from {AREA}, {CITY}, {STATE}, India. "
+        f"{BRAND} is an AI automation business based in {AREA}, {CITY}, {STATE}, India. "
         "This policy explains what personal data this website collects and what we do with it, as required by India's "
         "Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025."]),
     ("What this website collects", [
@@ -378,7 +378,7 @@ PRIVACY = [
     ("Children", [
         "Our services are for businesses. We do not knowingly collect personal data from anyone under 18."]),
     ("Grievance contact", [
-        f"{FOUNDER}, {BRAND}, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}."]),
+        f"Grievance Officer, {BRAND}, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}."]),
     ("Changes to this policy", [
         f"If we change this policy, we will update this page and the date below. Last updated: {UPDATED}."]),
 ]
@@ -427,12 +427,12 @@ TERMS = [
                          "and we remove our access to your accounts."]),
     ("Intellectual property", [
         f"All content on this website, including text, design, layout, graphics, logos, illustrations, screenshots, code and the {BRAND} knowledge base, "
-        f"is owned by {FOUNDER} trading as {BRAND}, or used with permission, and is protected under the Copyright Act, 1957 and other Indian laws.",
+        f"is owned by {BRAND}, or used with permission, and is protected under the Copyright Act, 1957 and other Indian laws.",
         "You may read, share links to and print pages for your own reference. You may not copy, republish, scrape, sell or reuse our content, design or code, "
         "in full or in part, on another website, app or product without our written permission.",
         "Code, designs and documents we build for a client are owned as set out in that client's signed agreement."]),
     ("Trademark and brand use", [
-        f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} "
+        f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {BRAND}. An application to register {BRAND.upper()} "
         f"has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
         f"No one may use the {BRAND} name, logo or any confusingly similar name, logo, domain, social media handle, app name or email address "
         f"to offer software, AI, automation or IT services, or in a way that suggests a link with us, without our written permission. "
@@ -460,7 +460,6 @@ TERMS = [
 ADDRESS = f"18, Ambigai Nagar, {AREA}, Coimbatore North, {CITY} {PIN}, {STATE}, India"
 LEGAL_INFO = [
     ("Business name", f"{BRAND}\u2122"),
-    ("Founder", FOUNDER),
     ("Nature of business", "IT and software services: AI chatbots, AI voice agents, workflow automation, custom CRM and ERP, marketing automation, dashboards, websites and apps"),
     ("Business started", "16 December 2026"),
     ("Registered address", ADDRESS),
@@ -475,12 +474,12 @@ REGISTRATIONS = [
 ]
 GRIEVANCE = [
     f"If you have a question or complaint about how we handle personal data, about this website or about our services, please contact our Grievance Officer.",
-    f"Grievance Officer: {FOUNDER}, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 5 pm IST.",
+    f"Grievance Officer, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 5 pm IST.",
     "Please include your name, how to reach you and the details of your request. We acknowledge every request within 2 working days and reply in full within 7 days. "
     "If you are not satisfied with our reply about personal data, you may complain to the Data Protection Board of India.",
 ]
 TM_NOTICE = [
-    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks of {FOUNDER}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
+    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {BRAND}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
     "Other product and company names mentioned on this website, such as WhatsApp, Google, Microsoft, Salesforce, Zoho or Tally, are trademarks of their owners. "
     "We mention them only to say which tools our work connects with; it does not mean they endorse us.",
 ]

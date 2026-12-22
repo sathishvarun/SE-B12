@@ -599,7 +599,7 @@
       return bot(done() ? "Welcome back! Your demo request is with us. Ask me anything about AllyHive meanwhile." :
         "Hi! I'm the AllyHive assistant. Ask me about our services, cost, security or how we work.");
     }
-    bot("Vanakkam! Let's set up your free 30-minute demo. Tell us a little about you first, so Sathish can call you back. It takes 30 seconds.");
+    bot("Vanakkam! Let's set up your free 30-minute demo. Tell us a little about you first, so our team can call you back. It takes 30 seconds.");
     showForm();
   }
   async function showForm() {
@@ -618,7 +618,7 @@
     const holder = log.querySelector(".msg-form"); if (holder) holder.remove();
     me(`${d.first_name}${d.last_name ? " " + d.last_name : ""} · ${[d.area, d.district, d.country === "IN" ? d.state : countryOf(d.country).n].filter(Boolean).join(", ")} · ${d.interest.join(", ")}`);
     if (j) {
-      bot(`Thank you, ${d.first_name}! Your request ${j.ref} has reached Sathish. We've emailed a confirmation to ${d.email}, and we'll call or WhatsApp you on ${d.phone.trim().startsWith("+") ? d.phone : "+" + countryOf(d.phone_country).d + " " + d.phone} within one working day.\n\nMeanwhile, ask me anything.`,
+      bot(`Thank you, ${d.first_name}! Your request ${j.ref} has reached our team. We've emailed a confirmation to ${d.email}, and we'll call or WhatsApp you on ${d.phone.trim().startsWith("+") ? d.phone : "+" + countryOf(d.phone_country).d + " " + d.phone} within one working day.\n\nMeanwhile, ask me anything.`,
         [link("Chat now on WhatsApp", `https://wa.me/${WA_NO}?text=${encodeURIComponent(`Hi AllyHive, this is ${d.first_name}. My demo request is ${j.ref}.`)}`, { primary: true, blank: true })]);
     } else {
       bot("We couldn't reach our server just now. Nothing is lost: tap below and the same details go to us on WhatsApp.", [link("Send on WhatsApp", waFallback(d), { primary: true, blank: true })]);
