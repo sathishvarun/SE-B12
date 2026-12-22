@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 SERVICES = ["AI chatbots", "AI voice agents", "Workflow automation", "Custom CRM & ERP", "Marketing automation",
-            "Dashboards & reports", "Websites & business apps", "Custom AI solutions", "Not sure yet"]
+            "SEO, ads & AI search", "Dashboards & reports", "Websites & business apps", "Custom AI solutions", "Not sure yet"]
 
 PLACES = json.loads((Path(__file__).resolve().parent / "places.json").read_text(encoding="utf-8"))
 COUNTRIES = {c["c"]: c for c in PLACES["countries"]}              # "IN" -> {"c": "IN", "n": "India", "d": "91", "f": "🇮🇳"}

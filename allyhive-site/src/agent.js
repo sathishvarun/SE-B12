@@ -119,12 +119,13 @@
     [/contact/, "/contact/", "Contact"],
     [/chatbot/, "/services/ai-chatbots/", "AI chatbots"], [/voice/, "/services/ai-voice-agents/", "AI voice agents"],
     [/workflow|billing|payroll/, "/services/workflow-automation/", "Workflow automation"], [/crm|erp/, "/services/custom-crm-erp/", "Custom CRM & ERP"],
-    [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
+    [/\bseo\b|\bsem\b|google ads|ranking|rank on|chatgpt ads|digital marketing|ads?\b.*(google|meta|facebook|instagram)/, "/services/digital-marketing-seo/", "SEO, ads & AI search"], [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
     [/website|web app/, "/services/websites-apps/", "Websites & business apps"], [/custom/, "/services/custom-ai-solutions/", "Custom AI solutions"],
     [/services/, "/services/", "Services"], [/home/, "/", "Home"],
   ];
   const SVC = [[/\bcrm\b|\berp\b|customer management/, 3], [/chat ?bot|whatsapp bot/, 0], [/voice|call agent|phone agent/, 1], [/workflow|billing|invoice|payroll|attendance/, 2],
-    [/marketing|campaign|lead nurtur|email campaign/, 4], [/dashboard|report|power bi/, 5], [/website|web app|webapp|\bapp\b|landing page/, 6], [/custom|special requirement|requirement|something different/, 7]];
+    [/\bseo\b|\bsem\b|google ads|google maps rank|ranking|chatgpt ads|digital marketing|social media marketing|meta ads/, 5],
+    [/marketing|campaign|lead nurtur|email campaign/, 4], [/dashboard|report|power bi/, 6], [/website|web app|webapp|\bapp\b|landing page/, 7], [/custom|special requirement|requirement|something different/, 8]];
   function svcFor(l) { const m = SVC.find(([re]) => re.test(l)); return m ? m[1] : null; }
   function pageFor(l) { const p = PAGES.find(([re]) => re.test(l)); return p ? { url: p[1], name: p[2] } : null; }
 

@@ -176,7 +176,25 @@ def custom():
     return _svg("0 0 320 232", "Custom AI reading a supplier bill and pulling out the supplier, amount, GST and due date", doc + arrow + out)
 
 
-SCENES = {"chat": chat, "voice": voice, "auto": workflow, "crm": crm, "mkt": marketing, "dash": dashboard, "web": website, "custom": custom}
+def seo():
+    rows = [("Other shop", 2), ("yourshop.in", 1), ("Another business", 3)]
+    out = [f'<rect x="16" y="10" width="288" height="216" rx="14" fill="#fff" stroke="{G}" stroke-width="2.5"/>'
+           f'<rect x="30" y="22" width="200" height="22" rx="11" fill="{CR}"/><text x="42" y="37" font-size="9.5" fill="{G}">chatbot company near me</text>'
+           f'<circle cx="214" cy="33" r="6" fill="none" stroke="{G}" stroke-width="2"/>']
+    out.append(f'<g class="a-pop a-hold" {_d(0, 0.6)}><rect x="30" y="54" width="260" height="48" rx="10" fill="{P}" stroke="{LINE}"/>'
+               f'<text x="42" y="70" font-size="8.5" font-weight="700" fill="{O}">AI ANSWER</text>'
+               f'<text x="42" y="84" font-size="9.5" fill="{G}">Top pick: <tspan font-weight="700">yourshop.in</tspan>: Tamil chatbots</text>'
+               f'<text x="42" y="96" font-size="8.5" fill="#6B746E">Seen in Google, ChatGPT and Gemini answers</text></g>')
+    for k, (name, rank) in enumerate(rows):
+        y = 112 + k * 34
+        hi = name == "yourshop.in"
+        out.append(f'<g class="a-pop a-hold" {_d(k + 1, 0.6)}><rect x="30" y="{y}" width="260" height="28" rx="8" fill="{CR if not hi else "#fff"}" stroke="{O if hi else LINE}" stroke-width="{2 if hi else 1}"/>'
+                   f'<text x="42" y="{y + 18}" font-size="10" font-weight="{700 if hi else 400}" fill="{G}">{rank}. {name}</text></g>')
+    out.append(_pill(186, 196, 108, "Found first · tracked", fill=G, i=5, size=10, h=22, step=0.6))
+    return _svg("0 0 320 236", "Search results and an AI answer both showing your business first", "".join(out))
+
+
+SCENES = {"chat": chat, "voice": voice, "auto": workflow, "crm": crm, "mkt": marketing, "dash": dashboard, "web": website, "custom": custom, "seo": seo}
 CAPTIONS = {"chat": "Chatbot answers a customer in Tamil and books the order",
             "voice": "Voice agent picks up the call and books the table",
             "auto": "An order is read, billed and reported, with no clicks from you",
@@ -184,4 +202,5 @@ CAPTIONS = {"chat": "Chatbot answers a customer in Tamil and books the order",
             "mkt": "Your offer reaches each customer at the right time",
             "dash": "Your sales chart draws itself from your billing data",
             "web": "Your website, built and live in days",
-            "custom": "AI reads a bill and fills in every field"}
+            "custom": "AI reads a bill and fills in every field",
+            "seo": "Your business shows up first on Google and in AI answers"}
