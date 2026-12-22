@@ -92,7 +92,7 @@ def org_ld() -> dict:
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
             "knowsLanguage": ["en", "ta"], "sameAs": [C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK],
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                                           "opens": "09:00", "closes": "17:00"}],
+                                           "opens": "09:00", "closes": "18:00"}],
             "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI automation services", "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"}} for s in C.SERVICES]}}
@@ -370,7 +370,7 @@ def contact() -> None:
 <div class="form-card"><h2 class="sr" id="form-h">Contact form</h2><h3 style="margin-bottom:6px">Send us a message</h3><p class="lf-hint" style="margin-bottom:20px">Fields marked optional can be left empty. Everything else helps us prepare your demo.</p>
 <div data-lead-form="contact">{noscript_form()}</div></div>
 <div class="contact-side" aria-label="Other ways to reach us"><h2 class="sr">Other ways to reach us</h2>
-<a class="card" href="{C.BOOKING_URL}" target="_blank" rel="noopener"><span class="label">Book online</span><h3>Pick a demo slot</h3><p>30-minute Google Meet call, Monday to Friday, 9 am to 5 pm IST. You get a calendar invite right away.</p></a>
+<a class="card" href="{C.BOOKING_URL}" target="_blank" rel="noopener"><span class="label">Book online</span><h3>Pick a demo slot</h3><p>30-minute Google Meet call, Monday to Friday, 9 am to 6 pm IST. You get a calendar invite right away.</p></a>
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
@@ -549,7 +549,7 @@ def pricing() -> None:
 <section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
 <p>Put in your own numbers. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget()}</div></section>
 <section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
-<p>Working hours are Monday to Friday, 9 am to 5 pm IST (Saturday and Sunday off). Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
+<p>Working hours are Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday off). Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
 <section id="integrations" style="padding-top:0" aria-labelledby="int-h"><div class="wrap"><div class="sec-head"><span class="label">Integrations</span><h2 id="int-h">Works with the tools you already use</h2><p>{e(M.INTEGRATION_NOTE)}</p></div>
 <div class="grid g3">{integ}</div></div></section>
@@ -707,7 +707,7 @@ def knowledge_base() -> list:
     for sv in C.SERVICES:
         add(f"Price of {sv['name']}", f"{sv['name']} is priced as: {M.PRICING_MODELS[sv['slug']][0]}. {M.PRICING_MODELS[sv['slug']][1]} {price_line(sv['slug'])}.", "/pricing/", "pricing")
     add("What every quote includes", " ".join(M.PRICE_INCLUDES) + ".", "/pricing/", "pricing")
-    add("Support and response times", "Working hours are Monday to Friday, 9 am to 5 pm IST; Saturday and Sunday off. " + " ".join(f"{a_}: {b_}. {c_}" for a_, b_, c_ in M.SUPPORT_PLANS), "/pricing/#support", "support")
+    add("Support and response times", "Working hours are Monday to Friday, 9 am to 6 pm IST; Saturday and Sunday off. " + " ".join(f"{a_}: {b_}. {c_}" for a_, b_, c_ in M.SUPPORT_PLANS), "/pricing/#support", "support")
     add("Integrations: which software do you connect with", M.INTEGRATION_NOTE + " " + " ".join(f"{g}: {', '.join(items)}." for g, items in M.INTEGRATIONS), "/pricing/#integrations", "integrations")
     add("ROI calculator: how much can I save", "Our free ROI calculator works out what manual work costs each month: employees × manual hours per day × cost per hour × working days. "
         "For example 3 people, 2 hours a day, ₹150 an hour and 26 days is ₹23,400 a month. It then shows what automating part of it could save.", "/roi-calculator/", "roi")

@@ -338,11 +338,11 @@ PRIVACY = [
         "Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025."]),
     ("What this website collects", [
         "Browsing this website does not ask for any personal data. It has no sign-up, no cookies and no third-party tracking or advertising scripts.",
-        "To know which buttons and pages help visitors, our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button, use of the ROI calculator, or a form being sent. Each count holds only the action, the page and the day: no name, no IP address, no device ID and no cookie, so it cannot identify you.",
+        "To know which buttons and pages help visitors, our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button, use of the ROI calculator, or a form being sent. Each count holds only the action, the page and the day: no name, no IP address, no device ID and no cookie, so it cannot identify you. We also count which kind of site sent a visitor here (for example Facebook, Instagram, LinkedIn or Google), from the link's source tag or the browser's referring site, and nothing more.",
         "We collect personal data only when you choose to fill in one of our forms: the free demo request (also shown inside the Ask AllyHive assistant), the contact form or the feedback form."]),
     ("What our forms collect and why", [
         "The demo and contact forms ask for your first name, last name, email address, phone number, district, state, the services you are interested in and an optional message. "
-        "The feedback form asks for a rating and a comment, and your name and email only if you want a reply.",
+        "The feedback form asks for a rating and a comment, and your name and email only if you want a reply. With a form we also save which kind of site sent you to us, such as Instagram or Google, so we know which of our pages and posts help people find us.",
         "We use these details only to reply to you, arrange your free demo, prepare a quote and improve our service. "
         "When you send a form, the details are saved on our own server in Mumbai, India, and sent to us by email and WhatsApp so we can reply quickly. Our hosting provider's weekly backups of that server are stored in Kuala Lumpur, Malaysia. We also send you one email to confirm we received it.",
         "Each form asks for your consent before it is sent. A form is never sent until you press the send button. We do not sell, rent or share these details for marketing, and we do not add you to any mailing list.",
@@ -419,7 +419,7 @@ TERMS = [
     ("Testing, changes and support", [
         "You get a test link before launch. Please check it within 7 days; if no issues are raised, the work counts as accepted.",
         "Anything outside the agreed statement of work is a change request, which we quote before starting.",
-        "Support hours are Monday to Friday, 9 am to 5 pm India time (Saturday and Sunday off), with response times set in your care plan. We fix bugs in what we built at no extra cost during the support period."]),
+        "Support hours are Monday to Friday, 9 am to 6 pm India time (Saturday and Sunday off), with response times set in your care plan. We fix bugs in what we built at no extra cost during the support period."]),
     ("What we promise", ["We test everything on your data before launch. AI can make mistakes, so we design every system to hand uncertain cases to a person."]),
     ("Limits", ["We are not responsible for outages or changes at third-party services such as WhatsApp, Google, hosting providers or your billing software, but we will help you work around them.",
                 "Our total liability under any project is limited to the fees you paid us in the previous 12 months. We are not liable for indirect losses such as lost profit."]),
@@ -465,7 +465,7 @@ LEGAL_INFO = [
     ("Registered address", ADDRESS),
     ("Phone and WhatsApp", PHONE),
     ("General email", EMAIL),
-    ("Business hours", "Monday to Friday, 9 am to 5 pm IST (Saturday and Sunday closed)"),
+    ("Business hours", "Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday closed)"),
     ("Official website", "https://www.allyhive.in"),
 ]
 REGISTRATIONS = [
@@ -474,7 +474,7 @@ REGISTRATIONS = [
 ]
 GRIEVANCE = [
     f"If you have a question or complaint about how we handle personal data, about this website or about our services, please contact our Grievance Officer.",
-    f"Grievance Officer, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 5 pm IST.",
+    f"Grievance Officer, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 6 pm IST.",
     "Please include your name, how to reach you and the details of your request. We acknowledge every request within 2 working days and reply in full within 7 days. "
     "If you are not satisfied with our reply about personal data, you may complain to the Data Protection Board of India.",
 ]

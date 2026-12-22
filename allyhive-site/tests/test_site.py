@@ -721,3 +721,25 @@ def test_social_pages_linked_in_footer_and_schema():
             assert h.count(u) >= 1, (p, u)
     h = (DIST / "index.html").read_text()
     assert '"sameAs": ["https://www.linkedin.com/company/allyhive/", "https://www.instagram.com/allyhive.in/"' in h
+
+
+def test_lead_from_instagram_link_is_tagged_instagram(browser, base, data_dir):
+    """A visitor who arrives from an Instagram link and then opens another page still counts as from Instagram."""
+    page, errors = open_page(browser, base, "/?utm_source=instagram&utm_medium=bio", "desktop")
+    link = page.locator('nav.links a[href^="/contact/"]').first
+    assert "src=instagram" in link.get_attribute("href")
+    link.click()
+    page.wait_for_load_state("networkidle")
+    assert page.evaluate("localStorage.length + sessionStorage.length") == 0
+    f = page.locator("[data-lead-form=contact] form")
+    f.wait_for()
+    fill_details(page, f, first="Divya", email="divya.r@gmail.com", district="Salem")
+    f.locator(".lf-pill", has_text="AI chatbots").click()
+    f.locator('[name="message"]').fill("Saw your Instagram post about WhatsApp bots.")
+    f.locator('[name="consent"]').check()
+    page.wait_for_timeout(1600)
+    f.locator(".lf-send").click()
+    page.wait_for_selector(".lf-result.ok")
+    r = leads(data_dir)[-1]
+    assert (r["first_name"], r["source"]) == ("Divya", "instagram")
+    assert errors == []

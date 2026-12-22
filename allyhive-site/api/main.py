@@ -80,7 +80,7 @@ def init_db() -> None:
         con.execute("""CREATE TABLE IF NOT EXISTS events (day TEXT NOT NULL, name TEXT NOT NULL, path TEXT NOT NULL,
             count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, name, path))""")
         cols = {r[1] for r in con.execute("PRAGMA table_info(leads)")}
-        for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT")):
+        for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT"), ("source", "TEXT")):
             if col not in cols:                           # older database: add the new columns
                 con.execute(f"ALTER TABLE leads ADD COLUMN {col} {kind}")
 
@@ -113,6 +113,13 @@ class Lead(BaseModel):
     page: str = Field("", max_length=120)
     website: str = Field("", max_length=200)          # honeypot: people never see it, bots fill it in
     elapsed_ms: int = Field(0, ge=0)                  # time spent on the form; bots submit instantly
+    source: str = Field("", max_length=20, validate_default=True)  # facebook, instagram, linkedin, google ... (see SOURCES)
+
+    @field_validator("source", mode="before")
+    @classmethod
+    def _source(cls, v):
+        v = clean(str(v or "")).lower()[:20]
+        return v if v in SOURCES else ("direct" if not v else "other")
 
     @field_validator("first_name", "last_name", "district", "state", "area", "country", "phone_country", "message", "page", "email", "phone", mode="before")
     @classmethod
@@ -171,6 +178,10 @@ def allowed_origin(request: Request) -> bool:
 
 # ---------------------------------------------------------------- anonymous action counts (no cookie, no IP, no ID)
 EVENTS = {"view", "whatsapp", "call", "email", "ask_open", "pricing_click", "roi_click", "roi_used", "form_sent", "book_click"}
+# where a visitor came from: set by the browser from ?utm_source= or the referring site, never free text
+SOURCES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "google": "Google", "whatsapp": "WhatsApp",
+           "youtube": "YouTube", "x": "X (Twitter)", "bing": "Bing", "email": "Email", "direct": "Direct / typed", "other": "Other website"}
+EVENTS |= {f"from_{k}" for k in SOURCES if k != "direct"}
 BTN_RE = re.compile(r"btn_[a-z0-9_]{1,40}")                     # any button or link, named from its label: btn_pick_a_time_for_your_free_demo
 BTN_MAX_NAMES = 200                                            # most different button names counted per day (stops junk names filling the table)
 _ev_hits: dict = defaultdict(deque)
@@ -376,10 +387,10 @@ async def create_lead(request: Request, background: BackgroundTasks):
         if dup:
             return {"ok": True, "id": dup["id"], "ref": f"AH-{dup['id']:05d}"}
     with closing(db()) as con, con:
-        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash)
-                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash, source)
+                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                           (now, lead.kind, lead.first_name, lead.last_name, lead.email, lead.phone, lead.country, lead.state, lead.district, lead.area,
-                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip)))
+                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source))
         lead_id = cur.lastrowid
     background.add_task(notify.send_all, lead_id)
     page = lead.page if re.fullmatch(r"/[a-z0-9\-/]{0,118}", lead.page or "") else "/other"

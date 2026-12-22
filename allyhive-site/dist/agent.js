@@ -371,7 +371,7 @@
       interest: [...form.querySelectorAll('[name="interest"]:checked')].map((x) => x.value),
       message: val(form, "message"), rating: Number((form.querySelector('[name="rating"]:checked') || {}).value) || null,
       consent: !!(form.querySelector('[name="consent"]') || {}).checked, page: location.pathname.slice(0, 120),
-      website: val(form, "website"), elapsed_ms: Date.now() - started,
+      website: val(form, "website"), elapsed_ms: Date.now() - started, source: window.__allyhiveSource || "",
     };
   }
   function waFallback(d) {
@@ -746,6 +746,31 @@
   };
   window.__allyhiveTrack = track;
   track("view", true);
+  // where this visitor came from: ?utm_source= first, else the referring site. Kept for this tab only, no cookie.
+  const SRC = [["facebook", "facebook"], ["fb.", "facebook"], ["fb.me", "facebook"], ["instagram", "instagram"], ["ig.me", "instagram"],
+    ["linkedin", "linkedin"], ["lnkd.in", "linkedin"], ["google", "google"], ["whatsapp", "whatsapp"], ["wa.me", "whatsapp"],
+    ["youtube", "youtube"], ["youtu.be", "youtube"], ["t.co", "x"], ["twitter", "x"], ["x.com", "x"], ["bing", "bing"],
+    ["mail", "email"], ["newsletter", "email"]];
+  const norm = (s) => { s = String(s || "").toLowerCase(); const m = SRC.find(([k]) => s === k || s.includes(k)); return m ? m[1] : (s ? "other" : ""); };
+  // Nothing is stored in the browser: the source rides along in this site's own links (?src=...) for the rest of the visit.
+  let src = "", carried = "";
+  try { carried = new URLSearchParams(location.search).get("src") || ""; } catch (_) {}
+  if (carried && SRC.some(([, v]) => v === carried) || carried === "other") src = carried;
+  if (!src) {
+    let found = "";
+    try { found = norm(new URLSearchParams(location.search).get("utm_source")); } catch (_) {}
+    if (!found) { try { const r = document.referrer ? new URL(document.referrer).hostname : ""; if (r && r !== location.hostname && !r.endsWith("allyhive.in")) found = norm(r); } catch (_) {} }
+    src = found || "direct";
+    if (src !== "direct") track("from_" + src, true);
+  }
+  if (src !== "direct") {
+    const tag = () => document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const h = a.getAttribute("href"); if (/[?&]src=/.test(h) || /\.(pdf|png|jpg|svg|txt|xml)(#|$)/.test(h)) return;
+      const [path, hash] = h.split("#"); a.setAttribute("href", path + (path.includes("?") ? "&" : "?") + "src=" + src + (hash !== undefined ? "#" + hash : ""));
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tag); else tag();
+  }
+  window.__allyhiveSource = src;
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest && ev.target.closest("a, button");
     if (!a) return;
@@ -754,7 +779,7 @@
     else if (h.startsWith("tel:")) track("call");
     else if (h.startsWith("mailto:")) track("email");
     else if (a.classList.contains("ask-launch")) track("ask_open");
-    else if (h === "/pricing/" || h === "/roi-calculator/") track(h === "/pricing/" ? "pricing_click" : "roi_click");
+    else if (h.split("?")[0] === "/pricing/" || h.split("?")[0] === "/roi-calculator/") track(h.split("?")[0] === "/pricing/" ? "pricing_click" : "roi_click");
     else if (h.includes("calendar.google.com")) track("book_click");
     // every button and link is also counted by its own label, so the admin page shows which one people press
     const label = (a.getAttribute("aria-label") || a.textContent || "").trim().toLowerCase()

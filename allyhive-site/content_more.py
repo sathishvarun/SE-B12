@@ -32,7 +32,7 @@ PRICE_INCLUDES = [
     "30 days of free fixes after launch",
 ]
 
-SUPPORT_PLANS = [  # what "support" means; times are working hours, Mon-Fri 9 am to 5 pm IST
+SUPPORT_PLANS = [  # what "support" means; times are working hours, Mon-Fri 9 am to 6 pm IST
     ("Reply to any question", "Within 1 working day", "WhatsApp, email or the contact form."),
     ("System down or not responding", "Started within 4 working hours", "We fix it, then tell you what happened and what we changed."),
     ("Small changes (wording, prices, a new FAQ)", "Within 3 working days", "Included in the monthly or yearly care plan."),

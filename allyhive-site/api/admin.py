@@ -158,11 +158,13 @@ def logout(request: Request, token: str = Form("")):
     return resp
 
 
-def _rows(kind: str = "", q: str = "", status: str = ""):
+def _rows(kind: str = "", q: str = "", status: str = "", source: str = ""):
     from .main import db
     sql, args = "SELECT * FROM leads WHERE 1=1", []
     if kind:
         sql += " AND kind=?"; args.append(kind)
+    if source:
+        sql += " AND COALESCE(source, 'direct')=?"; args.append(source)
     if status:
         sql += " AND status=?"; args.append(status)
     if q:
@@ -182,12 +184,13 @@ def _counts():
         week = con.execute("SELECT COUNT(*) FROM leads WHERE kind='demo' AND created_at >= datetime('now','-7 days')").fetchone()[0]
         rating = con.execute("SELECT ROUND(AVG(rating),1), COUNT(rating) FROM leads WHERE rating IS NOT NULL").fetchone()
         top = con.execute("SELECT interest FROM leads WHERE kind='demo'").fetchall()
+        by_source = con.execute("SELECT COALESCE(source, 'direct') s, COUNT(*) c FROM leads WHERE kind!='feedback' GROUP BY s ORDER BY c DESC").fetchall()
     tally: dict = {}
     for (i,) in top:
         for part in (i or "").split(", "):
             if part:
                 tally[part] = tally.get(part, 0) + 1
-    return by_kind, new, week, rating, sorted(tally.items(), key=lambda x: -x[1])[:5], verified
+    return by_kind, new, week, rating, sorted(tally.items(), key=lambda x: -x[1])[:5], verified, [(r[0], r[1]) for r in by_source]
 
 
 CSS = """*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4efe6;color:#1c231f}
@@ -200,7 +203,7 @@ button,.btn{background:#d9731a;color:#fff;border:0;font-weight:700;cursor:pointe
 .btn.g{background:#1f3d2b}table{width:100%;border-collapse:collapse;background:#fffaf1;border:1px solid #ddd2bf;border-radius:14px;overflow:hidden}
 th,td{padding:10px 12px;border-bottom:1px solid #eee4d3;text-align:left;vertical-align:top}th{background:#efe6d6;font-size:13px}
 td.m{max-width:320px;white-space:pre-wrap;word-break:break-word}.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
-.demo{background:#fde3cb;color:#8a4310}.contact{background:#d8e8dc;color:#1f3d2b}.feedback{background:#e7e0f3;color:#4b3a78}
+.demo{background:#fde3cb;color:#8a4310}.src{background:#e3ecf7;color:#1d3f6e}.contact{background:#d8e8dc;color:#1f3d2b}.feedback{background:#e7e0f3;color:#4b3a78}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions select,.row-actions button{min-height:34px;padding:4px 8px;font-size:13px}
 .del{background:#a33}.ok{color:#2e7d32}.no{color:#b23}a{color:#1f3d2b}
 @media(max-width:820px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:2px solid #ddd2bf;padding:8px 0}td{border:0;padding:4px 12px}td::before{content:attr(data-l);font-size:12px;color:#6b746e;display:block}}"""
@@ -214,7 +217,10 @@ def admin_root():
 EVENT_LABELS = {"view": "Page visits", "whatsapp": "WhatsApp button presses", "call": "Call button presses", "email": "Email link presses",
                 "ask_open": "Ask AllyHive opened", "pricing_click": "Pricing link presses", "roi_click": "ROI calculator link presses",
                 "roi_used": "ROI calculator used", "form_sent": "Demo and contact forms sent", "feedback_sent": "Feedback forms sent",
-                "book_click": "Book-a-demo (calendar) button presses"}
+                "book_click": "Book-a-demo (calendar) button presses",
+                "from_facebook": "Visits from Facebook", "from_instagram": "Visits from Instagram", "from_linkedin": "Visits from LinkedIn",
+                "from_google": "Visits from Google", "from_whatsapp": "Visits from WhatsApp", "from_youtube": "Visits from YouTube",
+                "from_x": "Visits from X (Twitter)", "from_bing": "Visits from Bing", "from_email": "Visits from email links", "from_other": "Visits from other websites"}
 
 
 def event_label(name: str) -> str:
@@ -238,13 +244,15 @@ def activity_rows() -> str:
 
 
 @router.get("/admin/", response_class=HTMLResponse)
-def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
+def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", source: str = ""):
+    from .main import SOURCES
     sess = admin_session(request)
     kind = kind if kind in ("demo", "contact", "feedback") else ""
     status = status if status in STATUSES else ""
+    source = source if source in SOURCES else ""
     q = q[:80]
-    rows = _rows(kind, q, status)
-    by_kind, new, week, rating, top, verified = _counts()
+    rows = _rows(kind, q, status, source)
+    by_kind, new, week, rating, top, verified, by_source = _counts()
     tok = sess["csrf"]
     log_rows = "".join(f'<tr><td data-l="When">{e((a["at"] or "").replace("T", " ")[:16])}</td><td data-l="What">{e(a["action"])}</td>'
                        f'<td data-l="Detail">{e(a["detail"])}</td><td data-l="From">{e(a["ip_hash"])}</td></tr>' for a in SEC.recent_audit()) or '<tr><td colspan="4">No activity yet.</td></tr>'
@@ -254,6 +262,7 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
         ("Feedback", by_kind.get("feedback", 0)), ("Waiting for a reply", new), ("Emails confirmed", verified),
         ("Average rating", f"{rating[0]} / 5" if rating[1] else "-")])
     top_html = " · ".join(f"{e(n)} ({c})" for n, c in top) or "No demo requests yet"
+    src_html = "".join(f'<a class="stat" style="text-decoration:none" href="/admin/?source={e(s)}"><small>From {e(SOURCES.get(s, s))}</small><strong>{c}</strong></a>' for s, c in by_source) or '<div class="stat"><small>Leads by source</small><strong>-</strong></div>'
     body = []
     for r in rows:
         ch = lambda v: '<span class="ok">✓</span>' if v else '<span class="no">✗</span>'  # noqa: E731
@@ -264,22 +273,26 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
         sel = "".join(opt(s, r["status"]) for s in STATUSES)
         body.append(f"""<tr><td data-l="Ref">AH-{r['id']:05d}<br><small>{e((r['created_at'] or '').replace('T', ' ')[:16])}</small></td>
 <td data-l="Type"><span class="tag {e(r['kind'])}">{e(r['kind'])}</span></td><td data-l="Name">{name}</td><td data-l="Phone">{phone}</td><td data-l="Email">{mail}</td>
-<td data-l="Place">{e(', '.join(x for x in (r.get('area'), r['district'], r['state'], country_name(r.get('country') or '')) if x) or '-')}</td><td data-l="Interest">{e(r['interest'] or '-')}</td>
+<td data-l="Place">{e(', '.join(x for x in (r.get('area'), r['district'], r['state'], country_name(r.get('country') or '')) if x) or '-')}</td><td data-l="Came from"><span class="tag src">{e(SOURCES.get(r.get('source') or 'direct', 'Direct / typed'))}</span></td><td data-l="Interest">{e(r['interest'] or '-')}</td>
 <td data-l="Message" class="m">{e(stars)} {e(r['message'] or '')}</td><td data-l="Alerts">Email {ch(r['email_sent'])} WhatsApp {ch(r['whatsapp_sent'])} Thank-you {ch(r['confirmation_sent'])}</td>
 <td data-l="Status"><form method="post" action="/admin/lead/{r['id']}" class="row-actions"><input type="hidden" name="token" value="{tok}">
 <select name="status" aria-label="Status">{sel}</select><button name="action" value="save">Save</button>
 <button class="del" name="action" value="delete" onclick="return confirm('Delete this enquiry for good?')">Delete</button></form></td></tr>""")
-    table = "".join(body) or '<tr><td colspan="10">Nothing here yet.</td></tr>'
+    table = "".join(body) or '<tr><td colspan="11">Nothing here yet.</td></tr>'
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>AllyHive · Enquiries</title><style>{CSS}</style></head><body>
 <header><b><span>A</span>llyH<span>i</span>ve · Enquiries</b><span>Most asked for: {top_html}</span>
 <form method="post" action="/admin/logout"><input type="hidden" name="token" value="{tok}"><button class="g btn">Sign out</button></form></header><main>
 <div class="stats">{stats}</div>
+<h2 style="font:700 18px Georgia,serif;margin:6px 0 10px">Where enquiries came from</h2>
+<p style="color:#6b746e;margin:0 0 10px;font-size:14px">Facebook, Instagram, LinkedIn and others, from the link's source tag or the referring site. Click a box to see only those enquiries.</p>
+<div class="stats">{src_html}</div>
 <form class="f" method="get"><select name="kind" aria-label="Type">{opt('', kind)}{opt('demo', kind, 'Demo requests')}{opt('contact', kind, 'Contact')}{opt('feedback', kind, 'Feedback')}</select>
 <select name="status" aria-label="Status">{opt('', status, 'Any status')}{''.join(opt(s, status) for s in STATUSES)}</select>
+<select name="source" aria-label="Came from">{opt('', source, 'Any source')}{''.join(opt(k, source, 'From ' + v) for k, v in SOURCES.items())}</select>
 <input name="q" value="{e(q)}" placeholder="Search name, phone, place, country, service" aria-label="Search"><button class="g btn">Filter</button>
-<a class="btn" href="/admin/export.csv?kind={e(kind)}&status={e(status)}&q={e(q)}">Download Excel (CSV)</a></form>
-<table><thead><tr><th>Ref</th><th>Type</th><th>Name</th><th>Phone</th><th>Email</th><th>Place</th><th>Interest</th><th>Message</th><th>Alerts</th><th>Status</th></tr></thead>
+<a class="btn" href="/admin/export.csv?kind={e(kind)}&status={e(status)}&source={e(source)}&q={e(q)}">Download Excel (CSV)</a></form>
+<table><thead><tr><th>Ref</th><th>Type</th><th>Name</th><th>Phone</th><th>Email</th><th>Place</th><th>Came from</th><th>Interest</th><th>Message</th><th>Alerts</th><th>Status</th></tr></thead>
 <tbody>{table}</tbody></table>
 <h2 style="font:700 18px Georgia,serif;margin:26px 0 10px">Website activity, last 30 days</h2>
 <p style="color:#6b746e;margin:0 0 10px;font-size:14px">Anonymous counts only: no cookies, no names, no IP addresses.</p>
@@ -290,11 +303,12 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = ""):
 
 
 @router.get("/admin/export.csv")
-def export_csv(request: Request, kind: str = "", q: str = "", status: str = ""):
+def export_csv(request: Request, kind: str = "", q: str = "", status: str = "", source: str = ""):
+    from .main import SOURCES
     admin_session(request)
     SEC.audit("exported CSV", f"kind={kind or 'all'} status={status or 'any'} q={q[:40]!r}", client_ip(request))
-    rows = _rows(kind if kind in ("demo", "contact", "feedback") else "", q[:80], status if status in STATUSES else "")
-    cols = ["id", "created_at", "kind", "status", "first_name", "last_name", "email", "email_verified", "phone", "country", "state", "district", "area", "interest", "rating", "message", "page"]
+    rows = _rows(kind if kind in ("demo", "contact", "feedback") else "", q[:80], status if status in STATUSES else "", source if source in SOURCES else "")
+    cols = ["id", "created_at", "kind", "status", "first_name", "last_name", "email", "email_verified", "phone", "country", "state", "district", "area", "source", "interest", "rating", "message", "page"]
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(cols)

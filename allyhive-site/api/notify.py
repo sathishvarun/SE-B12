@@ -58,6 +58,11 @@ def ref(lead) -> str:
     return f"AH-{lead['id']:05d}"
 
 
+def _source_label(s) -> str:
+    from .main import SOURCES
+    return SOURCES.get(s or "", "") if s else ""
+
+
 def summary_lines(lead) -> list:
     kind = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback"}[lead["kind"]]
     name = f"{lead.get('first_name') or ''} {lead.get('last_name') or ''}".strip() or "(no name)"
@@ -66,7 +71,7 @@ def summary_lines(lead) -> list:
     rows = [("Type", kind), ("Reference", ref(lead)), ("Name", name), ("Phone", lead.get("phone")), ("Email", lead.get("email")),
             ("Place", place), ("Interested in", lead.get("interest")),
             ("Rating", ("★" * int(lead["rating"]) + "☆" * (5 - int(lead["rating"]))) if lead.get("rating") else ""),
-            ("Message", lead.get("message")), ("Page", lead.get("page")), ("Received", lead.get("created_at", "").replace("T", " "))]
+            ("Message", lead.get("message")), ("Came from", _source_label(lead.get("source"))), ("Page", lead.get("page")), ("Received", lead.get("created_at", "").replace("T", " "))]
     return [(k, v) for k, v in rows if v]
 
 
@@ -120,7 +125,7 @@ def visitor_html(lead) -> str:
         body = (f"Thank you for contacting AllyHive{interest}. We have received your request (reference <b>{ref(lead)}</b>) "
                 "and the AllyHive team will get in touch with you soon to fix a time for your free 30-minute demo.")
     from .main import verify_url
-    book = (f'<p style="margin:0">Want to choose the time yourself? Pick a free slot (Monday to Friday, 9 am to 5 pm IST):</p>{_button("Pick a time for your demo", BOOKING_URL)}'
+    book = (f'<p style="margin:0">Want to choose the time yourself? Pick a free slot (Monday to Friday, 9 am to 6 pm IST):</p>{_button("Pick a time for your demo", BOOKING_URL)}'
             if lead["kind"] != "feedback" else "")
     confirm = (f'<p style="margin:0">Please confirm this is your email address, so our reply reaches you:</p>{_button("Confirm my email", verify_url(lead["id"], lead["email"]))}'
                if lead.get("email") and lead["kind"] != "feedback" else "")

@@ -441,3 +441,29 @@ def test_button_names_per_day_are_capped(env, monkeypatch):
     ev(c, "btn_b0", "/")                                                   # a name already counted today still counts
     names = {n for n, _ in counts(main) if n.startswith("btn_")}
     assert names == {"btn_b0", "btn_b1", "btn_b2"} and counts(main)[("btn_b0", "/")] == 2
+
+
+def test_lead_source_saved_shown_filtered_and_in_alerts(env):
+    c, main, sent = env
+    post(c, {**GOOD, "source": "instagram"})
+    post(c, {**GOOD, "email": "arun.k@gmail.com", "phone": "98430 12345", "source": "<script>"})   # junk becomes "other"
+    post(c, {**GOOD, "email": "meena.s@gmail.com", "phone": "98430 54321"})                       # no source = direct
+    got = [r[0] for r in main.db().execute("SELECT source FROM leads ORDER BY id")]
+    assert got == ["instagram", "other", "direct"]
+    assert any("Came from" in m[2] and "Instagram" in m[2] for m in sent["mail"] if m[0] == "owner@test.in")
+    assert any("Came from: Instagram" in w for w in sent["wa"])
+    sign_in(c)
+    page = c.get("/admin/").text
+    assert "Where enquiries came from" in page and "From Instagram" in page and "<script>" not in page
+    only = c.get("/admin/?source=instagram").text
+    assert "priya.raman@gmail.com" in only and "arun.k@gmail.com" not in only
+    assert "source" in c.get("/admin/export.csv?source=instagram").text.splitlines()[0]
+
+
+def test_visit_source_counted_as_event(env):
+    c, main, _ = env
+    import json
+    for e_ in ("from_facebook", "from_linkedin", "from_nowhere"):
+        c.post("/api/event", content=json.dumps({"e": e_, "p": "/"}), headers=H)
+    names = {r[0] for r in main.db().execute("SELECT name FROM events")}
+    assert {"from_facebook", "from_linkedin"} <= names and "from_nowhere" not in names
