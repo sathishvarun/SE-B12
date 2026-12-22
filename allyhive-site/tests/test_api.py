@@ -475,3 +475,30 @@ def test_ai_assistant_and_directory_sources(env):
         post(c, {**GOOD, "email": f"p{i}.k@gmail.com", "phone": f"9843{i}12345", "source": src})
     got = [r[0] for r in main.db().execute("SELECT source FROM leads ORDER BY id")]
     assert got == ["chatgpt", "gemini", "claude", "perplexity", "justdial"]
+
+
+def test_leads_are_pushed_to_crm_signed(env, monkeypatch):
+    import hashlib
+    import hmac
+    import json as _j
+    c, main, sent = env
+    notify = sys.modules["api.notify"]
+    got = []
+
+    class R:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    def fake_urlopen(req, timeout=20):
+        got.append(req)
+        return R()
+    monkeypatch.setenv("CRM_INTAKE_URL", "https://crm.allyhive.in/api/intake")
+    monkeypatch.setenv("CRM_INTAKE_SECRET", "s3")
+    monkeypatch.setattr(notify.urllib.request, "urlopen", fake_urlopen)
+    post(c, {**GOOD, "source": "instagram"})
+    req = [r for r in got if "crm.allyhive.in" in r.full_url][0]
+    body = req.data
+    assert req.headers["X-allyhive-signature"] == "sha256=" + hmac.new(b"s3", body, hashlib.sha256).hexdigest()
+    d = _j.loads(body)
+    assert d["email"] == "priya.raman@gmail.com" and d["source"] == "instagram" and d["ref"] == "AH-00001" and d["city"] == "Coimbatore"

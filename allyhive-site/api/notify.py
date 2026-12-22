@@ -40,6 +40,7 @@ def send_all(lead_id: int) -> None:
     lead = dict(row)
     results = {"email_sent": _safe(owner_email, lead), "whatsapp_sent": _safe(owner_whatsapp, lead), "confirmation_sent": _safe(visitor_email, lead)}
     _safe(webhook, lead)
+    _safe(crm_push, lead)
     with closing(db()) as con, con:
         con.execute("UPDATE leads SET email_sent=?, whatsapp_sent=?, confirmation_sent=? WHERE id=?",
                     (int(results["email_sent"]), int(results["whatsapp_sent"]), int(results["confirmation_sent"]), lead_id))
@@ -201,6 +202,24 @@ def webhook(lead) -> bool:
         return False
     data = json.dumps({k: lead[k] for k in lead if k not in ("ip_hash",)} | {"ref": ref(lead)}).encode()
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": "AllyHive"}, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return 200 <= r.status < 300
+
+
+def crm_push(lead) -> bool:
+    """Sends each demo request / contact message to the AllyHive CRM, signed with CRM_INTAKE_SECRET (HMAC-SHA256)."""
+    import hashlib
+    import hmac
+    url, secret = _env("CRM_INTAKE_URL"), _env("CRM_INTAKE_SECRET")
+    if not url or not secret or lead.get("kind") == "feedback":
+        return False
+    if not (url.startswith("https://") or url.startswith("http://127.0.0.1") or url.startswith("http://localhost")):
+        return False
+    data = json.dumps({"ref": ref(lead), "first_name": lead.get("first_name", ""), "last_name": lead.get("last_name", ""), "email": lead.get("email", ""),
+                       "phone": lead.get("phone", ""), "city": lead.get("district", "") or lead.get("area", ""), "interest": lead.get("interest", ""),
+                       "message": lead.get("message", ""), "source": lead.get("source") or "website", "kind": lead.get("kind", "")}).encode()
+    sig = "sha256=" + hmac.new(secret.encode(), data, hashlib.sha256).hexdigest()
+    req = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "User-Agent": "AllyHive", "X-AllyHive-Signature": sig})
     with urllib.request.urlopen(req, timeout=20) as r:
         return 200 <= r.status < 300
 
