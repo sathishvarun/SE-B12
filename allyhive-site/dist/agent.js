@@ -721,7 +721,7 @@
     if (API && !NO_INFO.test(q)) {
       const wait = bot("Looking it up…");
       try {
-        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);   // a model on a small server can take ~10–20 s
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);   // slower than this, the built-in search answers at once instead
         const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), signal: ctl.signal, credentials: "same-origin" });
         clearTimeout(t);
         const j = r.ok ? await r.json() : null;
