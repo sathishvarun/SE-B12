@@ -63,6 +63,13 @@ def _source_label(s) -> str:
     return SOURCES.get(s or "", "") if s else ""
 
 
+FORM_NAMES = {"AH_FRM_001": "Contact page form", "AH_FRM_002": "Chat free-demo form", "AH_FRM_003": "Feedback form"}
+
+
+def _form_label(fid) -> str:
+    return f"{fid} · {FORM_NAMES.get(fid, 'Website form')}" if fid else ""
+
+
 def summary_lines(lead) -> list:
     kind = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback"}[lead["kind"]]
     name = f"{lead.get('first_name') or ''} {lead.get('last_name') or ''}".strip() or "(no name)"
@@ -71,7 +78,7 @@ def summary_lines(lead) -> list:
     rows = [("Type", kind), ("Reference", ref(lead)), ("Name", name), ("Phone", lead.get("phone")), ("Email", lead.get("email")),
             ("Place", place), ("Interested in", lead.get("interest")),
             ("Rating", ("★" * int(lead["rating"]) + "☆" * (5 - int(lead["rating"]))) if lead.get("rating") else ""),
-            ("Message", lead.get("message")), ("Came from", _source_label(lead.get("source"))), ("Page", lead.get("page")), ("Received", lead.get("created_at", "").replace("T", " "))]
+            ("Message", lead.get("message")), ("Came from", _source_label(lead.get("source"))), ("Form", _form_label(lead.get("form_id"))), ("Page", lead.get("page")), ("Received", lead.get("created_at", "").replace("T", " "))]
     return [(k, v) for k, v in rows if v]
 
 

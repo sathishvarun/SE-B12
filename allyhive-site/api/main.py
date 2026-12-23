@@ -81,7 +81,7 @@ def init_db() -> None:
             count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, name, path))""")
         cols = {r[1] for r in con.execute("PRAGMA table_info(leads)")}
         for col, kind in (("email_verified", "INTEGER DEFAULT 0"), ("country", "TEXT"), ("area", "TEXT"), ("source", "TEXT"),
-                          ("utm_source", "TEXT"), ("utm_medium", "TEXT"), ("utm_campaign", "TEXT"), ("utm_term", "TEXT"), ("utm_content", "TEXT")):
+                          ("form_id", "TEXT"), ("utm_source", "TEXT"), ("utm_medium", "TEXT"), ("utm_campaign", "TEXT"), ("utm_term", "TEXT"), ("utm_content", "TEXT")):
             if col not in cols:                           # older database: add the new columns
                 con.execute(f"ALTER TABLE leads ADD COLUMN {col} {kind}")
 
@@ -114,6 +114,7 @@ class Lead(BaseModel):
     page: str = Field("", max_length=120)
     website: str = Field("", max_length=200)          # honeypot: people never see it, bots fill it in
     elapsed_ms: int = Field(0, ge=0)                  # time spent on the form; bots submit instantly
+    form_id: str = Field("", max_length=12)          # hidden field: which form this came from (AH_FRM_001 contact, 002 chat demo, 003 feedback)
     source: str = Field("", max_length=20, validate_default=True)  # facebook, instagram, linkedin, google ... (see SOURCES)
     # the five UTM tags of the link the visitor came in on (small letters, digits, _ . -)
     utm_source: str = Field("", max_length=60)
@@ -126,6 +127,12 @@ class Lead(BaseModel):
     @classmethod
     def _utm(cls, v):
         return re.sub(r"[^a-z0-9_.\-]", "", str(v or "").strip().lower().replace(" ", "_"))[:60]
+
+    @field_validator("form_id", mode="before")
+    @classmethod
+    def _form_id(cls, v):
+        v = str(v or "").strip().upper()
+        return v if re.fullmatch(r"AH_FRM_\d{3}", v) else ""
 
     @field_validator("source", mode="before")
     @classmethod
@@ -164,13 +171,13 @@ _lock = threading.Lock()
 LIMIT, WINDOW = int(os.environ.get("RATE_LIMIT", "5")), 600     # 5 submissions per address per 10 minutes
 
 
-def too_many(key: str) -> bool:
+def too_many(key: str, limit: int | None = None) -> bool:
     now = time.time()
     with _lock:
         q = _hits[key]
         while q and now - q[0] > WINDOW:
             q.popleft()
-        if len(q) >= LIMIT:
+        if len(q) >= (limit or LIMIT):
             return True
         q.append(now)
         return False
@@ -401,17 +408,41 @@ async def create_lead(request: Request, background: BackgroundTasks):
         if dup:
             return {"ok": True, "id": dup["id"], "ref": f"AH-{dup['id']:05d}"}
     with closing(db()) as con, con:
-        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash, source,
+        cur = con.execute("""INSERT INTO leads (created_at, kind, first_name, last_name, email, phone, country, state, district, area, interest, message, rating, page, ip_hash, source, form_id,
                              utm_source, utm_medium, utm_campaign, utm_term, utm_content)
-                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                           (now, lead.kind, lead.first_name, lead.last_name, lead.email, lead.phone, lead.country, lead.state, lead.district, lead.area,
-                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source,
+                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source, lead.form_id or {"contact": "AH_FRM_001", "demo": "AH_FRM_002", "feedback": "AH_FRM_003"}.get(lead.kind, ""),
                            lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_term, lead.utm_content))
         lead_id = cur.lastrowid
     background.add_task(notify.send_all, lead_id)
     page = lead.page if re.fullmatch(r"/[a-z0-9\-/]{0,118}", lead.page or "") else "/other"
     background.add_task(count_event, "form_sent" if lead.kind != "feedback" else "feedback_sent", page)
     return {"ok": True, "id": lead_id, "ref": f"AH-{lead_id:05d}"}
+
+
+@app.post("/api/ask")
+async def ask(request: Request):
+    """Ask AllyHive answered by Claude from this website's own text. {"answer": null} = not set up; the browser then uses its own search."""
+    if not allowed_origin(request):
+        raise HTTPException(403, "Forbidden")
+    raw = await request.body()
+    if len(raw) > 2000:
+        raise HTTPException(413, "Too large")
+    try:
+        q = str(json.loads(raw).get("q", "")).strip()
+    except ValueError:
+        raise HTTPException(400, "Bad request")
+    if not q or len(q) > 300 or re.search(r"<[^>]+>", q):
+        return JSONResponse({"error": "Please type a short plain question."}, status_code=422)
+    ip = (request.headers.get("x-real-ip") or request.headers.get("x-forwarded-for", "").split(",")[0] or
+          (request.client.host if request.client else "")).strip()
+    if too_many("ask:" + ip_hash(ip), limit=30):
+        return JSONResponse({"error": "Too many questions just now. Please try again in a few minutes."}, status_code=429)
+    import asyncio
+    from . import ask as _ask
+    out = await asyncio.to_thread(_ask.answer, q)
+    return out or {"answer": None}                                # not set up: the browser answers with its own search
 
 
 from . import admin  # noqa: E402  (registers /admin routes)

@@ -70,7 +70,8 @@
   }
   function search(q) {
     const own = [...new Set(tok(q))], qs = expand(own); if (!qs.length) return [];
-    const l = q.toLowerCase(), general = /launch|checklist|go live|go-live|seo|search console|new website/.test(l), secq = /hack|attack|secur|inject|xss|password|brute|bot|ddos|phish|spoof/.test(l);
+    const l = q.toLowerCase(), general = /launch|checklist|go live|go-live|seo|search console|new website/.test(l), secq = /hack|attack|secur|inject|xss|password|brute|bot|ddos|phish|spoof/.test(l),
+      costq = /cost|price|pricing|how much|charge|fee|budget|rate|evlo|vilai|விலை|எவ்வளவு/.test(l);
     const k1 = 1.3, b = 0.7;
     return KB.chunks.map((c) => {
       let s = 0;
@@ -81,6 +82,8 @@
       if (c.fit) s *= 0.6;                                            // prefer what a service does over who it suits
       if (c.k === "detail") s *= 0.8;
       if (c.k === "pillar") s *= 0.5;                                 // short slogans: prefer the full answer
+      if (c.k === "guide") s *= 0.6;                                  // long articles: prefer the direct answer pages
+      if (costq && (c.k === "pricing" || c.k === "faq")) s *= 1.8;    // "how much" → the pricing page and FAQ, not an article
       if (c.k === "launchmain" && general) s *= 2;
       // how much of the question's meaning does this passage actually cover? (rare words count more)
       const cov = own.reduce((a, w) => a + (c.tf[w] || c.tf[SYNONE[w]] ? (idf[w] || 1) : 0), 0) / Math.max(1e-9, own.reduce((a, w) => a + (idf[w] || 1), 0));
@@ -372,6 +375,7 @@
       message: val(form, "message"), rating: Number((form.querySelector('[name="rating"]:checked') || {}).value) || null,
       consent: !!(form.querySelector('[name="consent"]') || {}).checked, page: location.pathname.slice(0, 120),
       website: val(form, "website"), elapsed_ms: Date.now() - started, source: window.__allyhiveSource || "",
+      form_id: val(form, "form_id") || FORM_IDS[kind] || "",
       ...(window.__allyhiveUtm || {}),
     };
   }
@@ -393,6 +397,10 @@
       return j;
     } finally { clearTimeout(t); }
   }
+  // Every lead form carries a hidden form ID, so the CRM knows exactly which form an enquiry came from.
+  //   AH_FRM_001 contact page · AH_FRM_002 chat free-demo form · AH_FRM_003 feedback page
+  const FORM_IDS = { contact: "AH_FRM_001", demo: "AH_FRM_002", feedback: "AH_FRM_003" };
+  const formIdField = (kind) => $("input", { type: "hidden", name: "form_id", value: FORM_IDS[kind] || "" });
   function honeypot() {
     const h = $("div", { class: "lf-hp", "aria-hidden": "true" });
     h.append($("label", {}, "Leave this empty"), $("input", { name: "website", tabindex: "-1", autocomplete: "off" }));
@@ -436,7 +444,7 @@
       pane.append(act);
       return pane;
     });
-    panes[0].append(honeypot());
+    panes[0].append(honeypot(), formIdField("demo"));
     form.append(prog, ...panes);
     let at = 0;
     const go = (n) => {
@@ -504,7 +512,7 @@
     }
     const send = sendBtn(kind === "feedback" ? "Send feedback" : "Send message");
     const act = $("div", { class: "lf-actions wide" }); act.append(send, $("p", { class: "lf-note" }, "We reply within one working day. Your details are used only to reply to you."));
-    grid.append(act, honeypot()); form.append(grid);
+    grid.append(act, honeypot(), formIdField(kind)); form.append(grid);
     if (kind === "feedback") form.classList.add("lf-fb");
     liveChecks(form);
     form.addEventListener("submit", async (e) => {
@@ -708,6 +716,23 @@
     if (intent === "nav") { const p = pageFor(q.toLowerCase()); bot(`Opening ${p.name}…`, [link(`Open ${p.name}`, p.url, { primary: true })]); setTimeout(() => { location.href = href(p.url); }, 900); return; }
     // registration and bank numbers are never on the website: say so instead of matching a nearby page
     const NO_INFO = /\b(gst\s*(no|number|num|registration|regn)|gstin|pan\s*(no|number|card)|cin\b|ifsc|bank\s*(account|details)|account\s*number|udyam\s*(no|number))/i;
+    // Best answer first: the server's AI (Claude) writes a short answer from this website's own passages, in English or Tamil.
+    // If it isn't set up or doesn't reply in time, the built-in search below answers instead.
+    if (API && !NO_INFO.test(q)) {
+      const wait = bot("Looking it up…");
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);   // a model on a small server can take ~10–20 s
+        const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), signal: ctl.signal, credentials: "same-origin" });
+        clearTimeout(t);
+        const j = r.ok ? await r.json() : null;
+        wait.remove();
+        if (j && j.answer) {
+          const extra = (j.sources || []).slice(0, 2).map((x) => link(`Source: ${x.t}`, x.u));
+          extra.push(Object.assign(link("Book a free demo", "#", { primary: true }), { onclick: (e) => { e.preventDefault(); startBooking(); } }));
+          return bot(j.answer, extra);
+        }
+      } catch (e) { wait.remove(); }
+    }
     const hits = NO_INFO.test(q) ? [] : search(q);
     if (!hits.length || hits[0][0] < 2.2) {
       return bot("I don't have that information on this website. For anything else, ask us directly and you'll get a reply from a person.", [link("Ask on WhatsApp", KB.wa, { blank: true }), link("See all FAQs", "/faq/")]);
@@ -723,7 +748,10 @@
   }
   function pageName(u) {
     const s = KB.services.find((x) => u.startsWith(x.url)); if (s) return s.name;
-    const p = PAGES.find(([, url]) => u.split("#")[0] === url); return p ? p[2] : "Home";
+    const path = u.split("#")[0], p = PAGES.find(([, url]) => path === url); if (p) return p[2];
+    if (path === "/" || !path) return "Home";
+    const last = path.split("/").filter(Boolean).pop() || "";      // e.g. /resources/whatsapp-chatbot-cost/ → "Whatsapp chatbot cost"
+    const name = last.replace(/-/g, " "); return name.charAt(0).toUpperCase() + name.slice(1);
   }
 })();
 

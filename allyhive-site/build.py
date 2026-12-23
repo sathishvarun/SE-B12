@@ -799,6 +799,8 @@ def build() -> None:
     shutil.copy(SRC / "style.css", DIST / "style.css")
     kb = {"brand": C.BRAND, "wa": WA, "phone": C.PHONE, "phone_e164": C.PHONE_E164, "email": C.EMAIL, "wa_number": C.PHONE_E164.lstrip("+"),
           "services": [{"name": s["name"], "url": f"/services/{s['slug']}/", "short": s["short"], "intro": s["intro"]} for s in C.SERVICES], "chunks": knowledge_base()}
+    # the same passages for the server's Ask AllyHive (api/ask.py), which answers with Claude from this text only
+    (ROOT / "api" / "kb.json").write_text(json.dumps({"chunks": kb["chunks"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "kb.js").write_text("window.__ALLYHIVE_KB=" + json.dumps(kb, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", encoding="utf-8")
     (DIST / "agent.js").write_text(agent_js, encoding="utf-8")
     # loaded only when a form is shown: every country/state/Indian district, and the phone-number rules

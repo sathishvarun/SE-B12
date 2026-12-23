@@ -55,6 +55,24 @@ step "3/6  Building the images"
 docker build -q -t $API:latest -f api/Dockerfile . >/dev/null && echo "    Backend image built."
 docker build -q -t $NAME:latest . >/dev/null && echo "    Website image built."
 
+step "3b    AI model for Ask AllyHive (Ollama on this server, nothing leaves it)"
+# Adds the model settings once (an existing .env keeps any choice you made). AI_PROVIDER=off turns this step off.
+grep -q '^AI_PROVIDER=' .env || printf '\nAI_PROVIDER=ollama\nOLLAMA_URL=http://ollama:11434\nOLLAMA_MODEL=qwen2.5:3b\nOLLAMA_TIMEOUT=25\n' >> .env
+if grep -q '^AI_PROVIDER=ollama' .env; then
+  docker volume inspect allyhive-ollama >/dev/null 2>&1 || docker volume create allyhive-ollama >/dev/null
+  if ! docker ps --format '{{.Names}}' | grep -qx allyhive-ollama; then
+    docker rm -f allyhive-ollama >/dev/null 2>&1 || true
+    # internal network only (no port on the internet); capped so the website and backend always have room
+    docker run -d --name allyhive-ollama --restart unless-stopped --network "$INTNET" --network-alias ollama \
+      -v allyhive-ollama:/root/.ollama --memory 5g --cpus 1.5 -e OLLAMA_KEEP_ALIVE=24h -e OLLAMA_NUM_PARALLEL=1 \
+      --log-opt max-size=5m --log-opt max-file=2 ollama/ollama:latest >/dev/null
+    sleep 3
+  fi
+  MODEL=$(grep '^OLLAMA_MODEL=' .env | cut -d= -f2-); MODEL=${MODEL:-qwen2.5:3b}
+  docker exec allyhive-ollama ollama list 2>/dev/null | grep -q "^${MODEL}" || { echo "    Downloading ${MODEL} (about 2 GB, first time only)…"; docker exec allyhive-ollama ollama pull "$MODEL" >/dev/null; }
+  echo "    AI model ready: ${MODEL}"
+fi
+
 step "4/6  Starting the forms backend"
 docker rm -f $API >/dev/null 2>&1 || true
 docker run -d --name $API --restart unless-stopped --network "$INTNET" --network-alias api \

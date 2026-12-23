@@ -503,3 +503,68 @@ def test_utm_tags_saved_cleaned_and_signed_to_crm(env, monkeypatch):
     assert notify.webhook(lead)
     assert seen["sig"] == "sha256=" + hmac.new(b"s3cret", seen["body"], hashlib.sha256).hexdigest()
     assert json.loads(seen["body"])["utm_campaign"] == "ai_launch_2027"
+
+
+def test_hidden_form_id_saved_and_sent(env):
+    c, main, sent = env
+    assert post(c, {**GOOD, "form_id": "ah_frm_002"}).status_code == 200
+    assert main.db().execute("SELECT form_id FROM leads ORDER BY id DESC").fetchone()[0] == "AH_FRM_002"
+    # a made-up form id is dropped; the form type then decides it
+    assert post(c, {**GOOD, "email": "other@gmail.com", "form_id": "<x>"}).status_code == 200
+    row = main.db().execute("SELECT kind, form_id FROM leads ORDER BY id DESC").fetchone()
+    assert row[1] == {"demo": "AH_FRM_002", "contact": "AH_FRM_001", "feedback": "AH_FRM_003"}[row[0]]
+    import api.notify as notify
+    lead = dict(main.db().execute("SELECT * FROM leads ORDER BY id DESC").fetchone())
+    assert ("Form", notify._form_label(row[1])) in notify.summary_lines(lead)
+
+
+def test_ask_uses_claude_from_site_text_only(env, monkeypatch):
+    c, main, sent = env
+    import json as _j
+    import api.ask as ask
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    r = c.post("/api/ask", json={"q": "How much does a WhatsApp chatbot cost?"}, headers=H)
+    assert r.status_code == 200 and r.json()["answer"] is None   # not set up: the browser answers with its own search
+    seen = {}
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return _j.dumps({"content": [{"type": "text", "text": "A WhatsApp chatbot is quoted after a free demo."}]}).encode()
+
+    def fake_open(req, timeout=20):
+        seen["body"] = _j.loads(req.data)
+        seen["key"] = req.headers.get("X-api-key")
+        return R()
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(ask.urllib.request, "urlopen", fake_open)
+    r = c.post("/api/ask", json={"q": "How much does a WhatsApp chatbot cost?"}, headers=H)
+    assert r.status_code == 200 and "free demo" in r.json()["answer"]
+    msg = seen["body"]["messages"][0]["content"]
+    assert "Website passages" in msg and "<question>How much does a WhatsApp chatbot cost?</question>" in msg
+    assert seen["body"]["model"].startswith("claude-") and seen["key"] == "test-key"
+    assert any(s["u"] in ("/pricing/", "/faq/") for s in r.json()["sources"])
+    assert c.post("/api/ask", json={"q": "<b>x</b>"}, headers=H).status_code == 422
+    assert c.post("/api/ask", json={"q": "hi"}, headers={"Origin": "https://evil.example", "Content-Type": "application/json"}).status_code == 403
+
+
+def test_ask_with_own_server_model(env, monkeypatch):
+    c, main, sent = env
+    import json as _j
+    import api.ask as ask
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return _j.dumps({"response": "Yes, we work across Tamil Nadu."}).encode()
+    seen = {}
+
+    def fake_open(req, timeout=25):
+        seen["url"] = req.full_url
+        return R()
+    monkeypatch.setenv("AI_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_URL", "http://ollama:11434")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "should-not-be-used")
+    monkeypatch.setattr(ask.urllib.request, "urlopen", fake_open)
+    r = c.post("/api/ask", json={"q": "Do you work outside Coimbatore?"}, headers=H)
+    assert r.json()["answer"].startswith("Yes") and seen["url"] == "http://ollama:11434/api/generate"

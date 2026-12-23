@@ -276,7 +276,7 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", 
         sel = "".join(opt(s, r["status"]) for s in STATUSES)
         body.append(f"""<tr><td data-l="Ref">AH-{r['id']:05d}<br><small>{e((r['created_at'] or '').replace('T', ' ')[:16])}</small></td>
 <td data-l="Type"><span class="tag {e(r['kind'])}">{e(r['kind'])}</span></td><td data-l="Name">{name}</td><td data-l="Phone">{phone}</td><td data-l="Email">{mail}</td>
-<td data-l="Place">{e(', '.join(x for x in (r.get('area'), r['district'], r['state'], country_name(r.get('country') or '')) if x) or '-')}</td><td data-l="Came from"><span class="tag src">{e(SOURCES.get(r.get('source') or 'direct', 'Direct / typed'))}</span></td><td data-l="Interest">{e(r['interest'] or '-')}</td>
+<td data-l="Place">{e(', '.join(x for x in (r.get('area'), r['district'], r['state'], country_name(r.get('country') or '')) if x) or '-')}</td><td data-l="Came from"><span class="tag src">{e(SOURCES.get(r.get('source') or 'direct', 'Direct / typed'))}</span>{('<br><small>' + e(r['form_id']) + '</small>') if r.get('form_id') else ''}</td><td data-l="Interest">{e(r['interest'] or '-')}</td>
 <td data-l="Message" class="m">{e(stars)} {e(r['message'] or '')}</td><td data-l="Alerts">Email {ch(r['email_sent'])} WhatsApp {ch(r['whatsapp_sent'])} Thank-you {ch(r['confirmation_sent'])}</td>
 <td data-l="Status"><form method="post" action="/admin/lead/{r['id']}" class="row-actions"><input type="hidden" name="token" value="{tok}">
 <select name="status" aria-label="Status">{sel}</select><button name="action" value="save">Save</button>
