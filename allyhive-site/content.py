@@ -113,7 +113,7 @@ SERVICES = [
      "before": ["Customer details spread across phones and notebooks", "No idea which lead to call first", "Month-end is a guessing game"],
      "after": ["Every customer in one place", "AI ranks the leads worth calling today", "Live numbers for the owner, any time"],
      "fit": ["Wholesale and B2B sellers", "Supermarkets and retail chains", "Manufacturing units", "Service businesses with field staff"],
-     "proof": ("skcrm", "SK Mini Mart CRM runs leads, WhatsApp, payments and purchase requests with 13 AI agents.")},
+     "proof": ("skcrm", "AllyHive CRM runs leads, WhatsApp, payments and purchase requests with 13 AI agents.")},
 {"slug": "marketing-automation", "bot": "mkt", "name": "Marketing automation",
      "short": "Email, WhatsApp and SMS campaigns that find leads, follow up and report results.",
      "title": "Marketing Automation: Email, WhatsApp and Lead Nurturing",
@@ -129,7 +129,7 @@ SERVICES = [
      "before": ["Leads sit in a spreadsheet nobody opens", "One bulk message to everyone", "No idea which ad actually worked"],
      "after": ["Every lead followed up within minutes", "Messages based on what each person did", "A clear report of cost per customer"],
      "fit": ["Education and coaching", "Real estate", "B2B suppliers and manufacturers", "Retail with repeat customers"],
-     "proof": ("skcrm", "SK Mini Mart CRM scores every lead as MQL or SQL and replies on WhatsApp and email by itself.")},
+     "proof": ("skcrm", "AllyHive CRM scores every lead as MQL or SQL and replies on WhatsApp and email by itself.")},
     {"slug": "dashboards-reports", "bot": "dash", "name": "Dashboards & reports",
      "short": "Live numbers for sales, stock and cash, on your phone every morning.",
      "title": "Business Dashboards and Automated Reports with Power BI",
@@ -221,7 +221,7 @@ STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show us
          ("Go live and support", "We launch on secure servers, train your team, and stay on call. Small changes are part of the care plan.")]
 
 WORK = [
-    {"id": "skcrm", "name": "SK Mini Mart CRM", "url": "https://skcrm.sathishsakthivel.tech/demo",
+    {"id": "skcrm", "name": "AllyHive CRM", "url": "https://skcrm.sathishsakthivel.tech/demo",
      "what": "CRM and ERP for a business that sells to other businesses",
      "before": "Leads, payments and purchase requests tracked across phones, Excel and memory.",
      "after": "One app where 13 AI agents score leads, reply on WhatsApp, chase late payments and raise purchase requests. Staff can speak in Tamil instead of typing.",
