@@ -18,7 +18,15 @@ KB_FILE = Path(__file__).with_name("kb.json")
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")
 STOP = set(("a an and are as at be by can could do does for from has have how i if in is it its me my of on or our please so tell that "
             "the their them there this to us was we what when where which who why will with would you your yours about any also just "
-            "want need get").split())
+            "want need get allyhive ally hive company you").split())
+# Tamil / Tanglish words mapped to the English words the website uses
+TA = {"விலை": "cost", "கட்டணம்": "cost", "செலவு": "cost", "எவ்வளவு": "cost", "சேவை": "service", "சேவைகள்": "service",
+      "சாட்பாட்": "chatbot", "வாய்ஸ்": "voice", "அழைப்பு": "voice", "போன்": "voice", "பாதுகாப்பு": "security",
+      "நாட்கள்": "weeks", "வாரம்": "weeks", "நேரம்": "weeks", "தமிழ்": "tamil", "வாட்ஸ்அப்": "whatsapp", "டெமோ": "demo",
+      "சிஆர்எம்": "crm", "இன்வாய்ஸ்": "invoice", "பில்லிங்": "billing", "சம்பளம்": "payroll", "கடை": "retail shop",
+      "தொடர்பு": "contact", "முகவரி": "contact address", "யார்": "about"}
+GENERIC = {"service", "offer", "what", "about", "help", "work", "business", "solution", "product"}
+QUIET = {"legal", "terms", "privacy", "cookies", "accessibility", "attack"}   # only when the question is about them
 SYN = {"price": "cost", "pricing": "cost", "charge": "cost", "fee": "cost", "fees": "cost", "rate": "cost", "budget": "cost", "vilai": "cost",
        "evlo": "cost", "secure": "security", "safe": "security", "hack": "security", "bot": "chatbot", "chatbots": "chatbot",
        "call": "voice", "calls": "voice", "phone": "voice", "long": "weeks", "time": "weeks", "tamil": "tamil language"}
@@ -27,7 +35,9 @@ _kb = None
 
 def _tok(t: str) -> list[str]:
     out = []
-    for w in re.findall(r"[a-z0-9]+", t.lower()):
+    t = t.lower()
+    t += " " + " ".join(v for k, v in TA.items() if k in t)
+    for w in re.findall(r"[a-z0-9]+", t):
         if w in STOP:
             continue
         w = re.sub(r"(ations|ation|ings|ing|ies|ed|es|s)$", "", w) if len(w) > 5 else re.sub(r"s$", "", w)
@@ -51,9 +61,21 @@ def _load() -> dict:
     return _kb
 
 
+def overview(kb: dict) -> list[dict]:
+    """About page and the opening line of each service: used for broad questions ("what do you do?")."""
+    seen, out = set(), []
+    for c in kb["chunks"]:
+        if (c.get("k") == "about" or (c.get("k") == "service" and ":" not in c["t"])) and c["t"] not in seen:
+            seen.add(c["t"]); out.append(c)
+    return out[:6]
+
+
 def search(q: str, k: int = 5) -> list[dict]:
     kb = _load()
     words = _tok(q)
+    asked_legal = any(w in ("legal", "term", "privacy", "cookie", "trademark", "gdpr", "dpdp", "accessibility", "hack", "attack") for w in words)
+    if not words or set(words) <= GENERIC or set(_tok(q.replace("services", "service"))) <= GENERIC:
+        return overview(kb)
     words += _tok(" ".join(SYN.get(w, "") for w in words))
     cost_q = any(w == "cost" for w in words)
     scored = []
@@ -64,11 +86,16 @@ def search(q: str, k: int = 5) -> list[dict]:
             if f:
                 s += kb["idf"].get(w, 1) * f * 2.3 / (f + 1.3 * (0.3 + 0.7 * c["_n"] / kb["avg"]))
         kind = c.get("k")
+        if kind in QUIET and not asked_legal:
+            s *= 0.15
         s *= {"faq": 1.3, "pricing": 1.6 if cost_q else 1.0, "guide": 0.6, "pillar": 0.5, "launch": 0.3, "attack": 0.6}.get(kind, 1.0)
         if s > 0:
             scored.append((s, c))
     scored.sort(key=lambda x: -x[0])
-    return [c for _, c in scored[:k]]
+    hits = [c for _, c in scored[:k]]
+    if not hits or scored[0][0] < 1.0:          # weak match: give the overview too, so the answer is never empty
+        hits = (hits + [c for c in overview(kb) if c not in hits])[:k + 3]
+    return hits
 
 
 SYSTEM = ("You are Ask AllyHive, the assistant on the website of AllyHive, an AI automation company in Chinnavedampatti, Coimbatore, "
