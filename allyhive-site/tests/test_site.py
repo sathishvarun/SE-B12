@@ -276,7 +276,7 @@ def test_agent_answers_from_site_with_source(browser, base):
     page, errors = open_agent(browser, base)
     for q, expect, src in (("How much does it cost?", "fixed price in writing", "/faq/"), ("Can the chatbot reply in Tamil?", "Tamil", "/faq/"), ("Can it speak Tamil?", "Tanglish", "/faq/"),
                            ("Is my data safe?", "Your data stays yours", "/faq/"), ("How do you stop hackers guessing passwords?", "Rate limits", "/security/"),
-                           ("Do you work outside Coimbatore?", "across Tamil Nadu, India and abroad", "/faq/"), ("What is SK Mini Mart CRM?", "13 AI agents", "/work/")):
+                           ("Do you work outside Coimbatore?", "across Tamil Nadu, India and abroad", "/faq/"), ("What is the AllyHive CRM project?", "13 AI agents", "/work/")):
         m = ask(page, q)
         assert expect in m.inner_text(), (q, m.inner_text())
         assert m.locator(f'a[href^="{src}"]').count() >= 1, (q, "no source link")
