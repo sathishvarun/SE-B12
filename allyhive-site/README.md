@@ -15,7 +15,7 @@ Every "Book a free demo" button opens WhatsApp with a ready message.
 - **Contact form** on `/contact/` and **feedback form** on `/feedback/`.
 - Every submission goes to `POST /api/leads` (`api/`), is saved in `data/leads.db`, and straight away:
   - an **email** to you (`NOTIFY_EMAIL`) with all details and a "Reply on WhatsApp" button,
-  - a **WhatsApp** message to your phone (CallMeBot),
+  - a **WhatsApp** message to your phone (sent by the CRM over the WhatsApp Cloud API, via `WEBHOOK_URL`),
   - a branded **thank-you email** to the visitor,
   - optionally a copy to your own automation (`WEBHOOK_URL`, for example n8n -> Google Sheets).
 - **Checks against wrong or fake details** (as the visitor types, and again on the server):
@@ -62,7 +62,7 @@ bash start.sh                         # 6. website + forms at http://localhost:8
 | What | Setting | Where to get it |
 |---|---|---|
 | Email alerts + thank-you email | `SMTP_USER`, `SMTP_PASSWORD` | Gmail: turn on 2-Step Verification, then Google Account > Security > App passwords > create one (16 letters). Use that, not your normal password. |
-| WhatsApp alerts | `CALLMEBOT_APIKEY` | Save +34 644 66 32 62 in your phone, send it "I allow callmebot to send me messages" on WhatsApp, paste the key it replies with. |
+| WhatsApp alerts | `WEBHOOK_URL`, `WEBHOOK_SECRET` | The CRM sends them over the WhatsApp Cloud API; the CRM deploy fills these two in. |
 | Admin login | `ADMIN_USER`, `ADMIN_PASSWORD_HASH` | `python3 -m api.hashpw` |
 | Admin 6-digit code | `ADMIN_TOTP_SECRET` | `python3 -m api.totp_setup` |
 | Backup encryption | `BACKUP_PASSPHRASE` | any long phrase; keep a copy somewhere safe |

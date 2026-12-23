@@ -21,7 +21,6 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_PASSWORD_HASH", make("correct horse battery"))
     monkeypatch.setenv("SMTP_HOST", "smtp.test"); monkeypatch.setenv("SMTP_USER", "u@test.in"); monkeypatch.setenv("SMTP_PASSWORD", "x")
     monkeypatch.setenv("MAIL_FROM", "AllyHive <hello@allyhive.in>"); monkeypatch.setenv("NOTIFY_EMAIL", "owner@test.in")
-    monkeypatch.setenv("CALLMEBOT_PHONE", "917603960020"); monkeypatch.setenv("CALLMEBOT_APIKEY", "123")
     import api
     for m in ("main", "notify", "admin", "security"):                 # fresh copies, so settings and counters start clean
         sys.modules.pop("api." + m, None)
@@ -335,7 +334,7 @@ def test_morning_reminder_lists_only_enquiries_still_waiting(env, monkeypatch):
     assert notify.send_digest() == 1                                  # Karthik was contacted, feedback is not an enquiry
     subject, html = sent["mail"][-1][1], sent["mail"][-1][2]
     assert "1 enquir" in subject and "Priya" in html and "Karthik" not in html
-    assert calls and "callmebot" in calls[-1] and "Priya" in __import__("urllib.parse").parse.unquote_plus(calls[-1])
+    assert not any("callmebot" in u for u in calls)                   # WhatsApp alerts now come from the CRM
 
 
 def closing_db(main):

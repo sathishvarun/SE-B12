@@ -2,7 +2,7 @@
 
 Channels (each one is optional and switched on by its settings in .env):
   Email to you         SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, NOTIFY_EMAIL
-  WhatsApp to you      CALLMEBOT_PHONE + CALLMEBOT_APIKEY   (free; see README "WhatsApp alerts")
+  WhatsApp to you      sent by the CRM (WhatsApp Cloud API) when WEBHOOK_URL points at it
   Your own automation  WEBHOOK_URL                          (for example an n8n webhook: gets the lead as JSON)
   Thank-you email      SEND_CONFIRMATION=1                  (sent to the visitor from MAIL_FROM)
 """
@@ -193,13 +193,8 @@ def visitor_email(lead) -> bool:
 
 
 def owner_whatsapp(lead) -> bool:
-    phone, key = _env("CALLMEBOT_PHONE"), _env("CALLMEBOT_APIKEY")
-    if not (phone and key):
-        return False
-    url = "https://api.callmebot.com/whatsapp.php?" + urllib.parse.urlencode({"phone": phone, "text": whatsapp_text(lead), "apikey": key})
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AllyHive"}), timeout=20) as r:
-        body = r.read(2000).decode("utf-8", "replace").lower()
-    return r.status == 200 and "error" not in body
+    """WhatsApp alerts now come from the CRM over the official WhatsApp Cloud API (the enquiry reaches it via WEBHOOK_URL)."""
+    return False
 
 
 def webhook(lead) -> bool:
@@ -240,11 +235,6 @@ def send_digest() -> int:
                         f'<ul style="padding-left:18px">{body}</ul>{_button("Open the enquiries", admin)}'
                         '<p style="font-size:13px;color:#6b746e">Change the status to "contacted" once you reply, and it leaves this list.</p>')
     _safe(lambda _: _smtp_send(_env("NOTIFY_EMAIL"), f"Reminder: {len(rows)} enquiries waiting for a reply", html_body, "\n".join(lines)), {})
-    phone, key = _env("CALLMEBOT_PHONE"), _env("CALLMEBOT_APIKEY")
-    if phone and key:
-        text = f"*AllyHive reminder*: {len(rows)} waiting for a reply\n" + "\n".join(lines[:10]) + f"\n{admin}"
-        url = "https://api.callmebot.com/whatsapp.php?" + urllib.parse.urlencode({"phone": phone, "text": text[:1500], "apikey": key})
-        _safe(lambda _: urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AllyHive"}), timeout=20), {})
     return len(rows)
 
 
