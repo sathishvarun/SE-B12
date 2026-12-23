@@ -138,6 +138,8 @@ def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website"
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{lang.replace('-', '_')}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#1F3D2B">
+<link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-title" content="AllyHive">
 <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={VERSION}">
@@ -812,6 +814,10 @@ def build() -> None:
     shutil.copytree(SRC / "fonts", DIST / "fonts")
     for f in (SRC / "assets").iterdir():
         shutil.copy(f, DIST / f.name)
+    (DIST / "manifest.json").write_text(json.dumps({   # "Add to Home Screen" on iPhone / "Install app" on Android
+        "name": C.BRAND, "short_name": C.BRAND, "start_url": "/", "scope": "/", "display": "standalone",
+        "background_color": "#F4EFE6", "theme_color": "#1F3D2B",
+        "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}))
     urls = [p for p, _ in PAGES if p != "/404.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
