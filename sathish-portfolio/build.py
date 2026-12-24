@@ -245,7 +245,7 @@ def featured() -> str:
         out.append(f'<article class="feat glass lift"><div class="browser" aria-hidden="true"><div class="bar"><span class="dots"><i></i><i></i><i></i></span>'
                    f'<span class="url">{e(p["live"].replace("https://", ""))}</span></div><div class="screen">{SCREENS.get(p["id"], "")}</div></div>'
                    f'<h3>{e(p["name"].split(": ")[0])}</h3><p>{e(p["summary"].split(". ")[0].rstrip("."))}.</p>'
-                   f'<div class="goes"><a class="ul" href="{e(p["live"])}" target="_blank" rel="noopener">Open live ↗</a><a class="ul" href="{e(p["code"])}" target="_blank" rel="noopener">Code ↗</a></div></article>')
+                   f'<div class="goes"><a class="ul" href="{e(p["live"])}" target="_blank" rel="noopener">Open live ↗</a></div></article>')
     return "".join(out)
 
 
@@ -303,13 +303,10 @@ def jsonld() -> str:
         {"@type": "Person", "@id": f"{SITE}/#me", "name": person["name"], "url": SITE + "/", "jobTitle": "Marketing Automation Lead and AI Agent Builder", "image": f"{SITE}/og.jpg",
          "description": person["tagline"], "email": "mailto:" + person["email"], "telephone": person["phone_e164"],
          "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN"},
-         "sameAs": [person["linkedin"], person["github"]], "knowsAbout": skills_all,
+         "sameAs": [person["linkedin"]], "knowsAbout": skills_all,
          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Bharathiar University"}],
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": x} for x in P["credentials"]["certifications"]],
          "worksFor": {"@type": "Organization", "name": "Visa"}},
-        {"@type": "Organization", "@id": f"{SITE}/#allyhive", "name": "AllyHive", "description": "AI automation solutions: AI chatbots, AI voice agents, custom CRM and ERP, and automation for manual work.",
-         "url": "https://www.allyhive.in/", "sameAs": ["https://www.allyhive.in/"], "founder": {"@id": f"{SITE}/#me"}, "areaServed": "IN",
-         "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}},
         {"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": "Sathish Sakthivel", "inLanguage": "en"},
         {"@type": "ProfilePage", "url": SITE + "/", "mainEntity": {"@id": f"{SITE}/#me"}, "dateModified": date.today().isoformat()},
         {"@type": "ItemList", "name": "Projects", "itemListElement": [
@@ -339,7 +336,7 @@ def build() -> None:
         "FEATURED": featured(), "CHIPS": explorer(), "CPANE": concept_pane(), "COUNT": str(len(P["projects"])),
         "SKILLS": skills(), "CREDS": creds(),
         "EMAIL": e(person["email"]), "PHONE": e(person["phone"]), "PHONE_E164": e(person["phone_e164"]), "WA": person["phone_e164"].lstrip("+"),
-        "LINKEDIN": e(person["linkedin"]), "GITHUB": e(person["github"]), "YEAR": str(date.today().year),
+        "LINKEDIN": e(person["linkedin"]), "YEAR": str(date.today().year),
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], tpl)
     left = re.findall(r"\{\{\w+\}\}", out)
@@ -347,7 +344,7 @@ def build() -> None:
     (DIST / "index.html").write_text(out, encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n</urlset>\n')
-    import shutil  # AllyHive visiting card: images shown on the page + the PDF to download
+    import shutil  # page assets
     for f in (SRC / "assets").glob("*"):
         shutil.copy2(f, DIST / f.name)
     print(f"dist/index.html  {len(out) / 1024:.0f} KB  (self-contained)")

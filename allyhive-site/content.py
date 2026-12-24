@@ -222,7 +222,7 @@ STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show us
 
 WORK = [
     {"id": "skcrm", "name": "AllyHive CRM", "url": "https://skcrm.sathishsakthivel.tech/demo",
-     "what": "CRM and ERP for a business that sells to other businesses",
+     "what": "Sales, finance and team app for a business that sells to other businesses",
      "before": "Leads, payments and purchase requests tracked across phones, Excel and memory.",
      "after": "One app where 13 AI agents score leads, reply on WhatsApp, chase late payments and raise purchase requests. Staff can speak in Tamil instead of typing.",
      "tech": "FastAPI · PostgreSQL · Docker"},

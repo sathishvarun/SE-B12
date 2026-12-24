@@ -93,7 +93,7 @@ def test_renders_cleanly(browser, size):
         page.evaluate(f"window.scrollTo({{top:{y},behavior:'instant'}})")
         page.wait_for_timeout(40)
     assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), "sideways scroll"
-    for i, sec in enumerate(["allyhive", "ai", "experience", "skills", "education", "contact"], 2):
+    for i, sec in enumerate(["ai", "experience", "skills", "education", "contact"], 2):
         page.evaluate(f"document.getElementById('{sec}').scrollIntoView({{behavior:'instant'}})")
         page.wait_for_timeout(500)
         page.screenshot(path=str(SHOTS / f"{size}-{i:02d}-{sec}.png"))
@@ -272,41 +272,10 @@ def test_tamil_numbers_are_spoken_as_words(browser):
     assert got == ["இரண்டாயிரத்து இருபத்தாறு", "இரண்டாயிரத்து பத்தொன்பது", "இருபத்தைந்து", "முப்பத்தைந்து", "எண்பத்தைந்து", "பன்னிரண்டு", "பதினைந்து", "நாற்பது"]
 
 
-def test_allyhive_comes_first_and_demo_opens_whatsapp(browser):
+def test_no_allyhive_and_no_github(browser):
+    html = (ROOT / "dist" / "index.html").read_text(encoding="utf-8").lower()
+    assert "allyhive" not in html and "github.com" not in html
     page, errors = open_page(browser, "desktop")
     order = page.evaluate("[...document.querySelectorAll('main > section[id]')].map(s => s.id)")
-    assert order[:6] == ["allyhive", "top", "ai", "experience", "skills", "education"], order
-    nav = page.evaluate("[...document.querySelectorAll('nav.links a')].map(a => a.textContent.trim())")
-    assert nav[:5] == ["AllyHive", "AI work", "Experience", "Skills", "Education"] and nav[-1].startswith("Contact"), nav
-    demo = page.locator("#allyhive a.btn").first
-    assert "Book a free demo" in demo.inner_text()
-    href = demo.get_attribute("href")
-    assert href.startswith("https://wa.me/919500130111?text=") and demo.get_attribute("target") == "_blank"
-    assert page.locator("#allyhive a[download][href='AllyHive-Visiting-Card.pdf']").count() == 1
-    assert (ROOT / "dist" / "AllyHive-Visiting-Card.pdf").exists()
-    page.evaluate("document.getElementById('allyhive').scrollIntoView({behavior:'instant'})")
-    page.wait_for_timeout(600)
-    assert page.evaluate("[...document.querySelectorAll('#allyhive img')].every(i => i.complete && i.naturalWidth > 0)")
-    assert page.locator(".ah-pill").is_visible()
-    assert errors == []
-
-
-def test_ask_knows_allyhive_in_english_and_tamil(browser):
-    page, errors = open_page(browser, "desktop")
-    page.click(".ask-tab")
-    page.wait_for_selector("#panel.open")
-    for q in ("What is AllyHive?", "Does he run his own company?", "How can I book a free demo?", "Who is the founder of AllyHive?"):
-        page.fill("#ask-in", q); page.press("#ask-in", "Enter"); page.wait_for_timeout(800)
-        ans = page.locator("#log .msg.bot").last.inner_text()
-        assert "AllyHive" in ans and "founder" in ans, (q, ans)
-    page.click("#suggest .chip >> text=What is AllyHive?")
-    page.wait_for_timeout(800)
-    assert "AI chatbots" in page.locator("#log .msg.bot").last.inner_text()
-    page.fill("#ask-in", "Where does he work now?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(800)
-    assert "AllyHive" in page.locator("#log .msg.bot").last.inner_text()
-    page.click('.lg[data-lang="ta"]')
-    page.fill("#ask-in", "அவரோட சொந்த கம்பெனி என்ன?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(900)
-    assert "AllyHive" in page.locator("#log .msg.bot").last.inner_text()
-    page.fill("#ask-in", "AllyHive demo eppadi book panradhu?"); page.press("#ask-in", "Enter"); page.wait_for_timeout(900)
-    assert "வாட்ஸ்அப்" in page.locator("#log .msg.bot").last.inner_text()
+    assert order[:5] == ["top", "ai", "experience", "skills", "education"], order
     assert errors == []

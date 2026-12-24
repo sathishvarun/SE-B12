@@ -9,7 +9,7 @@
     should about into over than then there their also just more most very sathish sakthivel s tell me please`.split(/\s+/));
   const SYN = { mao: "marketing automation", map: "marketing automation platform", crm: "salesforce dynamics", sfdc: "salesforce",
     webinar: "on24 webinars", event: "cvent swoogo events on24", llm: "ai openai model", genai: "ai llm agents", agentic: "agents multi-agent",
-    job: "role experience", work: "experience role", company: "experience allyhive founder", business: "allyhive founder company", founder: "allyhive company", demo: "allyhive free demo whatsapp", allyhive: "allyhive founder company", employer: "experience", certified: "certification certifications",
+    job: "role experience", work: "experience role", company: "experience founder", business: "founder company", founder: "company", demo: "free demo whatsapp", employer: "experience", certified: "certification certifications",
     degree: "education", study: "education", hire: "open roles", available: "open roles", phone: "whatsapp call contact", mobile: "phone whatsapp contact", number: "phone", whatsapp: "phone contact", written: "article", wrote: "article", blog: "article", current: "independent builds ai agent builder now", currently: "independent builds ai agent builder now", now: "independent builds ai agent builder current", present: "current independent builds", today: "current now", latest: "current now", live: "live online projects" };
   const SUF = ["ations", "ation", "ions", "ion", "ings", "ing", "ies", "ed", "es", "s"];
 
@@ -33,7 +33,7 @@
   const chunks = [];
   const add = (id, kind, title, text, anchor) => chunks.push({ id, kind, title, text, anchor });
   const p = P.person;
-  add("about", "about", "About Sathish", `${p.name}. ${p.headline}. 12 years of enterprise marketing automation, most recently running global programs for Visa. Based in ${p.location}. Open to: ${p.open_to}. Contact: email ${p.email}, phone and WhatsApp ${p.phone}, LinkedIn ${p.linkedin}, GitHub ${p.github}.`, "contact");
+  add("about", "about", "About Sathish", `${p.name}. ${p.headline}. 12 years of enterprise marketing automation, most recently running global programs for Visa. Based in ${p.location}. Open to: ${p.open_to}. Contact: email ${p.email}, phone and WhatsApp ${p.phone}, LinkedIn ${p.linkedin}.`, "contact");
   P.timeline.forEach((t) => add(`career-${t.id}`, "career", `${t.role} at ${t.company} (${t.years})`, `${t.years}: ${t.role} at ${t.company}, ${t.place}. ${t.brief} Results: ${t.kpis.map((k) => `${k[0]} ${k[1]}`).join(", ")}. ` + t.impact.join(" "), "experience"));
   add("impact", "impact", "Measured impact", P.impact.map((i) => `${i.value} ${i.label}: ${i.how}.`).join(" "), "top");
   P.then_now.forEach((r, i) => add(`tn-${i}`, "then_now", `Then vs now: ${r.task}`, `${r.task}. Before AI: ${r.then} With AI now: ${r.now} Result: ${r.saving}.`, "ai"));
@@ -84,12 +84,12 @@
   }
   const ROUTES = {
     career: ["experience career role worked company visa athena verticurl year job history cemea responsible led manage team", ["career", "impact"]],
-    projects: ["project projects built build demo app live github portfolio crm erp skcrm mini mart virundhu kural kalam kanakku beldex example product shipped", ["project"]],
+    projects: ["project projects built build demo app live  portfolio crm erp skcrm mini mart virundhu kural kalam kanakku beldex example product shipped", ["project"]],
     writing: ["article articles blog wrote write writing written post", ["blog"]],
     ai: ["ai agent agents rag llm langchain crewai autogen n8n vector embedding fine-tune genai model streamlit fastapi docker playwright langsmith qdrant faiss chroma neo4j", ["concept", "project"]],
     skills: ["skill skills tool tools eloqua marketo salesforce dynamics on24 cvent swoogo power bi sql certification certified know expert strong", ["skills", "credentials", "career"]],
     impact: ["result results impact achievement metric revenue growth saving reduce improve percent award", ["impact", "career"]],
-    contact: ["allyhive founder founded company business demo contact email reach hire available notice linkedin phone call interview open relocate location", ["about", "note"]],
+    contact: ["founder founded company business demo contact email reach hire available notice linkedin phone call interview open relocate location", ["about", "note"]],
     future: ["next future plan going roadmap vision will", ["next", "then_now"]],
   };
   function route(q, tr) {
@@ -109,11 +109,11 @@
     { id: "skills", name: "Skills Agent", has: (c) => /^(skills-|concept-)/.test(c.id),
       words: "skill tool platform eloqua marketo salesforce dynamics python sql power bi ai rag agent technology know strong expert stack tech language framework" },
     { id: "projects", name: "Projects Agent", has: (c) => /^(project-|next$|faq-7$)/.test(c.id),
-      words: "project built build live demo app product github code portfolio crm erp skcrm mini mart virundhu kural kalam kanakku beldex example shipped next future plan" },
+      words: "project built build live demo app product  code portfolio crm erp skcrm mini mart virundhu kural kalam kanakku beldex example shipped next future plan" },
     { id: "credentials", name: "Credentials Agent", has: (c) => /^(certs|edu)$/.test(c.id),
       words: "education degree certified certification course college university study qualification master bachelor mca" },
     { id: "personal", name: "Personal Agent", has: (c) => /^(about$|faq-[0-6]$|faq-8$)/.test(c.id),
-      words: "allyhive founder company business demo contact email phone whatsapp linkedin call location based remote relocate hire hiring open available roles looking current now who about reach interview" },
+      words: "founder company business demo contact email phone whatsapp linkedin call location based remote relocate hire hiring open available roles looking current now who about reach interview" },
     { id: "writing", name: "Writing Agent", has: (c) => c.id.startsWith("blog-"),
       words: "article blog wrote written writing post read" }
   ];

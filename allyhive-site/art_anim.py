@@ -64,7 +64,7 @@ def chat():
             f'<text x="175" y="{y + 18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Order #2041 booked ✓</text></g>')
     phone = (f'<rect x="70" y="6" width="180" height="230" rx="20" fill="#fff" stroke="{G}" stroke-width="3"/>'
              f'<rect x="70" y="6" width="180" height="36" rx="20" fill="{G}"/><rect x="70" y="28" width="180" height="14" fill="{G}"/>'
-             f'<circle cx="88" cy="24" r="8" fill="{O}"/><text x="102" y="28" font-size="11" font-weight="600" fill="{CR}">SK Mart bot</text>'
+             f'<circle cx="88" cy="24" r="8" fill="{O}"/><text x="102" y="28" font-size="11" font-weight="600" fill="{CR}">Shop assistant</text>'
              f'<circle cx="234" cy="24" r="3.5" fill="{MID}" class="a-blink"/>')
     side = (_pill(2, 60, 62, "Tamil ✓", fill=CR, color=G, i=0, size=10, cls="a-float") +
             _pill(256, 120, 62, "2 s reply", fill=CR, color=G, i=1, size=10, cls="a-float") +

@@ -9,8 +9,6 @@ window.PROFILE = {
   "open_to": "Senior Marketing Automation, MarOps, Eloqua/Marketo architect and event-technology (ON24, Cvent) roles in India, remote or international",
   "email": "sathish.varun@gmail.com",
   "linkedin": "https://www.linkedin.com/in/sathishvarun/",
-  "github": "https://github.com/sathishvarun",
-  "projects_repo": "https://github.com/sathishvarun/SE-B12",
   "phone": "+91 95001 30111",
   "phone_e164": "+919500130111",
   "site": "https://sathishsakthivel.tech"
@@ -333,7 +331,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "https://skcrm.sathishsakthivel.tech/demo",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/SK-MiniMart-CRM"
+   "code": ""
   },
   {
    "id": "kural",
@@ -363,7 +361,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "https://kural.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Kural"
+   "code": ""
   },
   {
    "id": "kalam",
@@ -389,7 +387,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "https://kalam.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Kalam"
+   "code": ""
   },
   {
    "id": "kanakku",
@@ -415,7 +413,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "https://kanakku.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Kanakku"
+   "code": ""
   },
   {
    "id": "virundhu",
@@ -442,7 +440,7 @@ window.PROFILE = {
     "agents"
    ],
    "live": "https://virundhu.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Virundhu"
+   "code": ""
   },
   {
    "id": "ai-help-desk",
@@ -468,7 +466,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "https://helpdesk.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week5/smart-helpdesk-agents"
+   "code": ""
   },
   {
    "id": "support-desk",
@@ -488,7 +486,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "https://support.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week5/support-desk-project"
+   "code": ""
   },
   {
    "id": "portfolio",
@@ -535,7 +533,7 @@ window.PROFILE = {
     "huggingface"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week6/Day1-Day2/Marketing_AI_Assistant"
+   "code": ""
   },
   {
    "id": "slm-distill",
@@ -554,7 +552,7 @@ window.PROFILE = {
     "huggingface"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week6/Day3-Day4/slm-distillation"
+   "code": ""
   },
   {
    "id": "support-crew",
@@ -577,7 +575,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week4/Day5/support-agent"
+   "code": ""
   },
   {
    "id": "support-hub",
@@ -594,7 +592,7 @@ window.PROFILE = {
     "multi-agent"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week5/Day3/autogen-support-hub"
+   "code": ""
   },
   {
    "id": "newsletter-crew",
@@ -611,7 +609,7 @@ window.PROFILE = {
     "multi-agent"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week4/Day4"
+   "code": ""
   },
   {
    "id": "hr-agent",
@@ -630,7 +628,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week5/Day1/hr-agent"
+   "code": ""
   },
   {
    "id": "weather-agent",
@@ -647,7 +645,7 @@ window.PROFILE = {
     "autogen"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week5/Day2/weather-news-agent"
+   "code": ""
   },
   {
    "id": "travel-agent",
@@ -664,7 +662,7 @@ window.PROFILE = {
     "agents"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week4/Day3"
+   "code": ""
   },
   {
    "id": "n8n-agents",
@@ -685,7 +683,7 @@ window.PROFILE = {
     "human-in-loop"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week4/Day2"
+   "code": ""
   },
   {
    "id": "telegram-agents",
@@ -705,7 +703,7 @@ window.PROFILE = {
     "memory"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week4/Day1"
+   "code": ""
   },
   {
    "id": "n8n-etl",
@@ -726,7 +724,7 @@ window.PROFILE = {
     "data-automation"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day3/N8N%20P1"
+   "code": ""
   },
   {
    "id": "n8n-vps",
@@ -745,7 +743,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day2"
+   "code": ""
   },
   {
    "id": "multi-pdf-rag",
@@ -767,7 +765,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week2/Day4"
+   "code": ""
   },
   {
    "id": "shop-assistant",
@@ -787,7 +785,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week2/Day5"
+   "code": ""
   },
   {
    "id": "graph-rag",
@@ -807,7 +805,7 @@ window.PROFILE = {
     "langchain"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day1"
+   "code": ""
   },
   {
    "id": "hybrid-search",
@@ -829,7 +827,7 @@ window.PROFILE = {
     "docker"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Offline%20Session/Live%20Session%2024-10-2026/spotify-hybrid-search"
+   "code": ""
   },
   {
    "id": "traced-rag",
@@ -850,7 +848,7 @@ window.PROFILE = {
     "vector-db"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week2/Day3"
+   "code": ""
   },
   {
    "id": "sentiment",
@@ -868,7 +866,7 @@ window.PROFILE = {
     "data-automation"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day4"
+   "code": ""
   },
   {
    "id": "python-etl",
@@ -887,7 +885,7 @@ window.PROFILE = {
     "llm-apps"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day3/AI%20Autmation%20using%20Python"
+   "code": ""
   },
   {
    "id": "scraper",
@@ -906,7 +904,7 @@ window.PROFILE = {
     "data-automation"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week3/Day5"
+   "code": ""
   },
   {
    "id": "browser-automation",
@@ -923,7 +921,7 @@ window.PROFILE = {
     "playwright"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week1/Day3"
+   "code": ""
   },
   {
    "id": "local-models",
@@ -942,7 +940,7 @@ window.PROFILE = {
     "huggingface"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week1/Day5"
+   "code": ""
   },
   {
    "id": "fastapi-streamlit",
@@ -960,7 +958,7 @@ window.PROFILE = {
     "streamlit"
    ],
    "live": "",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/Week1/Day4"
+   "code": ""
   },
   {
    "id": "data-completion-agent",
@@ -1114,7 +1112,7 @@ window.PROFILE = {
     "multi-agent"
    ],
    "live": "https://demo.sathishsakthivel.tech",
-   "code": "https://github.com/sathishvarun/SE-B12/tree/main/beldex"
+   "code": ""
   }
  ],
  "concepts": [
@@ -1428,16 +1426,12 @@ window.PROFILE = {
   },
   {
    "q": "Where does Sathish work now? What is his current job or company?",
-   "a": "Right now, from 2026, Sathish works independently in Coimbatore: he is the founder of his own company, AllyHive (AI automation solutions), and works as an AI Agent Builder for Marketing Operations, building and running his own AI products and SK Mini Mart. Before that he spent 2019 to 2026 at Visa, running global marketing automation and reporting. He is open to senior MarOps roles."
+   "a": "Right now, from 2026, Sathish works independently in Coimbatore: he works as an AI Agent Builder for Marketing Operations, building and running his own AI products and SK Mini Mart. Before that he spent 2019 to 2026 at Visa, running global marketing automation and reporting. He is open to senior MarOps roles."
   },
   {
    "q": "Which projects are live right now?",
    "a": "Live now — five major products: SK Mini Mart CRM + ERP at skcrm.sathishsakthivel.tech (try it at /demo), Kural at kural.sathishsakthivel.tech, Kalam at kalam.sathishsakthivel.tech, Kanakku at kanakku.sathishsakthivel.tech and Virundhu at virundhu.sathishsakthivel.tech. Also live: the AI Help Desk at helpdesk.sathishsakthivel.tech, the AI Customer Support Desk at support.sathishsakthivel.tech, Beldex AI at demo.sathishsakthivel.tech, a self-hosted n8n, and this portfolio."
-  },
-    {
-      "q": "What is AllyHive? Does Sathish run his own company?",
-      "a": "Sathish is the founder of AllyHive, an AI automation company in Coimbatore that serves shops, startups and growing businesses. AllyHive builds AI chatbots, AI voice agents, custom CRM and ERP apps, and automates any manual work a team does by hand. You can book a free demo on WhatsApp at +91 95001 30111, or use the Book a free demo button at the top of this page. The company website is www.allyhive.in."
-    }
+  }
  ],
  "blog": [
   {

@@ -60,7 +60,7 @@
   }
   if (reduced) { steps.forEach((s2) => s2.classList.add("done")); runLog.textContent = "› 8 steps, all ok"; count.textContent = "8 / 8"; }
   else { setTimeout(() => { tick(); timer = setInterval(tick, 1300); }, 900); }
-  const TEASE = ["What is AllyHive?", "What did he automate at Visa?", "Which projects are live?", "How strong is he on Eloqua?", "Where has he used RAG?"];
+  const TEASE = ["What did he automate at Visa?", "Which projects are live?", "How strong is he on Eloqua?", "Where has he used RAG?"];
   let tq = 0; if (!reduced) setInterval(() => { tq = (tq + 1) % TEASE.length; const t = $("#ask-teaser"); t.style.opacity = 0; setTimeout(() => { t.textContent = TEASE[tq]; t.style.opacity = 1; }, 250); }, 3200);
   $(".b-ask").addEventListener("click", () => { setTimeout(() => { $("#ask-in").value = $("#ask-teaser").textContent; }, 50); });
   $("#campaign").addEventListener("click", (e) => {
@@ -325,7 +325,7 @@
   /* ---------- ATS resume: plain text download and a print view ---------- */
   function resumeText() {
     const p = P.person, L = [];
-    L.push(p.name.toUpperCase(), p.headline, `${p.location} | ${p.phone} | ${p.email} | ${p.linkedin} | ${p.github}`, "");
+    L.push(p.name.toUpperCase(), p.headline, `${p.location} | ${p.phone} | ${p.email} | ${p.linkedin}`, "");
     L.push("SUMMARY", `Marketing automation lead with 12 years in Oracle Eloqua, Marketo, Salesforce, Microsoft Dynamics 365, ON24 and Cvent, most recently running global programs for Visa. Runs 50-70 campaigns a month, built automation that cut campaign cycle time by 50% and manual effort by 85%, and now builds AI agents, RAG assistants and n8n automations for marketing operations.`, "");
     L.push("EXPERIENCE");
     [...P.timeline].reverse().filter((t) => t.id !== "ai").forEach((t) => { L.push(`${t.role} | ${t.company} | ${t.place} | ${t.years}`); t.impact.forEach((x) => L.push(`- ${x}`)); L.push(""); });
