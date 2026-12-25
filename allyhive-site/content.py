@@ -339,7 +339,7 @@ PRIVACY = [
     ("What this website collects", [
         "Browsing this website does not ask for any personal data. It has no sign-up, no cookies and no third-party tracking or advertising scripts.",
         "To know which buttons and pages help visitors, our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button, use of the ROI calculator, or a form being sent. Each count holds only the action, the page and the day: no name, no IP address, no device ID and no cookie, so it cannot identify you. We also count which kind of site sent a visitor here (for example Facebook, Instagram, LinkedIn or Google), from the link's source tag or the browser's referring site, and nothing more.",
-        "We collect personal data only when you choose to fill in one of our forms: the free demo request (also shown inside the Ask AllyHive assistant), the contact form or the feedback form."]),
+        "We collect personal data only when you choose to fill in one of our forms: the free demo request (also shown inside the Ask AllyHive assistant), the contact form the feedback form, or the course terms page for students."]),
     ("What our forms collect and why", [
         "The demo and contact forms ask for your first name, last name, email address, phone number, district, state, the services you are interested in and an optional message. "
         "The feedback form asks for a rating and a comment, and your name and email only if you want a reply. With a form we also save which kind of site sent you to us, such as Instagram or Google, so we know which of our pages and posts help people find us.",
@@ -348,6 +348,10 @@ PRIVACY = [
         "Each form asks for your consent before it is sent. A form is never sent until you press the send button. We do not sell, rent or share these details for marketing, and we do not add you to any mailing list.",
         "Our web server is set not to keep visitor logs. The hosting layer in front of it may record basic technical details (IP address, browser type, page requested and time) "
         "for security and troubleshooting. We use them only for that, keep them only briefly, and never use them to identify or profile visitors."]),
+    ("When you join our course", [
+        "Students of the AllyHive AI Course sign the course terms on a separate page. There we collect the student's name, email address, phone number, batch name, signature, and the date and time of signing. We use them to open the course, to help during the course and to keep a record of the agreement.",
+        "We keep the signed record while the student's access lasts and for a maximum of 1 year after it ends. Then it is deleted automatically. The course itself runs on Skool, which has its own privacy policy.",
+    ]),
     ("When you contact us", [
         "If you message us on WhatsApp, call us or email us, we receive the details you choose to share, such as your name, phone number, email address and your message.",
         "We use these details only to reply to you, prepare your free demo or quote, and deliver the work you ask for. We do not sell, rent or share them for marketing."]),

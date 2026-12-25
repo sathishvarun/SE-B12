@@ -143,7 +143,7 @@ def visitor_html(lead) -> str:
 
 
 # ---------------------------------------------------------------- channels
-def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: str = "") -> bool:
+def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: str = "", attach=None) -> bool:
     host = _env("SMTP_HOST")
     if not host or not to:
         return False
@@ -158,6 +158,8 @@ def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: 
         msg["Reply-To"] = reply_to
     msg.set_content(text_body)
     msg.add_alternative(html_body, subtype="html")
+    if attach:                                              # (file name, PDF bytes)
+        msg.add_attachment(attach[1], maintype="application", subtype="pdf", filename=attach[0])
     port = int(_env("SMTP_PORT", "587"))
     ctx = ssl.create_default_context()
     if port == 465:
@@ -252,5 +254,7 @@ def digest_loop() -> None:
         time.sleep((nxt - now).total_seconds())
         try:
             send_digest()
+            from . import course
+            course.send_ending()
         except Exception as exc:          # never let the reminder stop the backend
             log.warning("digest failed: %s", exc)

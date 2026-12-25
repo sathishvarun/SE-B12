@@ -107,6 +107,8 @@ def test_seo_basics(path):
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
     assert any(x["@type"] == "ProfessionalService" for x in ld["@graph"])
     scripts = re.findall(r"<script[^>]*>", h)
+    if path == "/course-terms/":                              # the signing page also has its own small script
+        scripts = [s for s in scripts if "/course-sign.js" not in s]
     assert [s for s in scripts if "ld+json" not in s] == [re.search(r'<script src="/agent\.js\?v=\w+" defer>', h).group(0)]   # only our own assistant
 
 
@@ -118,7 +120,7 @@ def test_faq_schema_matches_faq_page():
 
 def test_sitemap_robots_llms():
     sm = (DIST / "sitemap.xml").read_text()
-    assert sm.count("<url>") == len(PAGES) - 1 and "404" not in sm
+    assert sm.count("<url>") == len(PAGES) - 2 and "404" not in sm and "course-terms" not in sm   # course terms: sent by link only
     assert "Sitemap:" in (DIST / "robots.txt").read_text()
     assert "AllyHive" in (DIST / "llms.txt").read_text()
 

@@ -15,7 +15,7 @@ if [ ! -d .venv ]; then
   python3 -m venv .venv || exit 1
 fi
 source .venv/bin/activate
-python -c "import fastapi, uvicorn" 2>/dev/null || pip install -q -r api/requirements.txt || exit 1
+python -c "import fastapi, uvicorn, fpdf, uharfbuzz" 2>/dev/null || pip install -q -r api/requirements.txt || exit 1
 [ -f .env ] || { cp .env.example .env; echo "Created .env from .env.example. Add your email/WhatsApp keys there when ready."; }
 
 SITE="http://localhost:$PORT" python build.py || exit 1

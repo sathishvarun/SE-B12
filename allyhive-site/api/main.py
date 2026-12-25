@@ -250,6 +250,8 @@ def start_reminder():
     """Daily reminder about enquiries nobody has replied to (set DIGEST_HOUR=off in .env to stop it)."""
     if os.environ.get("DIGEST_HOUR", "9").lower() != "off" and os.environ.get("DATA_DIR") != "test":
         threading.Thread(target=notify.digest_loop, name="digest", daemon=True).start()
+    if os.environ.get("DATA_DIR") != "test":
+        threading.Thread(target=course.purge_loop, name="course-cleanup", daemon=True).start()
 
 
 @app.middleware("http")
@@ -446,4 +448,6 @@ async def ask(request: Request):
 
 
 from . import admin  # noqa: E402  (registers /admin routes)
+from . import course  # noqa: E402  (course terms: /api/course-terms and /admin/course/)
+app.include_router(course.router)
 app.include_router(admin.router)

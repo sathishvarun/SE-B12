@@ -285,6 +285,7 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", 
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>AllyHive · Enquiries</title><style>{CSS}</style></head><body>
 <header><b><span>A</span>llyH<span>i</span>ve · Enquiries</b><span>Most asked for: {top_html}</span>
+<a class="btn" href="/admin/course/">Course students</a>
 <form method="post" action="/admin/logout"><input type="hidden" name="token" value="{tok}"><button class="g btn">Sign out</button></form></header><main>
 <div class="stats">{stats}</div>
 <h2 style="font:700 18px Georgia,serif;margin:6px 0 10px">Where enquiries came from</h2>

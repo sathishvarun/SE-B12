@@ -417,6 +417,40 @@ def legal(path, h1, title, desc, sections) -> None:
 
 
 
+def course_terms() -> None:
+    """The page a student signs before the course opens. Not in the menu, the sitemap or search results: you send the link."""
+    T = json.loads((ROOT / "api" / "course_terms.json").read_text(encoding="utf-8"))
+    slug = lambda h: re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")  # noqa: E731
+    key = "".join(f'<li><b>{e(h)}</b><span>{e(p)}</span></li>' for h, p in T["key"])
+    secs = "".join(f'<h3 id="{slug(h)}">{i}. {e(h)}</h3>{"".join(f"<p>{e(p)}</p>" for p in ps)}' for i, (h, ps) in enumerate(T["sections"], 1))
+    fld = lambda n, label, attrs, hint="": f'<div class="ct-f"><label for="ct-{n}">{label}</label><input id="ct-{n}" name="{n}" {attrs} aria-describedby="ct-{n}-e" required>{f"<small>{hint}</small>" if hint else ""}<p class="ct-err" id="ct-{n}-e" role="alert"></p></div>'  # noqa: E731
+    chk = lambda n, t: f'<div class="ct-f"><label class="ct-c"><input type="checkbox" id="ct-{n}" name="{n}" aria-describedby="ct-{n}-e"><span>{t}</span></label><p class="ct-err" id="ct-{n}-e" role="alert"></p></div>'  # noqa: E731
+    body = f'''
+<section class="page-hero"><div class="wrap"><span class="label">AllyHive AI Course</span><h1>Course terms and conditions</h1>
+<p class="lead">Read these terms and sign at the end. We open the course for you after that. It takes about five minutes.</p>
+<div class="cta-row" style="margin-top:24px"><a class="btn btn-dark" href="#sign">Go to the signature</a></div></div></section>
+<section style="padding-top:0" aria-labelledby="key-h"><div class="wrap"><h2 id="key-h">The main points</h2><ul class="ct-key">{key}</ul><div class="ct-warn" role="note"><h3>{e(T["warning"][0])}</h3>{"".join(f"<p>{e(x)}</p>" for x in T["warning"][1])}</div></div></section>
+<section style="padding-top:0" aria-labelledby="full-h"><div class="wrap"><div class="prose"><h2 id="full-h">The full terms</h2>{secs}<p class="small">Version {e(T["version"])}, {e(T["updated"])}</p></div></div></section>
+<section style="padding-top:0" id="sign" aria-labelledby="sign-h"><div class="wrap"><div class="form-card ct-card"><h2 id="sign-h">Sign the terms</h2>{noscript_form()}
+<form id="course-terms" novalidate data-version="{e(T["version"])}">
+<div class="ct-2">{fld("name", "Full name", 'autocomplete="name" maxlength="80"')}{fld("email", "Email address", 'type="email" autocomplete="email" maxlength="120"', "We open the course for this address only.")}
+{fld("phone", "Mobile number", 'type="tel" autocomplete="tel" maxlength="24"')}{fld("batch", "Batch name", 'maxlength="30" placeholder="AH-AI-Batch1"', "We gave you this name when you joined.")}</div>
+{chk("agree", "I have read the course terms and I agree to them.")}{chk("privacy", "I agree that AllyHive may use my details for the course, as written in \u201cYour personal details\u201d.")}{chk("adult", "I am 18 or older.")}
+<div class="ct-f"><span class="ct-l" id="ct-sig-l">Your signature</span><div class="ct-pad"><canvas id="ct-pad" width="1200" height="400" role="img" aria-labelledby="ct-sig-l"></canvas><span id="ct-pad-h">Sign here with your finger or mouse</span></div>
+<div class="ct-row"><button type="button" class="ct-link" id="ct-clear">Clear and sign again</button><label class="ct-c"><input type="checkbox" id="ct-nodraw"><span>I cannot draw. Use my typed name.</span></label></div><p class="ct-err" id="ct-sign-e" role="alert"></p></div>
+{fld("typed", "Type your full name again", 'autocomplete="off" maxlength="80"')}
+<p class="ct-date"><b>Date:</b> <span id="ct-date">today</span></p>
+<input class="ct-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn btn-wa" id="ct-send">Sign and send</button><p class="ct-err" id="ct-form-e" role="alert"></p></form>
+<div id="ct-done" class="ct-done" hidden tabindex="-1"></div></div></div></section>
+<script src="/course-sign.js?v={VERSION}" defer></script>'''
+    page("/course-terms/", f"Course Terms and Conditions | {C.BRAND}", "Terms and conditions for students of the AllyHive AI Course: 6 months of access, use of videos and PDFs, community rules and privacy.", body)
+    PAGES.pop()                                             # keep it out of the sitemap and the AI text files
+    f = DIST / "course-terms" / "index.html"
+    f.write_text(f.read_text(encoding="utf-8").replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"'), encoding="utf-8")
+    shutil.copy(SRC / "course-sign.js", DIST / "course-sign.js")
+
+
 def legal_info() -> None:
     rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in C.LEGAL_INFO)
     regs = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in C.REGISTRATIONS)
@@ -772,7 +806,7 @@ def build() -> None:
                             "checks": {"typos": CK.TYPOS, "disposable": sorted(CK.DISPOSABLE), "dummyDomains": sorted(CK.DUMMY_DOMAINS),
                                        "dummyLocal": sorted(CK.DUMMY_LOCAL)}}, separators=(",", ":"))
     agent_js = (SRC / "agent.js").read_text(encoding="utf-8").replace('"__FORM_DATA__"', form_data, 1)
-    VERSION = hashlib.md5((SRC / "style.css").read_bytes() + agent_js.encode()).hexdigest()[:8]
+    VERSION = hashlib.md5((SRC / "style.css").read_bytes() + (SRC / "course-sign.js").read_bytes() + agent_js.encode()).hexdigest()[:8]
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
@@ -786,6 +820,7 @@ def build() -> None:
     legal("/cookie-policy/", "Cookie policy", f"Cookie Policy | {C.BRAND}", f"{C.BRAND} uses no cookies, no analytics and no tracking. What your browser stores and why.", C.COOKIES)
     legal("/accessibility/", "Accessibility statement", f"Accessibility Statement | {C.BRAND}", f"How the {C.BRAND} website supports screen readers, keyboards and larger text, and how to report a problem.", C.ACCESSIBILITY)
     legal_info()
+    course_terms()
     security()
     pricing(); roi_page(); resources_hub(); tamil()
     for w in C.WORK:
