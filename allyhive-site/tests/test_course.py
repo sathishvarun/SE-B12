@@ -7,7 +7,7 @@ from test_api import env, sign_in, H  # noqa: F401
 
 SIG = [[50, 100, 120, 40, 200, 150, 300, 60, 420, 130]]
 OK = {"name": "Priya Raman", "email": "priya.raman@gmail.com", "phone": "94432 18765", "batch": "ah-ai-batch1", "typed": "priya raman", "strokes": SIG,
-      "agree": True, "privacy": True, "adult": True, "version": "1.0", "website": "", "elapsed_ms": 60000}
+      "agree": True, "privacy": True, "adult": True, "version": "1.1", "website": "", "elapsed_ms": 60000}
 
 
 @pytest.fixture(autouse=True)
@@ -42,7 +42,7 @@ def test_sign_saves_and_sends_copy(fresh):
     r = sign(c).json()
     assert r["ok"] and r["ref"] == "AH-CT-00001"
     row = rows(main)[0]
-    assert row["batch"] == "AH-AI-Batch1" and row["phone"] == "+919443218765" and json.loads(row["signature"]) == SIG and row["version"] == "1.0" and len(row["digest"]) == 64
+    assert row["batch"] == "AH-AI-Batch1" and row["phone"] == "+919443218765" and json.loads(row["signature"]) == SIG and row["version"] == "1.1" and len(row["digest"]) == 64
     student = [m for m in sent["mail"] if m[0] == OK["email"]][0]
     assert "Videos" in student[2] and "6 months" in student[2] and "/api/verify/course/1/" in student[2]
     assert any(m[0] == "info@allyhive.in" and "Priya Raman" in m[1] for m in sent["mail"])
@@ -206,3 +206,40 @@ def test_signed_pdf_goes_to_the_info_mailbox_and_the_student(fresh):
     sign(c)
     assert [m[0] for m in sent["mail"]] == ["priya.raman@gmail.com", "info@allyhive.in"] and all(sent["files"])
     assert sent["from"] == ["AllyHive <info@allyhive.in>"] * 2
+
+
+def test_only_students_on_the_list_can_sign(fresh):
+    c, main, sent = fresh
+    from api import course
+    sign_in(c)
+    tok = token(c)
+    page = c.get("/admin/course/students").text
+    assert "The list is empty" in page
+    assert c.post("/admin/course/students", data={"token": "wrong", "text": "x"}).status_code == 403
+    rows_ = "Name\\tEmail\\tMobile\\tBatch\\nR. Priya\\tPriya.Raman@gmail.com\\t94432 18765\\tah ai batch 1\\nBad Row\\tnot-an-email\\t\\tAH-AI-Batch1\\n<b>x</b>\\ta@b.in\\t\\tAH-AI-Batch1".replace("\\\\t", "\\t").replace("\\\\n", "\\n").encode().decode("unicode_escape")
+    r = c.post("/admin/course/students", data={"token": tok, "text": rows_})
+    assert "1 student(s) saved" in r.text and "Line 3 (Bad Row)" in r.text and "<b>x</b>" not in r.text and "Not signed yet" in r.text
+    sent["mail"].clear()
+    for kw in ({}, {"name": "Priya R", "typed": "Priya R", "email": "other@gmail.com"}, {"name": "Priya R", "typed": "Priya R", "batch": "AH-AI-Batch2"}):
+        d = sign(c, **kw)
+        assert d.status_code == 422 and d.json()["field"] == "form" and "do not match our student list" in d.json()["error"]
+    assert not rows(main) and not sent["mail"]
+    assert sign(c, name="priya r", typed="Priya R").json()["ok"] and len(rows(main)) == 1
+    assert ">Signed</a>" in c.get("/admin/course/students").text
+    assert course.same_name("S.Sathish", "sathish s") and not course.same_name("Sathish", "Varun") and not course.same_name("", "")
+    rid = 1
+    assert "No students on the list yet" in c.post("/admin/course/students", data={"token": tok, "remove": rid}).text
+
+
+def test_student_list_needs_admin(fresh):
+    c, main, sent = fresh
+    assert c.get("/admin/course/students", follow_redirects=False).status_code != 200
+    assert c.post("/admin/course/students", data={"text": "A B,a@b.in,,AH-AI-Batch1"}, follow_redirects=False).status_code != 200
+
+
+def test_terms_cover_live_classes_recording_and_backlog():
+    from api import course
+    s = dict(course.TERMS["sections"])
+    live, late = " ".join(s["Live classes"]), " ".join(s["If you fall behind"])
+    assert all(x in live for x in ("Monday to Friday", "Google Meet link by email every day", "3-hour", "no leave", "We may record"))
+    assert "do not stop" in late and "not responsible for a student's backlog" in late

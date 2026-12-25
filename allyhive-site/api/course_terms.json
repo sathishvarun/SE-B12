@@ -1,10 +1,30 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "updated": "25 December 2026",
  "key": [
   [
    "Your access lasts 6 months",
    "It starts on the day we open the course for you. After 6 months it is removed."
+  ],
+  [
+   "Live class every morning",
+   "Monday to Friday, about half an hour. The Google Meet link comes by email every day. There is no leave."
+  ],
+  [
+   "Saturday class, 3 hours",
+   "We discuss the full week on Google Meet. The time comes to you by email."
+  ],
+  [
+   "Submit your work every day",
+   "This is a strict rule. Post it in Assignment Submission, with your batch name."
+  ],
+  [
+   "Keep up with your batch",
+   "Classes do not stop for one student. Pending work is your responsibility."
+  ],
+  [
+   "One week at a time",
+   "The next week opens after you finish the one before it."
   ],
   [
    "Videos stay on the course page",
@@ -13,14 +33,6 @@
   [
    "PDFs are for you",
    "You may keep the PDFs for your own study. Please do not pass them on."
-  ],
-  [
-   "One week at a time",
-   "The next week opens after you finish the one before it."
-  ],
-  [
-   "Submit your work every day",
-   "Post the link to your code in Assignment Submission, with your batch name."
   ],
   [
    "Keep the community clean",
@@ -59,10 +71,29 @@
    ]
   ],
   [
+   "Live classes",
+   [
+    "We hold a live class on Google Meet every morning from Monday to Friday. It takes about half an hour. We explain what you will study that day, from Day 1 to Day 5.",
+    "Every Saturday there is a 3-hour discussion on Google Meet about that week's lessons. The Saturday time can change, and we confirm it by email.",
+    "We send you the Google Meet link by email every day. All other class details also come by email from AllyHive, so please check your inbox every day. The link is only for you. Do not share it.",
+    "You must attend every class. There is no leave during the course.",
+    "We may record the live classes. Your voice, your video if your camera is on, and your chat messages can be in the recording. Do not record the classes yourself."
+   ]
+  ],
+  [
    "Your daily work",
    [
-    "Submit your practice work every day in the Assignment Submission section, with your batch name and the link to your code.",
+    "Finish each day's lessons and submit that day's assignment. This is a strict rule for every student.",
+    "Submit it in the Assignment Submission section, with your batch name and the link to your code.",
     "You may put the practice programs and your own code on your own public code page for this. Do not put our videos or PDFs there, and never upload passwords, API keys or other people's personal details."
+   ]
+  ],
+  [
+   "If you fall behind",
+   [
+    "The live classes follow the batch timetable. They do not stop or wait for one student.",
+    "For example, you may still be on Week 1 Day 3 when your batch starts Week 2 Day 1. You must still attend the Week 2 class, and finish the pending Week 1 days in your own time. The Week 2 videos open for you after you finish Week 1.",
+    "Pending lessons and assignments are your responsibility. AllyHive is not responsible for a student's backlog."
    ]
   ],
   [
@@ -116,7 +147,7 @@
   [
    "Your personal details",
    [
-    "On this page we collect your name, email address, phone number, batch name, signature, and the date and time you signed. We also keep a coded form of your internet address, which does not show the address itself.",
+    "On this page we collect your name, email address, phone number, batch name, signature, and the date and time you signed. We also keep a coded form of your internet address, which does not show the address itself. We compare your name, email address and batch name with the details you gave us when you registered. If we record a live class, you may be in the recording.",
     "We use these details to open the course for you, to help you during the course, and to keep a record of your agreement. We do not sell them or use them for advertising.",
     "The record is saved on our own server in Mumbai, India, and our hosting provider keeps its weekly backups in Kuala Lumpur, Malaysia. The course itself runs on Skool, which has its own terms and privacy policy and may store your account outside India.",
     "Your course access lasts 6 months. After it ends, we keep your record and your signed copy for a maximum of 1 year. Then the record is deleted from our server automatically, and we delete our other copies. Copies in our backups go when those backups are replaced.",

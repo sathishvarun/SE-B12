@@ -22,6 +22,7 @@ import json
 import logging
 import os
 import re
+import unicodedata
 import zipfile
 from contextlib import closing
 from datetime import date, datetime, timedelta
@@ -58,8 +59,56 @@ def init_table(con) -> None:
     con.execute("""CREATE TABLE IF NOT EXISTS course_terms (id INTEGER PRIMARY KEY AUTOINCREMENT, signed_at TEXT NOT NULL,
         name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, batch TEXT NOT NULL, signature TEXT, version TEXT NOT NULL, digest TEXT NOT NULL,
         ip_hash TEXT, email_verified INTEGER DEFAULT 0, copy_sent INTEGER DEFAULT 0, access_start TEXT, access_end TEXT, removed_at TEXT)""")
+    con.execute("""CREATE TABLE IF NOT EXISTS course_roster (id INTEGER PRIMARY KEY AUTOINCREMENT, added_at TEXT NOT NULL,
+        name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, batch TEXT NOT NULL, UNIQUE(email, batch))""")
     con.execute("CREATE TABLE IF NOT EXISTS course_terms_text (digest TEXT PRIMARY KEY, version TEXT, body TEXT)")
     con.execute("INSERT OR IGNORE INTO course_terms_text VALUES (?,?,?)", (DIGEST, VERSION, RAW))
+
+
+def batch_name(b: str) -> str:
+    """AH-AI-Batch1 from "ah ai batch 1" and the like; empty when it is not a batch name."""
+    m = re.fullmatch(r"ah-?ai-?batch-?(\d{1,3})", (b or "").lower().replace(" ", ""))
+    return f"AH-AI-Batch{int(m.group(1))}" if m and int(m.group(1)) else ""
+
+
+def same_name(a: str, b: str) -> bool:
+    """Capitals, dots, spaces and word order do not matter: "S. Sathish" is the same as "sathish s"."""
+    w = lambda n: sorted(re.sub(r"[.,'\u2019-]+", " ", unicodedata.normalize("NFKC", n)).casefold().split())  # noqa: E731
+    return bool(w(a)) and w(a) == w(b)
+
+
+def not_on_list(s) -> bool:
+    """True when a student list exists and name + email + batch are not on it. With no list at all, everybody may sign."""
+    from . import main as M
+    with closing(M.db()) as con, con:
+        init_table(con)
+        if not con.execute("SELECT 1 FROM course_roster LIMIT 1").fetchone():
+            return False
+        r = con.execute("SELECT name FROM course_roster WHERE email=? AND batch=?", (s.email.lower(), s.batch)).fetchone()
+    return not (r and same_name(r["name"], s.name))
+
+
+def read_students(text: str):
+    """Lines pasted from Excel (tabs) or CSV (commas): name, email, mobile, batch. Returns (good rows, problems)."""
+    good, bad = [], []
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        c = [x.strip() for x in next(csv.reader([line], delimiter="\t" if "\t" in line else ","))]
+        if n == 1 and "@" not in line and "mail" in line.lower():
+            continue                                        # the heading row
+        c += [""] * (4 - len(c))
+        name, email, phone, batch = re.sub(r"\s+", " ", c[0]), c[1].lower(), c[2], batch_name(c[3])
+        p = checks.name_problem(name) or checks.email_problem(email, check_dns=False)
+        if not p and phone:
+            p, phone = checks.phone_problem(phone, "IN")
+        if not p and not batch:
+            p = "The batch name should look like AH-AI-Batch1."
+        if p:
+            bad.append(f"Line {n} ({c[0] or c[1] or 'empty'}): {p}")
+        else:
+            good.append((name, email, phone or "", batch))
+    return good, bad
 
 
 def purge_old() -> int:
@@ -70,6 +119,7 @@ def purge_old() -> int:
         init_table(con)
         n = con.execute("""DELETE FROM course_terms WHERE
             CASE WHEN access_end IS NULL THEN substr(signed_at, 1, 10) ELSE min(access_end, coalesce(removed_at, access_end)) END <= ?""", (limit,)).rowcount
+        con.execute("DELETE FROM course_roster WHERE added_at <= ?", (add_months(datetime.now(M.IST).date(), -KEEP_MONTHS - MONTHS).isoformat(),))
         con.execute("DELETE FROM course_terms_text WHERE digest<>? AND digest NOT IN (SELECT digest FROM course_terms)", (DIGEST,))
     if n:
         SEC.audit("old course records deleted automatically", str(n), "server")
@@ -135,10 +185,9 @@ def problem(s: Sign):
     if p:
         return "phone", p
     s.phone = norm
-    m = re.fullmatch(r"ah-?ai-?batch ?-?(\d{1,3})", s.batch.lower().replace(" ", ""))
-    if not m or int(m.group(1)) < 1:
+    s.batch = batch_name(s.batch)
+    if not s.batch:
         return "batch", "Please write your batch name like AH-AI-Batch1."
-    s.batch = f"AH-AI-Batch{int(m.group(1))}"
     if s.version != VERSION:
         return "agree", "The terms were updated while this page was open. Please reload the page and read them again."
     if not s.agree:
@@ -151,6 +200,8 @@ def problem(s: Sign):
         return "typed", "Please type your full name exactly as you wrote it above."
     if not s.no_draw and signature_problem(s.strokes):
         return "sign", "Please draw your signature in the box."
+    if not_on_list(s):                                      # one message for all three, so nobody can test whose email is on the list
+        return "form", "These details do not match our student list. Please write the same name, email address and batch name that you gave us when you registered. If they are correct, write to support@allyhive.in."
     return None
 
 
@@ -330,11 +381,57 @@ def course_home(request: Request, batch: str = "", q: str = ""):
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>AllyHive \u00b7 Course students</title><style>{CSS}{STATE_CSS}</style></head><body><header><b><span>A</span>llyH<span>i</span>ve \u00b7 Course students</b><a class="btn" href="/admin/">Enquiries</a>
 <form method="post" action="/admin/logout"><input type="hidden" name="token" value="{tok}"><button class="g btn">Sign out</button></form></header><main><div class="stats">{stats}</div>
-<div class="how"><b>What to do</b><ol><li>The student signs. The name appears here.</li><li>Check that the email address is the one you invited in Skool. Then open Week 1 for that member in Skool.</li><li>Press \u201cCourse opened\u201d here. The 6 months start from that day.</li><li>When the 6 months are over, remove the student in Skool and press \u201cAccess removed\u201d.</li><li>One year after the access ends, the record is deleted by itself. Please delete your own copies of the signed PDFs then too.</li></ol></div>
+<div class="how"><b>What to do</b><ol><li>Add your students to the Student list. Only a matching name, email address and batch can sign.</li><li>The student signs. The name appears here. Then open Week 1 for that member in Skool.</li><li>Press \u201cCourse opened\u201d here. The 6 months start from that day.</li><li>When the 6 months are over, remove the student in Skool and press \u201cAccess removed\u201d.</li><li>One year after the access ends, the record is deleted by itself. Please delete your own copies of the signed PDFs then too.</li></ol></div>
 <form class="f" method="get"><select name="batch" aria-label="Batch">{opts}</select><input name="q" value="{e(q)}" placeholder="Search name, email, phone" aria-label="Search"><button class="g btn">Filter</button>
-<a class="btn" href="/admin/course/export.csv?batch={e(batch)}">Download Excel (CSV)</a> <a class="btn" href="/admin/course/signed.zip?batch={e(batch)}">Download signed PDFs</a></form>
+<a class="btn" href="/admin/course/export.csv?batch={e(batch)}">Download Excel (CSV)</a> <a class="btn" href="/admin/course/signed.zip?batch={e(batch)}">Download signed PDFs</a> <a class="btn" href="/admin/course/students">Student list</a></form>
 <table><thead><tr><th>Ref</th><th>Name</th><th>Batch</th><th>Email</th><th>Phone</th><th>Signature</th><th>Access</th><th>Now</th><th>Action</th></tr></thead><tbody>{''.join(body) or '<tr><td colspan="9">Nobody has signed yet.</td></tr>'}</tbody></table></main></body></html>"""
     return HTMLResponse(page, headers={"Content-Security-Policy": PAGE_CSP, "Cache-Control": "no-store"})
+
+
+def students_page(request: Request, s: dict, text: str = "", notes=(), saved: int = -1):
+    from . import main as M
+    with closing(M.db()) as con, con:
+        init_table(con)
+        reg = [dict(r) for r in con.execute("SELECT * FROM course_roster ORDER BY batch, name COLLATE NOCASE")]
+        done = {(r["email"].lower(), r["batch"]): r["id"] for r in con.execute("SELECT id, email, batch FROM course_terms")}
+    tok = e(s["csrf"])
+    body = "".join(f"""<tr><td data-l="Name"><b>{e(r['name'])}</b></td><td data-l="Email">{e(r['email'])}</td><td data-l="Phone">{e(r['phone'])}</td><td data-l="Batch">{e(r['batch'])}</td>
+<td data-l="Signed">{f'<a class="tag active" href="/admin/course/{done[(r["email"], r["batch"])]}">Signed</a>' if (r['email'], r['batch']) in done else '<span class="tag waiting">Not signed yet</span>'}</td>
+<td data-l="Action"><form method="post" action="/admin/course/students"><input type="hidden" name="token" value="{tok}"><input type="hidden" name="remove" value="{r['id']}"><button class="del" onclick="return confirm('Remove this student from the list?')">Remove</button></form></td></tr>""" for r in reg)
+    signed = sum((r["email"], r["batch"]) in done for r in reg)
+    msg = (f'<p class="ok">{saved} student(s) saved.</p>' if saved >= 0 else "") + ("<div class='bad'><b>Please correct these lines. They were not saved.</b><ul>" + "".join(f"<li>{e(x)}</li>" for x in notes) + "</ul></div>" if notes else "")
+    rule = "Only students on this list can sign." if reg else "The list is empty, so anybody with the link can sign. Add your students to turn the check on."
+    return HTMLResponse(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Student list</title>
+<style>{CSS}{STATE_CSS}textarea{{width:100%;min-height:170px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #cfc3ae;border-radius:10px;margin:8px 0 12px}}.ok{{background:#d8e8dc;border-radius:10px;padding:10px 14px}}.bad{{background:#f6d0cc;border-radius:10px;padding:10px 14px;margin-bottom:14px}}</style></head><body>
+<header><b><span>A</span>llyH<span>i</span>ve \u00b7 Student list</b><a class="btn" href="/admin/course/">Signed terms</a></header><main>
+<div class="stats"><div class="stat"><small>On the list</small><strong>{len(reg)}</strong></div><div class="stat"><small>Signed</small><strong>{signed}</strong></div><div class="stat"><small>Not signed yet</small><strong>{len(reg) - signed}</strong></div></div>{msg}
+<div class="how"><b>Add your students before you send the link</b><ol><li>In Excel, keep four columns: Name, Email, Mobile, Batch.</li><li>Copy the rows and paste them here, up to 100 at a time.</li><li>Press Save. A student who is already on the list is updated.</li></ol><p>{rule} The name, email address and batch must match. Capitals, dots and the order of names do not matter.</p>
+<form method="post" action="/admin/course/students"><input type="hidden" name="token" value="{tok}"><label for="tx"><b>Student rows</b></label><textarea id="tx" name="text" placeholder="Priya Raman, priya@gmail.com, 9443218765, AH-AI-Batch1">{e(text)}</textarea><button class="g btn">Save students</button></form></div>
+<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Batch</th><th>Signed</th><th>Action</th></tr></thead><tbody>{body or '<tr><td colspan="6">No students on the list yet.</td></tr>'}</tbody></table></main></body></html>""",
+                        headers={"Content-Security-Policy": PAGE_CSP, "Cache-Control": "no-store"})
+
+
+@router.get("/admin/course/students", response_class=HTMLResponse)
+def students(request: Request):
+    return students_page(request, admin_session(request))
+
+
+@router.post("/admin/course/students", response_class=HTMLResponse)
+def students_save(request: Request, token: str = Form(""), text: str = Form(""), remove: int = Form(0)):
+    from . import main as M
+    s = admin_session(request)
+    check_post(request, s, token)
+    good, bad = read_students(text)
+    with closing(M.db()) as con, con:
+        init_table(con)
+        if remove:
+            con.execute("DELETE FROM course_roster WHERE id=?", (remove,))
+        today = datetime.now(M.IST).date().isoformat()
+        con.executemany("""INSERT INTO course_roster (added_at, name, email, phone, batch) VALUES (?,?,?,?,?)
+            ON CONFLICT(email, batch) DO UPDATE SET name=excluded.name, phone=excluded.phone""", [(today, *g) for g in good])
+    SEC.audit("student list changed", "removed 1" if remove else f"saved {len(good)}", client_ip(request))
+    keep = "\n".join(text.splitlines()[int(x.split()[1]) - 1] for x in bad)
+    return students_page(request, s, keep, bad, -1 if remove else len(good))
 
 
 @router.get("/admin/course/export.csv")

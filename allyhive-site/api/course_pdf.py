@@ -1,4 +1,4 @@
-"""The signed course terms as a PDF: the full text, then name, signature and date. Used for the email copy, the admin download and the draft."""
+"""The signed course terms as a PDF: the full text, then name, signature and date. Used for the email copy, the admin download."""
 from __future__ import annotations
 
 import json
@@ -22,7 +22,7 @@ class Doc(FPDF):
 
 
 def build(terms: dict, r: dict | None = None, ref: str = "") -> bytes:
-    """r = one row of course_terms. Without r: the same document with empty lines, marked as a draft."""
+    """r = one row of course_terms. Without r: the same document with empty lines."""
     p = Doc(format="A4")
     p.set_margins(18, 15, 18)
     p.c_margin = 0
@@ -33,7 +33,7 @@ def build(terms: dict, r: dict | None = None, ref: str = "") -> bytes:
     p.set_text_shaping(True)
     p.set_title("AllyHive AI Course: terms and conditions")
     p.set_author("AllyHive")
-    p.foot = f"AllyHive AI Course terms \u00b7 {ref}" if r else "AllyHive AI Course terms \u00b7 Draft"
+    p.foot = f"AllyHive AI Course terms \u00b7 {ref}" if r else "AllyHive AI Course terms"
     p.add_page()
     w = p.epw
 
@@ -56,7 +56,7 @@ def build(terms: dict, r: dict | None = None, ref: str = "") -> bytes:
         p.cell(p.get_string_width(t), 6, t)
     p.set_xy(18, 29)
     text("AllyHive AI Course: terms and conditions", 21, fam="Se", h=9, gap=1)
-    text(f"Version {terms['version']}, {terms['updated']}." + (f" Reference {ref}." if r else " Draft for approval."), 9.5, col=MUTED, gap=2.5)
+    text(f"Version {terms['version']}, {terms['updated']}." + (f" Reference {ref}." if r else ""), 9.5, col=MUTED, gap=2.5)
 
     def box(rows, fill, edge):
         """rows: (text, bold, colour). Draws a rounded box behind them."""

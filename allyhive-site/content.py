@@ -349,7 +349,7 @@ PRIVACY = [
         "Our web server is set not to keep visitor logs. The hosting layer in front of it may record basic technical details (IP address, browser type, page requested and time) "
         "for security and troubleshooting. We use them only for that, keep them only briefly, and never use them to identify or profile visitors."]),
     ("When you join our course", [
-        "Students of the AllyHive AI Course sign the course terms on a separate page. There we collect the student's name, email address, phone number, batch name, signature, and the date and time of signing. We use them to open the course, to help during the course and to keep a record of the agreement.",
+        "Students of the AllyHive AI Course sign the course terms on a separate page. There we collect the student's name, email address, phone number, batch name, signature, and the date and time of signing. We use them to open the course, to help during the course and to keep a record of the agreement. We compare the name, email address and batch name with the details the student gave us when registering. We may also record the live classes, so a student's voice, video or chat can be in a recording.",
         "We keep the signed record while the student's access lasts and for a maximum of 1 year after it ends. Then it is deleted automatically. The course itself runs on Skool, which has its own privacy policy.",
     ]),
     ("When you contact us", [
