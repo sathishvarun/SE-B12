@@ -205,3 +205,4 @@ def test_signed_pdf_goes_to_the_info_mailbox_and_the_student(fresh):
     c, main, sent = fresh
     sign(c)
     assert [m[0] for m in sent["mail"]] == ["priya.raman@gmail.com", "info@allyhive.in"] and all(sent["files"])
+    assert sent["from"] == ["AllyHive <info@allyhive.in>"] * 2

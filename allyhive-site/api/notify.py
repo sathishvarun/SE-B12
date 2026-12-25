@@ -143,12 +143,12 @@ def visitor_html(lead) -> str:
 
 
 # ---------------------------------------------------------------- channels
-def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: str = "", attach=None) -> bool:
+def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: str = "", attach=None, sender: str = "") -> bool:
     host = _env("SMTP_HOST")
     if not host or not to:
         return False
     msg = EmailMessage()
-    sender = _env("MAIL_FROM") or _env("SMTP_USER")
+    sender = sender or _env("MAIL_FROM") or _env("SMTP_USER")
     name, _, addr = sender.partition("<")
     msg["From"] = formataddr((name.strip() or "AllyHive", addr.rstrip(">").strip() or sender)) if "<" in sender else formataddr(("AllyHive", sender))
     msg["To"] = to

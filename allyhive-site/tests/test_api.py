@@ -29,7 +29,7 @@ def env(tmp_path, monkeypatch):
     main = importlib.import_module("api.main")
     notify = importlib.import_module("api.notify")
     sent = {"mail": [], "wa": []}
-    monkeypatch.setattr(notify, "_smtp_send", lambda to, subject, h, t, reply_to="", attach=None: (sent["mail"].append((to, subject, h)), sent.setdefault("files", []).append(attach)) and True)
+    monkeypatch.setattr(notify, "_smtp_send", lambda to, subject, h, t, reply_to="", attach=None, sender="": (sent.setdefault("from", []).append(sender), sent["mail"].append((to, subject, h)), sent.setdefault("files", []).append(attach)) and True)
     monkeypatch.setattr(notify, "owner_whatsapp", lambda lead: sent["wa"].append(notify.whatsapp_text(lead)) or True)
     main._hits.clear()
     checks = importlib.import_module("api.checks")

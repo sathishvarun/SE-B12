@@ -44,6 +44,7 @@ DIGEST = hashlib.sha256(RAW.encode()).hexdigest()          # proves which exact 
 MONTHS = 6
 KEEP_MONTHS = 12                                            # the terms promise: deleted 1 year after access ends
 COURSE_EMAIL = lambda: notify._env("COURSE_EMAIL", "info@allyhive.in")  # noqa: E731  every signed PDF goes here
+COURSE_FROM = lambda: f"AllyHive <{COURSE_EMAIL()}>"  # noqa: E731  students see info@, never a personal mailbox
 W, H = 600, 200                                             # the signature box
 
 
@@ -197,11 +198,11 @@ def send_copy(i: int) -> None:
              f'<h2 style="font:700 18px Georgia,serif;margin:0">The terms you signed (version {e(r["version"])})</h2>{terms}')
     text = (f"Hi {r['name'].split(' ')[0]},\n\nYou have signed the AllyHive AI Course terms. Your signed copy is attached as a PDF.\nReference: {ref(i)}\nBatch: {r['batch']}\nSigned: {when}\n\nPlease confirm your email: {url}\n\n"
             + "\n\n".join(h.upper() + "\n" + "\n".join(ps) for h, ps in TERMS["sections"]) + "\n\nThank you so much,\nTeam AllyHive")
-    ok = notify._safe(lambda _: notify._smtp_send(r["email"], f"Your signed course terms [{ref(i)}]", notify._layout("Your signed course terms", inner), text, reply_to=COURSE_EMAIL(), attach=pdf), {})
+    ok = notify._safe(lambda _: notify._smtp_send(r["email"], f"Your signed course terms [{ref(i)}]", notify._layout("Your signed course terms", inner), text, reply_to=COURSE_EMAIL(), attach=pdf, sender=COURSE_FROM()), {})
     admin = f"{os.environ.get('SITE_URL', '').rstrip('/')}/admin/course/"
     notify._safe(lambda _: notify._smtp_send(COURSE_EMAIL(), f"Course terms signed: {r['name']} ({r['batch']}) [{ref(i)}]",
                  notify._layout("Course terms signed", f'<p><b>{e(r["name"])}</b> signed the course terms. The signed PDF is attached for your backup.</p><p>Batch: {e(r["batch"])}<br>Email: {e(r["email"])}<br>Phone: {e(r["phone"])}<br>Signed: {e(when)}</p>{notify._button("Open the student list", admin)}'),
-                 f"{r['name']} signed the course terms. Batch {r['batch']}, {r['email']}, {r['phone']}, {when}. {admin}", reply_to=r["email"], attach=pdf), {})
+                 f"{r['name']} signed the course terms. Batch {r['batch']}, {r['email']}, {r['phone']}, {when}. {admin}", reply_to=r["email"], attach=pdf, sender=COURSE_FROM()), {})
     from .main import db
     with closing(db()) as con, con:
         con.execute("UPDATE course_terms SET copy_sent=? WHERE id=?", (int(ok), i))
@@ -424,5 +425,5 @@ def send_ending() -> int:
     lines = [f"{r['name']} \u00b7 {r['batch']} \u00b7 {r['email']} \u00b7 ends {nice(r['access_end'])}" for r in due]
     admin = f"{os.environ.get('SITE_URL', '').rstrip('/')}/admin/course/"
     inner = '<h1 style="font:700 22px Georgia,serif;margin:6px 0 12px">Course access ending</h1><ul style="padding-left:18px">' + "".join(f"<li>{e(x)}</li>" for x in lines) + f"</ul><p>When the date is reached, remove the student in Skool. Then press \u201cAccess removed\u201d.</p>{notify._button('Open the student list', admin)}"
-    notify._safe(lambda _: notify._smtp_send(COURSE_EMAIL(), f"Course access ending: {len(due)} student(s)", notify._layout("Course access ending", inner), "\n".join(lines)), {})
+    notify._safe(lambda _: notify._smtp_send(COURSE_EMAIL(), f"Course access ending: {len(due)} student(s)", notify._layout("Course access ending", inner), "\n".join(lines), sender=COURSE_FROM()), {})
     return len(due)
