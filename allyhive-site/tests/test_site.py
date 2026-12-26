@@ -23,7 +23,7 @@ import content as C  # noqa: E402
 import content_more as M  # noqa: E402
 
 REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/", "/services/digital-marketing-seo/",
-             "/ai-automation-coimbatore/", "/ta/", "/ai-automation-tiruppur/", "/ai-automation-erode/", "/ai-automation-salem/", "/resources/show-up-in-chatgpt-gemini-claude/"}          # tiny pages that only point to the new address
+             "/ai-automation-coimbatore/", "/ta/", "/work/", "/work/skcrm/", "/work/virundhu/", "/work/kanakku/", "/work/kural/", "/work/kalam/", "/ai-automation-tiruppur/", "/ai-automation-erode/", "/ai-automation-salem/", "/resources/show-up-in-chatgpt-gemini-claude/"}          # tiny pages that only point to the new address
 PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
 WA = "https://wa.me/917603960020?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
@@ -90,7 +90,7 @@ def open_page(browser, base, path, size="desktop"):
 
 # ---------------- every page: SEO, structure, links
 def test_all_pages_exist():
-    for p in ["/", "/services/", "/security/", "/work/", "/faq/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/404.html"] + [f"/services/{s['slug']}/" for s in C.SERVICES]:
+    for p in ["/", "/services/", "/security/", "/faq/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/404.html"] + [f"/services/{s['slug']}/" for s in C.SERVICES]:
         assert p in PAGES, p
 
 
@@ -242,7 +242,7 @@ def test_images_have_alt_and_load(browser, base):
 def test_screenshots(browser, base):
     out = ROOT / "tests" / "screens"; out.mkdir(exist_ok=True)
     for size in ("desktop", "iphone"):
-        for path, name in (("/", "home"), ("/services/ai-chatbots/", "service"), ("/work/", "work"), ("/faq/", "faq"), ("/contact/", "contact"), ("/privacy-policy/", "privacy")):
+        for path, name in (("/", "home"), ("/services/ai-chatbots/", "service"), ("/faq/", "faq"), ("/contact/", "contact"), ("/privacy-policy/", "privacy")):
             page, _ = open_page(browser, base, path, size)
             page.screenshot(path=str(out / f"{size}-{name}.png"), full_page=True)
             page.context.close()
@@ -278,7 +278,7 @@ def test_agent_answers_from_site_with_source(browser, base):
     page, errors = open_agent(browser, base)
     for q, expect, src in (("How much does it cost?", "fixed price in writing", "/faq/"), ("Can the chatbot reply in Tamil?", "Tamil", "/faq/"), ("Can it speak Tamil?", "Tanglish", "/faq/"),
                            ("Is my data safe?", "Your data stays yours", "/faq/"), ("How do you stop hackers guessing passwords?", "Rate limits", "/security/"),
-                           ("Do you work outside Coimbatore?", "across Tamil Nadu, India and abroad", "/faq/"), ("What is the AllyHive CRM project?", "13 AI agents", "/work/")):
+                           ("Do you work outside Coimbatore?", "across Tamil Nadu, India and abroad", "/faq/")):
         m = ask(page, q)
         assert expect in m.inner_text(), (q, m.inner_text())
         assert m.locator(f'a[href^="{src}"]').count() >= 1, (q, "no source link")
@@ -593,13 +593,13 @@ def test_nothing_scrolls_sideways_on_any_page(browser, base, width):
 
 # ---------------- added from the Dec 2026 website review
 def test_new_pages_exist_and_are_linked():
-    for p in ["/pricing/", "/roi-calculator/", "/resources/"] + [f"/work/{w['id']}/" for w in C.WORK] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
+    for p in ["/pricing/", "/roi-calculator/", "/resources/"] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
         assert p in PAGES, p
     home = text_of("/")
     for link in ('href="/pricing/"', 'href="/resources/"', 'href="/roi-calculator/"', 'href="/legal/#grievance-officer"', 'href="/cookie-policy/"', 'href="/accessibility/"', 'href="/legal/"'):
         assert link in home, link
     sitemap = (DIST / "sitemap.xml").read_text()
-    assert "/pricing/" in sitemap and "/work/virundhu/" in sitemap and "/privacy/" not in sitemap
+    assert "/pricing/" in sitemap and "/work/" not in sitemap and "/privacy/" not in sitemap
 
 
 def test_redirect_pages_point_to_the_real_ones():
@@ -611,7 +611,7 @@ def test_redirect_pages_point_to_the_real_ones():
 def test_service_pages_have_every_section_the_review_asked_for():
     for s in C.SERVICES:
         h = text_of(f"/services/{s['slug']}/")
-        for part in ("Problems it solves", "Features", "How it works", "Good fit for", "Live demo:", "Pricing approach", "See the integration list", "Book a free demo"):
+        for part in ("Problems it solves", "Features", "How it works", "Good fit for", "Pricing approach", "See the integration list", "Book a free demo"):
             assert part in h, (s["slug"], part)
         ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', h, re.S).group(1))
         assert {"Service", "FAQPage", "BreadcrumbList"} <= {x["@type"] for x in ld["@graph"]}
@@ -619,14 +619,22 @@ def test_service_pages_have_every_section_the_review_asked_for():
 
 def test_no_invented_testimonials_or_prices():
     if not M.TESTIMONIALS:
-        for p in ("/", "/work/"):
+        for p in ("/",):
             assert "What clients say" not in text_of(p)
     pricing = text_of("/pricing/")
     for s in C.SERVICES:
         if not M.STARTING_PRICES.get(s["slug"]):
             assert "Fixed quote after the free demo" in pricing
-    for w in C.WORK:
-        assert html.escape(M.CASE_RESULTS_NOTE.split(".")[0], quote=True) in text_of(f"/work/{w['id']}/")
+
+
+def test_no_past_projects_anywhere():
+    import glob
+    for f in glob.glob(str(DIST / "**" / "*"), recursive=True):
+        if f.endswith((".html", ".txt", ".xml", ".json")):
+            t = open(f, encoding="utf-8").read().lower()
+            for word in ("virundhu", "kanakku", "skcrm", "sathishsakthivel", "sathish@"):
+                assert word not in t, (f, word)
+    assert 'href="/work/' not in text_of("/")
 
 
 def test_no_tamil_switch_and_old_tamil_address_goes_home():

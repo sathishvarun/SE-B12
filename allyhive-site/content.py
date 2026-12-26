@@ -326,7 +326,7 @@ ABOUT = {
         ("Big companies have whole teams for this. A shop in Gandhipuram or a clinic in Saravanampatti doesn't, "
          "yet they lose the same hours to the same kind of work. AllyHive was started to bring that automation to them, "
          "at a size and price that makes sense, with AI that speaks Tamil."),
-        ("Everything we sell, we have built and run ourselves first. You can open our live products and try them. "
+        ("Everything we sell, we have built and run ourselves first. You see every system working on your own data before you pay. "
          "When you book a demo, you talk to the people who build it, not a sales team."),
     ],
 }

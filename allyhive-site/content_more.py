@@ -57,7 +57,7 @@ INTEGRATION_NOTE = ("If a system has an API, an export file or a shared spreadsh
 # ---------------------------------------------------------------- "a shop owner asks" (the review's supermarket table)
 OWNER_QUESTIONS = [
     ("What can you do for my shop?", "Stock alerts, supplier orders, customer credit reminders, a WhatsApp chatbot and a daily sales report.", "/services/workflow-automation/", "Retail automation"),
-    ("Will stock update on its own?", "Yes, from your billing exports or sheet. Low stock is flagged before the shelf is empty.", "/work/skcrm/", "See it in a live CRM"),
+    ("Will stock update on its own?", "Yes, from your billing exports or sheet. Low stock is flagged before the shelf is empty.", "/services/custom-crm-erp/", "How a custom CRM works"),
     ("Will it connect to my billing software?", "Tally, Marg, Vyapar, Zoho Books, Excel and more, through exports or APIs.", "/pricing/#integrations", "Integration list"),
     ("Does it work on WhatsApp?", "Yes. Customers chat, order and get bills and reminders on WhatsApp, in Tamil or English.", "/services/ai-chatbots/", "WhatsApp chatbot"),
     ("How much will it cost?", "A fixed written quote after a free demo. Pricing models and an ROI calculator are on the pricing page.", "/pricing/", "Pricing"),
@@ -192,7 +192,7 @@ ARTICLES = [
          ("p", "A WhatsApp chatbot answers menu and timing questions, takes orders and table bookings, and passes anything unusual to your staff with the full chat."),
          ("h2", "Never miss a phone order"),
          ("p", "During the lunch rush, calls go unanswered. A voice agent can pick up, take the order in Tamil or English, and send it to the kitchen screen or WhatsApp."),
-         ("p", "Our live product Virundhu shows the review inbox in action. Try it, then book a free demo for your restaurant."),
+         ("p", "Book a free demo and we will show the review inbox working on your own restaurant's reviews."),
      ]},
     {"slug": "whatsapp-automation-for-clinics", "title": "WhatsApp automation for clinics: bookings and reminders",
      "desc": "How clinics and labs can use WhatsApp automation for appointments, reminders and common questions, safely.",

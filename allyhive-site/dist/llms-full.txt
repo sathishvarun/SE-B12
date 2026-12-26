@@ -191,7 +191,7 @@ Google, Zomato and Swiggy reviews arrive in three places. An AI inbox collects t
 A WhatsApp chatbot answers menu and timing questions, takes orders and table bookings, and passes anything unusual to your staff with the full chat.
 ## Never miss a phone order
 During the lunch rush, calls go unanswered. A voice agent can pick up, take the order in Tamil or English, and send it to the kitchen screen or WhatsApp.
-Our live product Virundhu shows the review inbox in action. Try it, then book a free demo for your restaurant.
+Book a free demo and we will show the review inbox working on your own restaurant's reviews.
 
 ### WhatsApp automation for clinics: bookings and reminders
 URL: https://www.allyhive.in/resources/whatsapp-automation-for-clinics/

@@ -118,7 +118,7 @@
   }
   const PAGES = [
     [/privacy/, "/privacy-policy/", "Privacy policy"], [/security|secure/, "/security/", "Security"], [/terms/, "/terms/", "Terms"],
-    [/faq|questions/, "/faq/", "FAQ"], [/work|projects|portfolio/, "/work/", "Our work"], [/about|founder/, "/about/", "About"],
+    [/faq|questions/, "/faq/", "FAQ"], [/about|founder/, "/about/", "About"],
     [/contact/, "/contact/", "Contact"],
     [/chatbot/, "/services/ai-chatbots/", "AI chatbots"], [/voice/, "/services/ai-voice-agents/", "AI voice agents"],
     [/workflow|billing|payroll/, "/services/workflow-automation/", "Workflow automation"], [/crm|erp/, "/services/custom-crm-erp/", "Custom CRM & ERP"],

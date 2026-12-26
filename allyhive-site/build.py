@@ -49,7 +49,7 @@ def btn_book(label="Pick a time for your free demo", cls="btn btn-dark") -> str:
     return f'<a class="{cls}" href="{C.BOOKING_URL}" target="_blank" rel="noopener">{CAL_IC}{e(label)}</a>'
 
 
-NAV = [("Services", "/services/"), ("Our work", "/work/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
+NAV = [("Services", "/services/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
 
 
 def lang_link(path: str, menu: bool = False) -> str:
@@ -74,7 +74,7 @@ def footer() -> str:
             f'<p>AI automation for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
-            f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About us</a></li>'
+            f'<div><h2>Company</h2><ul><li><a href="/about/">About us</a></li>'
             f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
@@ -199,7 +199,6 @@ def home() -> None:
     impact = "".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)
     ind = "".join(f'<div class="card"><h3>{e(n)}</h3><p>{e(d)}</p><div class="mini-ba"><span class="b">{e(b)}</span><span class="a">{e(a)}</span></div></div>' for n, d, b, a in C.INDUSTRIES)
     steps = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in C.STEPS)
-    work = "".join(f'<a class="card" href="/work/#{w["id"]}"><span class="label lbl-live">● Live</span><h3>{e(w["name"])}</h3><p>{e(w["what"])}</p><span class="more">Case study →</span></a>' for w in C.WORK[:4])
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
     body = f'''
 <section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
@@ -225,9 +224,6 @@ def home() -> None:
     <div class="arrow" aria-hidden="true"><span>→</span></div>
     <div class="side after"><div class="side-top"><h3>With {C.BRAND}</h3><span class="small">the same Monday</span></div><ul class="auto">{after}</ul></div>
   </div></div></section>
-<section style="padding-top:0" aria-labelledby="work-h"><div class="wrap"><div class="sec-head"><span class="label">Our work</span><h2 id="work-h">Projects that are live and open for you to try</h2>
-<p>Every product below is running today on our own servers. Open one, use it, and judge for yourself.</p></div><div class="grid g4">{work}</div>
-<p class="cta-row" style="margin-top:22px"><a class="btn btn-line" href="/work/">See all projects</a></p></div></section>
 <section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">How we work</span><h2 id="how-h">From free demo to done in weeks</h2>
 <p>No long contracts and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
 {owner_questions()}
@@ -264,7 +260,6 @@ def services_hub() -> None:
 
 
 def service(s) -> None:
-    w = next(x for x in C.WORK if x["id"] == s["proof"][0])
     does = "".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in s["does"])
     before = "".join(f"<li>{e(x)}</li>" for x in s["before"])
     after = "".join(f"<li>{e(x)}</li>" for x in s["after"])
@@ -281,14 +276,13 @@ def service(s) -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["name"])}</p>
 <div class="svc-hero"><div><span class="label">{e(s["name"])}</span><h1>{e(s["h1"])}</h1><p class="lead">{e(s["intro"])}</p>
-<div class="cta-row">{btn_demo()}<a class="btn btn-line" href="/work/#{w["id"]}">See a live example</a></div></div><div class="svc-art">{A.SCENES[s["bot"]]()}</div></div></div></section>
+<div class="cta-row">{btn_demo()}{btn_book()}</div></div><div class="svc-art">{A.SCENES[s["bot"]]()}</div></div></div></section>
 <section style="padding-top:0" aria-labelledby="prob-h"><div class="wrap"><div class="sec-head"><span class="label">Problems it solves</span><h2 id="prob-h">Sound familiar?</h2></div><ul class="problems">{probs}</ul></div></section>
 <section style="padding-top:0" aria-labelledby="does-h"><div class="wrap"><div class="sec-head"><span class="label">Features</span><h2 id="does-h">What you get</h2></div><div class="grid g2">{does}</div></div></section>
 <section style="padding-top:0" aria-labelledby="flow-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="flow-h">The workflow, step by step</h2></div><ol class="flow">{flow}</ol></div></section>
 <section style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The difference in a normal week</h2></div>
 <div class="cmp"><div class="side before"><h3>Before</h3><ul style="margin-top:14px">{before}</ul></div><div class="side after"><h3>After</h3><ul style="margin-top:14px">{after}</ul></div></div></div></section>
-<section style="padding-top:0" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><span class="label">Good fit for</span><h2 id="fit-h">Who it works best for</h2></div><ul class="chips">{fit}</ul>
-<p class="note" style="margin-top:28px"><b>Live demo:</b> {e(s["proof"][1])} <a href="{w["url"]}" target="_blank" rel="noopener">Open {e(w["name"])} ↗</a> · <a href="/work/{w["id"]}/">Read the case study</a></p></div></section>
+<section style="padding-top:0" aria-labelledby="fit-h"><div class="wrap"><div class="sec-head"><span class="label">Good fit for</span><h2 id="fit-h">Who it works best for</h2></div><ul class="chips">{fit}</ul></div></section>
 <section style="padding-top:0" aria-labelledby="pr-h"><div class="wrap"><div class="two"><div><div class="sec-head"><span class="label">Pricing approach</span><h2 id="pr-h">{e(model)}</h2></div>
 <p>{e(model_note)}</p><div class="price-line"><b>{e(price_line(s["slug"]))}</b></div>
 <p class="cta-row" style="margin-top:16px"><a class="btn btn-line" href="/pricing/">See all pricing</a><a class="btn btn-line" href="/roi-calculator/">Work out your savings</a></p>
@@ -646,7 +640,7 @@ def case_study(w) -> None:
     page(path, ttl if len(ttl) <= 90 else f"{w['name']} Case Study: B2B CRM with AI Agents | {C.BRAND}" if w["id"] == "skcrm" else f"{w['name']} Case Study | {C.BRAND}", f"{w['name']} by AllyHive: {lc(w['what'])}. {w['after']}"[:200],
          body, [{"@type": "SoftwareApplication", "name": w["name"], "url": w["url"], "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
                  "description": w["after"], "creator": {"@id": f"{SITE}/#org"}},
-                crumbs_ld([("Home", "/"), ("Our work", "/work/"), (w["name"], path)])], og_type="article")
+                crumbs_ld([("Home", "/"), (w["name"], path)])], og_type="article")
 
 
 def resources_hub() -> None:
@@ -740,8 +734,6 @@ def knowledge_base() -> list:
             add(f"{s['name']}: {t}", d, u, "detail")
         kb.append({"t": f"{s['name']}: who it suits", "x": f"{s['name']} is a good fit for " + ", ".join(s["fit"]).lower() + ".", "u": u, "k": "service", "fit": 1})
     add("All services", "AllyHive offers " + ", ".join(s["name"] for s in C.SERVICES) + ". If your requirement is different, we build custom AI solutions.", "/services/", "service")
-    for w in C.WORK:
-        add(f"Project: {w['name']}", f"{w['name']}: {w['what']}. Before: {w['before']} After: {w['after']} Live at {w['url']}", f"/work/#{w['id']}", "work")
     for n, d, bb, aa in C.INDUSTRIES:
         add(f"Industry: {n}", f"{d} Before: {bb}. After: {aa}.", "/#industries", "industry")
     for i, (t, d) in enumerate(C.STEPS):
@@ -777,9 +769,6 @@ def knowledge_base() -> list:
         "For example 3 people, 2 hours a day, ₹150 an hour and 26 days is ₹23,400 a month. It then shows what automating part of it could save.", "/roi-calculator/", "roi")
     for q_, a_, u_, _l in M.OWNER_QUESTIONS:
         add(q_, a_, u_, "owner")
-    for w in C.WORK:
-        cs = M.CASES[w["id"]]
-        add(f"Case study: {w['name']}", f"Built for {cs['who']}. Problem: {' '.join(cs['challenge'])} What we built: {' '.join(cs['how'])}", f"/work/{w['id']}/", "case")
     for art in M.ARTICLES:
         add(f"Guide: {art['title']}", art["desc"] + " " + " ".join(t for k_, t in art["body"] if k_ == "p")[:600], f"/resources/{art['slug']}/", "guide")
     add("Team expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
@@ -815,7 +804,7 @@ def build() -> None:
     services_hub()
     for s in C.SERVICES:
         service(s)
-    work(); faq(); about(); contact(); feedback()
+    faq(); about(); contact(); feedback()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and Udyam registration details.", C.TERMS)
     legal("/cookie-policy/", "Cookie policy", f"Cookie Policy | {C.BRAND}", f"{C.BRAND} uses no cookies, no analytics and no tracking. What your browser stores and why.", C.COOKIES)
@@ -824,8 +813,9 @@ def build() -> None:
     course_terms()
     security()
     pricing(); roi_page(); resources_hub(); redirect_page("/ta/", "/")
+    redirect_page("/work/", "/services/")
     for w in C.WORK:
-        case_study(w)
+        redirect_page(f"/work/{w['id']}/", "/services/")
     for art in M.ARTICLES:
         article(art)
     for old, new in (("/privacy/", "/privacy-policy/"), ("/terms-of-service/", "/terms/"), ("/blog/", "/resources/"), ("/resources/website-launch-checklist/", "/resources/"),
