@@ -77,8 +77,8 @@ def footer() -> str:
             f'<div><h2>Company</h2><ul><li><a href="/work/">Our work</a></li><li><a href="/about/">About us</a></li>'
             f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
-            f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
-            f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
+            f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
+            f''
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li></ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
@@ -746,7 +746,7 @@ def knowledge_base() -> list:
         add(f"Industry: {n}", f"{d} Before: {bb}. After: {aa}.", "/#industries", "industry")
     for i, (t, d) in enumerate(C.STEPS):
         add(f"How we work, step {i + 1}: {t}", d, "/#how", "process")
-    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL} (general), {C.SUPPORT_EMAIL} (client support), {C.BILLING_EMAIL} (quotes, invoices, payments), {C.CAREERS_EMAIL} (jobs), {C.PRIVACY_EMAIL} (privacy). Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment. Book a free 30-minute demo call online: {C.BOOKING_URL}", "/contact/", "contact")
+    add("Contact details", f"WhatsApp and phone {C.PHONE}. Email {C.EMAIL} for everything: enquiries, client support, quotes and invoices, jobs and privacy requests. Office: {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}. Meetings by appointment. Book a free 30-minute demo call online: {C.BOOKING_URL}", "/contact/", "contact")
     for h, ps in C.PRIVACY:
         add(f"Privacy: {h}", " ".join(ps), "/privacy-policy/", "privacy")
     for h, ps in C.TERMS:

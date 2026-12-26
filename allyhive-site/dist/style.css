@@ -840,3 +840,26 @@ main a.card .more, main .more, main .link, main a.lnk { color: var(--orange-ink)
 :root { --on-accent: #10261A; }
 .lbl-live { animation: none !important; }
 .mini-ba .a { background: var(--deep) !important; border: 1px solid rgba(217, 115, 26, .45); }
+/* contact form on green: country-code box matches the other fields; services are real tick boxes */
+.lf-cc { background: var(--deep) !important; border: 1.5px solid var(--edge) !important; color: var(--ink) !important; border-radius: 14px; }
+.lf-cc-show, .lf-cc select { color: var(--ink) !important; background: transparent !important; }
+.lf-phone { align-items: stretch; }
+.lf-phone > * { min-height: 48px; }
+.lf-pill { border: 1.5px solid var(--edge) !important; background: var(--deep) !important; color: var(--ink) !important; padding: 8px 16px 8px 12px !important; gap: 10px; cursor: pointer; }
+.lf-pill::before, .lf-pill:has(input:checked)::before { content: ""; flex: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid #8FB49A; border-radius: 5px; background: transparent; display: inline-grid; place-items: center; font: 700 12px/1 "Geist", sans-serif; color: var(--on-accent); }
+.lf-pill:has(input:checked) { border-color: var(--orange) !important; background: rgba(217, 115, 26, .14) !important; }
+.lf-pill:has(input:checked)::before { content: "✓"; background: var(--orange); border-color: var(--orange); }
+.lf-pill:hover { border-color: var(--orange) !important; }
+/* Ask AllyHive panel: readable title and a dark progress track */
+.ask-head, .ask-head b, .ask-head small, .ask-head * { color: var(--ink) !important; }
+.ask-head small { color: var(--night-ink2) !important; }
+.ask-x { color: var(--ink) !important; border-color: var(--edge) !important; }
+.lf-prog { background: var(--deep) !important; }
+.lf-prog b, .lf-prog > b { background: var(--deep) !important; border: 1px solid var(--edge); }
+/* form error messages readable on green */
+.lf-err { color: #FFB4A6 !important; font-weight: 600; }
+.lf-field.bad input, .lf-field.bad select, .lf-field.bad textarea, [aria-invalid=true] { border-color: #FF8A75 !important; }
+/* dropdown arrows in cream so they show on the dark fields */
+.lf select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F4EFE6' stroke-width='2'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 14px center !important; }
+.lf-cc { background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F4EFE6' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center !important; }
+.lf input[type=checkbox] { accent-color: var(--orange); width: 22px; height: 22px; }

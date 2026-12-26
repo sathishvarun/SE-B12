@@ -6,10 +6,10 @@ BRAND = "AllyHive"
 TAGLINE = "AI automation solutions"
 FOUNDER = "AllyHive Team"  # public-facing name; no personal name shown on the site
 EMAIL = "info@allyhive.in"                 # Google Workspace alias of sathish@allyhive.in
-PRIVACY_EMAIL = "privacy@allyhive.in"      # privacy / grievance requests
-SUPPORT_EMAIL = "support@allyhive.in"      # help for existing clients, bug and security reports
-BILLING_EMAIL = "billing@allyhive.in"      # quotes, invoices, payments, GST
-CAREERS_EMAIL = "careers@allyhive.in"      # jobs and internships
+PRIVACY_EMAIL = "info@allyhive.in"   # only info@ is shown publicly
+SUPPORT_EMAIL = "info@allyhive.in"   # only info@ is shown publicly
+BILLING_EMAIL = "info@allyhive.in"   # only info@ is shown publicly
+CAREERS_EMAIL = "info@allyhive.in"   # only info@ is shown publicly
 BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2BerWx0QiBF4AsGyMF8gog1BVbX96q_eOcfVJ5I0cYbyLhiwwJcIV39QxRj48n0ArYXW9jJlwd"  # Google Calendar booking page (30-min demo)
 PHONE = "+91 76039 60020"
 PHONE_E164 = "+917603960020"
@@ -29,7 +29,7 @@ LINKEDIN = "https://www.linkedin.com/in/sathishvarun/"          # founder's pers
 COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive company page
 COMPANY_INSTAGRAM = "https://www.instagram.com/allyhive.in/"
 COMPANY_FACEBOOK = "https://www.facebook.com/profile.php?id=61598044312881"
-EMAIL_FOUNDER = "sathish@allyhive.in"   # main contact address shown on the site
+EMAIL_FOUNDER = "info@allyhive.in"     # only info@ is shown on the site, never a person's name
 UPDATED = "17 December 2026"
 
 # ---------------------------------------------------------------- home
