@@ -205,7 +205,7 @@ Timings, fees, directions and test preparation can be answered instantly in Tami
 ## Privacy first
 Health information is sensitive. Patients opt in, only the minimum data is stored, and access is logged, in line with India's DPDP Act.
 
-### What decides the cost of a WhatsApp chatbot for your business
+### What decides the cost of a WhatsApp chatbot
 URL: https://www.allyhive.in/resources/whatsapp-chatbot-cost-factors/
 Two WhatsApp chatbot quotes can differ a lot, and the reason is usually what each one actually includes. These five things decide the cost.
 ## 1. How many questions it must handle
@@ -220,7 +220,7 @@ Meta charges businesses for some kinds of WhatsApp messages through the official
 Menus, prices and questions change. Ask what happens when you need an answer updated, and how fast someone responds if the bot stops working.
 When you compare quotes, ask each vendor to list these five points separately. Book a free 30-minute demo and we will scope your bot against them, with a fixed price before any work starts.
 
-### AI voice agents that answer calls in Tamil: what they can and can't do
+### AI voice agents for Tamil calls: what they can and can't do
 URL: https://www.allyhive.in/resources/ai-voice-agent-tamil-calls/
 An AI voice agent picks up your business phone, talks to the caller in Tamil or English, and either answers or passes the call on. Here is where it helps and where it does not.
 ## What it does well
@@ -233,7 +233,7 @@ Callers switch between Tamil and English in one sentence. Test any voice agent w
 Tell callers when a call is answered by AI or recorded, keep recordings only as long as you need them, and limit who can listen to them.
 Want to hear one answer your own business questions? Book a free demo and we will set up a short test call.
 
-### Custom CRM or ready-made software? How a small business can choose
+### Custom CRM or ready-made software? How to choose
 URL: https://www.allyhive.in/resources/custom-crm-or-ready-made/
 Every growing business reaches the point where leads and customers no longer fit in a notebook or one spreadsheet. The next step is a CRM, and the first question is whether to buy one ready-made or have one built.
 ## Ready-made is enough when

@@ -208,7 +208,7 @@ ARTICLES = [
          ("h2", "Privacy first"),
          ("p", "Health information is sensitive. Patients opt in, only the minimum data is stored, and access is logged, in line with India's DPDP Act."),
      ]},
-    {"slug": "whatsapp-chatbot-cost-factors", "title": "What decides the cost of a WhatsApp chatbot for your business",
+    {"slug": "whatsapp-chatbot-cost-factors", "title": "What decides the cost of a WhatsApp chatbot",
      "desc": "The five things that decide what a WhatsApp chatbot costs to build and run, so you can compare quotes fairly.",
      "date": "2026-12-22",
      "body": [
@@ -225,7 +225,7 @@ ARTICLES = [
          ("p", "Menus, prices and questions change. Ask what happens when you need an answer updated, and how fast someone responds if the bot stops working."),
          ("p", "When you compare quotes, ask each vendor to list these five points separately. Book a free 30-minute demo and we will scope your bot against them, with a fixed price before any work starts."),
      ]},
-    {"slug": "ai-voice-agent-tamil-calls", "title": "AI voice agents that answer calls in Tamil: what they can and can't do",
+    {"slug": "ai-voice-agent-tamil-calls", "title": "AI voice agents for Tamil calls: what they can and can't do",
      "desc": "An honest look at AI phone agents for Indian businesses: where they save time, where a person is still needed.",
      "date": "2026-12-22",
      "body": [
@@ -240,7 +240,7 @@ ARTICLES = [
          ("p", "Tell callers when a call is answered by AI or recorded, keep recordings only as long as you need them, and limit who can listen to them."),
          ("p", "Want to hear one answer your own business questions? Book a free demo and we will set up a short test call."),
      ]},
-    {"slug": "custom-crm-or-ready-made", "title": "Custom CRM or ready-made software? How a small business can choose",
+    {"slug": "custom-crm-or-ready-made", "title": "Custom CRM or ready-made software? How to choose",
      "desc": "When ready-made CRM software is enough, when a custom CRM pays off, and the questions to ask before deciding.",
      "date": "2026-12-22",
      "body": [

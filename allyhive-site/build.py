@@ -62,7 +62,7 @@ def lang_link(path: str, menu: bool = False) -> str:
 
 def header(path: str) -> str:
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{n}</a>' for n, h in NAV)
-    return (f'<header class="nav"><div class="wrap nav-in"><a class="brand" href="/" aria-label="{C.BRAND} home">{logo()}{wordmark()}</a>'
+    return (f'<header class="nav"><div class="wrap nav-in"><a class="brand" href="/">{logo()}{wordmark()}</a>'
             f'<nav class="links" aria-label="Main">{links}</nav>{lang_link(path)}{btn_demo("Free demo", "btn btn-wa btn-top")}'
             f'<details class="menu"><summary aria-label="Open menu"><i></i><i></i><i></i></summary><nav aria-label="Menu">'
             f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}{lang_link(path, menu=True)}{btn_demo("Book a free demo")}</nav></details></div></header>')
@@ -82,8 +82,8 @@ def footer() -> str:
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li></ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
-            f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
-            + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
+            f'<aside aria-label="Quick contact"><a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
+            + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a></aside>")
 
 
 def org_ld() -> dict:
@@ -656,7 +656,7 @@ def resources_hub() -> None:
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources</p><span class="label">Resources</span>
 <h1>Practical guides on AI for small businesses</h1>
 <p class="lead">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
-<section style="padding-top:0" aria-label="Guides"><div class="wrap"><div class="grid g3">{cards}</div>
+<section style="padding-top:0" aria-labelledby="gd-h"><div class="wrap"><h2 id="gd-h" class="sr">Guides</h2><div class="grid g3">{cards}</div>
 <div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
 {final_cta()}'''
     page("/resources/", f"Resources: AI Automation Guides for Small Businesses | {C.BRAND}",

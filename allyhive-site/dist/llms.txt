@@ -34,9 +34,9 @@
 - [Is this task worth automating? A 5-minute check | AllyHive](https://www.allyhive.in/resources/is-this-task-worth-automating/)
 - [AI for restaurants in Coimbatore: reviews, orders and calls | AllyHive](https://www.allyhive.in/resources/ai-for-restaurants-coimbatore/)
 - [WhatsApp automation for clinics: bookings and reminders | AllyHive](https://www.allyhive.in/resources/whatsapp-automation-for-clinics/)
-- [What decides the cost of a WhatsApp chatbot for your business | AllyHive](https://www.allyhive.in/resources/whatsapp-chatbot-cost-factors/)
-- [AI voice agents that answer calls in Tamil: what they can and can't do | AllyHive](https://www.allyhive.in/resources/ai-voice-agent-tamil-calls/)
-- [Custom CRM or ready-made software? How a small business can choose | AllyHive](https://www.allyhive.in/resources/custom-crm-or-ready-made/)
+- [What decides the cost of a WhatsApp chatbot | AllyHive](https://www.allyhive.in/resources/whatsapp-chatbot-cost-factors/)
+- [AI voice agents for Tamil calls: what they can and can't do | AllyHive](https://www.allyhive.in/resources/ai-voice-agent-tamil-calls/)
+- [Custom CRM or ready-made software? How to choose | AllyHive](https://www.allyhive.in/resources/custom-crm-or-ready-made/)
 - [Automating billing and invoices: where to start | AllyHive](https://www.allyhive.in/resources/automate-billing-and-invoices/)
 
 Full text for AI assistants: https://www.allyhive.in/llms-full.txt

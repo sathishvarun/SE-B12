@@ -838,3 +838,5 @@ main a.card .more, main .more, main .link, main a.lnk { color: var(--orange-ink)
 .wk dd, .wk dt { color: var(--night-ink2); }
 .tbl-wrap { border-radius: var(--r-sm, 16px); }
 :root { --on-accent: #10261A; }
+.lbl-live { animation: none !important; }
+.mini-ba .a { background: var(--deep) !important; border: 1px solid rgba(217, 115, 26, .45); }

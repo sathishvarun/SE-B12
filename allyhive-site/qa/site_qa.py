@@ -227,7 +227,8 @@ def main() -> None:
                     continue
                 page.evaluate("document.fonts.ready")
                 page.add_style_tag(content="*,*::before,*::after{transition:none!important;animation:none!important} .reveal,[data-reveal]{opacity:1!important;transform:none!important}")
-                page.wait_for_timeout(400)
+                page.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('.r3').forEach(e=>e.classList.add('in3'))")
+                page.wait_for_timeout(1600)  # let the 3D section reveals finish before measuring
                 data = page.evaluate(PAGE_JS)
                 for i in data["issues"]:
                     i["msg"] = f"[{size}] {i['msg']}" if i["kind"] in ("layout", "spacing") else i["msg"]
