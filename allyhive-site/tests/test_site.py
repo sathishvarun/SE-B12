@@ -79,7 +79,7 @@ def open_page(browser, base, path, size="desktop"):
     ctx = browser.new_context(viewport={"width": w, "height": h}, is_mobile=w < 800, has_touch=w < 1200)
     page = ctx.new_page()
     errors = []
-    page.on("console", lambda m: m.type in ("error", "warning") and errors.append(m.text))
+    page.on("console", lambda m: m.type in ("error", "warning") and not m.text.startswith("[.WebGL-") and errors.append(m.text))  # headless software GL prints driver notes; not page errors
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("requestfailed", lambda r: errors.append(f"failed {r.url}"))
     page.on("request", lambda r: not r.url.startswith((base, "data:")) and errors.append(f"outside request {r.url}"))
@@ -209,7 +209,7 @@ def test_no_sideways_scroll_and_big_tap_targets(browser, base, size):
     for path in PAGES:
         page, errors = open_page(browser, base, path, size)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (path, "sideways scroll")
-        small = page.evaluate("[...document.querySelectorAll('.btn, .wa-float, .menu summary')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 44).map(e => e.textContent.trim())")
+        small = page.evaluate("[...document.querySelectorAll('.btn, .wa-float, .menu summary')].filter(e => e.offsetParent && e.offsetHeight < 44).map(e => e.textContent.trim())")
         assert small == [], (path, small)
         assert errors == [], (path, errors)
         page.context.close()

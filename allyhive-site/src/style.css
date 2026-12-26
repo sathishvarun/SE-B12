@@ -665,3 +665,144 @@ svg.bot circle[cy="11"] { animation: bot-glow 1.8s ease-in-out infinite; }
 .ct-link { font: inherit; background: none; border: 0; padding: 4px 0; color: var(--green); text-decoration: underline; cursor: pointer; min-height: 32px; }
 .ct-err { color: #b42318; font-size: var(--t-small); font-weight: 600; margin-top: 4px; } .ct-err:empty { display: none; }
 .ct-date { margin: 0 0 20px; } .ct-card { position: relative; } .ct-hp { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; } .ct-done p { margin-top: 12px; } #ct-send { border: 0; cursor: pointer; } #ct-send[disabled] { opacity: .6; }
+/* ===== AllyHive design v2 (Dec 2026): logo colours, shader light, one type scale. Content unchanged. ===== */
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/geistmono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --cream: #1F3D2B; --paper: #24472F; --sand: #2A5137; --line: var(--line); --ink: #f4efe6; --muted: #C5CEC3;
+  --green: var(--deep); --green-2: var(--deep-2); --orange: #D9731A; --orange-btn: #D9731A; --orange-ink: #F0A15A; --peach: #ffc24a;
+  --night-accent: #F0A15A; --night-rose: #f2836f; --night-teal: #2fb5a5; --night-live: #63d39f; --night-ink2: #E4DED2;
+  --shadow: 0 30px 70px -34px rgba(0, 0, 0, .85);
+  --deep: #183526; --deep-2: #16301F; --edge: #4A7458; --nav-rgb: 22, 48, 31; --veil-rgb: 31, 61, 43; --orange-hi: #E88A35;
+  --warn-bg: #2a1d10; --art-bg: #efe6d2; --trace: #FFC27A; --on-accent: #16301F;
+  --sh-bg: #1F3D2B; --sh-1: #EC8A3A; --sh-2: #FFC24A; --sh-3: #2FB5A5; --sh-4: #F2836F; --sh-5: #4F9D6C;
+}
+html { color-scheme: dark; }
+body { background: var(--cream); color: var(--ink); font-family: "Geist", "Onest", system-ui, sans-serif; }
+h3 { font-family: "Geist", "Onest", sans-serif; font-weight: 500; }
+h1, h2, h3 { color: var(--ink); }
+.lead, p, li, dd { color: var(--night-ink2); }
+.label { font: 400 13px/1.5 "Geist Mono", monospace; letter-spacing: 0; text-transform: lowercase; color: var(--night-accent); }
+.hero h1 em, .page-hero h1 em { color: var(--night-rose); }
+a { color: inherit; }
+/* chrome */
+.nav { background: rgba(var(--nav-rgb), .9); border-bottom: 1px solid var(--line); }
+.links a { color: var(--night-ink2); } .links a:hover, .links a[aria-current] { color: var(--ink); }
+.wm { color: var(--ink) !important; }
+.lang { color: var(--night-ink2); border-color: var(--line) !important; }
+.menu summary { border-color: var(--line); } .menu summary i { background: var(--ink); }
+.btn { border-radius: 999px; font-family: "Geist", sans-serif; font-weight: 500; }
+.btn-wa { background: var(--orange); color: var(--on-accent); box-shadow: none; }
+.btn-wa:hover { background: var(--orange-hi); }
+.btn-dark { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.btn-dark:hover { background: var(--paper); }
+.btn-line { border: 1px solid var(--edge); color: var(--ink); }
+.btn-line:hover { background: var(--paper); color: var(--ink); }
+/* text that used the logo green now reads on night */
+.lbl-live, .svc-row .more, .card .more, .wk .live, .wk dt.a, .wk .open, .msg-btn, .lf-consent a, .lf-link, .lf-prog, .lf-fix,
+.price-line, .ticks li::before, .roi-out b, .tm-res, .mini-ba .a { color: var(--night-accent) !important; }
+.msg-btn, .lf-fix { border-color: var(--edge) !important; background: transparent !important; }
+.mini-ba .a { background: rgba(236, 138, 58, .1) !important; }
+/* surfaces: hairline wells, no light cards */
+.card, .svc-row, .wk, .faq details, .tile, .step, .price, .plan, .quote, .res, .post, .roi, .box { background: var(--paper); border-color: var(--line) !important; }
+.band, .final, .mission, .after { background: var(--green); color: var(--ink); border: 1px solid var(--line); }
+.final h2, .band h2, .mission h2 { color: var(--ink); }
+/* pictures keep their own light paper, framed like the crm well */
+.hero-art, .svc-scene, .ai-tile .anim { background: var(--art-bg) !important; border-color: var(--line) !important; }
+/* forms on night */
+.lf input, .lf select, .lf textarea, .ask-form input, .roi-in { background-color: var(--deep) !important; color: var(--ink) !important; border-color: var(--edge) !important; }
+.lf-pill { background: transparent; border-color: var(--edge); color: var(--night-ink2); }
+.lf-pill:has(input:checked) { background: var(--green-2); border-color: var(--orange); color: var(--ink); }
+.lf-send, .ask-send, .msg-btn.primary { background: var(--orange) !important; color: var(--on-accent) !important; }
+.lf-result.warn { background: var(--warn-bg); border-color: #8a5a2a; }
+.lf-stars label:has(input:checked) { background: var(--warn-bg); }
+/* ask panel + floating buttons */
+.ask-head { background: var(--green); }
+.msg.me { background: var(--green-2); }
+.ask-panel, .ask-box { background: var(--paper); color: var(--ink); }
+footer { background: var(--deep); border-top: 1px solid var(--line); }
+body::after { background: rgba(var(--nav-rgb), .96) !important; border-top-color: var(--line) !important; }
+/* shader stage behind every hero */
+.hero, .page-hero { position: relative; isolation: isolate; }
+.night-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.night-veil { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(var(--veil-rgb)) 0%, rgba(var(--veil-rgb), .82) 32%, rgba(var(--veil-rgb), .1) 62%, rgba(var(--veil-rgb), 0) 100%); }
+.page-hero .night-veil { background: linear-gradient(90deg, rgb(var(--veil-rgb)) 0%, rgba(var(--veil-rgb), .72) 45%, rgba(var(--veil-rgb), .25) 100%); }
+@media (max-width: 860px) { .night-veil { background: linear-gradient(180deg, rgba(var(--veil-rgb), .9), rgba(var(--veil-rgb), .62)) !important; } }
+::selection { background: var(--orange); color: var(--on-accent); }
+.after h3, .after h2 { color: var(--ink) !important; } .after { background: var(--green-2); }
+
+/* logo signal: a spark runs along the crossbar and up to the i (option 4) */
+.brand .spark { offset-path: path("M15.8 28.2 L25.3 28.2 L34.2 28.2 L34.2 15.6"); animation: ah-run 2.6s ease-in-out infinite; }
+@keyframes ah-run { 0% { offset-distance: 0%; opacity: 0 } 10% { opacity: 1 } 85% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .brand .spark { display: none; } }
+
+.hero h1 em, .page-hero h1 em { color: var(--orange-ink) !important; }
+.ask-launch { background: var(--deep-2) !important; border: 1px solid var(--edge) !important; color: var(--ink) !important; }
+
+
+/* one type scale on every page: page title, section heading, card title, body, small, label */
+:root { --t-h1: clamp(38px, 4.6vw, 64px); --t-h2: clamp(28px, 3.2vw, 44px); --t-h3: 20px; --t-lead: 19px; --t-body: 17px; --t-small: 14px; --t-label: 13px; }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
+h1 { font-size: var(--t-h1); } h2 { font-size: var(--t-h2); }
+h3, .h3, .h3x, .faq summary h3 { font-family: "Geist", "Onest", sans-serif; font-size: var(--t-h3); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+p, li, dd { font-size: var(--t-body); } .lead { font-size: var(--t-lead); } .small, small { font-size: var(--t-small); }
+/* footer headings: normal size, plain case */
+footer h2 { font: 600 15px/1.3 "Geist", "Onest", sans-serif; letter-spacing: 0; text-transform: none; color: var(--orange-ink); margin-bottom: 14px; }
+/* the header sits a shade darker so the logo circle reads on the logo-green page */
+.nav { background: rgba(var(--nav-rgb), .94); }
+
+/* logo on the green page: a cream edge for contrast, a light circling the orange ring and a spark running through the Ai, always on */
+.brand svg { overflow: visible; }
+.brand .trace { fill: none; stroke: var(--trace); stroke-width: .9; opacity: .6; }
+.brand .pulse { animation: ah-pulse 1.8s linear infinite; }
+@keyframes ah-pulse { 0% { offset-distance: 100%; opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } 100% { offset-distance: 0%; opacity: 0 } }
+.brand .spark { filter: drop-shadow(0 0 2px var(--trace)); }
+@media (prefers-reduced-motion: reduce) { .brand .pulse { display: none; } }
+
+/* 3D layer (classes come from agent.js, so the page reads the same without script) */
+.d3 .stage3 { position: relative; perspective: 1100px; transform-style: preserve-3d; }
+.d3 .stage3 > .hero-art, .d3 .stage3 > .svc-scene { position: relative; z-index: 1; animation: ah-float 7s ease-in-out infinite; }
+.d3 .stage3 > .on { animation-play-state: paused; }
+@keyframes ah-float { 0%, 100% { transform: rotateX(5deg) rotateY(-7deg); } 50% { transform: rotateX(2deg) rotateY(-2deg) translateY(-8px); } }
+.d3 .hive3 { position: absolute; left: -12%; right: -12%; top: 46%; height: 120%; transform: rotateX(68deg) translateZ(-150px); transform-style: preserve-3d; pointer-events: none; z-index: 0;
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent); }
+.d3 .hive3 b { aspect-ratio: 1 / .88; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: rgba(244, 239, 230, .07); box-shadow: inset 0 0 0 1px rgba(240, 161, 90, .25);
+  transform: translateX(calc(var(--r) * 6%)) translateZ(0); animation: ah-wave 3.6s ease-in-out var(--d) infinite; }
+.d3 .hive3 b:nth-child(18n+10), .d3 .hive3 b:nth-child(18n+11), .d3 .hive3 b:nth-child(18n+12), .d3 .hive3 b:nth-child(18n+13), .d3 .hive3 b:nth-child(18n+14), .d3 .hive3 b:nth-child(18n+15), .d3 .hive3 b:nth-child(18n+16), .d3 .hive3 b:nth-child(18n+17), .d3 .hive3 b:nth-child(18n+18) { margin-left: 50%; }
+.d3 .hive3 b.lit { background: rgba(217, 115, 26, .55); box-shadow: 0 0 22px rgba(240, 161, 90, .7); }
+@keyframes ah-wave { 0%, 100% { transform: translateZ(0); } 50% { transform: translateZ(34px); background-color: rgba(240, 161, 90, .2); } }
+/* pointer tilt with a moving light */
+.d3 .t3 { transform-style: preserve-3d; will-change: transform; position: relative; }
+.d3 .card.t3, .d3 .ai-tile.t3, .d3 .svc-row.t3, .d3 .wk.t3, .d3 .tile.t3, .d3 .price.t3, .d3 .plan.t3, .d3 .tm.t3, .d3 .post.t3, .d3 .res.t3, .d3 .step.t3, .d3 .roi.t3 { overflow: hidden; }
+.d3 .t3.on { transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateZ(14px) !important; transition: transform .08s linear; box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .8); }
+.d3 .t3:not(.on) { transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s; }
+.d3 .glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 214, 160, .22), transparent 55%); z-index: 2; }
+.d3 .t3.on .glare { opacity: 1; }
+.d3 .card svg.bot, .d3 .ai-tile .anim { transition: transform .4s; }
+.d3 .card.t3.on svg.bot { transform: translateZ(30px); }
+.d3 .ai-tile.t3.on .anim { transform: scale(1.03); }
+/* the hero picture moves as one piece: nothing inside it leaves its frame */
+.d3 .stage3 > .hero-art, .d3 .stage3 > .svc-scene { overflow: hidden; }
+.d3 .stage3 .anim, .d3 .stage3 svg { transform: none !important; }
+/* sections unfold in 3D */
+.d3 .r3 { opacity: 0; transform: perspective(1000px) rotateX(26deg) translateY(46px) translateZ(-90px); transform-origin: 50% 100%; }
+.d3 .r3.in3 { opacity: 1; transform: none; transition: opacity .7s ease calc(var(--i, 0) * 90ms), transform .9s cubic-bezier(.16, .9, .2, 1) calc(var(--i, 0) * 90ms); }
+.d3 main h2.r3 { transform: perspective(700px) rotateX(-70deg) translateY(20px); transform-origin: 50% 0; }
+.d3 main h2.r3.in3 { transform: none; }
+/* hero text slides back in depth on scroll */
+.d3 .hero .wrap > div:first-child, .d3 .page-hero .wrap > div:first-child { transform: perspective(900px) translateZ(calc(var(--sp, 0) * -160px)) rotateX(calc(var(--sp, 0) * 10deg)); transform-origin: 50% 0; opacity: calc(1 - var(--sp, 0) * .6); }
+/* the logo turns like a coin now and then */
+.d3 .brand svg { animation: ah-coin 9s cubic-bezier(.6, 0, .3, 1) 1.2s infinite; transform-style: preserve-3d; }
+@keyframes ah-coin { 0%, 82% { transform: perspective(300px) rotateY(0); } 92% { transform: perspective(300px) rotateY(180deg) scale(1.08); } 100% { transform: perspective(300px) rotateY(360deg); } }
+/* robots read on green: a light disc behind each one */
+.card svg.bot { background: radial-gradient(circle at 50% 45%, #F4EFE6 0 46%, transparent 47%); border-radius: 50%; }
+@media (max-width: 760px) { .d3 .hive3 { top: 55%; } .d3 .stage3 > .hero-art { animation-duration: 9s; } }
+.d3 .hero, .d3 .page-hero { overflow: hidden; }
+/* course terms page on the green theme */
+.ct-key b, .ct-link { color: var(--night-accent) !important; }
+.ct-c input { accent-color: var(--orange); }
+.ct-f input:not([type=checkbox]) { background: var(--deep) !important; color: var(--ink) !important; border-color: var(--edge) !important; }
+.ct-pad { background: #F4EFE6; }
+.ct-pad span { color: #5E665F; }
+.ct-warn { background: #3a1714 !important; border-color: #e0614f !important; } .ct-warn h3, .ct-warn p, .ct-warn li { color: #FFD9D2 !important; }
+.ct-err { color: #FF9C8C; }

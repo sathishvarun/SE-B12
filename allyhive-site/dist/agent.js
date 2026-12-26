@@ -861,3 +861,130 @@
   roi.addEventListener("submit", (ev) => ev.preventDefault());
   calc();
 })();
+
+// night design sample: the shader light behind every hero (content untouched)
+(function () {
+  document.querySelectorAll(".brand svg").forEach(function (svg) {
+    var NS = "http://www.w3.org/2000/svg";
+    var mk = function (tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    svg.insertBefore(mk("circle", { "class": "edge", cx: "24", cy: "24", r: "23", fill: "none", stroke: "#F4EFE6", "stroke-width": "1.4" }), svg.firstChild);
+    if (svg.closest(".nav, header")) {
+      // circuit: lines lead out of the logo with signals running along them (AI wired into the work)
+      [["M2 16 H-6 L-10 12 H-16", 0], ["M1 24 H-12", .6], ["M2 32 H-6 L-10 36 H-16", 1.2]].forEach(function (t) {
+        svg.insertBefore(mk("path", { "class": "trace", d: t[0] }), svg.firstChild);
+        var c = mk("circle", { "class": "pulse", r: "1.4", fill: "#FFF4E0" });
+        c.style.offsetPath = "path('" + t[0] + "')"; c.style.animationDelay = t[1] + "s"; svg.appendChild(c);
+      });
+    }
+    svg.appendChild(mk("circle", { "class": "spark", r: "1.9", fill: "#FFF4E0" }));
+  });
+  const host = document.querySelector(".hero, .page-hero");
+  if (!host) return;
+  const veil = document.createElement("div"); veil.className = "night-veil"; host.prepend(veil);
+  const canvas = document.createElement("canvas"); canvas.className = "night-shader"; canvas.setAttribute("aria-hidden", "true"); host.prepend(canvas);
+const gl = canvas && canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+if (gl) {
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
+  const fs = `precision highp float;
+  uniform vec2 r; uniform float t; uniform vec3 ORANGE, GOLD, ROSE, TEAL, LEAF, BG; uniform float LIGHT;
+  vec3 pal(float x){
+    x = fract(x);
+    if (x < .25) return mix(ORANGE, GOLD, x*4.);
+    if (x < .5)  return mix(GOLD, ROSE, (x-.25)*4.);
+    if (x < .75) return mix(ROSE, TEAL, (x-.5)*4.);
+    return mix(TEAL, ORANGE, (x-.75)*4.);
+  }
+  void main(){
+    vec2 uv = (gl_FragCoord.xy - .5*r) / r.y;
+    uv.x -= (r.x > r.y ? .45 : 0.);
+    vec3 g = vec3(0.); float a = 0.;
+    for (int i = 0; i < 9; i++) {
+      float fi = float(i);
+      float y = .34*sin(uv.x*1.6 + t*.35 + fi*.55) * cos(uv.x*.7 - t*.22 + fi*.3) + (fi-4.)*.055;
+      float d = abs(uv.y - y);
+      float w = .004 + .006*(1.+sin(fi+t*.4));
+      float line = w / (d + .002);
+      float fade = smoothstep(-1.2, .1, uv.x) * smoothstep(1.4, .2, uv.x);
+      g += pal(fi/9. + uv.x*.15 + t*.03) * line * .2 * fade; a += line * .2 * fade;
+    }
+    g += LEAF * .06 * smoothstep(.9, 0., length(uv - vec2(.2,-.25)));
+    vec3 col = LIGHT > .5 ? mix(BG, g / max(a, 1e-3), clamp(a * .55, 0., .9)) : BG + (1. - BG) * (1. - exp(-g * 1.25));
+    gl_FragColor = vec4(col, 1.);
+  }`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t");
+  // the ribbon colours come from the page's own colour tokens, so the shader always matches the theme
+  const css = getComputedStyle(document.documentElement);
+  const rgb = (name, fb) => { const v = (css.getPropertyValue(name) || fb).trim().replace("#", ""); const n = parseInt(v.length === 3 ? v.replace(/./g, "$&$&") : v, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+  [["ORANGE", "--sh-1", "#EC8A3A"], ["GOLD", "--sh-2", "#FFC24A"], ["TEAL", "--sh-3", "#2FB5A5"], ["ROSE", "--sh-4", "#F2836F"], ["LEAF", "--sh-5", "#4F9D6C"], ["BG", "--sh-bg", "#1F3D2B"]]
+    .forEach(([u, v, fb]) => gl.uniform3fv(gl.getUniformLocation(prog, u), rgb(v, fb)));
+  gl.uniform1f(gl.getUniformLocation(prog, "LIGHT"), css.getPropertyValue("--sh-light").trim() === "1" ? 1 : 0);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // light on the device: half resolution, 30 frames a second, paused when off screen or the tab is hidden
+  const size = () => { const d = Math.min(devicePixelRatio, 2) * 0.5; canvas.width = Math.max(1, canvas.clientWidth * d | 0); canvas.height = Math.max(1, canvas.clientHeight * d | 0); gl.viewport(0, 0, canvas.width, canvas.height); };
+  size(); addEventListener("resize", size);
+  const start = performance.now();
+  let visible = true, last = 0, queued = false;
+  const draw = (now) => { gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, still ? 6.0 : 6.0 + (now - start) / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const frame = (now) => {
+    queued = false;
+    if (!visible || document.hidden) return;
+    if (now - last >= 33) { last = now; draw(now); }
+    queued = true; requestAnimationFrame(frame);
+  };
+  const go = () => { if (!queued && !still) { queued = true; requestAnimationFrame(frame); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) go(); }).observe(canvas);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) go(); });
+  draw(performance.now());
+  go();
+}
+
+})();
+
+/* 3D layer: a honeycomb floor under the hero picture, pictures and cards that tilt toward the pointer with a light glare,
+   sections that unfold in 3D as they come in, and the logo turning like a coin. Rests under reduced motion. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement; root.classList.add("d3");
+  const fine = matchMedia("(pointer: fine)").matches;
+  const set = (el, k, v) => el.style.setProperty(k, v);
+  const tilt = (el, max) => {
+    el.classList.add("t3");
+    if (!el.querySelector(":scope > .glare")) { const g = document.createElement("i"); g.className = "glare"; g.setAttribute("aria-hidden", "true"); el.appendChild(g); }
+    if (!fine) return;
+    let raf = 0;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { el.classList.add("on"); set(el, "--rx", (-y * max).toFixed(2) + "deg"); set(el, "--ry", (x * max).toFixed(2) + "deg"); set(el, "--gx", ((x + .5) * 100).toFixed(1) + "%"); set(el, "--gy", ((y + .5) * 100).toFixed(1) + "%"); });
+    });
+    el.addEventListener("pointerleave", () => { el.classList.remove("on"); set(el, "--rx", "0deg"); set(el, "--ry", "0deg"); });
+  };
+  // the hero picture floats in 3D above a honeycomb floor
+  const art = document.querySelector(".hero .hero-art, .page-hero .hero-art, .hero .svc-scene, .page-hero .svc-scene");
+  if (art) {
+    const stage = document.createElement("div"); stage.className = "stage3"; art.parentNode.insertBefore(stage, art); stage.appendChild(art);
+    const floor = document.createElement("div"); floor.className = "hive3"; floor.setAttribute("aria-hidden", "true");
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) { const h = document.createElement("b"); set(h, "--c", c); set(h, "--r", r); set(h, "--d", ((c + r * 1.7) * .18).toFixed(2) + "s"); if ((c * 7 + r * 3) % 11 === 0) h.className = "lit"; floor.appendChild(h); }
+    stage.prepend(floor);
+    tilt(art, 8);
+  }
+  document.querySelectorAll(".card, .ai-tile, .svc-row, .wk, .tile, .price, .plan, .tm, .post, .res, .step, .roi").forEach((el) => tilt(el, 9));
+  // sections unfold in 3D as they arrive, one after another
+  const items = [...document.querySelectorAll("main section:not(.hero) h2, main .sec-head p, main .card, main .ai-tile, main .svc-row, main .wk, main .tile, main .price, main .plan, main .tm, main .post, main .res, main .step, main .faq details, main .band, main .final, main .flow li")];
+  items.forEach((el) => el.classList.add("r3"));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const sib = [...e.target.parentNode.children].filter((x) => x.classList.contains("r3")), i = Math.max(0, sib.indexOf(e.target));
+    set(e.target, "--i", Math.min(i, 8)); e.target.classList.add("in3"); io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  items.forEach((el) => io.observe(el));
+  // the hero text drifts back in depth as the page scrolls
+  const hero = document.querySelector(".hero, .page-hero");
+  if (hero) { let q = false; addEventListener("scroll", () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; const p = Math.min(1, scrollY / (hero.offsetHeight || 1)); set(hero, "--sp", p.toFixed(3)); }); }, { passive: true }); }
+})();
