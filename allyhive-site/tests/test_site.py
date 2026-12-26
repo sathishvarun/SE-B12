@@ -23,7 +23,7 @@ import content as C  # noqa: E402
 import content_more as M  # noqa: E402
 
 REDIRECTS = {"/privacy/", "/terms-of-service/", "/blog/", "/resources/website-launch-checklist/", "/services/digital-marketing-seo/",
-             "/ai-automation-coimbatore/", "/ai-automation-tiruppur/", "/ai-automation-erode/", "/ai-automation-salem/", "/resources/show-up-in-chatgpt-gemini-claude/"}          # tiny pages that only point to the new address
+             "/ai-automation-coimbatore/", "/ta/", "/ai-automation-tiruppur/", "/ai-automation-erode/", "/ai-automation-salem/", "/resources/show-up-in-chatgpt-gemini-claude/"}          # tiny pages that only point to the new address
 PAGES = sorted(x for x in ("/" + str(p.relative_to(DIST)).replace("index.html", "") for p in DIST.rglob("*.html")) if x not in REDIRECTS)
 SIZES = {"desktop": (1440, 900), "big": (1920, 1080), "laptop": (1024, 768), "tablet": (768, 1024), "iphone": (390, 844), "android": (360, 800)}
 WA = "https://wa.me/917603960020?text=Hi%20AllyHive%2C%20I%20would%20like%20a%20free%20demo"
@@ -102,7 +102,7 @@ def test_seo_basics(path):
     assert 20 <= len(title) <= 95, title
     assert 60 <= len(desc) <= 200 or path == "/404.html", desc
     assert len(re.findall(r"<h1[ >]", h)) == 1
-    for tag in ('rel="canonical"', 'property="og:image"', 'lang="ta-IN"' if path == "/ta/" else 'lang="en-IN"', 'name="viewport"'):
+    for tag in ('rel="canonical"', 'property="og:image"', 'lang="en-IN"', 'name="viewport"'):
         assert tag in h, tag
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1))
     assert any(x["@type"] == "ProfessionalService" for x in ld["@graph"])
@@ -593,10 +593,10 @@ def test_nothing_scrolls_sideways_on_any_page(browser, base, width):
 
 # ---------------- added from the Dec 2026 website review
 def test_new_pages_exist_and_are_linked():
-    for p in ["/pricing/", "/roi-calculator/", "/resources/", "/ta/"] + [f"/work/{w['id']}/" for w in C.WORK] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
+    for p in ["/pricing/", "/roi-calculator/", "/resources/"] + [f"/work/{w['id']}/" for w in C.WORK] + [f"/resources/{a['slug']}/" for a in M.ARTICLES]:
         assert p in PAGES, p
     home = text_of("/")
-    for link in ('href="/pricing/"', 'href="/resources/"', 'href="/ta/"', 'href="/roi-calculator/"', 'href="/legal/#grievance-officer"', 'href="/cookie-policy/"', 'href="/accessibility/"', 'href="/legal/"'):
+    for link in ('href="/pricing/"', 'href="/resources/"', 'href="/roi-calculator/"', 'href="/legal/#grievance-officer"', 'href="/cookie-policy/"', 'href="/accessibility/"', 'href="/legal/"'):
         assert link in home, link
     sitemap = (DIST / "sitemap.xml").read_text()
     assert "/pricing/" in sitemap and "/work/virundhu/" in sitemap and "/privacy/" not in sitemap
@@ -629,9 +629,9 @@ def test_no_invented_testimonials_or_prices():
         assert html.escape(M.CASE_RESULTS_NOTE.split(".")[0], quote=True) in text_of(f"/work/{w['id']}/")
 
 
-def test_tamil_page_is_tamil():
-    h = text_of("/ta/")
-    assert '<html lang="ta-IN">' in h and "இலவச" in h and 'hreflang="ta-IN"' in text_of("/")
+def test_no_tamil_switch_and_old_tamil_address_goes_home():
+    assert 'href="/ta/"' not in text_of("/") and 'hreflang="ta' not in text_of("/")
+    assert 'url=/"' in (DIST / "ta" / "index.html").read_text() or "url=/" in (DIST / "ta" / "index.html").read_text()
 
 
 @pytest.mark.parametrize("size", ["iphone", "desktop"])
@@ -662,7 +662,7 @@ def test_pricing_page_has_calculator_support_and_integrations(browser, base):
 
 def test_business_identity_and_brand_protection_are_published():
     import content as C
-    for path in ("/", "/terms/", "/contact/", "/ta/"):
+    for path in ("/", "/terms/", "/contact/"):
         h = html_of(path) if "html_of" in globals() else (DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html").read_text()
         assert C.UDYAM in h and "AllyHive™" in h and "/terms/#trademark-and-brand-use" in h, path
     t = (DIST / "terms" / "index.html").read_text()
@@ -695,7 +695,7 @@ def test_trademark_application_number_published():
 
 def test_footer_links_to_company_linkedin_page():
     import content as C
-    for p in ("", "about", "contact", "ta"):
+    for p in ("", "about", "contact"):
         h = (DIST / p / "index.html").read_text() if p else (DIST / "index.html").read_text()
         assert C.COMPANY_LINKEDIN in h, p
 
@@ -718,7 +718,7 @@ def test_no_github_mention_on_public_site():
 
 
 def test_social_pages_linked_in_footer_and_schema():
-    for p in ("", "about", "contact", "ta"):
+    for p in ("", "about", "contact"):
         h = (DIST / p / "index.html").read_text() if p else (DIST / "index.html").read_text()
         for u in (C.COMPANY_LINKEDIN, C.COMPANY_INSTAGRAM, C.COMPANY_FACEBOOK):
             assert h.count(u) >= 1, (p, u)

@@ -6,6 +6,15 @@ Brand colours only: green #1F3D2B, orange #D9731A, cream #F4EFE6, paper #FFFAF1.
 G, O, CR, P, MID, LINE = "#1F3D2B", "#D9731A", "#F4EFE6", "#FFFAF1", "#3D8B55", "#DDD2BF"
 
 
+def _logo_mark(cx, cy, r):
+    """The company logo itself (same drawing as the header), scaled so its circle has radius r."""
+    import json, pathlib, re as _re
+    svg = json.loads((pathlib.Path(__file__).parent / "src" / "art.json").read_text())["logo"]
+    inner = _re.sub(r"^<svg[^>]*>|</svg>$", "", svg.strip())
+    k = r / 22
+    return f'<g transform="translate({cx - 24 * k:.2f} {cy - 24 * k:.2f}) scale({k:.4f})"><circle cx="24" cy="24" r="23" fill="none" stroke="#F4EFE6" stroke-width="1.4"/>{inner}</g>'
+
+
 def _svg(vb, label, inner, cls=""):
     return (f'<svg class="anim {cls}" viewBox="{vb}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg" '
             f'font-family="Onest, system-ui, sans-serif">{inner}</svg>')
@@ -40,9 +49,8 @@ def hero_engine():
         chips.append(_pill(370, y, 138, t, fill=G, i=k, size=12, h=28, cls="a-pop a-slow", step=0.8))
     core = (f'<g class="a-ring"><circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="{O}" stroke-width="2" opacity=".35"/></g>'
             f'<g class="a-ring a-ring2"><circle cx="{cx}" cy="{cy}" r="74" fill="none" stroke="{MID}" stroke-width="2" opacity=".35"/></g>'
-            f'<circle cx="{cx}" cy="{cy}" r="52" fill="{G}"/>'
             f'<g class="a-spin"><circle cx="{cx}" cy="{cy}" r="60" fill="none" stroke="{O}" stroke-width="3" stroke-dasharray="14 10" stroke-linecap="round"/></g>'
-            f'<text x="{cx - 2}" y="{cy + 13}" text-anchor="middle" font-size="38" font-weight="700" fill="{CR}">A<tspan fill="{O}">i</tspan></text>'
+            + _logo_mark(cx, cy, 52) +
             f'<text x="{cx}" y="{cy + 88}" text-anchor="middle" font-size="12" font-weight="600" fill="{G}">AllyHive AI agents</text>'
             f'<text x="{cx}" y="{cy + 104}" text-anchor="middle" font-size="11" fill="#6B746E">read · decide · act · report</text>')
     head = (f'<text x="12" y="30" font-size="12" font-weight="700" fill="#6B746E" letter-spacing="1">WORK COMES IN</text>'

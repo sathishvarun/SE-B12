@@ -864,10 +864,9 @@
 
 // night design sample: the shader light behind every hero (content untouched)
 (function () {
-  document.querySelectorAll(".brand svg").forEach(function (svg) {
+  document.querySelectorAll(".brand svg, svg.mark").forEach(function (svg) {
     var NS = "http://www.w3.org/2000/svg";
     var mk = function (tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; };
-    svg.insertBefore(mk("circle", { "class": "edge", cx: "24", cy: "24", r: "23", fill: "none", stroke: "#F4EFE6", "stroke-width": "1.4" }), svg.firstChild);
     if (svg.closest(".nav, header")) {
       // circuit: lines lead out of the logo with signals running along them (AI wired into the work)
       [["M2 16 H-6 L-10 12 H-16", 0], ["M1 24 H-12", .6], ["M2 32 H-6 L-10 36 H-16", 1.2]].forEach(function (t) {

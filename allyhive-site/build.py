@@ -22,6 +22,8 @@ SRC, DIST = ROOT / "src", ROOT / "dist"
 SITE = os.environ.get("SITE", "https://www.allyhive.in").rstrip("/")
 ART = json.loads((SRC / "art.json").read_text())
 BOT, LOGO = ART["bots"], ART["logo"]
+# one logo everywhere: the cream edge is part of the drawing (header, footer, team card)
+LOGO = LOGO.replace('<circle cx="24" cy="24" r="22"', '<circle cx="24" cy="24" r="23" fill="none" stroke="#F4EFE6" stroke-width="1.4"/><circle cx="24" cy="24" r="22"', 1)
 e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 lc = lambda name: " ".join(w if w.isupper() else w.lower() for w in name.split())  # "AI chatbots" stays "AI chatbots"  # noqa: E731
 WA = f"https://wa.me/{C.PHONE_E164.lstrip('+')}?text={quote(C.WA_TEXT)}"
@@ -51,7 +53,8 @@ NAV = [("Services", "/services/"), ("Our work", "/work/"), ("Pricing", "/pricing
 
 
 def lang_link(path: str, menu: bool = False) -> str:
-    """The other language: Tamil on English pages, English on the Tamil page."""
+    """No language switch: the site is in English only (the old Tamil page redirects home)."""
+    return ""
     if path == "/ta/":
         return f'<a class="{"" if menu else "lang lang-show"}" href="/" lang="en" hreflang="en">{"Read in English" if menu else "English"}</a>'
     return f'<a class="{"" if menu else "lang"}" href="/ta/" lang="ta" hreflang="ta">{"தமிழில் படிக்க" if menu else "தமிழ்"}</a>'
@@ -77,7 +80,7 @@ def footer() -> str:
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li><li><a href="mailto:{C.SUPPORT_EMAIL}">Support: {e(C.SUPPORT_EMAIL)}</a></li>'
             f'<li><a href="mailto:{C.BILLING_EMAIL}">Billing: {e(C.BILLING_EMAIL)}</a></li><li><a href="mailto:{C.CAREERS_EMAIL}">Careers: {e(C.CAREERS_EMAIL)}</a></li>'
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
-            f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="/ta/" lang="ta">தமிழ்</a></li></ul></div></div>'
+            f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li></ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a>")
@@ -128,7 +131,6 @@ def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website"
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="en-IN" href="{SITE}/"><link rel="alternate" hreflang="ta-IN" href="{SITE}/ta/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1f3d2b">
 <meta name="geo.region" content="IN-TN"><meta name="geo.placename" content="{C.CITY}">
@@ -781,7 +783,6 @@ def knowledge_base() -> list:
     for art in M.ARTICLES:
         add(f"Guide: {art['title']}", art["desc"] + " " + " ".join(t for k_, t in art["body"] if k_ == "p")[:600], f"/resources/{art['slug']}/", "guide")
     add("Team expertise", " ".join(f"{t}: {d}" for t, d in M.FOUNDER_EXPERTISE) + " Mission: " + M.MISSION, "/about/", "about")
-    add("Tamil website", "Yes, there is a Tamil page: AllyHive தமிழ். Our AI and our team work in Tamil and English.", "/ta/", "info")
     return kb
 
 
@@ -822,7 +823,7 @@ def build() -> None:
     legal_info()
     course_terms()
     security()
-    pricing(); roi_page(); resources_hub(); tamil()
+    pricing(); roi_page(); resources_hub(); redirect_page("/ta/", "/")
     for w in C.WORK:
         case_study(w)
     for art in M.ARTICLES:
