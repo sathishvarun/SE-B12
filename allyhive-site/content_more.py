@@ -173,6 +173,27 @@ MISSION = ("To give every small and growing business the AI workforce that big c
 
 # ---------------------------------------------------------------- resources (short, practical articles)
 ARTICLES = [
+    {"slug": "how-to-choose-an-ai-course-tamil-nadu", "title": "How to choose an AI course in Tamil Nadu: 7 questions to ask",
+     "desc": "Seven practical questions to ask any AI course in Coimbatore, Chennai or online before you pay, so you learn skills companies actually use.",
+     "date": "2026-12-30",
+     "body": [
+         ("p", "There are now many AI courses in Tamil Nadu, online and in classrooms. They differ a lot. Before you pay for any of them, including ours, ask these seven questions."),
+         ("h2", "1. Who teaches it, and do they build AI for real clients?"),
+         ("p", "AI tools change every few months. Trainers who build and run AI systems for businesses know what companies use today. Ask what the trainers have built and who uses it."),
+         ("h2", "2. Will you build something, or only watch videos?"),
+         ("p", "Employers and clients want to see work. A good course has you build projects with your own code, not only collect notes and a certificate."),
+         ("h2", "3. Does it go past prompts?"),
+         ("p", "Writing good prompts is the first step. Look for Generative AI automation, Agentic AI that takes actions, building a full AI product, and putting it live on a server."),
+         ("h2", "4. Does it cover deployment and the full lifecycle?"),
+         ("p", "A project that only runs on your laptop is hard to show anyone. Ask whether you will deploy your work, secure it and keep it running: the AI Development Lifecycle from plan to launch."),
+         ("h2", "5. How do classes work if you live outside Coimbatore or Chennai?"),
+         ("p", "Online live classes with recordings let learners from Madurai, Tiruchirappalli, Salem, Tiruppur, Erode or a small town join the same batch. Check the class timings fit your day."),
+         ("h2", "6. How big are the batches, and who reviews your work?"),
+         ("p", "In a large batch, nobody looks at your code. Ask how many learners join each batch and how often a trainer reviews your work."),
+         ("h2", "7. Are the fees, schedule and terms in writing?"),
+         ("p", "Ask for the fees, dates, refund terms and what is included in writing before you pay. Be careful with any course that promises a job or a salary: a course can teach skills, but results depend on you."),
+         ("p", "The AllyHive AI Course is our answer to these questions: 8 weeks online, five core topics, three project and launch weeks, and 3 live AI products. Message us on WhatsApp for the next batch dates and fees."),
+     ]},
     {"slug": "is-this-task-worth-automating", "title": "Is this task worth automating? A 5-minute check",
      "desc": "A simple way to decide which task in your business to automate first, with the numbers that matter.",
      "date": "2026-12-16",
@@ -308,11 +329,11 @@ TA = {
 # ---------------------------------------------------------------- AllyHive AI Course (public page /ai-course/)
 # No fees, dates or student numbers here until the owner approves them.
 COURSE = {
-    "title": "AllyHive AI Course: Generative AI, Agentic AI and AI Product Building",
-    "desc": "The AllyHive AI Course is now open: Generative AI and AI automation, Agentic AI products, AI product building, deployment and DevOps, and launch with the AI Development Lifecycle. Hands-on, online, from AllyHive, Coimbatore.",
+    "title": "AI Course in Coimbatore and Online Across Tamil Nadu | AllyHive",
+    "desc": "The AllyHive AI Course is now open: Generative AI and AI automation, Agentic AI products, AI product building, deployment and DevOps, and launch with the AI Development Lifecycle. Hands-on and online, from AllyHive in Coimbatore, for learners anywhere in Tamil Nadu.",
     "h1": "Learn Generative AI and Agentic AI by building 3 live AI products",
     "lead": ("The AllyHive AI Course is now open. A hands-on programme from the team that builds and runs AI agents for businesses every day. "
-             "You learn by building: every topic uses a real business example, and you finish with 3 live AI products, run the AI as a Service way, that you can show an employer or a client."),
+             "You learn by building: every topic uses a real business example, and you finish with 3 live AI products, run the AI as a Service way, that you can show an employer or a client. Classes are online, so you can join from Coimbatore, Chennai, Madurai, Tiruchirappalli, Salem, Tiruppur, Erode or anywhere in Tamil Nadu."),
     "facts": [("8 weeks", "from your first prompt to live AI products"),
               ("Daily", "short live class on Google Meet, plus recorded lessons"),
               ("Every Saturday", "a longer live review of the week's work"),
@@ -360,6 +381,7 @@ COURSE = {
         ("What will I build?", "Three live AI products: an AI assistant that answers from a company's documents, an AI agent system that completes a business task on its own, and a full AI product with logins, payments and an admin panel, all deployed on a server and kept in your own code portfolio."),
         ("What is an AI product, and how is it different from ordinary software?", "Ordinary software (SaaS) gives users screens to do the work themselves. An AI product does part of the work for them, such as answering, deciding or acting, and is run and improved as a service. That is how AllyHive delivers AI to businesses, and it is what you learn to build."),
         ("How do I join, and what does it cost?", "Message us on WhatsApp or email info@allyhive.in. We share the fees, the next batch dates and the course terms. Batches are kept small so every student gets attention."),
+        ("Can I join from anywhere in Tamil Nadu?", "Yes. Classes are online, so learners from Coimbatore, Chennai, Madurai, Tiruchirappalli, Salem, Tiruppur, Erode and the rest of Tamil Nadu and India join the same batch. Colleges and companies can also book a batch on campus."),
         ("Can a college or company book a batch?", "Yes. We run batches for colleges, training institutes and companies, online or on campus. Write to us with the number of learners."),
     ],
 }

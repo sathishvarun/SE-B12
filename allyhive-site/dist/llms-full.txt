@@ -187,6 +187,25 @@ A: Just think of one task your team does by hand every day or week. A screenshot
 
 ## Guides
 
+### How to choose an AI course in Tamil Nadu: 7 questions to ask
+URL: https://www.allyhive.in/resources/how-to-choose-an-ai-course-tamil-nadu/
+There are now many AI courses in Tamil Nadu, online and in classrooms. They differ a lot. Before you pay for any of them, including ours, ask these seven questions.
+## 1. Who teaches it, and do they build AI for real clients?
+AI tools change every few months. Trainers who build and run AI systems for businesses know what companies use today. Ask what the trainers have built and who uses it.
+## 2. Will you build something, or only watch videos?
+Employers and clients want to see work. A good course has you build projects with your own code, not only collect notes and a certificate.
+## 3. Does it go past prompts?
+Writing good prompts is the first step. Look for Generative AI automation, Agentic AI that takes actions, building a full AI product, and putting it live on a server.
+## 4. Does it cover deployment and the full lifecycle?
+A project that only runs on your laptop is hard to show anyone. Ask whether you will deploy your work, secure it and keep it running: the AI Development Lifecycle from plan to launch.
+## 5. How do classes work if you live outside Coimbatore or Chennai?
+Online live classes with recordings let learners from Madurai, Tiruchirappalli, Salem, Tiruppur, Erode or a small town join the same batch. Check the class timings fit your day.
+## 6. How big are the batches, and who reviews your work?
+In a large batch, nobody looks at your code. Ask how many learners join each batch and how often a trainer reviews your work.
+## 7. Are the fees, schedule and terms in writing?
+Ask for the fees, dates, refund terms and what is included in writing before you pay. Be careful with any course that promises a job or a salary: a course can teach skills, but results depend on you.
+The AllyHive AI Course is our answer to these questions: 8 weeks online, five core topics, three project and launch weeks, and 3 live AI products. Message us on WhatsApp for the next batch dates and fees.
+
 ### Is this task worth automating? A 5-minute check
 URL: https://www.allyhive.in/resources/is-this-task-worth-automating/
 Not every task should be automated. The best first task is one your team repeats every day, follows the same steps each time, and costs real hours. Here is the check we use on every free demo.

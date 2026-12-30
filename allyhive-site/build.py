@@ -417,7 +417,7 @@ def ai_course() -> None:
 {final_cta("Ready to build with AI?", "Message us for the next batch dates, fees and course terms.")}'''
     page("/ai-course/", K["title"], K["desc"], body,
          [{"@type": "Course", "name": "AllyHive AI Course", "description": K["desc"], "url": SITE + "/ai-course/", "inLanguage": "en",
-           "provider": {"@id": f"{SITE}/#org"}, "educationalLevel": "Beginner to advanced",
+           "provider": {"@id": f"{SITE}/#org"}, "educationalLevel": "Beginner to advanced", "areaServed": [{"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}], "teaches": ["Generative AI and AI automation", "Agentic AI products", "AI product building", "Deployment and DevOps", "AI Development Lifecycle"],
            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "P8W"}},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in K["faq"]]},
           crumbs_ld([("Home", "/"), ("AI Course", "/ai-course/")])])
