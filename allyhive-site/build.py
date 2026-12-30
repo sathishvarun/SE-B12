@@ -94,7 +94,7 @@ def footer() -> str:
             f''
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'</ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. {C.BRAND}™ is our brand. All rights reserved. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
+            f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. All rights reserved. {C.BRAND}™ (trademark applied for). Official website: www.allyhive.in</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<aside aria-label="Quick contact"><a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a></aside>")
 
@@ -644,16 +644,16 @@ def pricing() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Pricing</p><span class="label">Pricing</span>
 <h1>Clear pricing, fixed in writing before we start</h1>
-<p class="lead">Every business is different, so each service has a clear pricing model. After a free demo you get one fixed price for the build, plus an optional care plan. No hidden charges, no long lock-in.</p>
+<p class="lead">After a free demo you get a written quote with two simple parts: a one-time setup price, then a monthly AI service plan that hosts, monitors and improves your agents. Website, app and CRM projects use a fixed project price with a yearly care plan instead. No hidden charges, no long lock-in.</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo("Get a fixed quote")}{btn_book("Book a free demo call")}<a class="btn btn-line" href="#roi">Calculate your savings</a></div></div></section>
 <section style="padding-top:0" aria-labelledby="pm-h"><div class="wrap"><div class="sec-head"><span class="label">Pricing by service</span><h2 id="pm-h">How each service is priced</h2></div>
 <div class="tbl-wrap"><table class="tbl price-tbl"><thead><tr><th scope="col">Service</th><th scope="col">Pricing model</th><th scope="col">Price</th><th scope="col">What decides the price</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="two" style="margin-top:28px"><div><h3>Every quote includes</h3><ul class="ticks">{incl}</ul></div>
-<div class="note"><b>Care plan.</b> After launch, an optional monthly or yearly care plan covers hosting, backups, security updates, monitoring and small changes. You can cancel it with 30 days' notice and take your data and code with you.</div></div></div></section>
+<div class="note"><b>Monthly AI service plan or yearly care plan.</b> After launch, your plan covers hosting, backups, security updates, monitoring, AI model updates and small changes. You can cancel it with 30 days' notice and take your data and code with you.</div></div></div></section>
 <section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
 <p>Put in your own numbers, or start from your industry. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget(presets=True)}</div></section>
 <section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
-<p>Working hours are Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday off). Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
+<p>Working hours are Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday off). Response times apply to clients on a monthly AI service plan or yearly care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
 <section id="integrations" style="padding-top:0" aria-labelledby="int-h"><div class="wrap"><div class="sec-head"><span class="label">Integrations</span><h2 id="int-h">Works with the tools you already use</h2><p>{e(M.INTEGRATION_NOTE)}</p></div>
 <div class="grid g3">{integ}</div></div></section>
@@ -830,7 +830,7 @@ def knowledge_base() -> list:
         add(f"Cookies: {h}", " ".join(ps), "/cookie-policy/", "cookies")
     for h, ps in C.ACCESSIBILITY:
         add(f"Accessibility: {h}", " ".join(ps), "/accessibility/", "accessibility")
-    add("Pricing", "Each service has a clear pricing model. After a free 30-minute demo you get one fixed price in writing for the build, plus an optional care plan. "
+    add("Pricing", "After a free 30-minute demo you get a written quote: a one-time setup price plus a monthly AI service plan (website, app and CRM projects use a fixed project price plus a yearly care plan). "
         + " ".join(f"{sv['name']}: {M.PRICING_MODELS[sv['slug']][0]}, {price_line(sv['slug']).lower()}." for sv in C.SERVICES), "/pricing/", "pricing")
     for sv in C.SERVICES:
         add(f"Price of {sv['name']}", f"{sv['name']} is priced as: {M.PRICING_MODELS[sv['slug']][0]}. {M.PRICING_MODELS[sv['slug']][1]} {price_line(sv['slug'])}.", "/pricing/", "pricing")

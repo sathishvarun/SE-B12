@@ -87,7 +87,8 @@ def aiaas_page() -> None:
 def solutions_hub() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Solutions</p><span class="label">Solutions</span>
-<h1>AI solutions by industry</h1><p class="lead">Every industry has its own repetitive work. Pick yours to see which AI agents help most, what each one does, and an estimate of the time it could save.</p></div></section>
+<h1>AI solutions built for your industry</h1><p class="lead">A clinic loses time on appointment calls, a restaurant on WhatsApp orders, a factory on job cards and a shop on stock and credit. Pick your industry to see the AI agents that take over that work, how each one fits your day, and an estimate of the hours and money you could save. Every solution is set up on your own data and run for you by AllyHive.</p>
+<div class="cta-row">{btn_demo("Book a free demo")}<a class="btn btn-line" href="#industries">Pick my industry</a></div></div></section>
 {industry_paths("Pick your industry", "Don't see yours? The same agents work in most businesses. Tell us what you do.")}
 {guides_block()}
 {final_cta("Your industry, your version.", "On a free 30-minute demo, we build your list together.")}'''
