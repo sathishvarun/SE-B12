@@ -323,6 +323,7 @@ COURSE = {
         ("AI Product Building", "Turn an idea into a finished AI product with logins, data, payments and an admin panel, ready for real users."),
         ("Deployment and DevOps", "Put AI products on the internet properly: servers, domains, security, backups and monitoring."),
         ("Launch and the AI Development Lifecycle", "Plan, build, test, launch and keep improving an AI product, the same way we run AI for our clients."),
+        ("Weeks 6 to 8: Project and launch weeks", "Put everything together on your 3 AI products, with guided project work and Saturday reviews, then launch them live, present a demo and prepare your portfolio for interviews or clients."),
     ],
     "how": [
         ("Learn every day", "A short live class each morning explains the day's topics. Recorded lessons and step-by-step PDFs let you revise at your own pace."),

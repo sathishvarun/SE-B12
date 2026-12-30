@@ -399,7 +399,7 @@ def ai_course() -> None:
 <h1>{e(K["h1"])}</h1><p class="lead">{e(K["lead"])}</p><div class="cta-row" style="margin-top:28px">{cta}</div></div></section>
 <section style="padding-top:0" aria-label="Course at a glance"><div class="wrap"><div class="band">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in K["facts"])}</div></div></section>
 <section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">Now open</span><h2 id="lv-h">What the AllyHive AI Course covers</h2>
-<p>Five areas, from your first AI workflow to a live AI product.</p></div>
+<p>Eight weeks: five core topics, then three project and launch weeks where you build and launch your own AI products.</p></div>
 <div class="grid g3">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["levels"])}</div></div></section>
 <section aria-labelledby="ex-h"><div class="wrap"><div class="sec-head"><span class="label">New to AI?</span><h2 id="ex-h">{e(K["explain_h"])}</h2>
 <p>Not sure whether you need Generative AI or Agentic AI? You learn both, in this order.</p></div><div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["explain"])}</div></div></section>
