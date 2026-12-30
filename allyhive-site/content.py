@@ -164,7 +164,21 @@ SERVICES = [
      "before": ["A job only one person knows how to do", "Hours spent reading and typing from documents", "Tools that don't talk to each other"],
      "after": ["The process written down and running on its own", "Details pulled out and filed in seconds", "Your tools connected end to end"],
      "fit": ["Any business with a repetitive task", "Teams buried in paperwork", "Companies with in-house software", "Anyone with an idea to test"],
-     "proof": ("kural", "Kural was built from scratch for city complaints: 6 specialist agents and 19 helpers route every report.")}
+     "proof": ("kural", "Kural was built from scratch for city complaints: 6 specialist agents and 19 helpers route every report.")},
+    {"slug": "ai-training", "bot": "custom", "name": "AI training",
+     "short": "Practical AI training for teams, colleges and individuals, taught by people who run AI agents every day.",
+     "title": "AI Training for Companies, Colleges and Professionals in Coimbatore",
+     "desc": "Hands-on AI training from AllyHive: corporate AI workshops, college and faculty programmes, and an 8-week AI course covering Generative AI, automation, Agentic AI and SaaS product building.",
+     "h1": "AI training that teams can use the next morning",
+     "intro": "Most AI training stops at slides and demos. Ours is taught by the team that builds and runs AI agents for businesses every day, so every session uses real business examples and ends with something your people can use at work.",
+     "does": [("Corporate AI workshops", "Half-day to multi-week programmes for owners, managers and staff: using AI safely, writing good prompts and automating everyday work."),
+              ("College and faculty programmes", "AI courses, bootcamps and faculty development run with colleges and institutions, on campus or online."),
+              ("The AllyHive AI Course", "An 8-week, hands-on programme covering Generative AI, Agentic AI and building 3 live SaaS products."),
+              ("Team AI adoption", "We help a team pick its first AI use cases, set rules for safe use and build them together.")],
+     "before": ["Staff unsure which AI tools are safe to use", "AI tried once, then forgotten", "Students who know theory but have never built anything"],
+     "after": ["Clear rules and everyday AI habits in the team", "Real tasks automated during the training", "Learners with live projects to show"],
+     "fit": ["Companies starting with AI", "Colleges and training institutes", "Students and working professionals"],
+     "proof": ("", "")},
 ]
 
 
@@ -314,7 +328,7 @@ FAQ = [
 
 ABOUT = {
     "h1": "About AllyHive: AI as a Service, from Coimbatore",
-    "lead": "We give growing businesses AI agents that take over their repetitive work. We set them up, run them and keep improving them, and we explain everything in plain words.",
+    "lead": f"{LEGAL_NAME} gives growing businesses AI agents that take over their repetitive work. We set them up, run them and keep improving them, and we explain everything in plain words.",
     "founder_h": "Our team",
     "paras": [
         ("For twenty years, businesses were told to buy software. Then they had to train people to use it, pay for seats nobody opened, "

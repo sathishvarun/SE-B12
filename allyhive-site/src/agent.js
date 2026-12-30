@@ -123,7 +123,7 @@
     [/chatbot/, "/services/ai-chatbots/", "AI chatbots"], [/voice/, "/services/ai-voice-agents/", "AI voice agents"],
     [/workflow|billing|payroll/, "/services/workflow-automation/", "Workflow automation"], [/crm|erp/, "/services/custom-crm-erp/", "Custom CRM & ERP"],
     [/marketing/, "/services/marketing-automation/", "Marketing automation"], [/dashboard|report/, "/services/dashboards-reports/", "Dashboards & reports"],
-    [/website|web app/, "/services/websites-apps/", "Websites & business apps"], [/custom/, "/services/custom-ai-solutions/", "Custom AI solutions"],
+    [/website|web app/, "/services/websites-apps/", "Websites & business apps"], [/custom/, "/services/custom-ai-solutions/", "Custom AI solutions"], [/training|course|workshop|teach|learn/, "/services/ai-training/", "AI training"],
     [/services/, "/services/", "Services"], [/home/, "/", "Home"],
   ];
   const SVC = [[/\bcrm\b|\berp\b|customer management/, 3], [/chat ?bot|whatsapp bot/, 0], [/voice|call agent|phone agent/, 1], [/workflow|billing|invoice|payroll|attendance/, 2],
@@ -706,7 +706,7 @@
     if (intent === "call") return bot(`You can call or WhatsApp us on ${KB.phone}.`, [link(`Call ${KB.phone}`, `tel:${KB.phone_e164}`, { primary: true }), link("WhatsApp", KB.wa, { blank: true })]);
     if (intent === "email") return bot(`Our email is ${KB.email}.`, [link("Write an email", `mailto:${KB.email}?subject=${encodeURIComponent("Enquiry from the website")}`, { primary: true })]);
     if (intent === "card") return bot("Here's our visiting card as a PDF.", [link("Download the card", "/AllyHive-Visiting-Card.pdf", { primary: true, download: true })]);
-    if (intent === "services") return bot("We build " + KB.services.map((s) => s.name).join(", ") + ". If your need is different, our custom AI solutions cover it.", KB.services.slice(0, 8).map((s) => link(s.name, s.url)));
+    if (intent === "services") return bot("We build " + KB.services.map((s) => s.name).join(", ") + ". If your need is different, our custom AI solutions cover it.", KB.services.slice(0, 9).map((s) => link(s.name, s.url)));
     if (intent === "svc") {
       const s = KB.services[svcFor(q.toLowerCase())];
       const first = (s.intro.match(/[^.!?]+[.!?]+/g) || [s.intro]).slice(0, 2).join(" ").trim();

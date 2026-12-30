@@ -69,11 +69,23 @@ def header(path: str) -> str:
             f'{"".join(f"<a href={chr(34)}{h}{chr(34)}>{n}</a>" for n, h in NAV)}{lang_link(path, menu=True)}{btn_demo("Book a free demo")}</nav></details></div></header>')
 
 
+SOCIAL_IC = {
+    "linkedin": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.4h-3v10.1h3V9.4Zm.2-3.1a1.7 1.7 0 1 0-3.5 0 1.7 1.7 0 0 0 3.5 0Zm12.9 7.1c0-3-1.6-4.3-3.8-4.3a3.3 3.3 0 0 0-3 1.6V9.4H10.5v10.1h3v-5c0-1.3.3-2.6 1.9-2.6s1.7 1.5 1.7 2.7v4.9h3v-6.1Z"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igg)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
+}
+
+
+def social_row() -> str:
+    items = (("linkedin", "LinkedIn", C.COMPANY_LINKEDIN), ("instagram", "Instagram", C.COMPANY_INSTAGRAM), ("facebook", "Facebook", C.COMPANY_FACEBOOK))
+    return '<ul class="social">' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="{C.BRAND} on {n} (opens in a new tab)">{SOCIAL_IC[k]}<span>{n}</span></a></li>' for k, n, u in items) + "</ul>"
+
+
 def footer() -> str:
     svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
     return (f'<footer><div class="wrap"><div class="foot"><div><a class="brand" href="/">{logo()}{wordmark()}</a>'
-            f'<p>AI as a Service for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
-            f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
+            f'<p class="foot-co">{e(C.LEGAL_NAME)}</p><p>AI as a Service for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
+            f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p>{social_row()}</div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/about/">About us</a></li>'
             f'<li><a href="/ai-as-a-service/">What is AI as a Service</a></li><li><a href="/solutions/">Solutions by industry</a></li><li><a href="/ai-course/">AI Course</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources and free guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
@@ -81,7 +93,7 @@ def footer() -> str:
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
             f''
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
-            f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li></ul></div></div>'
+            f'</ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. {C.BRAND}™ is our brand. All rights reserved. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<aside aria-label="Quick contact"><a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a></aside>")
@@ -91,7 +103,7 @@ def org_ld() -> dict:
     return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": C.LEGAL_NAME,
             **({"identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": C.CIN}} if C.CIN else {}), "alternateName": [C.LEGAL_NAME, f"{C.BRAND} {C.TAGLINE}"],
             "description": "AI as a Service company in Coimbatore that sets up and runs AI agents for calls, WhatsApp, follow-ups, billing and reports, plus AI-powered CRM, websites and AI training, for small and growing businesses.",
-            "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
+            "url": SITE + "/", "logo": f"{SITE}/logo.png", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": "18, Ambigai Nagar, Chinnavedampatti", "addressLocality": C.CITY, "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
             "knowsLanguage": ["en", "ta"], "slogan": C.TAGLINE,
@@ -252,7 +264,7 @@ def services_hub() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Services</p><span class="label">Services</span>
 <h1>AI as a Service: AI agents that work for your business</h1>
-<p class="lead">Eight ways AllyHive takes repetitive work off your team. We set up each AI agent on your data, run it and keep improving it. Most clients start with one, see the hours it saves, and add the next.</p>
+<p class="lead">Nine ways AllyHive puts AI to work for your business. We set up each AI agent on your data, run it and keep improving it. Most clients start with one, see the hours it saves, and add the next.</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo()}</div></div></section>
 <section style="padding-top:0" aria-labelledby="all-h"><div class="wrap"><h2 class="sr" id="all-h">All services</h2><div class="svc-list">{rows}</div></div></section>
 {__import__("build_aiaas").adlc_block()}
@@ -369,11 +381,13 @@ def ai_course() -> None:
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / AI Course</p><span class="label">AllyHive AI Course</span>
 <h1>{e(K["h1"])}</h1><p class="lead">{e(K["lead"])}</p><div class="cta-row" style="margin-top:28px">{cta}</div></div></section>
 <section style="padding-top:0" aria-label="Course at a glance"><div class="wrap"><div class="band">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in K["facts"])}</div></div></section>
-<section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">What you learn</span><h2 id="lv-h">Four levels, from first program to live AI product</h2>
-<p>Each level builds on the last. Join for the full programme, or for the levels you need.</p></div>
-<div class="grid g2">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["levels"])}</div></div></section>
+<section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">What you learn</span><h2 id="lv-h">Five modules, from your first prompt to live SaaS products</h2>
+<p>Each module builds on the last. Join the full programme, or the modules you need.</p></div>
+<div class="grid g3">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["levels"])}</div></div></section>
 <section aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">Learn it, build it, show it</h2></div>
 <div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["how"])}</div></div></section>
+<section class="tint" aria-labelledby="df-h"><div class="wrap"><div class="sec-head"><span class="label">Why this course</span><h2 id="df-h">{e(K["different_h"])}</h2>
+<p>Many companies teach AI. Here is what makes ours different.</p></div><div class="grid g3">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["different"])}</div></div></section>
 <section style="padding-top:0" aria-labelledby="wh-h"><div class="wrap"><div class="two">
 <div class="card"><h2 id="wh-h">Who it is for</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["who"])}</ul></div>
 <div class="card"><h2>What is included</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["includes"])}</ul></div></div></div></section>
@@ -382,7 +396,7 @@ def ai_course() -> None:
     page("/ai-course/", K["title"], K["desc"], body,
          [{"@type": "Course", "name": "AllyHive AI Course", "description": K["desc"], "url": SITE + "/ai-course/", "inLanguage": "en",
            "provider": {"@id": f"{SITE}/#org"}, "educationalLevel": "Beginner to advanced",
-           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "P6W"}},
+           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "P8W"}},
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in K["faq"]]},
           crumbs_ld([("Home", "/"), ("AI Course", "/ai-course/")])])
 
@@ -406,7 +420,7 @@ def contact() -> None:
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
-<div class="card"><span class="label">Office</span><h3>{C.BRAND}, {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</h3><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
+<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
     page("/contact/", f"Contact {C.BRAND}: Book a Free AI Agent Demo in {C.CITY}",
          f"Book a free 30-minute AI agent demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",

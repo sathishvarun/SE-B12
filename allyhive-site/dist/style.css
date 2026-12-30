@@ -904,3 +904,9 @@ footer a:hover { color: #fff; }
 .chip-btn { border-color: rgba(244, 239, 230, .28); }
 .guide-form { position: relative; }
 .adlc-n { color: var(--peach); }
+.foot-co { font-weight: 700; color: #f4efe6; margin-bottom: 4px; }
+.social { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid rgba(244, 239, 230, .2); background: rgba(244, 239, 230, .05); color: #f4efe6; font-size: 14px; font-weight: 600; transition: transform .2s, border-color .2s, background .2s; }
+.social a:hover { transform: translateY(-2px); border-color: #d9731a; background: rgba(244, 239, 230, .1); }
+.social svg { width: 22px; height: 22px; flex: none; }
+.social li:nth-child(3) svg { background: #fff; border-radius: 50%; }

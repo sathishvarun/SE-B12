@@ -118,6 +118,20 @@ A: It works from your data, shows its sources, and hands uncertain cases to a pe
 Q: How long does it take?
 A: Small tools in 1 to 2 weeks; larger systems in milestones over a few weeks.
 
+### AI training
+URL: https://www.allyhive.in/services/ai-training/
+Most AI training stops at slides and demos. Ours is taught by the team that builds and runs AI agents for businesses every day, so every session uses real business examples and ends with something your people can use at work.
+- Corporate AI workshops: Half-day to multi-week programmes for owners, managers and staff: using AI safely, writing good prompts and automating everyday work.
+- College and faculty programmes: AI courses, bootcamps and faculty development run with colleges and institutions, on campus or online.
+- The AllyHive AI Course: An 8-week, hands-on programme covering Generative AI, Agentic AI and building 3 live SaaS products.
+- Team AI adoption: We help a team pick its first AI use cases, set rules for safe use and build them together.
+Q: Do participants need coding knowledge?
+A: No. Business teams learn with no-code tools; technical tracks start from the basics and go up to building AI agents.
+Q: Can you train at our office or college?
+A: Yes. We train on site in Tamil Nadu and online anywhere.
+Q: Is there a public course for individuals?
+A: Yes. The AllyHive AI Course is an 8-week online programme. See the AI Course page for details.
+
 ## Frequently asked questions
 
 Q: What is AI as a Service?
