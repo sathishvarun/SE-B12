@@ -35,7 +35,7 @@ def site(tmp_path_factory):
     env["ADMIN_PASSWORD_HASH"] = make("correct horse battery")
     api = subprocess.Popen([sys.executable, "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", str(api_port)],
                            cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    for f in ("security-headers.conf", "security-headers-admin.conf"):
+    for f in ("security-headers.conf", "security-headers-admin.conf", "security-headers-shared.conf"):
         shutil.copy(ROOT / f, d / f)
     conf = (ROOT / "nginx.conf").read_text()
     conf = (conf.replace("/etc/nginx/security-headers", f"{d}/security-headers").replace("http://api:8000", f"http://127.0.0.1:{api_port}")
@@ -103,3 +103,12 @@ def test_old_addresses_redirect(site):
                      ("/ai-automation-salem/", "/"), ("/services/digital-marketing-seo/", "/services/")):
         st, h, _ = req(site, "GET", old)
         assert st == 301 and h["Location"].endswith(new), old
+
+
+def test_shared_images_can_be_embedded_elsewhere(site):
+    # email signatures (Gmail), share previews and Google's logo fetch need these images from another site
+    for path in ("/email-logo.png", "/logo.png", "/og.png"):
+        st, h, _ = req(site, "GET", path)
+        assert st == 200 and h.get("Cross-Origin-Resource-Policy") == "cross-origin", path
+    st, h, _ = req(site, "GET", "/favicon.svg")
+    assert h.get("Cross-Origin-Resource-Policy") == "same-origin"
