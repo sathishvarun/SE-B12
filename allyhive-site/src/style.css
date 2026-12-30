@@ -726,7 +726,6 @@ body::after { background: rgba(var(--nav-rgb), .96) !important; border-top-color
 .hero, .page-hero { position: relative; isolation: isolate; }
 .night-shader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .night-veil { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(var(--veil-rgb)) 0%, rgba(var(--veil-rgb), .82) 32%, rgba(var(--veil-rgb), .1) 62%, rgba(var(--veil-rgb), 0) 100%); }
-.page-hero .night-veil { background: linear-gradient(90deg, rgb(var(--veil-rgb)) 0%, rgba(var(--veil-rgb), .72) 45%, rgba(var(--veil-rgb), .25) 100%); }
 @media (max-width: 860px) { .night-veil { background: linear-gradient(180deg, rgba(var(--veil-rgb), .9), rgba(var(--veil-rgb), .62)) !important; } }
 ::selection { background: var(--orange); color: var(--on-accent); }
 .after h3, .after h2 { color: var(--ink) !important; } .after { background: var(--green-2); }
@@ -761,7 +760,7 @@ footer h2 { font: 600 15px/1.3 "Geist", "Onest", sans-serif; letter-spacing: 0; 
 
 /* 3D layer (classes come from agent.js, so the page reads the same without script) */
 .d3 .stage3 { position: relative; perspective: 1100px; transform-style: preserve-3d; }
-.d3 .stage3 > .hero-art, .d3 .stage3 > .svc-scene { position: relative; z-index: 1; animation: ah-float 7s ease-in-out infinite; }
+.d3 .stage3 > .hero-art, .d3 .stage3 > .svc-scene, .d3 .stage3 > .svc-art { position: relative; z-index: 1; animation: ah-float 7s ease-in-out infinite; }
 .d3 .stage3 > .on { animation-play-state: paused; }
 @keyframes ah-float { 0%, 100% { transform: rotateX(5deg) rotateY(-7deg); } 50% { transform: rotateX(2deg) rotateY(-2deg) translateY(-8px); } }
 .d3 .hive3 { position: absolute; left: -12%; right: -12%; top: 46%; height: 120%; transform: rotateX(68deg) translateZ(-150px); transform-style: preserve-3d; pointer-events: none; z-index: 0;
@@ -954,3 +953,22 @@ footer a:hover { color: #fff; }
 @keyframes cb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 860px) { .one-grid { grid-template-columns: 1fr; } }
 .ag-status.soon { color: #ffb36b; background: rgba(255,179,107,.14); }
+
+/* One hero size on every page (same background view everywhere) */
+@media (min-width: 900px) {
+  .hero, .page-hero { height: 620px; display: grid; align-content: center; overflow: hidden; }
+  .hero-grid { grid-template-columns: 1.25fr .75fr; }
+  .hero h1, .page-hero h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.08; }
+  .hero .hero-chips { margin-top: 16px; }
+  .hero .trust { margin-top: 14px; }
+}
+
+/* inner pages: the same floating Ai card and honeycomb as the home banner */
+.page-hero .ph-art, .page-hero .stage3:has(> .ph-art) { display: none; }
+@media (min-width: 900px) {
+  .page-hero .stage3:has(> .ph-art) { display: block; position: absolute; right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); top: 50%; width: min(36vw, 470px); transform: translateY(-50%); z-index: 0; }
+  .page-hero .ph-art { display: block; }
+  .page-hero > .ph-art { position: absolute; right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); top: 50%; width: min(36vw, 470px); transform: translateY(-50%); }
+  .page-hero:has(.ph-art) > .wrap > * { max-width: min(60%, 700px); }
+  .page-hero:has(.ph-art) h1 { max-width: min(60%, 700px); }
+}

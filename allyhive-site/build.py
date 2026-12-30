@@ -131,8 +131,21 @@ def fit_desc(text: str, limit: int = 160) -> str:
     return cut[:end + 1] if end >= 70 else cut[:cut.rfind(" ")].rstrip(",;:") + "…"
 
 
+def same_banner(body: str) -> str:
+    """Every inner page gets the home banner's floating Ai card (agent.js adds the honeycomb floor under it)."""
+    i = body.find('<section class="page-hero"')
+    if i < 0:
+        return body
+    j = body.find(">", i) + 1
+    seg = body[j:body.find("</section>", j)]
+    if "svc-scene" in seg or "hero-art" in seg or "svc-art" in seg:
+        return body
+    return body[:j] + f'<div class="hero-art ph-art" aria-hidden="true">{A.hero_engine()}</div>' + body[j:]
+
+
 def page(path: str, title: str, desc: str, body: str, ld=None, og_type="website", lang="en-IN") -> None:
     desc = fit_desc(desc)
+    body = same_banner(body)
     graph = [org_ld()] + (ld or [])
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     canon = SITE + path

@@ -972,7 +972,7 @@ if (gl) {
     el.addEventListener("pointerleave", () => { el.classList.remove("on"); set(el, "--rx", "0deg"); set(el, "--ry", "0deg"); });
   };
   // the hero picture floats in 3D above a honeycomb floor
-  const art = document.querySelector(".hero .hero-art, .page-hero .hero-art, .hero .svc-scene, .page-hero .svc-scene");
+  const art = document.querySelector(".hero .hero-art, .page-hero .hero-art, .hero .svc-scene, .page-hero .svc-scene, .page-hero .svc-art");
   if (art) {
     const stage = document.createElement("div"); stage.className = "stage3"; art.parentNode.insertBefore(stage, art); stage.appendChild(art);
     const floor = document.createElement("div"); floor.className = "hive3"; floor.setAttribute("aria-hidden", "true");
