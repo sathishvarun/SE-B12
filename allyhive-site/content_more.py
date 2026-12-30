@@ -308,22 +308,21 @@ TA = {
 # ---------------------------------------------------------------- AllyHive AI Course (public page /ai-course/)
 # No fees, dates or student numbers here until the owner approves them.
 COURSE = {
-    "title": "AllyHive AI Course: Generative AI, Agentic AI and AI Product Building in 8 Weeks",
-    "desc": "An 8-week, hands-on AI course by AllyHive, Coimbatore: Generative AI, AI automation, Agentic AI, RAG, multi-agent systems, Docker and VPS deployment, and building 3 live AI products, with a week-by-week plan.",
+    "title": "AllyHive AI Course: Generative AI, Agentic AI and AI Product Building",
+    "desc": "The AllyHive AI Course is now open: Generative AI and AI automation, Agentic AI products, AI product building, deployment and DevOps, and launch with the AI Development Lifecycle. Hands-on, online, from AllyHive, Coimbatore.",
     "h1": "Learn Generative AI and Agentic AI by building 3 live AI products",
-    "lead": ("An 8-week, hands-on programme from the team that builds and runs AI agents for businesses every day. "
+    "lead": ("The AllyHive AI Course is now open. A hands-on programme from the team that builds and runs AI agents for businesses every day. "
              "You learn by building: every topic uses a real business example, and you finish with 3 live AI products, run the AI as a Service way, that you can show an employer or a client."),
     "facts": [("8 weeks", "from your first prompt to live AI products"),
               ("Daily", "short live class on Google Meet, plus recorded lessons"),
               ("Every Saturday", "a longer live review of the week's work"),
               ("3 AI products", "built, deployed on a server and launched live by you")],
     "levels": [
-        ("Foundations: Python and AI basics", "Python and VS Code, Git and version control, and how large language models such as ChatGPT, Claude and Gemini actually work."),
-        ("Generative AI", "Writing prompts that give reliable results, creating content, images and voice with AI, and using AI safely at work."),
-        ("AI Automation", "No-code and low-code workflows with n8n, APIs and webhooks, browser automation with Playwright, and connecting AI to sheets, email and WhatsApp."),
-        ("Agentic AI", "AI agents that take actions: FastAPI backends, RAG on your own documents, LangChain, MCP, multi-agent systems with CrewAI, voice agents and AI security."),
-        ("Deployment and DevOps", "Put AI apps on the internet properly: Docker and Docker Compose, a Linux VPS, domains and HTTPS, backups and monitoring."),
-        ("AI Product Building", "Take an idea to a live AI product with the AI Development Lifecycle: logins, payments, an admin panel, testing, security and launch, using Claude Code for production work."),
+        ("Generative AI and AI Automation", "Use Generative AI for real work, and connect it to everyday tools such as sheets, email and WhatsApp so tasks run on their own."),
+        ("Agentic AI Products", "Build AI agents that plan and take actions to finish a job, asking a person only when they should."),
+        ("AI Product Building", "Turn an idea into a finished AI product with logins, data, payments and an admin panel, ready for real users."),
+        ("Deployment and DevOps", "Put AI products on the internet properly: servers, domains, security, backups and monitoring."),
+        ("Launch and the AI Development Lifecycle", "Plan, build, test, launch and keep improving an AI product, the same way we run AI for our clients."),
     ],
     "how": [
         ("Learn every day", "A short live class each morning explains the day's topics. Recorded lessons and step-by-step PDFs let you revise at your own pace."),
@@ -346,16 +345,6 @@ COURSE = {
         ("AI Automation", "Connecting AI to your everyday tools so a task runs on its own, for example reading a form and updating a sheet."),
         ("Agentic AI", "AI that plans and takes actions to finish a job, such as checking a calendar, booking a slot and sending a confirmation, asking a person only when it should."),
         ("AI product", "A finished app built around AI, with logins, data and payments, running on a server for real users. You will build three."),
-    ],
-    "weeks": [
-        ("Week 1", "Foundations", ["Install Python and VS Code, and write your first programs", "Use Git to save and share your work", "How large language models like ChatGPT, Claude and Gemini work"], "Your first Python scripts in your code portfolio"),
-        ("Week 2", "Generative AI", ["Write prompts that give reliable, repeatable answers", "Create text, images and voice with AI", "Use AI safely at work: privacy, accuracy and limits"], "A prompt library and an AI content assistant"),
-        ("Week 3", "AI Automation", ["Build no-code workflows with n8n", "Work with APIs and webhooks", "Automate a browser with Playwright and connect AI to sheets, email and WhatsApp"], "An automated workflow that runs a real business task"),
-        ("Week 4", "AI apps with your own data", ["Build a backend with FastAPI and a database", "Retrieval-augmented generation (RAG): AI that answers from documents", "Show sources and handle questions the AI cannot answer"], "AI product 1: a document Q&A assistant for a company"),
-        ("Week 5", "Agentic AI", ["AI agents that use tools: LangChain and MCP", "Multi-agent teams with CrewAI", "Voice agents and keeping agents safe"], "AI product 2: an AI agent system that completes a business task"),
-        ("Week 6", "Deployment and DevOps", ["Package apps with Docker and Docker Compose", "Run them on a Linux VPS with a domain and HTTPS", "Backups, logs and monitoring"], "Products 1 and 2 deployed live on a server"),
-        ("Week 7", "AI Product Building", ["Logins, roles, payments and an admin panel", "Testing and security checks before launch", "Using Claude Code for production-quality code"], "AI product 3: a full AI product, built feature by feature"),
-        ("Week 8", "Launch and the AI Development Lifecycle", ["Evaluate and improve AI answers with real examples", "Launch product 3 live, then present a demo", "Build your portfolio and prepare for interviews or clients"], "3 live AI products and a demo day"),
     ],
     "who": ["Students and fresh graduates who want an AI career", "Working professionals moving into AI and automation",
             "Business owners who want to understand and use AI agents", "Developers who want to build production-ready AI products"],

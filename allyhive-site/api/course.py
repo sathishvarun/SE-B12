@@ -201,7 +201,7 @@ def problem(s: Sign):
     if not s.no_draw and signature_problem(s.strokes):
         return "sign", "Please draw your signature in the box."
     if not_on_list(s):                                      # one message for all three, so nobody can test whose email is on the list
-        return "form", "These details do not match our student list. Please write the same name, email address and batch name that you gave us when you registered. If they are correct, write to support@allyhive.in."
+        return "form", "These details do not match our student list. Please write the same name, email address and batch name that you gave us when you registered. If they are correct, write to info@allyhive.in."
     return None
 
 
@@ -304,7 +304,7 @@ def verify(i: int, tok: str):
         if ok:
             con.execute("UPDATE course_terms SET email_verified=1 WHERE id=?", (i,))
     page = M.VERIFIED_PAGE.format(title="Email confirmed" if ok else "Link not valid", icon="\u2713" if ok else "!", color="#2e7d32" if ok else "#b42318",
-                                  text="Thank you. We will open the course for this email address." if ok else "This link is not valid. Please write to support@allyhive.in.")
+                                  text="Thank you. We will open the course for this email address." if ok else "This link is not valid. Please write to info@allyhive.in.")
     return HTMLResponse(page, status_code=200 if ok else 400, headers={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"})
 
 

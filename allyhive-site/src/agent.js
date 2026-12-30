@@ -39,7 +39,7 @@
     custom: "custom requirement", requirement: "custom requirement", special: "custom requirement", different: "custom requirement",
     staff: "staff replace", jobs: "staff replace", replace: "staff replace", small: "small business", shop: "shops retail", clinic: "clinics", restaurant: "restaurants", hotel: "restaurants hotels", factory: "factories cnc",
     tally: "tally zoho billing software", zoho: "tally zoho", busy: "billing software", vyapar: "billing software",
-    founder: "founder sathish", sathish: "founder sathish", who: "founder about", company: "about allyhive", allyhive: "about allyhive",
+    founder: "founder", who: "founder about", company: "about allyhive", allyhive: "about allyhive",
     support: "support after live", maintenance: "support after live", outside: "outside coimbatore", abroad: "outside india", location: "office coimbatore", address: "office coimbatore", office: "office coimbatore",
     chatgpt: "chatgpt different", wrong: "wrong answer", mistake: "wrong answer", technical: "technical knowledge",
     enna: "what", eppadi: "how", venum: "need", panna: "do", pannuveenga: "do", seiveenga: "do",
@@ -104,7 +104,7 @@
   const has = (q, re) => re.test(q.toLowerCase());
   function route(q) {
     const l = q.toLowerCase();
-    if (has(l, /\b(book|schedule|arrange|fix|get)\b.*\b(demo|call|meeting|appointment)\b|\b(free demo|demo venum|demo pannu|i want a demo|request a demo|talk to (someone|sathish|you)|contact me|call me back)\b/)) return "book";
+    if (has(l, /\b(book|schedule|arrange|fix|get)\b.*\b(demo|call|meeting|appointment)\b|\b(free demo|demo venum|demo pannu|i want a demo|request a demo|talk to (someone|you|the team)|contact me|call me back)\b/)) return "book";
     if (has(l, /\b(how many|how much)\b.*\b(hours?|time|money)\b.*\b(save|saving)\b|\b(calculate|estimate)\b.*\b(sav|hours|time)|\bsavings?\b.*\b(calculat|estimat)/)) return "save";
     if (has(l, /\b(open|go to|take me|show me|navigate)\b/) && pageFor(l)) return "nav";
     if (has(l, /^(call|phone)\b|\b(call you|your (phone|number|mobile)|phone number|mobile number|whatsapp number)\b/)) return "call";
@@ -256,7 +256,7 @@
     const row = $("div", { class: "lf-phone" });
     input.replaceWith(row); row.append(ccWrap, input);
     let picked = false;
-    const show = () => { const c = countryOf(cc.value); shown.textContent = `${c.f} +${c.d}`; input.placeholder = cc.value === "IN" ? "94432 18765" : "Mobile number"; };
+    const show = () => { const c = countryOf(cc.value); shown.textContent = `${c.f} +${c.d}`; input.placeholder = cc.value === "IN" ? "10-digit mobile number" : "Mobile number"; };
     cc.addEventListener("change", () => { picked = true; show(); input.dispatchEvent(new Event("input", { bubbles: true })); });
     form.addEventListener("countrychange", (e) => { if (!picked) { cc.value = e.detail; show(); } });
     // someone who pastes "+971 50..." gets the matching code picked for them
@@ -297,7 +297,7 @@
     const r = PH.check(raw, cc), where = r.country || (raw.startsWith("+") ? "" : cc), c = countryOf(where || cc);
     const nat = r.e164 ? r.e164.slice(1 + String(c.d).length) : raw.replace(/\D/g, "");
     if (where === "IN" && nat.length === 10 && !/^[6-9]/.test(nat)) return "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.";
-    if (!r.ok) return where === "IN" ? "Please enter a 10-digit mobile number, like 94432 18765."
+    if (!r.ok) return where === "IN" ? "Please enter a 10-digit mobile number."
       : where ? `This doesn't look like a ${c.n} mobile number (+${c.d}). Please check the number and the country code.`
         : "This number doesn't look right for its country code. Please check both.";
     if (new Set(nat).size <= 2 || DUMMY_NUMBERS.includes(nat.slice(-10)) || /^(\d{2})\1{3,}\d?$|^(\d{5})\2$/.test(nat))

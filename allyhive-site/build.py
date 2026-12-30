@@ -398,13 +398,11 @@ def ai_course() -> None:
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / AI Course</p><span class="label">AllyHive AI Course</span>
 <h1>{e(K["h1"])}</h1><p class="lead">{e(K["lead"])}</p><div class="cta-row" style="margin-top:28px">{cta}</div></div></section>
 <section style="padding-top:0" aria-label="Course at a glance"><div class="wrap"><div class="band">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in K["facts"])}</div></div></section>
-<section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">What you learn</span><h2 id="lv-h">Six modules, from your first prompt to live AI products</h2>
-<p>Each module builds on the last. Join the full programme, or the modules you need.</p></div>
+<section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">Now open</span><h2 id="lv-h">What the AllyHive AI Course covers</h2>
+<p>Five areas, from your first AI workflow to a live AI product.</p></div>
 <div class="grid g3">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["levels"])}</div></div></section>
 <section aria-labelledby="ex-h"><div class="wrap"><div class="sec-head"><span class="label">New to AI?</span><h2 id="ex-h">{e(K["explain_h"])}</h2>
 <p>Not sure whether you need Generative AI or Agentic AI? You learn both, in this order.</p></div><div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["explain"])}</div></div></section>
-<section class="tint" id="plan" aria-labelledby="wk-h"><div class="wrap"><div class="sec-head"><span class="label">Week by week</span><h2 id="wk-h">Your 8-week plan</h2>
-<p>What you learn each week, and what you build by the end of it.</p></div><ol class="adlc wk-plan">{"".join(f'<li class="adlc-st"><span class="adlc-n">{e(w)}</span><h3>{e(t)}</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul><p class="wk-out"><b>You build:</b> {e(o)}</p></li>' for w, t, xs, o in K["weeks"])}</ol></div></section>
 <section aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">Learn it, build it, show it</h2></div>
 <div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["how"])}</div></div></section>
 <section class="tint" aria-labelledby="df-h"><div class="wrap"><div class="sec-head"><span class="label">Why this course</span><h2 id="df-h">{e(K["different_h"])}</h2>
