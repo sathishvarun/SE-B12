@@ -165,7 +165,7 @@ SERVICES = [
      "after": ["The process written down and running on its own", "Details pulled out and filed in seconds", "Your tools connected end to end"],
      "fit": ["Any business with a repetitive task", "Teams buried in paperwork", "Companies with in-house software", "Anyone with an idea to test"],
      "proof": ("kural", "Kural was built from scratch for city complaints: 6 specialist agents and 19 helpers route every report.")},
-    {"slug": "ai-training", "bot": "custom", "name": "AI training",
+    {"slug": "ai-training", "bot": "train", "name": "AI training",
      "short": "Practical AI training for teams, colleges and individuals, taught by people who run AI agents every day.",
      "title": "AI Training for Companies, Colleges and Professionals in Coimbatore",
      "desc": "Hands-on AI training from AllyHive: corporate AI workshops, college and faculty programmes, and an 8-week AI course covering Generative AI, automation, Agentic AI and SaaS product building.",

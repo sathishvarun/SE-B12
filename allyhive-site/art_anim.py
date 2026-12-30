@@ -202,7 +202,12 @@ def seo():
     return _svg("0 0 320 236", "Search results and an AI answer both showing your business first", "".join(out))
 
 
-SCENES = {"chat": chat, "voice": voice, "auto": workflow, "crm": crm, "mkt": marketing, "dash": dashboard, "web": website, "custom": custom, "seo": seo}
+def _training():
+    import art_pages
+    return art_pages.training()
+
+
+SCENES = {"train": _training, "chat": chat, "voice": voice, "auto": workflow, "crm": crm, "mkt": marketing, "dash": dashboard, "web": website, "custom": custom, "seo": seo}
 CAPTIONS = {"chat": "Chatbot answers a customer in Tamil and books the order",
             "voice": "Voice agent picks up the call and books the table",
             "auto": "An order is read, billed and reported, with no clicks from you",
@@ -211,4 +216,5 @@ CAPTIONS = {"chat": "Chatbot answers a customer in Tamil and books the order",
             "dash": "Your sales chart draws itself from your billing data",
             "web": "Your website, built and live in days",
             "custom": "AI reads a bill and fills in every field",
+            "train": "Your team learns AI on its own daily work",
             "seo": "Found first on Google, in answer boxes and in AI answers"}
