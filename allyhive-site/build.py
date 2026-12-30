@@ -411,6 +411,7 @@ def ai_course() -> None:
 <div class="card"><h2 id="wh-h">Who it is for</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["who"])}</ul></div>
 <div class="card"><h2>What is included</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["includes"])}</ul></div></div></div></section>
 <section style="padding-top:0" aria-label="Course questions"><div class="wrap">{faq_block(K["faq"], heading="Questions about the course", sub="If yours isn't here, ask us on WhatsApp.", link=False)}</div></section>
+<section style="padding-top:0" aria-label="Course disclaimer"><div class="wrap"><p class="small course-disclaimer">{e(M.COURSE_DISCLAIMER)}</p></div></section>
 {final_cta("Ready to build with AI?", "Message us for the next batch dates, fees and course terms.")}'''
     page("/ai-course/", K["title"], K["desc"], body,
          [{"@type": "Course", "name": "AllyHive AI Course", "description": K["desc"], "url": SITE + "/ai-course/", "inLanguage": "en",

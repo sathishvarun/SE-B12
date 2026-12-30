@@ -1001,3 +1001,4 @@ label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { min-heig
 main li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
 button { min-height: 44px; }
 @media (min-width: 900px) { .page-hero .lead { max-width: 600px; } .page-hero .cta-row { margin-top: 24px; } }
+.course-disclaimer { max-width: 900px; color: #b9cbbe; line-height: 1.6; border-top: 1px solid rgba(244,239,230,.18); padding-top: 18px; }

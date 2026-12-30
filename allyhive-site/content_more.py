@@ -363,4 +363,8 @@ COURSE = {
         ("Can a college or company book a batch?", "Yes. We run batches for colleges, training institutes and companies, online or on campus. Write to us with the number of learners."),
     ],
 }
+COURSE_DISCLAIMER = ("Disclaimer: The AllyHive AI Course teaches practical skills and gives you hands-on project work. "
+    "It does not guarantee a job, placement, salary or business income: results depend on each learner's effort and circumstances. "
+    "Course topics, tools, schedule and batch dates may change to keep the content current. Fees, dates and course terms are shared in writing before you join. "
+    "Product and company names such as ChatGPT, Claude, Gemini and WhatsApp belong to their owners and are used only to describe what we teach.")
 COURSE_WA_TEXT = "Hi AllyHive, I would like details of the AI Course"
