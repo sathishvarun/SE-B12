@@ -979,12 +979,25 @@ footer a:hover { color: #fff; }
 .menu[open] summary { position: relative; z-index: 62; }
 
 /* Pricing: wider price column, tidy tool tags */
+@media (min-width: 900px) {
 .price-tbl th:nth-child(1), .price-tbl td:nth-child(1) { width: 20%; }
 .price-tbl th:nth-child(2), .price-tbl td:nth-child(2) { width: 21%; }
-.price-tbl th:nth-child(3), .price-tbl td:nth-child(3) { width: 17%; white-space: normal; }
+.price-tbl th:nth-child(3), .price-tbl td:nth-child(3) { width: 17%; white-space: normal; } }
 .price-tbl td, .price-tbl th { vertical-align: top; }
 .card ul.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
 .card ul.chips li { margin: 0; padding: 6px 12px; border: 1px solid rgba(244,239,230,.22); border-radius: 999px; font-size: var(--t-small); line-height: 1.3; background: rgba(255,250,241,.04); }
 /* overlays stay above the lifted header */
 .ask-panel { z-index: 80; -webkit-transform: translate3d(0, 0, 400px); transform: translate3d(0, 0, 400px); }
 .ask-launch, .wa-float, .m-bar { -webkit-transform: translate3d(0, 0, 300px); transform: translate3d(0, 0, 300px); }
+/* QA 30 Dec: comfortable tap sizes */
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+footer ul { gap: 0; }
+footer ul a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 1000px) { footer ul a { min-height: 34px; } }
+input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { min-height: 44px; align-items: center; }
+.btn { min-height: 44px; }
+.price-tbl th[scope="row"] a, .price-tbl td a { display: inline-flex; align-items: center; min-height: 44px; }
+main li > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+button { min-height: 44px; }
+@media (min-width: 900px) { .page-hero .lead { max-width: 600px; } .page-hero .cta-row { margin-top: 24px; } }
