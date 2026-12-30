@@ -250,7 +250,7 @@ def activity_rows() -> str:
 def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", source: str = ""):
     from .main import SOURCES
     sess = admin_session(request)
-    kind = kind if kind in ("demo", "contact", "feedback") else ""
+    kind = kind if kind in ("demo", "contact", "feedback", "guide") else ""
     status = status if status in STATUSES else ""
     source = source if source in SOURCES else ""
     q = q[:80]
@@ -261,7 +261,7 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", 
                        f'<td data-l="Detail">{e(a["detail"])}</td><td data-l="From">{e(a["ip_hash"])}</td></tr>' for a in SEC.recent_audit()) or '<tr><td colspan="4">No activity yet.</td></tr>'
     opt = lambda val, cur, label=None: f'<option value="{e(val)}"{" selected" if val == cur else ""}>{e(label or val or "All")}</option>'  # noqa: E731
     stats = "".join(f'<div class="stat"><small>{e(k)}</small><strong>{e(v)}</strong></div>' for k, v in [
-        ("Demo requests", by_kind.get("demo", 0)), ("Demo requests, last 7 days", week), ("Contact messages", by_kind.get("contact", 0)),
+        ("Demo requests", by_kind.get("demo", 0)), ("Demo requests, last 7 days", week), ("Contact messages", by_kind.get("contact", 0)), ("Guide downloads", by_kind.get("guide", 0)),
         ("Feedback", by_kind.get("feedback", 0)), ("Waiting for a reply", new), ("Emails confirmed", verified),
         ("Average rating", f"{rating[0]} / 5" if rating[1] else "-")])
     top_html = " · ".join(f"{e(n)} ({c})" for n, c in top) or "No demo requests yet"
@@ -291,7 +291,7 @@ def admin_home(request: Request, kind: str = "", q: str = "", status: str = "", 
 <h2 style="font:700 18px Georgia,serif;margin:6px 0 10px">Where enquiries came from</h2>
 <p style="color:#6b746e;margin:0 0 10px;font-size:14px">Facebook, Instagram, LinkedIn and others, from the link's source tag or the referring site. Click a box to see only those enquiries.</p>
 <div class="stats">{src_html}</div>
-<form class="f" method="get"><select name="kind" aria-label="Type">{opt('', kind)}{opt('demo', kind, 'Demo requests')}{opt('contact', kind, 'Contact')}{opt('feedback', kind, 'Feedback')}</select>
+<form class="f" method="get"><select name="kind" aria-label="Type">{opt('', kind)}{opt('demo', kind, 'Demo requests')}{opt('contact', kind, 'Contact')}{opt('feedback', kind, 'Feedback')}{opt('guide', kind, 'Guide downloads')}</select>
 <select name="status" aria-label="Status">{opt('', status, 'Any status')}{''.join(opt(s, status) for s in STATUSES)}</select>
 <select name="source" aria-label="Came from">{opt('', source, 'Any source')}{''.join(opt(k, source, 'From ' + v) for k, v in SOURCES.items())}</select>
 <input name="q" value="{e(q)}" placeholder="Search name, phone, place, country, service" aria-label="Search"><button class="g btn">Filter</button>
@@ -311,7 +311,7 @@ def export_csv(request: Request, kind: str = "", q: str = "", status: str = "", 
     from .main import SOURCES
     admin_session(request)
     SEC.audit("exported CSV", f"kind={kind or 'all'} status={status or 'any'} q={q[:40]!r}", client_ip(request))
-    rows = _rows(kind if kind in ("demo", "contact", "feedback") else "", q[:80], status if status in STATUSES else "", source if source in SOURCES else "")
+    rows = _rows(kind if kind in ("demo", "contact", "feedback", "guide") else "", q[:80], status if status in STATUSES else "", source if source in SOURCES else "")
     cols = ["id", "created_at", "kind", "status", "first_name", "last_name", "email", "email_verified", "phone", "country", "state", "district", "area", "source", "interest", "rating", "message", "page"]
     buf = io.StringIO()
     w = csv.writer(buf)

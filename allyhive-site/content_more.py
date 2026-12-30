@@ -14,11 +14,11 @@ Rules kept on purpose:
 STARTING_PRICES = {}
 
 PRICING_MODELS = {   # how each service is priced (shown even before the figures are set)
-    "ai-chatbots": ("One-time setup + small monthly plan", "Setup covers training it on your price list, menu or FAQs and connecting WhatsApp or your website. The monthly plan covers hosting, AI usage and changes."),
+    "ai-chatbots": ("One-time setup + monthly AI service plan", "Setup covers training it on your price list, menu or FAQs and connecting WhatsApp or your website. The monthly plan covers running, monitoring, AI usage within your plan and updates to its answers."),
     "ai-voice-agents": ("Custom quotation", "Depends on call volume, languages and which systems it books into. Phone-line and AI-usage costs are shown separately, at actuals."),
-    "workflow-automation": ("Per workflow", "Each workflow (for example: bill to WhatsApp, or form to Excel to reminder) is priced on its own. Many clients start with one."),
+    "workflow-automation": ("Setup per workflow + monthly service plan", "Each workflow (for example: bill to WhatsApp, or form to Excel to reminder) is set up once and then run and monitored by us. Many clients start with one."),
     "custom-crm-erp": ("Project-based", "A fixed price for the agreed modules, paid in milestones, plus a yearly care plan for hosting, backups and updates."),
-    "marketing-automation": ("Monthly or project-based", "A one-time setup of journeys and lists, or a monthly plan where we run and improve campaigns with you."),
+    "marketing-automation": ("Setup + monthly managed plan", "A one-time setup of journeys and lists, then a monthly plan where we run, report and improve the campaigns with you."),
     "dashboards-reports": ("Project-based", "A fixed price per dashboard or report set, with optional monthly updates when your data changes."),
     "websites-apps": ("Project-based", "A fixed price per website or app, plus a yearly care plan for hosting, security updates and small edits."),
     "custom-ai-solutions": ("Custom quotation", "Scoped after the free demo. You get a written plan, a fixed price and the milestones before any work starts."),
@@ -161,7 +161,7 @@ FOUNDER_APPROACH = [
     ("You see it first", "Every build is tested on your own data before go-live."),
     ("Secure by default", "Logins, encryption, backups and audit logs are part of every project, not extras."),
 ]
-MISSION = ("To give every small and growing business in Tamil Nadu the kind of automation big companies take for granted, "
+MISSION = ("To give every small and growing business the AI workforce that big companies take for granted, delivered as a service "
            "at a size and price that makes sense, with AI that speaks their language.")
 
 # ---------------------------------------------------------------- resources (short, practical articles)
@@ -297,3 +297,42 @@ TA = {
     "note": "மேலும் விவரங்கள் தற்போது ஆங்கிலப் பக்கங்களில் உள்ளன. உங்கள் கேள்விகளைத் தமிழிலேயே WhatsApp-இல் கேட்கலாம்.",
 }
 
+
+# ---------------------------------------------------------------- AllyHive AI Course (public page /ai-course/)
+# No fees, dates or student numbers here until the owner approves them.
+COURSE = {
+    "title": "AllyHive AI Course: Learn to Build Real AI Agents in 6 Weeks",
+    "desc": "A 6-week, hands-on AI course by AllyHive, Coimbatore: Python, prompts, n8n, FastAPI, RAG, MCP, multi-agent systems, voice agents and deployment, with live classes and real projects.",
+    "h1": "Learn to build real AI agents, the way we build them for clients",
+    "lead": ("A 6-week, hands-on programme from the team that runs AI agents for businesses every day. "
+             "You learn by building: every topic comes with a real business example, and you finish with live projects you can show an employer or a client."),
+    "facts": [("6 weeks", "from first line of code to a live AI product"),
+              ("Daily", "short live class on Google Meet, plus recorded lessons"),
+              ("Weekly", "Saturday deep-dive session on the week's work"),
+              ("3 projects", "real business problems, built, secured and hosted live")],
+    "levels": [
+        ("Level 1 · Foundations", "Python and VS Code, Git and version control, how large language models work, and writing prompts that give reliable results with ChatGPT, Claude and Gemini."),
+        ("Level 2 · Automation", "No-code and low-code workflows with n8n, APIs and webhooks, browser automation with Playwright, and connecting AI to sheets, email and WhatsApp."),
+        ("Level 3 · AI agents", "FastAPI backends, retrieval-augmented generation (RAG) on your own documents, LangChain, MCP, and multi-agent systems with CrewAI. Voice agents and AI security."),
+        ("Level 4 · AI product build", "Take an idea to a working product: logins, payments, an admin panel, testing, Docker and deployment on a live server, with Claude Code for production work."),
+    ],
+    "how": [
+        ("Learn every day", "A short live class each morning explains the day's topics. Recorded lessons and step-by-step PDFs let you revise at your own pace."),
+        ("Practise every day", "Each day ends with a practice task. You submit it in your own online code repository, and the next day builds on it."),
+        ("Build real projects", "Every topic uses a realistic business example, not a toy. Three final projects come from real problems faced by businesses across Tamil Nadu."),
+        ("Learn together", "A private online classroom for your batch, where you ask questions, share work and get answers from the AllyHive team."),
+    ],
+    "who": ["Students and fresh graduates who want an AI career", "Working professionals moving into AI and automation",
+            "Business owners who want to understand and use AI agents", "Developers who want to build production-ready AI products"],
+    "includes": ["Live classes on Google Meet and recorded video lessons", "Step-by-step PDFs and practice files for every topic",
+                 "Project Lab with the key topics of all six weeks", "Claude Code Essentials: using AI for production-grade code",
+                 "Three final projects, hosted live with a demo", "Six months of access to the private classroom"],
+    "faq": [
+        ("Do I need to know coding before joining?", "No. Level 1 starts from installing Python and writing your first program. If you already code, you move through it quickly."),
+        ("How are classes held?", "Online. A short live class on Google Meet every weekday morning, a longer Saturday session on the week's work, and recorded lessons for every topic."),
+        ("What will I be able to build at the end?", "Working AI products: a chatbot that answers from documents, automated workflows, a multi-agent system and a hosted web app with logins, all in your own code portfolio."),
+        ("How do I join, and what does it cost?", "Message us on WhatsApp or email info@allyhive.in. We share the fees, the next batch dates and the course terms. Batches are kept small so every student gets attention."),
+        ("Can a college or company book a batch?", "Yes. We run batches for colleges, training institutes and companies, online or on campus. Write to us with the number of learners."),
+    ],
+}
+COURSE_WA_TEXT = "Hi AllyHive, I would like details of the AI Course"

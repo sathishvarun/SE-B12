@@ -608,7 +608,7 @@
       return bot(done() ? "Welcome back! Your demo request is with us. Ask me anything about AllyHive meanwhile." :
         "Hi! I'm the AllyHive assistant. Ask me about our services, cost, security or how we work.");
     }
-    bot("Vanakkam! Let's set up your free 30-minute demo. Tell us a little about you first, so our team can call you back. It takes 30 seconds.");
+    bot("Hello. Let's set up your free 30-minute demo. Tell us a little about you first, so our team can call you back. It takes 30 seconds.");
     showForm();
   }
   async function showForm() {
@@ -701,7 +701,7 @@
     const intent = route(q);
     if (intent === "book") return startBooking();
     if (intent === "save") return startSavings(q);
-    if (intent === "hello") return bot("Vanakkam! What would you like to know about AllyHive?");
+    if (intent === "hello") return bot("Hello. What would you like to know about AllyHive?");
     if (intent === "thanks") return bot("You're welcome. If you'd like to see it on your own business, just say \"book a demo\".");
     if (intent === "call") return bot(`You can call or WhatsApp us on ${KB.phone}.`, [link(`Call ${KB.phone}`, `tel:${KB.phone_e164}`, { primary: true }), link("WhatsApp", KB.wa, { blank: true })]);
     if (intent === "email") return bot(`Our email is ${KB.email}.`, [link("Write an email", `mailto:${KB.email}?subject=${encodeURIComponent("Enquiry from the website")}`, { primary: true })]);
@@ -860,6 +860,13 @@
   roi.addEventListener("input", () => { calc(); track("roi_used", true); });
   roi.addEventListener("submit", (ev) => ev.preventDefault());
   calc();
+  roi.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+    let p = {};
+    try { p = JSON.parse(b.dataset.preset); } catch (_) { return; }
+    Object.keys(p).forEach((k) => { if (roi.elements[k]) roi.elements[k].value = p[k]; });
+    roi.querySelectorAll("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    calc(); track("roi_preset", true);
+  }));
 })();
 
 // night design sample: the shader light behind every hero (content untouched)
@@ -986,4 +993,37 @@ if (gl) {
   // the hero text drifts back in depth as the page scrolls
   const hero = document.querySelector(".hero, .page-hero");
   if (hero) { let q = false; addEventListener("scroll", () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; const p = Math.min(1, scrollY / (hero.offsetHeight || 1)); set(hero, "--sp", p.toFixed(3)); }); }, { passive: true }); }
+})();
+
+
+/* Free guide form: name + email (phone optional) -> /api/leads as kind "guide", then the download button appears. */
+(() => {
+  document.querySelectorAll("form.guide-form").forEach((f) => {
+    const started = Date.now();
+    const err = (name, msg) => { const el = name === "consent" ? f.querySelector('[data-for="consent"]') : f.querySelector(`[name="${name}"]`)?.closest(".lf-field")?.querySelector(".lf-err"); if (el) el.textContent = msg || ""; const i = f.querySelector(`[name="${name}"]`); if (i && name !== "consent") i.setAttribute("aria-invalid", msg ? "true" : "false"); };
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      ["first_name", "email", "phone", "consent"].forEach((n) => err(n, ""));
+      const top = f.querySelector(".form-err"); top.textContent = "";
+      const v = (n) => (f.elements[n]?.value || "").trim();
+      let bad = false;
+      if (!v("first_name")) { err("first_name", "Please tell us your first name."); bad = true; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) { err("email", "Please enter a valid email address."); bad = true; }
+      if (!f.elements.consent.checked) { err("consent", "Please tick this box so we can send the guide."); bad = true; }
+      if (bad) { f.querySelector('[aria-invalid="true"]')?.focus(); return; }
+      const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Sending…";
+      const data = { kind: "guide", first_name: v("first_name"), email: v("email"), phone: v("phone"), phone_country: "IN", consent: true,
+        message: "Requested free guide: " + (f.dataset.title || f.dataset.guide), page: location.pathname.slice(0, 120), website: v("website"),
+        elapsed_ms: Date.now() - started, form_id: "AH_FRM_004", source: window.__allyhiveSource || "" };
+      const done = () => { btn.hidden = true; f.querySelector(".guide-done").hidden = false; f.querySelector(".guide-done a").focus(); };
+      try {
+        const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), credentials: "same-origin" });
+        if (r.ok) { done(); return; }
+        const j = await r.json().catch(() => ({}));
+        if (j.field && ["first_name", "email", "phone"].includes(j.field)) err(j.field, j.detail || j.error || "Please check this.");
+        else top.textContent = j.detail || j.error || "Something went wrong. Please try again, or WhatsApp us.";
+      } catch (_) { top.textContent = "We couldn't reach our server. Please check your connection and try again."; }
+      btn.disabled = false; btn.textContent = "Send me the guide";
+    });
+  });
 })();

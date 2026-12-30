@@ -10,6 +10,7 @@ import json
 import re
 import os
 import shutil
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -49,7 +50,7 @@ def btn_book(label="Pick a time for your free demo", cls="btn btn-dark") -> str:
     return f'<a class="{cls}" href="{C.BOOKING_URL}" target="_blank" rel="noopener">{CAL_IC}{e(label)}</a>'
 
 
-NAV = [("Services", "/services/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
+NAV = [("Services", "/services/"), ("Solutions", "/solutions/"), ("AI Course", "/ai-course/"), ("Pricing", "/pricing/"), ("Resources", "/resources/"), ("About", "/about/"), ("FAQ", "/faq/"), ("Contact", "/contact/")]
 
 
 def lang_link(path: str, menu: bool = False) -> str:
@@ -71,25 +72,25 @@ def header(path: str) -> str:
 def footer() -> str:
     svc = "".join(f'<li><a href="/services/{s["slug"]}/">{e(s["name"])}</a></li>' for s in C.SERVICES)
     return (f'<footer><div class="wrap"><div class="foot"><div><a class="brand" href="/">{logo()}{wordmark()}</a>'
-            f'<p>AI automation for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
+            f'<p>AI as a Service for shops, clinics, restaurants and factories. Built in {C.CITY}, used across India.</p>'
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p></div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/about/">About us</a></li>'
-            f'<li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
+            f'<li><a href="/ai-as-a-service/">What is AI as a Service</a></li><li><a href="/solutions/">Solutions by industry</a></li><li><a href="/ai-course/">AI Course</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources and free guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
             f''
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'<li><a href="{C.COMPANY_LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="{C.COMPANY_INSTAGRAM}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="{C.COMPANY_FACEBOOK}" target="_blank" rel="noopener">Facebook ↗</a></li></ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.BRAND}™. All rights reserved. Udyam Reg. No. {C.UDYAM}. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
+            f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. {C.BRAND}™ is our brand. All rights reserved. Official site: allyhive.in only.</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<aside aria-label="Quick contact"><a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a></aside>")
 
 
 def org_ld() -> dict:
-    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": C.BRAND,
-            "identifier": {"@type": "PropertyValue", "propertyID": "Udyam Registration Number", "value": C.UDYAM}, "alternateName": f"{C.BRAND} {C.TAGLINE}",
-            "description": "AI automation company in Coimbatore building AI chatbots, AI voice agents, custom CRM and ERP, and workflow automation for small and growing businesses.",
+    return {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": C.BRAND, "legalName": C.LEGAL_NAME,
+            **({"identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": C.CIN}} if C.CIN else {}), "alternateName": [C.LEGAL_NAME, f"{C.BRAND} {C.TAGLINE}"],
+            "description": "AI as a Service company in Coimbatore that sets up and runs AI agents for calls, WhatsApp, follow-ups, billing and reports, plus AI-powered CRM, websites and AI training, for small and growing businesses.",
             "url": SITE + "/", "logo": f"{SITE}/favicon.svg", "image": f"{SITE}/og.png", "telephone": C.PHONE_E164, "email": C.EMAIL,
             "address": {"@type": "PostalAddress", "streetAddress": "18, Ambigai Nagar, Chinnavedampatti", "addressLocality": C.CITY, "postalCode": C.PIN, "addressRegion": C.STATE, "addressCountry": "IN"},
             "areaServed": [{"@type": "City", "name": C.CITY}, {"@type": "State", "name": C.STATE}, {"@type": "Country", "name": "India"}],
@@ -100,7 +101,7 @@ def org_ld() -> dict:
             "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
                                            "opens": "09:00", "closes": "18:00"}],
             "potentialAction": {"@type": "ReserveAction", "name": "Book a free 30-minute demo", "target": C.BOOKING_URL},
-            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI automation services", "itemListElement": [
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "AI as a Service", "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"}} for s in C.SERVICES]}}
 
 
@@ -193,6 +194,7 @@ def faq_block(items, heading="Questions business owners ask us", sub="Straight a
 
 # ---------------------------------------------------------------- pages
 def home() -> None:
+    import build_aiaas as XB
     H, CO = C.HERO, C.COMPANY
     before = "".join(f'<li style="--r:{r}">{e(t)}</li>' for t, r in C.BEFORE)
     after = "".join(f'<li><span>{e(t)}</span><em>✓ {e(v)}</em></li>' for t, v in C.AFTER)
@@ -202,11 +204,11 @@ def home() -> None:
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
     body = f'''
 <section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
-  <div><span class="label">{e(H["eyebrow"])}</span>
+  <div><span class="label nocap">{e(H["eyebrow"])}</span>
   <h1 id="h1">{e(H["h1"])} <em>{e(H["h1_accent"])}</em></h1>
   <p class="lead">{e(H["lead"])}</p>
   <div class="cta-row">{btn_demo()}{btn_book()}<a class="btn btn-line" href="/services/">Explore services</a></div>
-  <p class="trust"><span>Free 30-minute demo</span><span>Fixed price in writing</span><span>Tamil and English</span></p></div>
+  <p class="trust"><span>Free 30-minute demo</span><span>Set up and run by us</span><span>Tamil and English</span></p></div>
   <div class="hero-art">{A.hero_engine()}</div>
 </div></section>
 <section id="about" class="tint" aria-labelledby="ab-h"><div class="wrap">
@@ -218,27 +220,28 @@ def home() -> None:
 {service_cards()}
 {ai_at_work()}
 <section id="before-after" style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The same Monday, with and without AllyHive</h2>
-<p>Most owners recognise the left side. The right side is what a few of our automations do together.</p></div>
+<p>Most owners recognise the left side. The right side is what a few AllyHive AI agents do together.</p></div>
   <div class="ba">
     <div class="side before"><div class="side-top"><h3>Today</h3><span class="small">a typical Monday</span></div><ul class="mess">{before}</ul></div>
     <div class="arrow" aria-hidden="true"><span>→</span></div>
     <div class="side after"><div class="side-top"><h3>With {C.BRAND}</h3><span class="small">the same Monday</span></div><ul class="auto">{after}</ul></div>
   </div></div></section>
-<section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">How we work</span><h2 id="how-h">From free demo to done in weeks</h2>
-<p>No long contracts and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
-{owner_questions()}
-<section id="industries" style="padding-top:0" aria-labelledby="ind-h"><div class="wrap"><div class="sec-head"><span class="label">Industries</span><h2 id="ind-h">What changes in your business</h2>
-<p>A few examples of what we design for. Your free demo starts with your own version of this list.</p></div><div class="grid g3 ind">{ind}</div></div></section>
+{XB.aiaas_teaser()}
+{XB.industry_paths()}
+<section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">Getting started</span><h2 id="how-h">From free demo to AI agents at work in weeks</h2>
+<p>No software to install and no jargon. You see it working on your data before you decide.</p></div><div class="grid g4 steps">{steps}</div></div></section>
+{XB.adlc_block()}
+{XB.integrations_strip()}
 <section style="padding-top:0" aria-label="Why AllyHive"><div class="wrap"><div class="band">{impact}</div>{testimonials()}</div></section>
 <section style="padding-top:0" aria-labelledby="roi-t"><div class="wrap"><div class="roi-teaser"><div><span class="label">ROI calculator</span><h2 id="roi-t">How much is manual work costing you?</h2>
 <p>Three people spending two hours a day on manual work costs about ₹23,400 a month. Put in your own numbers.</p></div><a class="btn btn-dark" href="/roi-calculator/">Calculate my savings</a></div></div></section>
 <section aria-label="About AllyHive" style="padding-top:0"><div class="wrap"><div class="founder">{logo("mark")}<div><span class="label">The team</span><h2 style="margin-top:10px">{C.BRAND}</h2>
-<p>We build every AllyHive product ourselves, and we bring big-company automation to businesses in {C.CITY}, with AI that speaks Tamil. When you book a demo, you talk to the people who build it.</p></div>
+<p>We build and run every AllyHive AI agent ourselves, and bring big-company AI to businesses in {C.CITY} and beyond, in Tamil and English. When you book a demo, you talk to the people who build it.</p></div>
 <a class="btn btn-dark" href="/about/">Read our story</a></div></div></section>
 <section style="padding-top:0" aria-label="Frequently asked questions"><div class="wrap">{faq_block(C.FAQ[:6])}</div></section>
 {final_cta()}'''
-    page("/", f"{C.BRAND} | AI Automation in Coimbatore: Chatbots, Voice Agents, CRM",
-         "AllyHive builds AI chatbots, voice agents, workflow automation, CRM, dashboards and custom AI solutions for businesses in Coimbatore and across India. Book a free demo on WhatsApp.",
+    page("/", f"{C.BRAND} | AI as a Service Company in Coimbatore, India",
+         "AllyHive is an AI as a Service company in Coimbatore. We set up and run AI agents that answer calls and WhatsApp, follow up leads, handle billing and prepare reports, in Tamil and English.",
          body, [{"@type": "WebSite", "@id": f"{SITE}/#site", "url": SITE + "/", "name": C.BRAND, "inLanguage": "en-IN", "publisher": {"@id": f"{SITE}/#org"}},
                 {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ[:6]]}])
 
@@ -248,13 +251,15 @@ def services_hub() -> None:
 <ul class="chips">{"".join(f"<li>{e(t)}</li>" for t, _ in s["does"])}</ul></div><span class="more">Learn more →</span></a>''' for s in C.SERVICES)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Services</p><span class="label">Services</span>
-<h1>AI automation services, built around your business</h1>
-<p class="lead">Eight ways we take repetitive work off your team. Most clients start with one, see the hours it saves, and add the next. If your requirement is different, our custom solutions cover it.</p>
+<h1>AI as a Service: AI agents that work for your business</h1>
+<p class="lead">Eight ways AllyHive takes repetitive work off your team. We set up each AI agent on your data, run it and keep improving it. Most clients start with one, see the hours it saves, and add the next.</p>
 <div class="cta-row" style="margin-top:28px">{btn_demo()}</div></div></section>
 <section style="padding-top:0" aria-labelledby="all-h"><div class="wrap"><h2 class="sr" id="all-h">All services</h2><div class="svc-list">{rows}</div></div></section>
+{__import__("build_aiaas").adlc_block()}
+{__import__("build_aiaas").industry_paths("Looking for your industry?", "See the agents chosen for businesses like yours.")}
 {final_cta("Not sure which service you need?", "Describe the problem on WhatsApp. We'll suggest the simplest fix, even if it isn't AI.")}'''
-    page("/services/", f"AI Automation Services in Coimbatore | {C.BRAND}",
-         "AI chatbots, voice agents, workflow automation, custom CRM and ERP, marketing automation, dashboards, websites and custom AI solutions from AllyHive, Coimbatore.",
+    page("/services/", f"AI as a Service in Coimbatore: AI Agents and Automation | {C.BRAND}",
+         "Managed AI agents from AllyHive, Coimbatore: AI chatbots, AI receptionist and voice agents, workflow automation, AI-powered CRM, marketing automation, dashboards, websites and custom AI.",
          body, [{"@type": "ItemList", "name": "AllyHive services", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/services/{s['slug']}/", "name": s["name"]} for i, s in enumerate(C.SERVICES)]},
                 crumbs_ld([("Home", "/"), ("Services", "/services/")])])
 
@@ -320,11 +325,11 @@ def work() -> None:
 def faq() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / FAQ</p><span class="label">FAQ</span>
-<h1>Questions about AI automation, answered plainly</h1>
+<h1>Questions about AI as a Service, answered plainly</h1>
 <p class="lead">These are the questions shop owners, doctors and factory owners ask us most. If yours isn't here, ask us on WhatsApp.</p></div></section>
 <section style="padding-top:0" aria-labelledby="fq-h"><div class="wrap"><h2 class="sr" id="fq-h">All questions</h2><div class="faq">{"".join(f'<details><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in C.FAQ)}</div></div></section>
 {final_cta("Still have a question?", "Ask it on WhatsApp. You'll get a reply from a person.")}'''
-    page("/faq/", f"AI Automation FAQ for Small Businesses | {C.BRAND}",
+    page("/faq/", f"AI as a Service FAQ: Questions Business Owners Ask | {C.BRAND}",
          "Answers to the questions business owners ask about AI chatbots, voice agents and automation: cost, Tamil support, WhatsApp, data safety and how long it takes.",
          body, [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ]},
                 crumbs_ld([("Home", "/"), ("FAQ", "/faq/")])])
@@ -340,7 +345,7 @@ def about() -> None:
 <section class="tint" aria-labelledby="who-h"><div class="wrap"><div class="sec-head wide"><span class="label">Who we are</span><h2 id="who-h">{e(CO["h2"])}</h2></div>
 <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
 <section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.BRAND}</h2></div>
-<div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.BRAND}</h3><p>AI Automation Solutions</p>
+<div class="two"><div class="founder founder-mini">{logo("mark")}<div><h3>{C.BRAND}</h3><p>AI as a Service</p>
 <p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p></div></div>
 <div class="prose">{paras}<p class="cta-row" style="margin-top:16px">{btn_demo("Talk to us on WhatsApp")}</p></div></div>
 <div class="sec-head" style="margin-top:36px"><span class="label">Expertise</span><h2>What we bring to your project</h2></div>
@@ -350,10 +355,36 @@ def about() -> None:
 <div class="mission"><span class="label">Our mission</span><div class="mission-text">{e(M.MISSION)}</div></div>
 <div class="band band-tight" aria-label="What you can count on" style="margin-top:18px">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in C.IMPACT)}</div></div></section>
 {final_cta()}'''
-    page("/about/", f"About {C.BRAND}: AI Automation Company in {C.CITY}",
-         f"{C.BRAND} is an AI automation company in {C.AREA}, {C.CITY}, building AI chatbots, voice agents, CRM and workflow automation for local businesses.",
+    page("/about/", f"About {C.BRAND}: AI as a Service Company in {C.CITY}",
+         f"{C.BRAND} is an AI as a Service company in {C.AREA}, {C.CITY}. We set up and run AI agents for calls, chat, follow-ups and reports for growing businesses.",
          body, [{"@type": "AboutPage", "url": SITE + "/about/", "about": {"@id": f"{SITE}/#org"}},
                 crumbs_ld([("Home", "/"), ("About", "/about/")])])
+
+
+def ai_course() -> None:
+    K = M.COURSE
+    wa = f"https://wa.me/{C.PHONE_E164.lstrip('+')}?text={quote(M.COURSE_WA_TEXT)}"
+    cta = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener" data-track="course_wa">Ask about the next batch</a><a class="btn btn-line" href="mailto:{C.EMAIL}?subject=AllyHive%20AI%20Course">Email us</a>'
+    body = f'''
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / AI Course</p><span class="label">AllyHive AI Course</span>
+<h1>{e(K["h1"])}</h1><p class="lead">{e(K["lead"])}</p><div class="cta-row" style="margin-top:28px">{cta}</div></div></section>
+<section style="padding-top:0" aria-label="Course at a glance"><div class="wrap"><div class="band">{"".join(f'<div><b>{e(v)}</b><p class="small">{e(l)}</p></div>' for v, l in K["facts"])}</div></div></section>
+<section class="tint" aria-labelledby="lv-h"><div class="wrap"><div class="sec-head"><span class="label">What you learn</span><h2 id="lv-h">Four levels, from first program to live AI product</h2>
+<p>Each level builds on the last. Join for the full programme, or for the levels you need.</p></div>
+<div class="grid g2">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["levels"])}</div></div></section>
+<section aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">Learn it, build it, show it</h2></div>
+<div class="grid g4">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["how"])}</div></div></section>
+<section style="padding-top:0" aria-labelledby="wh-h"><div class="wrap"><div class="two">
+<div class="card"><h2 id="wh-h">Who it is for</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["who"])}</ul></div>
+<div class="card"><h2>What is included</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["includes"])}</ul></div></div></div></section>
+<section style="padding-top:0" aria-label="Course questions"><div class="wrap">{faq_block(K["faq"], heading="Questions about the course", sub="If yours isn't here, ask us on WhatsApp.", link=False)}</div></section>
+{final_cta("Ready to build with AI?", "Message us for the next batch dates, fees and course terms.")}'''
+    page("/ai-course/", K["title"], K["desc"], body,
+         [{"@type": "Course", "name": "AllyHive AI Course", "description": K["desc"], "url": SITE + "/ai-course/", "inLanguage": "en",
+           "provider": {"@id": f"{SITE}/#org"}, "educationalLevel": "Beginner to advanced",
+           "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "P6W"}},
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in K["faq"]]},
+          crumbs_ld([("Home", "/"), ("AI Course", "/ai-course/")])])
 
 
 def noscript_form() -> str:
@@ -377,8 +408,8 @@ def contact() -> None:
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
 <div class="card"><span class="label">Office</span><h3>{C.BRAND}, {C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</h3><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
-    page("/contact/", f"Contact {C.BRAND}: Free AI Automation Demo in {C.CITY}",
-         f"Book a free 30-minute AI automation demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
+    page("/contact/", f"Contact {C.BRAND}: Book a Free AI Agent Demo in {C.CITY}",
+         f"Book a free 30-minute AI agent demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
          body, [{"@type": "ContactPage", "url": SITE + "/contact/", "about": {"@id": f"{SITE}/#org"}}, crumbs_ld([("Home", "/"), ("Contact", "/contact/")])])
 
 
@@ -392,7 +423,7 @@ def feedback() -> None:
 <div class="contact-side"><div class="card"><span class="label">What happens next</span><h3>Every message is read by our team</h3><p>If something went wrong, we'll put it right. If you leave your email, we'll reply personally. Your feedback is never published without your permission.</p></div>
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">Prefer to talk?</span><h3>WhatsApp {e(C.PHONE)}</h3><p>Send a voice note or a message any time.</p></a></div>
 </div></section>'''
-    page("/feedback/", f"Share Your Feedback | {C.BRAND} AI Automation", f"Rate your experience with {C.BRAND} and tell us what to improve. Read by our team.", body,
+    page("/feedback/", f"Share Your Feedback | {C.BRAND}", f"Rate your experience with {C.BRAND} and tell us what to improve. Read by our team.", body,
          [crumbs_ld([("Home", "/"), ("Feedback", "/feedback/")])])
 
 
@@ -465,7 +496,7 @@ def legal_info() -> None:
 <h3 id="policies">Our policies</h3><ul>{pl}</ul>
 <p>Last updated: {e(C.UPDATED)}.</p></div></div></section>'''
     page("/legal/", f"Legal and Company Information | {C.BRAND}",
-         f"{C.BRAND} company details: Udyam {C.UDYAM}, registered address in Coimbatore, Grievance Officer, trademark notice and policies.",
+         f"{C.LEGAL_NAME} company details: registered office in Coimbatore, Grievance Officer, trademark notice and policies.",
          body, [crumbs_ld([("Home", "/"), ("Legal", "/legal/")])])
 
 
@@ -537,14 +568,17 @@ def owner_questions() -> str:
             f'<div class="oq-grid">{rows}</div></div></section>')
 
 
-def roi_widget() -> str:
-    d = M.ROI_DEFAULTS
+def roi_widget(d=None, presets=False) -> str:
+    d = {**M.ROI_DEFAULTS, **(d or {})}
     def field(name, label, val, mn, mx, step, unit=""):
         return (f'<label class="roi-f"><span>{e(label)}</span><span class="roi-in"><input type="number" inputmode="decimal" name="{name}" value="{val}" min="{mn}" max="{mx}" step="{step}" required>'
                 f'{f"<em>{e(unit)}</em>" if unit else ""}</span></label>')
     monthly = d["people"] * d["hours"] * d["rate"] * d["days"]
     saved = round(monthly * d["share"] / 100)
-    return f'''<form class="roi" id="roi-calc" novalidate aria-label="AI automation savings calculator">
+    import content_aiaas as X
+    pre = ('<div class="roi-presets" role="group" aria-label="Fill in typical numbers for an industry"><span class="small">Start from your industry:</span>'
+           + "".join(f'<button type="button" class="chip-btn" data-preset=\'{json.dumps(s["roi"])}\'>{e(s["name"])}</button>' for s in X.SOLUTIONS) + '</div>') if presets else ""
+    return f'''<form class="roi" id="roi-calc" novalidate aria-label="AI automation savings calculator">{pre}
 <div class="roi-grid">
 {field("people", "Employees doing this work", d["people"], 1, 500, 1)}
 {field("hours", "Manual hours per employee per day", d["hours"], 0.5, 12, 0.5, "hours")}
@@ -582,7 +616,7 @@ def pricing() -> None:
 <div class="two" style="margin-top:28px"><div><h3>Every quote includes</h3><ul class="ticks">{incl}</ul></div>
 <div class="note"><b>Care plan.</b> After launch, an optional monthly or yearly care plan covers hosting, backups, security updates, monitoring and small changes. You can cancel it with 30 days' notice and take your data and code with you.</div></div></div></section>
 <section id="roi" style="padding-top:0" aria-labelledby="roi-h"><div class="wrap"><div class="sec-head"><span class="label">ROI calculator</span><h2 id="roi-h">What is manual work costing you?</h2>
-<p>Put in your own numbers. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget()}</div></section>
+<p>Put in your own numbers, or start from your industry. The example is 3 people spending 2 hours a day at ₹150 an hour.</p></div>{roi_widget(presets=True)}</div></section>
 <section id="support" style="padding-top:0" aria-labelledby="sup-h"><div class="wrap"><div class="sec-head"><span class="label">Support</span><h2 id="sup-h">Support and response times</h2>
 <p>Working hours are Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday off). Response times apply to clients on a care plan. Clients can write to <a href="mailto:{C.SUPPORT_EMAIL}">{e(C.SUPPORT_EMAIL)}</a> or WhatsApp us. For quotes, invoices and payments, write to <a href="mailto:{C.BILLING_EMAIL}">{e(C.BILLING_EMAIL)}</a>.</p></div>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">What you need</th><th scope="col">We respond</th><th scope="col">How</th></tr></thead><tbody>{sup}</tbody></table></div></div></section>
@@ -590,7 +624,7 @@ def pricing() -> None:
 <div class="grid g3">{integ}</div></div></section>
 <section style="padding-top:0" aria-label="Pricing questions"><div class="wrap">{faq_block(pq, "Questions about cost", "Straight answers about money.")}</div></section>
 {final_cta("Want an exact price?", "Tell us the task on WhatsApp. After a free 30-minute demo you get a fixed quote in writing.")}'''
-    page("/pricing/", f"Pricing: AI Chatbots, Voice Agents, Automation | {C.BRAND}",
+    page("/pricing/", f"Pricing for AI as a Service: Chatbots, Voice Agents, Workflows | {C.BRAND}",
          "How AllyHive prices AI chatbots, voice agents, workflow automation, CRM, dashboards and websites, with an ROI calculator, support times and integrations.",
          body, [{"@type": "WebPage", "name": "Pricing", "url": SITE + "/pricing/"},
                 {"@type": "OfferCatalog", "name": "AllyHive services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{SITE}/services/{s['slug']}/"},
@@ -602,16 +636,16 @@ def pricing() -> None:
 def roi_page() -> None:
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/pricing/">Pricing</a> / ROI calculator</p><span class="label">ROI calculator</span>
-<h1>AI automation savings calculator</h1>
-<p class="lead">See what one repetitive task costs your business each month, and what automating part of it could save. It takes 30 seconds.</p></div></section>
-<section style="padding-top:0" aria-label="Calculator"><div class="wrap">{roi_widget()}</div></section>
+<h1>AI savings calculator</h1>
+<p class="lead">See what one repetitive task costs your business each month, and what an AI agent taking over part of it could save. Start from your industry or use your own numbers. It takes 30 seconds.</p></div></section>
+<section style="padding-top:0" aria-label="Calculator"><div class="wrap">{roi_widget(presets=True)}</div></section>
 <section style="padding-top:0" aria-labelledby="hw-h"><div class="wrap"><div class="sec-head"><span class="label">How it works</span><h2 id="hw-h">How we calculate it</h2></div>
 <div class="prose"><p><b>Monthly cost</b> = employees × manual hours per day × cost per hour × working days. With 3 people, 2 hours, ₹150 and 26 days, that is ₹23,400 a month.</p>
 <p><b>Possible saving</b> = monthly cost × the share automation could take over. Not every step can be automated; on the free demo we check which ones can, using your real figures.</p>
 <p>Not sure which task to start with? Read <a href="/resources/is-this-task-worth-automating/">Is this task worth automating?</a></p></div></div></section>
 {final_cta("Want the real number for your business?", "Show us the task on a free 30-minute demo. We'll measure it with you.")}'''
-    page("/roi-calculator/", f"AI Automation ROI Calculator: Savings for Your Business | {C.BRAND}",
-         "Free calculator: see what manual work costs your business each month and what AI automation could save. Built for shops, clinics, restaurants and factories.",
+    page("/roi-calculator/", f"AI ROI Calculator: What Could AI Agents Save Your Business? | {C.BRAND}",
+         "Free AI savings calculator with industry presets for restaurants, clinics, retail, manufacturing, schools and real estate. See what manual work costs and what AI agents could save.",
          body, [{"@type": "WebApplication", "name": "AI automation savings calculator", "url": SITE + "/roi-calculator/", "applicationCategory": "BusinessApplication",
                  "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}},
                 crumbs_ld([("Home", "/"), ("Pricing", "/pricing/"), ("ROI calculator", "/roi-calculator/")])])
@@ -648,13 +682,15 @@ def resources_hub() -> None:
     cards += ('<a class="card" href="/roi-calculator/"><span class="label">Tool</span><h3 style="margin-top:10px">ROI calculator</h3><p>See what manual work costs you each month, and what automation could save.</p><span class="more">Open →</span></a>')
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Resources</p><span class="label">Resources</span>
-<h1>Practical guides on AI for small businesses</h1>
-<p class="lead">Short, plain-English guides for shop owners, clinics, restaurants and factories in Tamil Nadu.</p></div></section>
+<h1>Practical guides on AI for growing businesses</h1>
+<p class="lead">Short, plain-English guides and free checklists for owners of shops, clinics, restaurants, factories and service businesses.</p></div></section>
 <section style="padding-top:0" aria-labelledby="gd-h"><div class="wrap"><h2 id="gd-h" class="sr">Guides</h2><div class="grid g3">{cards}</div>
-<div class="roi-teaser" style="margin-top:28px"><div><span class="label">Free</span><h2>Free 1-task automation audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
+</div></section>
+{__import__("build_aiaas").guides_block()}
+<section style="padding-top:0"><div class="wrap"><div class="roi-teaser"><div><span class="label">Free</span><h2>Free 1-task AI audit</h2><p>A 30-minute call where we pick the one task in your business that is most worth automating, and estimate the hours it would save.</p></div>{btn_demo("Book the free audit")}</div></div></section>
 {final_cta()}'''
-    page("/resources/", f"Resources: AI Automation Guides for Small Businesses | {C.BRAND}",
-         "Practical guides from AllyHive: which task to automate first, AI for restaurants, WhatsApp automation for clinics and an ROI calculator.",
+    page("/resources/", f"AI Guides and Free Checklists for Business Owners | {C.BRAND}",
+         "Practical AI guides and free PDF checklists from AllyHive: AI readiness, WhatsApp automation for clinics, AI receptionist go-live, plus an AI savings calculator.",
          body, [{"@type": "CollectionPage", "name": "Resources", "url": SITE + "/resources/"}, crumbs_ld([("Home", "/"), ("Resources", "/resources/")])])
 
 
@@ -680,7 +716,7 @@ def _nice_date(d: str) -> str:
 def llms_full() -> str:
     """Plain-text facts for AI assistants (GEO): who we are, every service, FAQs and guides."""
     out = [f"# {C.BRAND}: full information for AI assistants", "",
-           f"{C.BRAND} is an AI automation company based in {C.AREA}, {C.CITY}, {C.STATE}, India, serving businesses across India.",
+           f"{C.BRAND} is an AI as a Service company based in {C.AREA}, {C.CITY}, {C.STATE}, India, serving businesses across India.",
            f"Phone and WhatsApp: {C.PHONE}. Email: {C.EMAIL}. Website: {SITE}/. Hours: Monday to Friday, 9 am to 6 pm IST.",
            f"Languages: Tamil and English. Every project starts with a free 30-minute demo, then a fixed price before work begins.",
            "", "## Services", ""]
@@ -724,6 +760,7 @@ def knowledge_base() -> list:
     for q, a in C.FAQ:
         add(q, a, "/faq/", "faq")
     add("About AllyHive", " ".join(C.COMPANY["paras"]) + " " + C.COMPANY["areas"], "/about/", "about")
+    add("AllyHive AI Course", M.COURSE["lead"] + " " + " ".join(f"{t}: {d}" for t, d in M.COURSE["levels"]) + " " + " ".join(f"{q} {x}" for q, x in M.COURSE["faq"]), "/ai-course/", "course")
     for t, d in C.COMPANY["pillars"]:
         add(t, d, "/about/", "pillar")
     add(f"About {C.BRAND}", " ".join(C.ABOUT["paras"]), "/about/", "about")
@@ -788,6 +825,7 @@ PAGES = []
 
 
 def build() -> None:
+    import build_aiaas; build_aiaas.init(sys.modules[__name__])
     global VERSION
     import hashlib
     from api.lists import SERVICES as CHOICES, PLACES
@@ -804,9 +842,10 @@ def build() -> None:
     services_hub()
     for s in C.SERVICES:
         service(s)
-    faq(); about(); contact(); feedback()
+    faq(); about(); ai_course(); contact(); feedback()
+    import build_aiaas; build_aiaas.build_all()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
-    legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and Udyam registration details.", C.TERMS)
+    legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and company details.", C.TERMS)
     legal("/cookie-policy/", "Cookie policy", f"Cookie Policy | {C.BRAND}", f"{C.BRAND} uses no cookies, no analytics and no tracking. What your browser stores and why.", C.COOKIES)
     legal("/accessibility/", "Accessibility statement", f"Accessibility Statement | {C.BRAND}", f"How the {C.BRAND} website supports screen readers, keyboards and larger text, and how to report a problem.", C.ACCESSIBILITY)
     legal_info()
@@ -854,7 +893,7 @@ def build() -> None:
                                      + f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
     (DIST / "llms-full.txt").write_text(llms_full(), encoding="utf-8")
     (DIST / f"{C.INDEXNOW_KEY}.txt").write_text(C.INDEXNOW_KEY)
-    (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI automation company in {C.AREA}, {C.CITY}, {C.STATE}, India. "
+    (DIST / "llms.txt").write_text(f"# {C.BRAND}\n\n> AI as a Service company in {C.AREA}, {C.CITY}, {C.STATE}, India. "
                                    f"Builds AI chatbots, AI voice agents (Tamil and English), workflow automation and custom CRM/ERP for small and growing businesses.\n\n"
                                    + "".join(f"- [{t}]({SITE}{p})\n" for p, t in PAGES if p != "/404.html")
                                    + f"\nFull text for AI assistants: {SITE}/llms-full.txt\nContact: WhatsApp {C.PHONE}, email {C.EMAIL}. Free 30-minute demo.\n")

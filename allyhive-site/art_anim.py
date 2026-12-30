@@ -60,7 +60,7 @@ def hero_engine():
 
 
 def chat():
-    msgs = [("l", "இன்று கடை திறந்திருக்கா?", 150), ("r", "Yes, open 9 am to 9 pm", 140), ("l", "5 kg rice price?", 104), ("r", "₹420. Shall I book it?", 132), ("l", "Yes please 👍", 92)]
+    msgs = [("l", "Is the shop open today?", 150), ("r", "Yes, open 9 am to 9 pm", 140), ("l", "5 kg rice price?", 104), ("r", "₹420. Shall I book it?", 132), ("l", "Yes please 👍", 92)]
     y, out = 50, []
     for k, (side, t, w) in enumerate(msgs):
         x = 80 if side == "l" else 240 - w

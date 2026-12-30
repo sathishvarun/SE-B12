@@ -3,7 +3,7 @@ Edit here, then run:  python3 build.py   (and  python3 -m pytest -q  to check no
 """
 
 BRAND = "AllyHive"
-TAGLINE = "AI automation solutions"
+TAGLINE = "AI as a Service"
 FOUNDER = "AllyHive Team"  # public-facing name; no personal name shown on the site
 EMAIL = "info@allyhive.in"                 # Google Workspace alias of sathish@allyhive.in
 PRIVACY_EMAIL = "info@allyhive.in"   # only info@ is shown publicly
@@ -14,7 +14,10 @@ BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZss
 PHONE = "+91 76039 60020"
 PHONE_E164 = "+917603960020"
 UDYAM = "UDYAM-TN-03-0371851"              # MSME (Udyam) registration, Micro enterprise, Services, registered 17 Dec 2026
-LEGAL_FORM = "an MSME registered under Udyam"
+LEGAL_NAME = "AllyHive Technologies Private Limited"   # incorporated; CIN, incorporation date and GSTIN to be added when the owner sends them
+LEGAL_FORM = "a private limited company incorporated under the Companies Act, 2013"
+CIN = ""          # from the certificate of incorporation; shown only when set
+GSTIN = ""
 DOMAINS = ["allyhive.in", "www.allyhive.in"]   # the only official website addresses
 TM_CLASS = "42"
 TM_APP_NO = "8191095"
@@ -34,12 +37,12 @@ UPDATED = "17 December 2026"
 
 # ---------------------------------------------------------------- home
 HERO = {
-    "eyebrow": "AI automation company in Coimbatore",
-    "h1": "Stop doing it by hand.",
-    "h1_accent": "Let AI do it.",
-    "lead": ("Every business has work that eats the day: bills, follow-ups, stock counts, missed calls. "
-             "AllyHive turns that work into AI that runs on its own, in Tamil and English, so you can "
-             "spend the day on customers instead of paperwork."),
+    "eyebrow": "AI as a Service · Coimbatore",
+    "h1": "Don't buy more software.",
+    "h1_accent": "Hire AI that does the work.",
+    "lead": ("AllyHive gives your business AI agents that answer customers, take calls, chase payments and prepare reports, "
+             "in Tamil and English. We set them up on your own data, run them on our servers and keep improving them, "
+             "for one monthly plan. You get the work done, not another app to learn."),
 }
 
 BEFORE = [("Write 40 bills in the notebook", "-1.2deg"), ("Miss 9 customer calls during the rush", ".8deg"),
@@ -51,13 +54,11 @@ AFTER = [("Bills go out on their own", "40 sent"), ("Voice agent picks up every 
 
 SERVICES = [
     {"slug": "ai-chatbots", "bot": "chat", "name": "AI chatbots",
-     "short": "Answer customers on your website and WhatsApp, day and night, in Tamil and English.",
-     "title": "AI Chatbot for WhatsApp and Websites in Coimbatore",
-     "desc": "AllyHive builds AI chatbots that answer customers on WhatsApp and your website in Tamil and English, take orders and bookings, and hand tricky chats to your staff.",
-     "h1": "An AI chatbot that answers your customers on WhatsApp",
-     "intro": ("Most small businesses lose sales in the chat window. Someone asks for the price at 11 pm, nobody replies, "
-               "and they buy from the shop that did. An AllyHive chatbot replies in seconds, from your own price list, "
-               "menu or policy, and passes the conversation to a person when it should."),
+     "short": "An AI assistant that answers customers on WhatsApp and your website, day and night, in Tamil and English.",
+     "title": "AI Chatbot as a Service for WhatsApp and Websites",
+     "desc": "A managed AI chatbot that answers customers on WhatsApp and your website in Tamil and English, takes orders and bookings, and hands tricky chats to your team. Set up and run by AllyHive.",
+     "h1": "An AI assistant that answers your customers, managed for you",
+     "intro": "Customers expect a reply in minutes, not hours. An AllyHive chat agent replies in seconds from your own price list, menu or policies, takes the order or booking, and passes the conversation to a person when it should. We train it, host it and keep its answers up to date, so you never manage the technology yourself.",
      "does": [("Answers from your information only", "It reads your price list, menu, timings and policies. If the answer isn't there, it says so and calls a person in."),
               ("Takes orders, bookings and enquiries", "Table bookings, appointments, delivery orders and quotes are written straight into your sheet or CRM."),
               ("Speaks the way your customers do", "Tamil, English and Tanglish, typed or as a voice note."),
@@ -67,13 +68,11 @@ SERVICES = [
      "fit": ["Restaurants and cloud kitchens", "Clinics and diagnostic labs", "Retail shops and showrooms", "Coaching centres and schools"],
      "proof": ("virundhu", "Virundhu reads restaurant reviews in Tamil, Tanglish and English and drafts the replies.")},
     {"slug": "ai-voice-agents", "bot": "voice", "name": "AI voice agents",
-     "short": "Pick up every call, take orders and bookings, and log them for you.",
-     "title": "AI Voice Agent for Business Calls in Tamil and English",
-     "desc": "AllyHive AI voice agents answer every phone call in Tamil and English, take orders and appointments, and send you a written summary of each call.",
-     "h1": "An AI voice agent that never misses a call",
-     "intro": ("During the lunch rush or after closing time, the phone rings and nobody can pick up. Each missed call "
-               "is a missed order. An AllyHive voice agent answers in a natural voice, understands Tamil and English, "
-               "and writes down what the caller wanted."),
+     "short": "An AI receptionist that picks up every call, takes orders and bookings, and sends you a summary.",
+     "title": "AI Voice Agent and AI Receptionist as a Service in Tamil and English",
+     "desc": "A managed AI voice agent that answers every business call in Tamil and English, takes orders and appointments, and sends a written summary of each call. Set up and run by AllyHive.",
+     "h1": "An AI receptionist that answers every call",
+     "intro": "When the phone rings during a rush or after hours, a missed call is often a missed customer. An AllyHive voice agent answers in a natural voice, understands Tamil and English, captures what the caller needs and hands over to your team when it matters. We run the agent and the phone connection for you.",
      "does": [("Answers every call, even three at once", "No engaged tone and no hold music. Each caller gets a reply straight away."),
               ("Takes orders and appointments", "It checks your free slots or stock and confirms the booking on the call."),
               ("Sends you a written summary", "Name, number, what they asked for and what was promised, on WhatsApp or email."),
@@ -83,13 +82,11 @@ SERVICES = [
      "fit": ["Restaurants and hotels", "Clinics and hospitals", "Service centres", "Real estate offices"],
      "proof": ("kural", "Kural takes civic complaints spoken in Tamil, English or Hindi and routes each one to the right team.")},
     {"slug": "workflow-automation", "bot": "auto", "name": "Workflow automation",
-     "short": "Billing, payroll, reports and follow-ups that run by themselves.",
-     "title": "Business Workflow Automation: Billing, Payroll, Reports",
-     "desc": "AllyHive automates repetitive office work for small businesses: invoices, payment reminders, attendance, payroll and daily reports, using n8n and Power Automate.",
-     "h1": "The office work that runs itself while you sleep",
-     "intro": ("Look at what your team does every day on a computer. Copying numbers from one place to another, sending "
-               "the same reminder, making the same report. If it follows the same steps each time, it can run on its own. "
-               "We build those workflows with n8n and Microsoft Power Automate, and we test them on your real data before go-live."),
+     "short": "AI agents that handle billing, reminders, payroll and reports without anyone copying data.",
+     "title": "AI Workflow Automation as a Service: Billing, Payroll, Reports",
+     "desc": "AllyHive runs AI-powered workflows for growing businesses: invoices, payment reminders, attendance, payroll and daily reports, built on n8n and Power Automate and managed for you.",
+     "h1": "The office work that runs itself, looked after by us",
+     "intro": "Look at what your team does on a computer every day: copying numbers, sending the same reminder, rebuilding the same report. If the steps repeat, an AI workflow can carry them out. We design it, test it on your real data, run it on our servers and watch it every day, so the work keeps happening even when nobody is at the desk.",
      "does": [("Invoices and payment reminders", "Bills are created from your sales and sent by WhatsApp or email. Late payers get a polite reminder."),
               ("Attendance and payroll", "Punch-in data turns into a salary sheet with leave and overtime worked out."),
               ("Daily and monthly reports", "Sales, stock and cash numbers arrive in your inbox every morning, already added up."),
@@ -99,13 +96,11 @@ SERVICES = [
      "fit": ["Factories and CNC workshops", "Distributors and wholesalers", "Accounting and admin teams", "Any office with Excel"],
      "proof": ("kanakku", "Kanakku turns GPay, PhonePe, Paytm and bank statements into one monthly report a shop owner can trust.")},
     {"slug": "custom-crm-erp", "bot": "crm", "name": "Custom CRM & ERP",
-     "short": "One app for leads, stock, staff and money, built around how you work.",
-     "title": "Custom CRM and ERP Software for Small Businesses in India",
-     "desc": "AllyHive builds custom CRM and ERP apps with AI agents for leads, customers, stock, staff and payments, with logins for each role and Tamil voice input.",
-     "h1": "A CRM and ERP built around how your business works",
-     "intro": ("Off-the-shelf software asks you to change the way you work. Then half the team goes back to the notebook. "
-               "We build the app around your process instead: your stages, your reports, your words, with AI agents "
-               "doing the follow-ups nobody has time for."),
+     "short": "One system for leads, stock, staff and money, with AI agents doing the follow-ups.",
+     "title": "AI-Powered CRM and ERP for Growing Businesses in India",
+     "desc": "AllyHive builds and runs AI-powered CRM and ERP systems for leads, customers, stock, staff and payments, with a login for each role, Tamil voice input and AI agents that follow up for you.",
+     "h1": "A CRM that works for you, not one you have to feed",
+     "intro": "Most CRM software waits for your team to type everything in, and soon half the team goes back to the notebook. Ours is shaped around your stages, reports and words, and AI agents inside it score leads, send follow-ups and flag dues on their own. We host it, back it up and keep it improving.",
      "does": [("Leads, customers and follow-ups", "Every enquiry is scored, assigned and followed up. Nothing slips through the cracks."),
               ("Stock, purchases and payments", "Know what is in stock, what is on order and who owes you money, on one screen."),
               ("A login for every role", "Owner, manager, sales and accounts each see only their own work."),
@@ -115,13 +110,11 @@ SERVICES = [
      "fit": ["Wholesale and B2B sellers", "Supermarkets and retail chains", "Manufacturing units", "Service businesses with field staff"],
      "proof": ("skcrm", "AllyHive CRM runs leads, WhatsApp, payments and purchase requests with 13 AI agents.")},
 {"slug": "marketing-automation", "bot": "mkt", "name": "Marketing automation",
-     "short": "Email, WhatsApp and SMS campaigns that find leads, follow up and report results.",
-     "title": "Marketing Automation: Email, WhatsApp and Lead Nurturing",
-     "desc": "AllyHive sets up marketing automation for growing businesses: lead capture, email and WhatsApp follow-ups, lead scoring and campaign reports, by a team experienced in Eloqua and Marketo.",
-     "h1": "Marketing that follows up with every lead, automatically",
-     "intro": ("Most leads don't buy on the first day. They need a reminder, an offer, a reason to come back. "
-               "We have run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo, "
-               "and we bring the same discipline to your business, at a size and price that make sense."),
+     "short": "AI that captures every lead, follows up on email and WhatsApp, and reports what worked.",
+     "title": "AI Marketing Automation as a Service: Leads, Email, WhatsApp",
+     "desc": "AllyHive runs AI marketing automation for growing businesses: lead capture, email and WhatsApp follow-ups, lead scoring and campaign reports, by a team experienced in Eloqua and Marketo.",
+     "h1": "Marketing that follows up with every lead, run for you",
+     "intro": "Most leads don't buy on the first day. They need a timely reminder, a relevant offer and a reason to return. Our team has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo. We bring that discipline to your business as a managed service, with AI writing and timing each follow-up.",
      "does": [("Lead capture from every source", "Website, Instagram, Google Ads, IndiaMART and walk-ins land in one list, with no duplicates."),
               ("Follow-up journeys", "Welcome messages, reminders and offers go out by email, WhatsApp or SMS at the right time."),
               ("Lead scoring", "Each lead gets a score from what they did, so your sales team calls the warm ones first."),
@@ -131,12 +124,11 @@ SERVICES = [
      "fit": ["Education and coaching", "Real estate", "B2B suppliers and manufacturers", "Retail with repeat customers"],
      "proof": ("skcrm", "AllyHive CRM scores every lead as MQL or SQL and replies on WhatsApp and email by itself.")},
     {"slug": "dashboards-reports", "bot": "dash", "name": "Dashboards & reports",
-     "short": "Live numbers for sales, stock and cash, on your phone every morning.",
-     "title": "Business Dashboards and Automated Reports with Power BI",
-     "desc": "AllyHive builds live business dashboards and automated daily reports from Excel, Tally, billing software and Google Sheets, using Power BI and custom web dashboards.",
+     "short": "Live numbers for sales, stock and cash, with an AI summary on your phone every morning.",
+     "title": "AI Business Dashboards and Automated Reports as a Service",
+     "desc": "AllyHive connects your billing software, Excel, Tally and Google Sheets into live dashboards and AI-written daily reports, built with Power BI or custom dashboards and kept running for you.",
      "h1": "Know your numbers every morning, without opening Excel",
-     "intro": ("Many owners only see the real picture at month-end, when it's too late to act. We connect your billing software, "
-               "Excel files and sheets, clean the data and give you one dashboard that updates by itself, plus a short report on WhatsApp or email each morning."),
+     "intro": "Many owners see the real picture only at month-end, when it's too late to act. We connect your data sources, clean the numbers and give you one dashboard that updates by itself, plus a short AI summary on WhatsApp or email each morning that says what changed and what needs attention.",
      "does": [("One place for every number", "Sales, stock, cash, dues and staff in a single dashboard you can open on your phone."),
               ("Reports that arrive on their own", "A daily or weekly summary lands in your inbox or WhatsApp at the time you choose."),
               ("Alerts when something is off", "Low stock, a big unpaid bill or a sudden drop in sales triggers a message straight away."),
@@ -146,12 +138,11 @@ SERVICES = [
      "fit": ["Retail chains and distributors", "Factories and workshops", "Clinics with several branches", "Owners who travel often"],
      "proof": ("kanakku", "Kanakku turns payment apps and bank statements into a monthly report an owner can trust.")},
     {"slug": "websites-apps", "bot": "web", "name": "Websites & business apps",
-     "short": "Fast websites and web apps with booking, billing and AI built in.",
-     "title": "Website and Web App Development in Coimbatore",
-     "desc": "AllyHive builds fast, search-friendly business websites and web apps with WhatsApp booking, online payments, admin panels and AI features, hosted securely with HTTPS.",
-     "h1": "A website that brings customers, not just a page that sits there",
-     "intro": ("A website should answer questions, take bookings and show up on Google. We build fast, simple sites and web apps "
-               "that work well on phones, with WhatsApp, payments and an admin panel you can manage yourself."),
+     "short": "Fast websites and web apps with an AI assistant, booking and payments built in.",
+     "title": "AI-Ready Websites and Web Apps in Coimbatore",
+     "desc": "AllyHive builds fast, search-friendly websites and web apps with an AI assistant, WhatsApp booking, online payments and an admin panel, hosted securely and cared for by us.",
+     "h1": "A website that answers, books and sells for you",
+     "intro": "A website should answer questions, take bookings and be found on Google. We build fast sites and web apps that work beautifully on phones, with an AI assistant, WhatsApp and payments built in, and we look after hosting, security and updates so it keeps working.",
      "does": [("Business websites", "Clear pages for your services, prices and location, written to be found on Google."),
               ("Booking and ordering", "Appointments, table bookings and orders with confirmations on WhatsApp."),
               ("Web apps with logins", "Customer portals, staff apps and admin panels with a login for each role."),
@@ -161,12 +152,11 @@ SERVICES = [
      "fit": ["Clinics and salons", "Restaurants and bakeries", "Schools and training centres", "Startups launching a product"],
      "proof": ("virundhu", "Virundhu is a full web app with Google sign-in, subscriptions, GST invoices and an admin console.")},
     {"slug": "custom-ai-solutions", "bot": "custom", "name": "Custom AI solutions",
-     "short": "Something different in mind? Tell us the requirement and we'll build it.",
-     "title": "Custom AI Solutions and AI Agents for Your Business",
-     "desc": "Have a requirement that doesn't fit a standard product? AllyHive designs and builds custom AI agents, document readers, integrations and tools around your exact process.",
-     "h1": "Your requirement, built as a working AI solution",
-     "intro": ("Some problems don't fit any product on the market. Reading hundreds of invoices, checking job cards, matching payments, "
-               "answering from a 200-page manual. Tell us what you need. We'll study it, show you a working prototype, and then build it properly."),
+     "short": "A requirement no product covers? We design the AI agent for it and run it for you.",
+     "title": "Custom AI Agents and AI Solutions for Your Business",
+     "desc": "AllyHive designs, builds and runs custom AI agents, document readers and integrations around your exact process, with a working prototype before the full build.",
+     "h1": "Your requirement, delivered as a working AI agent",
+     "intro": "Some problems don't fit any product on the market: reading hundreds of invoices, checking job cards, matching payments, answering from a 200-page manual. Tell us what you need. We study it, show you a working prototype, then build it properly and keep it running as a service.",
      "does": [("AI agents for your process", "Agents that read, decide and act inside your systems, with a person approving anything sensitive."),
               ("Documents and images", "Read invoices, bills, forms and photos, pull out the details and file them where they belong."),
               ("Answers from your own documents", "An assistant that answers staff or customer questions from your manuals and policies, with the source shown."),
@@ -181,23 +171,23 @@ SERVICES = [
 # ---------------------------------------------------------------- about the company (home page, right after the hero)
 COMPANY = {
     "label": "About AllyHive",
-    "h2": "An AI automation studio in Coimbatore that builds what your business actually needs",
+    "h2": "An AI as a Service company: we don't hand you software, we hand you work that gets done",
     "paras": [
-        "AllyHive is an AI automation company based in Chinnavedampatti, Coimbatore. We help shops, clinics, restaurants, factories and growing companies hand their repetitive work to AI, so their people can spend the day on customers.",
-        "We don't sell one fixed product. We listen to how your business runs, find the tasks that eat the most hours, and build the chatbot, voice agent, workflow, app or report that fits. If what you need isn't on our list, we build that too.",
+        "AllyHive is an AI as a Service company based in Chinnavedampatti, Coimbatore. We give shops, clinics, restaurants, factories and growing companies AI agents that take over their repetitive work, so their people can spend the day on customers.",
+        "The old way was to buy software, train the team and hope they use it. With AI as a Service, you tell us the outcome you want. We set up the agents on your own data, run them on secure servers, watch them every day and improve them as your business changes, for one clear monthly plan.",
     ],
     "pillars": [
-        ("Built for your business", "Every project starts from your process, your words and your data, not a template."),
+        ("Outcomes, not licences", "You pay for work that gets done: calls answered, follow-ups sent, reports delivered. Not for seats in an app."),
         ("Tamil and English", "Customers and staff can type or speak in the language they are comfortable with."),
-        ("You see it before you pay", "A free demo first, then a fixed written quote. No surprises."),
-        ("Support after launch", "We stay with you after go-live, fix issues and grow the system as you grow."),
+        ("You see it before you pay", "A free demo on one of your real tasks first, then a fixed written quote."),
+        ("Run and improved by us", "Hosting, monitoring, AI model updates and changes are part of the plan. No tech team needed."),
     ],
-    "areas": "We work with businesses in Coimbatore, Tiruppur, Erode, Salem, Pollachi and across Tamil Nadu, and online with clients across India and abroad.",
+    "areas": "We serve businesses in Coimbatore, Tiruppur, Erode, Salem, Pollachi and across Tamil Nadu, and online across India and abroad.",
 }
 
 IMPACT = [("30 min", "free demo, built around one task from your own business"),
-          ("Fixed price", "agreed in writing before any work starts"),
-          ("Tamil + English", "AI that talks to your customers in both"),
+          ("One plan", "setup, running and care agreed in writing"),
+          ("Tamil + English", "AI agents that talk to your customers in both"),
           ("24/7", "AI agents that don't take leave or lunch breaks")]
 
 INDUSTRIES = [
@@ -215,10 +205,10 @@ INDUSTRIES = [
      "Fee follow-up by phone, one parent at a time", "Reminders and receipts sent automatically"),
 ]
 
-STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show us the work you do by hand; we show you what AI can take off your plate."),
-         ("Map the work", "We write down every manual step, how long it takes and what it costs you each month. You get a fixed quote in writing."),
-         ("Build and test", "Your chatbot, voice agent, workflow or app is built and tested on your own data. You try it before anything goes live."),
-         ("Go live and support", "We launch on secure servers, train your team, and stay on call. Small changes are part of the care plan.")]
+STEPS = [("Free demo", "A 30-minute call on WhatsApp or Google Meet. You show us one task your team does by hand; we show you an AI agent doing it."),
+         ("Plan the outcome", "We agree what the AI will do, how success is measured and what it costs each month. You get it in writing before anything starts."),
+         ("Set up on your data", "We connect your WhatsApp, phone line, sheets or software, train the agent on your information and test it with you."),
+         ("We run it, you grow", "The agent goes live on our secure servers. We monitor it daily, report results and keep improving it as part of your plan.")]
 
 WORK = [
     {"id": "skcrm", "name": "AllyHive CRM", "url": "https://skcrm.sathishsakthivel.tech/demo",
@@ -249,21 +239,27 @@ WORK = [
 ]
 
 FAQ = [
+    ("What is AI as a Service?",
+     "It means you get AI that does real work for your business, without buying software or hiring a tech team. AllyHive sets up AI agents on your own data, runs them on secure servers, "
+     "monitors them and keeps improving them. You pay a clear monthly plan for the outcome: calls answered, customers replied to, follow-ups sent, reports delivered."),
+    ("How is AI as a Service different from buying software (SaaS)?",
+     "With software, you buy a tool and your team still has to operate it every day. With AI as a Service, the AI agent does the task itself and we look after the technology behind it. "
+     "You don't learn a new app; you see the work getting done and a report of what the AI did."),
     ("Can you set up everything for us, including the domain and email?",
      "Yes. With our managed option we register your domain in your name, set up business email and host your website or app, then keep everything renewed under a yearly care plan. "
      "If you already have a domain, email or hosting, we can work with those instead; you invite us as a team member and keep full control."),
     ("Who owns the domain and the website you build?",
      "You do. Domains are always registered in your name, your data and content are yours from day one, and the custom work becomes yours once it is fully paid for. "
      "If you ever leave, we hand over your data, code and domain transfer code within 15 days."),
-    ("What is AI automation, in simple words?",
-     "It means handing repetitive work to software that can read, write and talk. A chatbot that answers customer questions, "
-     "a voice agent that takes phone orders, or a workflow that makes your invoices are all AI automation. You decide the rules; the AI follows them every time."),
+    ("What does an AI agent actually do?",
+     "An AI agent can read, write, talk and act inside your tools. It can answer a customer on WhatsApp, take a phone booking, prepare an invoice or chase a late payment. "
+     "You decide the rules; the agent follows them every time and asks a person when it isn't sure."),
     ("Is my business too small for AI?",
      "No. Most of our work is for shops, clinics, restaurants and workshops with 2 to 50 people. Small teams feel the benefit fastest, "
      "because one automated task can free up a whole person's day."),
     ("How much does it cost?",
-     "Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the build, "
-     "plus a monthly plan for hosting and support. There are no hidden charges and no long lock-in."),
+     "Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the setup, "
+     "plus a monthly plan that covers running, monitoring and improving your AI agents. Third-party usage such as WhatsApp or phone lines is shown separately. No hidden charges and no long lock-in."),
     ("How long does it take to build?",
      "A WhatsApp chatbot or a single workflow usually goes live in one to two weeks. A custom CRM or ERP takes four to eight weeks, "
      "delivered in parts so you can start using it early."),
@@ -288,8 +284,8 @@ FAQ = [
     ("Do I need to know anything technical?",
      "No. If you can use WhatsApp, you can use what we build. We set everything up, train your team in Tamil or English, and stay on call."),
     ("How is this different from just using ChatGPT?",
-     "ChatGPT is a general assistant you talk to. We build tools that work inside your business: they know your prices and customers, "
-     "connect to your WhatsApp and billing, and do the task instead of only suggesting it."),
+     "ChatGPT is a general assistant you have to talk to. Our AI agents work inside your business: they know your prices and customers, "
+     "connect to your WhatsApp, phone and billing, and complete the task instead of only suggesting it. We also run and maintain them for you."),
     ("What happens after it goes live?",
      "We watch it closely for the first weeks, fix anything that needs it, and make small changes as your business changes. "
      "Hosting, updates and support are part of the monthly plan."),
@@ -317,23 +313,22 @@ FAQ = [
 ]
 
 ABOUT = {
-    "h1": "About AllyHive: AI automation, built in Coimbatore",
-    "lead": "We are a hands-on AI automation studio that turns the repetitive work of growing businesses into AI that runs on its own. We build it, explain it in plain words, and stay with you after launch.",
+    "h1": "About AllyHive: AI as a Service, from Coimbatore",
+    "lead": "We give growing businesses AI agents that take over their repetitive work. We set them up, run them and keep improving them, and we explain everything in plain words.",
     "founder_h": "Our team",
     "paras": [
-        ("Our work has always been the same: find the task a team repeats every day, and build a system that does it "
-         "for them, from campaigns and follow-ups to reports and the tools behind them."),
-        ("Big companies have whole teams for this. A shop in Gandhipuram or a clinic in Saravanampatti doesn't, "
-         "yet they lose the same hours to the same kind of work. AllyHive was started to bring that automation to them, "
-         "at a size and price that makes sense, with AI that speaks Tamil."),
-        ("Everything we sell, we have built and run ourselves first. You see every system working on your own data before you pay. "
+        ("For twenty years, businesses were told to buy software. Then they had to train people to use it, pay for seats nobody opened, "
+         "and still do most of the work by hand. AI changes that: an agent can now do the task itself, not just store the data."),
+        ("Large companies already have teams that build and run this kind of AI. A shop in Gandhipuram or a clinic in Saravanampatti doesn't, "
+         "yet they lose the same hours to the same work. AllyHive was started to give them AI as a Service: the agents, the hosting and the care, at a size and price that makes sense, in Tamil and English."),
+        ("Everything we offer, we have built and run ourselves first. You see every system working on your own data before you pay. "
          "When you book a demo, you talk to the people who build it, not a sales team."),
     ],
 }
 
 PRIVACY = [
     ("Who we are", [
-        f"{BRAND} is an AI automation business based in {AREA}, {CITY}, {STATE}, India. "
+        f"{BRAND} is the brand of {LEGAL_NAME}, an AI as a Service company based in {AREA}, {CITY}, {STATE}, India. "
         "This policy explains what personal data this website collects and what we do with it, as required by India's "
         "Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025."]),
     ("What this website collects", [
@@ -436,7 +431,7 @@ TERMS = [
         "in full or in part, on another website, app or product without our written permission.",
         "Code, designs and documents we build for a client are owned as set out in that client's signed agreement."]),
     ("Trademark and brand use", [
-        f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {BRAND}. An application to register {BRAND.upper()} "
+        f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {LEGAL_NAME}. An application to register {BRAND.upper()} "
         f"has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
         f"No one may use the {BRAND} name, logo or any confusingly similar name, logo, domain, social media handle, app name or email address "
         f"to offer software, AI, automation or IT services, or in a way that suggests a link with us, without our written permission. "
@@ -452,7 +447,7 @@ TERMS = [
         "We will take action, including legal action, against anyone who copies our content, uses our name or brand without permission, or registers domains, "
         "handles or listings meant to mislead people into thinking they are us."]),
     ("Business details", [
-        f"{BRAND} is registered as a Micro enterprise with the Ministry of MSME, Government of India, Udyam Registration No. {UDYAM}. "
+        f"{BRAND} is a brand of {LEGAL_NAME}, {LEGAL_FORM}" + (f" (CIN {CIN})" if CIN else "") + ". "
         f"Address: 18, Ambigai Nagar, {AREA}, Coimbatore North, {CITY} {PIN}, {STATE}, India. Email: {EMAIL}. Phone: {PHONE}."]),
     ("Reporting misuse", [
         f"To report copying, impersonation or misuse of the {BRAND} name, email {SUPPORT_EMAIL} with links or screenshots. We aim to reply within 2 working days."]),
@@ -463,27 +458,27 @@ TERMS = [
 # ---------------------------------------------------------------- legal & company information page
 ADDRESS = f"18, Ambigai Nagar, {AREA}, Coimbatore North, {CITY} {PIN}, {STATE}, India"
 LEGAL_INFO = [
-    ("Business name", f"{BRAND}\u2122"),
-    ("Nature of business", "IT and software services: AI chatbots, AI voice agents, workflow automation, custom CRM and ERP, marketing automation, dashboards, websites and apps"),
-    ("Business started", "16 December 2026"),
+    ("Company name", LEGAL_NAME),
+    ("Brand", f"{BRAND}\u2122"),
+    ("Type of company", "Private limited company under the Companies Act, 2013"),
+    ("Nature of business", "AI as a Service and IT services: managed AI agents (chat, voice, workflow, marketing), AI-powered CRM and ERP, dashboards, websites and apps, and AI training"),
     ("Registered address", ADDRESS),
     ("Phone and WhatsApp", PHONE),
     ("General email", EMAIL),
     ("Business hours", "Monday to Friday, 9 am to 6 pm IST (Saturday and Sunday closed)"),
     ("Official website", "https://www.allyhive.in"),
 ]
-REGISTRATIONS = [
-    ("Udyam (MSME)", f"{UDYAM} (Micro enterprise, Services)", "17 December 2026"),
+REGISTRATIONS = ([("Corporate Identity Number (CIN)", CIN, "")] if CIN else []) + ([("GSTIN", GSTIN, "")] if GSTIN else []) + [
     (f"Trademark {BRAND.upper()} (Class {TM_CLASS})", f"Application No. {TM_APP_NO}", TM_FILED),
 ]
 GRIEVANCE = [
     f"If you have a question or complaint about how we handle personal data, about this website or about our services, please contact our Grievance Officer.",
-    f"Grievance Officer, {BRAND}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 6 pm IST.",
+    f"Grievance Officer, {LEGAL_NAME}, {ADDRESS}. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}. Available Monday to Friday, 9 am to 6 pm IST.",
     "Please include your name, how to reach you and the details of your request. We acknowledge every request within 2 working days and reply in full within 7 days. "
     "If you are not satisfied with our reply about personal data, you may complain to the Data Protection Board of India.",
 ]
 TM_NOTICE = [
-    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {BRAND}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
+    f"{BRAND}\u2122, the {BRAND} name and the {BRAND} logo are trademarks used by {LEGAL_NAME}. An application to register {BRAND.upper()} has been filed with the Trade Marks Registry, India, in Class {TM_CLASS} (Application No. {TM_APP_NO}, filed {TM_FILED}).",
     "Other product and company names mentioned on this website, such as WhatsApp, Google, Microsoft, Salesforce, Zoho or Tally, are trademarks of their owners. "
     "We mention them only to say which tools our work connects with; it does not mean they endorse us.",
 ]

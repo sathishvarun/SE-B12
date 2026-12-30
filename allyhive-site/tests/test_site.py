@@ -221,7 +221,7 @@ def test_mobile_menu_opens_and_links_work(browser, base):
     assert page.locator(".menu nav a[href='/faq/']").is_visible()
     page.click(".menu nav a[href='/faq/']")
     page.wait_for_url("**/faq/")
-    assert "Questions about AI automation" in page.inner_text("h1")
+    assert "Questions about AI as a Service" in page.inner_text("h1")
     assert errors == []
 
 
@@ -672,12 +672,12 @@ def test_business_identity_and_brand_protection_are_published():
     import content as C
     for path in ("/", "/terms/", "/contact/"):
         h = html_of(path) if "html_of" in globals() else (DIST / path.strip("/") / "index.html" if path != "/" else DIST / "index.html").read_text()
-        assert C.UDYAM in h and "AllyHive™" in h and "/terms/#trademark-and-brand-use" in h, path
+        assert C.LEGAL_NAME in h and "AllyHive™" in h and "/terms/#trademark-and-brand-use" in h, path
     t = (DIST / "terms" / "index.html").read_text()
     for anchor in ("intellectual-property", "trademark-and-brand-use", "official-website-domains-and-impersonation", "business-details", "reporting-misuse"):
         assert f'id="{anchor}"' in t, anchor
     assert "Copyright Act, 1957" in t and "Trade Marks Registry" in t and "allyhive.in" in t
-    assert '"legalName"' in t and C.UDYAM in t
+    assert '"legalName"' in t and C.LEGAL_NAME in t
 
 
 def test_legal_pages_like_large_company_sites():
@@ -687,7 +687,7 @@ def test_legal_pages_like_large_company_sites():
     lg = (DIST / "legal" / "index.html").read_text()
     for anchor in ("company-details", "registrations", "grievance-officer", "trademark-notice", "official-channels", "policies"):
         assert f'id="{anchor}"' in lg, anchor
-    assert C.UDYAM in lg and C.PRIVACY_EMAIL in lg and "propriet" not in lg.lower() and "GSTIN" not in lg
+    assert C.LEGAL_NAME in lg and C.PRIVACY_EMAIL in lg and "propriet" not in lg.lower() and "GSTIN" not in lg
     assert 'id="responsible-disclosure"' in (DIST / "security" / "index.html").read_text()
     terms = (DIST / "terms" / "index.html").read_text()
     assert "50% to start" not in terms and "quote and signed agreement" in terms and 'id="using-this-website"' in terms
@@ -770,3 +770,32 @@ def test_seo_geo_aeo_basics():
     assert (DIST / f"{C.INDEXNOW_KEY}.txt").read_text() == C.INDEXNOW_KEY
     for slug in ("whatsapp-chatbot-cost-factors", "ai-voice-agent-tamil-calls", "custom-crm-or-ready-made", "automate-billing-and-invoices"):
         assert f"/resources/{slug}/" in (DIST / "sitemap.xml").read_text()
+
+
+def test_no_link_underlines_anywhere():
+    css = (ROOT / "src" / "style.css").read_text()
+    assert "text-decoration: underline" not in css and "text-decoration:underline" not in css
+
+
+def test_aiaas_pillar_solutions_and_guides():
+    import content_aiaas as X
+    h = (DIST / "ai-as-a-service" / "index.html").read_text()
+    assert "AI as a Service" in h and '"FAQPage"' in h and "Delivery Lifecycle" in h
+    for s in X.SOLUTIONS:
+        p = (DIST / "solutions" / s["slug"] / "index.html").read_text()
+        assert s["h1"] in p and 'id="roi-calc"' in p and "Example solution" in p
+        assert f"/solutions/{s['slug']}/" in (DIST / "sitemap.xml").read_text()
+    for g in X.GUIDES:
+        pdf = DIST / "guides" / f"{g['slug']}.pdf"
+        assert pdf.exists() and pdf.read_bytes()[:4] == b"%PDF"
+        assert 'class="card guide-form lf"' in (DIST / "resources" / "guides" / g["slug"] / "index.html").read_text()
+    home = (DIST / "index.html").read_text()
+    assert "/solutions/clinics/" in home and 'id="lifecycle"' in home and "AllyHive Technologies Private Limited" in home
+
+
+def test_company_legal_name_everywhere():
+    import content as C
+    lg = (DIST / "legal" / "index.html").read_text()
+    assert C.LEGAL_NAME in lg and "Companies Act, 2013" in lg
+    for f in ("index.html", "privacy-policy/index.html", "terms/index.html"):
+        assert C.LEGAL_NAME in (DIST / f).read_text(), f

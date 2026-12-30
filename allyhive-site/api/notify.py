@@ -71,7 +71,7 @@ def _form_label(fid) -> str:
 
 
 def summary_lines(lead) -> list:
-    kind = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback"}[lead["kind"]]
+    kind = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback", "guide": "Free guide download"}[lead["kind"]]
     name = f"{lead.get('first_name') or ''} {lead.get('last_name') or ''}".strip() or "(no name)"
     from .lists import country_name
     place = ", ".join(x for x in (lead.get("area"), lead.get("district"), lead.get("state"), country_name(lead.get("country") or "")) if x)
@@ -83,7 +83,7 @@ def summary_lines(lead) -> list:
 
 
 def whatsapp_text(lead) -> str:
-    kind = {"demo": "New demo request", "contact": "New contact message", "feedback": "New feedback"}[lead["kind"]]
+    kind = {"demo": "New demo request", "contact": "New contact message", "feedback": "New feedback", "guide": "New guide download"}[lead["kind"]]
     lines = [f"*{kind}* · AllyHive · {ref(lead)}"] + [f"{k}: {v}" for k, v in summary_lines(lead)[2:] if k != "Page"]
     if lead.get("phone"):
         lines.append(f"Reply: https://wa.me/{lead['phone'].lstrip('+')}")
@@ -176,7 +176,7 @@ def _smtp_send(to: str, subject: str, html_body: str, text_body: str, reply_to: 
 
 def owner_email(lead) -> bool:
     who = f"{lead.get('first_name') or ''} {lead.get('last_name') or ''}".strip() or "Website visitor"
-    what = {"demo": "Demo request", "contact": "Message", "feedback": "Feedback"}[lead["kind"]]
+    what = {"demo": "Demo request", "contact": "Message", "feedback": "Feedback", "guide": "Guide download"}[lead["kind"]]
     place = f" ({lead['district']}{', ' + lead['country'] if lead.get('country') and lead['country'] != 'IN' else ''})" if lead.get("district") else ""
     subject = f"{what}: {who}{place}" + (f" · {lead['interest']}" if lead.get("interest") else "") + f" [{ref(lead)}]"
     text = "\n".join(f"{k}: {v}" for k, v in summary_lines(lead))

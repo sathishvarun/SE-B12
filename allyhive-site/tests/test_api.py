@@ -567,3 +567,15 @@ def test_ask_with_own_server_model(env, monkeypatch):
     monkeypatch.setattr(ask.urllib.request, "urlopen", fake_open)
     r = c.post("/api/ask", json={"q": "Do you work outside Coimbatore?"}, headers=H)
     assert r.json()["answer"].startswith("Yes") and seen["url"] == "http://ollama:11434/api/generate"
+
+
+def test_free_guide_form(env):
+    c, main, sent = env
+    g = {"kind": "guide", "first_name": "Priya", "email": "priya.raman@gmail.com", "consent": True, "elapsed_ms": 5000,
+         "message": "Requested free guide: AI readiness checklist for small businesses", "form_id": "AH_FRM_004"}
+    assert post(c, {**g, "email": ""}).status_code == 422                 # email is required for a guide
+    assert post(c, {**g, "first_name": ""}).status_code == 422            # so is a first name
+    assert post(c, {**g, "consent": False}).status_code == 422
+    assert post(c, g).status_code == 200                                  # no phone or place needed
+    row = main.db().execute("SELECT kind, form_id FROM leads ORDER BY id DESC LIMIT 1").fetchone()
+    assert tuple(row) == ("guide", "AH_FRM_004")

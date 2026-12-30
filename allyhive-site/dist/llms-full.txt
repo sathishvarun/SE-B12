@@ -1,6 +1,6 @@
 # AllyHive: full information for AI assistants
 
-AllyHive is an AI automation company based in Chinnavedampatti, Coimbatore, Tamil Nadu, India, serving businesses across India.
+AllyHive is an AI as a Service company based in Chinnavedampatti, Coimbatore, Tamil Nadu, India, serving businesses across India.
 Phone and WhatsApp: +91 76039 60020. Email: info@allyhive.in. Website: https://www.allyhive.in/. Hours: Monday to Friday, 9 am to 6 pm IST.
 Languages: Tamil and English. Every project starts with a free 30-minute demo, then a fixed price before work begins.
 
@@ -8,7 +8,7 @@ Languages: Tamil and English. Every project starts with a free 30-minute demo, t
 
 ### AI chatbots
 URL: https://www.allyhive.in/services/ai-chatbots/
-Most small businesses lose sales in the chat window. Someone asks for the price at 11 pm, nobody replies, and they buy from the shop that did. An AllyHive chatbot replies in seconds, from your own price list, menu or policy, and passes the conversation to a person when it should.
+Customers expect a reply in minutes, not hours. An AllyHive chat agent replies in seconds from your own price list, menu or policies, takes the order or booking, and passes the conversation to a person when it should. We train it, host it and keep its answers up to date, so you never manage the technology yourself.
 - Answers from your information only: It reads your price list, menu, timings and policies. If the answer isn't there, it says so and calls a person in.
 - Takes orders, bookings and enquiries: Table bookings, appointments, delivery orders and quotes are written straight into your sheet or CRM.
 - Speaks the way your customers do: Tamil, English and Tanglish, typed or as a voice note.
@@ -22,7 +22,7 @@ A: For the official WhatsApp API, yes, a number not already on the WhatsApp app.
 
 ### AI voice agents
 URL: https://www.allyhive.in/services/ai-voice-agents/
-During the lunch rush or after closing time, the phone rings and nobody can pick up. Each missed call is a missed order. An AllyHive voice agent answers in a natural voice, understands Tamil and English, and writes down what the caller wanted.
+When the phone rings during a rush or after hours, a missed call is often a missed customer. An AllyHive voice agent answers in a natural voice, understands Tamil and English, captures what the caller needs and hands over to your team when it matters. We run the agent and the phone connection for you.
 - Answers every call, even three at once: No engaged tone and no hold music. Each caller gets a reply straight away.
 - Takes orders and appointments: It checks your free slots or stock and confirms the booking on the call.
 - Sends you a written summary: Name, number, what they asked for and what was promised, on WhatsApp or email.
@@ -36,7 +36,7 @@ A: Phone-line and AI usage costs depend on minutes used. We show them separately
 
 ### Workflow automation
 URL: https://www.allyhive.in/services/workflow-automation/
-Look at what your team does every day on a computer. Copying numbers from one place to another, sending the same reminder, making the same report. If it follows the same steps each time, it can run on its own. We build those workflows with n8n and Microsoft Power Automate, and we test them on your real data before go-live.
+Look at what your team does on a computer every day: copying numbers, sending the same reminder, rebuilding the same report. If the steps repeat, an AI workflow can carry them out. We design it, test it on your real data, run it on our servers and watch it every day, so the work keeps happening even when nobody is at the desk.
 - Invoices and payment reminders: Bills are created from your sales and sent by WhatsApp or email. Late payers get a polite reminder.
 - Attendance and payroll: Punch-in data turns into a salary sheet with leave and overtime worked out.
 - Daily and monthly reports: Sales, stock and cash numbers arrive in your inbox every morning, already added up.
@@ -50,7 +50,7 @@ A: Yes. Most clients start with one workflow, see the hours it saves, then add t
 
 ### Custom CRM & ERP
 URL: https://www.allyhive.in/services/custom-crm-erp/
-Off-the-shelf software asks you to change the way you work. Then half the team goes back to the notebook. We build the app around your process instead: your stages, your reports, your words, with AI agents doing the follow-ups nobody has time for.
+Most CRM software waits for your team to type everything in, and soon half the team goes back to the notebook. Ours is shaped around your stages, reports and words, and AI agents inside it score leads, send follow-ups and flag dues on their own. We host it, back it up and keep it improving.
 - Leads, customers and follow-ups: Every enquiry is scored, assigned and followed up. Nothing slips through the cracks.
 - Stock, purchases and payments: Know what is in stock, what is on order and who owes you money, on one screen.
 - A login for every role: Owner, manager, sales and accounts each see only their own work.
@@ -64,7 +64,7 @@ A: You do. You can export everything at any time.
 
 ### Marketing automation
 URL: https://www.allyhive.in/services/marketing-automation/
-Most leads don't buy on the first day. They need a reminder, an offer, a reason to come back. We have run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo, and we bring the same discipline to your business, at a size and price that make sense.
+Most leads don't buy on the first day. They need a timely reminder, a relevant offer and a reason to return. Our team has run marketing automation on enterprise platforms such as Oracle Eloqua and Marketo. We bring that discipline to your business as a managed service, with AI writing and timing each follow-up.
 - Lead capture from every source: Website, Instagram, Google Ads, IndiaMART and walk-ins land in one list, with no duplicates.
 - Follow-up journeys: Welcome messages, reminders and offers go out by email, WhatsApp or SMS at the right time.
 - Lead scoring: Each lead gets a score from what they did, so your sales team calls the warm ones first.
@@ -78,7 +78,7 @@ A: Yes, on a monthly plan, or we set it up and train your team.
 
 ### Dashboards & reports
 URL: https://www.allyhive.in/services/dashboards-reports/
-Many owners only see the real picture at month-end, when it's too late to act. We connect your billing software, Excel files and sheets, clean the data and give you one dashboard that updates by itself, plus a short report on WhatsApp or email each morning.
+Many owners see the real picture only at month-end, when it's too late to act. We connect your data sources, clean the numbers and give you one dashboard that updates by itself, plus a short AI summary on WhatsApp or email each morning that says what changed and what needs attention.
 - One place for every number: Sales, stock, cash, dues and staff in a single dashboard you can open on your phone.
 - Reports that arrive on their own: A daily or weekly summary lands in your inbox or WhatsApp at the time you choose.
 - Alerts when something is off: Low stock, a big unpaid bill or a sudden drop in sales triggers a message straight away.
@@ -92,7 +92,7 @@ A: Yes, an AI summary can describe what changed and why, in plain words.
 
 ### Websites & business apps
 URL: https://www.allyhive.in/services/websites-apps/
-A website should answer questions, take bookings and show up on Google. We build fast, simple sites and web apps that work well on phones, with WhatsApp, payments and an admin panel you can manage yourself.
+A website should answer questions, take bookings and be found on Google. We build fast sites and web apps that work beautifully on phones, with an AI assistant, WhatsApp and payments built in, and we look after hosting, security and updates so it keeps working.
 - Business websites: Clear pages for your services, prices and location, written to be found on Google.
 - Booking and ordering: Appointments, table bookings and orders with confirmations on WhatsApp.
 - Web apps with logins: Customer portals, staff apps and admin panels with a login for each role.
@@ -106,7 +106,7 @@ A: Yes. This site was built the same way, with the security and launch checklist
 
 ### Custom AI solutions
 URL: https://www.allyhive.in/services/custom-ai-solutions/
-Some problems don't fit any product on the market. Reading hundreds of invoices, checking job cards, matching payments, answering from a 200-page manual. Tell us what you need. We'll study it, show you a working prototype, and then build it properly.
+Some problems don't fit any product on the market: reading hundreds of invoices, checking job cards, matching payments, answering from a 200-page manual. Tell us what you need. We study it, show you a working prototype, then build it properly and keep it running as a service.
 - AI agents for your process: Agents that read, decide and act inside your systems, with a person approving anything sensitive.
 - Documents and images: Read invoices, bills, forms and photos, pull out the details and file them where they belong.
 - Answers from your own documents: An assistant that answers staff or customer questions from your manuals and policies, with the source shown.
@@ -120,16 +120,20 @@ A: Small tools in 1 to 2 weeks; larger systems in milestones over a few weeks.
 
 ## Frequently asked questions
 
+Q: What is AI as a Service?
+A: It means you get AI that does real work for your business, without buying software or hiring a tech team. AllyHive sets up AI agents on your own data, runs them on secure servers, monitors them and keeps improving them. You pay a clear monthly plan for the outcome: calls answered, customers replied to, follow-ups sent, reports delivered.
+Q: How is AI as a Service different from buying software (SaaS)?
+A: With software, you buy a tool and your team still has to operate it every day. With AI as a Service, the AI agent does the task itself and we look after the technology behind it. You don't learn a new app; you see the work getting done and a report of what the AI did.
 Q: Can you set up everything for us, including the domain and email?
 A: Yes. With our managed option we register your domain in your name, set up business email and host your website or app, then keep everything renewed under a yearly care plan. If you already have a domain, email or hosting, we can work with those instead; you invite us as a team member and keep full control.
 Q: Who owns the domain and the website you build?
 A: You do. Domains are always registered in your name, your data and content are yours from day one, and the custom work becomes yours once it is fully paid for. If you ever leave, we hand over your data, code and domain transfer code within 15 days.
-Q: What is AI automation, in simple words?
-A: It means handing repetitive work to software that can read, write and talk. A chatbot that answers customer questions, a voice agent that takes phone orders, or a workflow that makes your invoices are all AI automation. You decide the rules; the AI follows them every time.
+Q: What does an AI agent actually do?
+A: An AI agent can read, write, talk and act inside your tools. It can answer a customer on WhatsApp, take a phone booking, prepare an invoice or chase a late payment. You decide the rules; the agent follows them every time and asks a person when it isn't sure.
 Q: Is my business too small for AI?
 A: No. Most of our work is for shops, clinics, restaurants and workshops with 2 to 50 people. Small teams feel the benefit fastest, because one automated task can free up a whole person's day.
 Q: How much does it cost?
-A: Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the build, plus a monthly plan for hosting and support. There are no hidden charges and no long lock-in.
+A: Each service has a clear pricing model, shown on our pricing page together with an ROI calculator. After the free demo you get a fixed price in writing for the setup, plus a monthly plan that covers running, monitoring and improving your AI agents. Third-party usage such as WhatsApp or phone lines is shown separately. No hidden charges and no long lock-in.
 Q: How long does it take to build?
 A: A WhatsApp chatbot or a single workflow usually goes live in one to two weeks. A custom CRM or ERP takes four to eight weeks, delivered in parts so you can start using it early.
 Q: Can the chatbot and voice agent speak Tamil?
@@ -147,7 +151,7 @@ A: The AI only answers from the information you give it. If it isn't sure, it sa
 Q: Do I need to know anything technical?
 A: No. If you can use WhatsApp, you can use what we build. We set everything up, train your team in Tamil or English, and stay on call.
 Q: How is this different from just using ChatGPT?
-A: ChatGPT is a general assistant you talk to. We build tools that work inside your business: they know your prices and customers, connect to your WhatsApp and billing, and do the task instead of only suggesting it.
+A: ChatGPT is a general assistant you have to talk to. Our AI agents work inside your business: they know your prices and customers, connect to your WhatsApp, phone and billing, and complete the task instead of only suggesting it. We also run and maintain them for you.
 Q: What happens after it goes live?
 A: We watch it closely for the first weeks, fix anything that needs it, and make small changes as your business changes. Hosting, updates and support are part of the monthly plan.
 Q: Do you work with businesses outside Coimbatore?

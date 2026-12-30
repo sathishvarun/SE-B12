@@ -58,7 +58,7 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", ROOT / "data"))
 DB = DATA_DIR / "leads.db"
 IST = timezone(timedelta(hours=5, minutes=30))
 from .lists import COUNTRIES, IN_DISTRICTS, OTHER, SERVICES, STATES, country_name  # noqa: E402,F401
-KINDS = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback"}
+KINDS = {"demo": "Demo request", "contact": "Contact message", "feedback": "Feedback", "guide": "Free guide download"}
 
 
 # ---------------------------------------------------------------- storage
@@ -160,6 +160,8 @@ class Lead(BaseModel):
             raise ValueError("Please write a short message.")
         if self.kind == "feedback" and not self.rating and len(self.message) < 3:
             raise ValueError("Please give a rating or write a few words.")
+        if self.kind == "guide" and len(self.message) < 3:
+            raise ValueError("Please choose a guide.")
         if (self.email or self.phone) and not self.consent:
             raise ValueError("Please tick the box so we may contact you.")
         return self
@@ -293,14 +295,14 @@ def place_problem(lead: "Lead", need: bool):
 def check_people(lead: "Lead"):
     """Detailed checks on who sent it. Returns (field, message) for the first problem, or None. Also tidies the phone number."""
     need = lead.kind in ("demo", "contact")
-    p = checks.name_problem(lead.first_name, required=need)
+    p = checks.name_problem(lead.first_name, required=need or lead.kind == "guide")
     if p:
         return "first_name", p
     if lead.last_name:
         p = checks.name_problem(lead.last_name, required=False)
         if p:
             return "last_name", p.replace("your name", "your last name")
-    if need or lead.email:
+    if need or lead.email or lead.kind == "guide":
         p = checks.email_problem(lead.email, check_dns=os.environ.get("CHECK_EMAIL_DNS", "1") == "1")
         if p:
             return "email", p
@@ -414,7 +416,7 @@ async def create_lead(request: Request, background: BackgroundTasks):
                              utm_source, utm_medium, utm_campaign, utm_term, utm_content)
                              VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                           (now, lead.kind, lead.first_name, lead.last_name, lead.email, lead.phone, lead.country, lead.state, lead.district, lead.area,
-                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source, lead.form_id or {"contact": "AH_FRM_001", "demo": "AH_FRM_002", "feedback": "AH_FRM_003"}.get(lead.kind, ""),
+                           ", ".join(lead.interest), lead.message, lead.rating, lead.page, ip_hash(ip), lead.source, lead.form_id or {"contact": "AH_FRM_001", "demo": "AH_FRM_002", "feedback": "AH_FRM_003", "guide": "AH_FRM_004"}.get(lead.kind, ""),
                            lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_term, lead.utm_content))
         lead_id = cur.lastrowid
     background.add_task(notify.send_all, lead_id)
