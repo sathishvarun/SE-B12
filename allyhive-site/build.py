@@ -91,7 +91,7 @@ def footer() -> str:
             f'<li><a href="/ai-as-a-service/">What is AI as a Service</a></li><li><a href="/solutions/">Solutions by industry</a></li><li><a href="/ai-course/">AI Course</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources and free guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
-            f''
+            f'<li><a href="/AllyHive-Company-Profile.pdf" download>Company profile (PDF)</a></li>'
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'</ul></div></div>'
             f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. All rights reserved. {C.BRAND}™ (trademark applied for). Official website: www.allyhive.in</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
@@ -370,7 +370,7 @@ def about() -> None:
     pillars = "".join(f'<div class="pillar"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CO["pillars"])
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / About</p><span class="label">About {C.BRAND}</span>
-<h1>{e(A["h1"])}</h1><p class="lead">{e(A["lead"])}</p></div></section>
+<h1>{e(A["h1"])}</h1><p class="lead">{e(A["lead"])}</p><div class="cta-row">{btn_demo("Book a free demo")}<a class="btn btn-line" href="/AllyHive-Company-Profile.pdf" download data-track="profile_pdf">Download company profile (PDF)</a></div></div></section>
 <section class="tint" aria-labelledby="who-h"><div class="wrap"><div class="sec-head wide"><span class="label">Who we are</span><h2 id="who-h">{e(CO["h2"])}</h2></div>
 <div class="about-grid"><div class="about-copy">{"".join(f"<p>{e(p)}</p>" for p in CO["paras"])}<p>{e(CO["areas"])}</p></div><div class="pillars">{pillars}</div></div></div></section>
 <section aria-labelledby="fd-h"><div class="wrap"><div class="sec-head"><span class="label">{e(A["founder_h"])}</span><h2 id="fd-h">{C.BRAND}</h2></div>
@@ -440,7 +440,7 @@ def contact() -> None:
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
-<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
+<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Company-Profile.pdf" download>Download our company profile (PDF)</a></p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
     page("/contact/", f"Contact {C.BRAND}: Book a Free AI Agent Demo in {C.CITY}",
          f"Book a free 30-minute AI agent demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
