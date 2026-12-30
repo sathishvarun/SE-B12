@@ -38,11 +38,11 @@ UPDATED = "17 December 2026"
 # ---------------------------------------------------------------- home
 HERO = {
     "eyebrow": "AI as a Service · Coimbatore",
-    "h1": "Don't buy more software.",
-    "h1_accent": "Hire AI that does the work.",
-    "lead": ("AllyHive gives your business AI agents that answer customers, take calls, chase payments and prepare reports, "
-             "in Tamil and English. We set them up on your own data, run them on our servers and keep improving them, "
-             "for one monthly plan. You get the work done, not another app to learn."),
+    "h1": "Whatever work slows you down,",
+    "h1_accent": "we'll give it an AI agent.",
+    "lead": ("Pick a ready AI agent, or tell us your idea and we'll build one. AllyHive agents answer customers, take calls, "
+             "chase payments and prepare reports, in Tamil and English. Set up on your data, run by us, improved every month."),
+    "chips": ["WhatsApp assistant", "AI receptionist", "Payment reminders", "Daily reports"],
 }
 
 BEFORE = [("Write 40 bills in the notebook", "-1.2deg"), ("Miss 9 customer calls during the rush", ".8deg"),

@@ -152,3 +152,35 @@ def build_all() -> None:
         solution(s)
     for g in X.GUIDES:
         guide(g)
+
+
+def agent_catalogue() -> str:
+    from urllib.parse import quote
+    global SOON_WA
+    SOON_WA = f"https://wa.me/{C.PHONE_E164.lstrip('+')}?text={quote('Hi AllyHive, please tell me when the Payment Follow-up agent is ready')}"
+    K = X.AGENT_CATALOGUE
+    cards = ""
+    for a in K["agents"]:
+        chat = "".join(f'<p class="small"><b>{e(w)}:</b> {e(t)}</p>' for w, t in a["chat"])
+        st = "ag-status soon" if a.get("soon") else "ag-status"
+        cards += (f'<article class="ag-card"><div class="ag-top"><span class="ag-ic" aria-hidden="true">{e(a["icon"])}</span><h3>{e(a["name"])}</h3>'
+                  f'<span class="{st}">{e(a["status"])}</span></div><p class="ag-quote">{e(a["quote"])}</p>'
+                  f'<ul class="ag-does">{"".join(f"<li>{e(d)}</li>" for d in a["does"])}</ul><div class="ag-chat">{chat}</div>'
+                  + (f'<div class="ag-cta"><a class="btn btn-ghost" href="{SOON_WA}" target="_blank" rel="noopener">Tell me when it is ready</a></div></article>' if a.get("soon") else f'<div class="ag-cta">{btn_demo("Try it free")}<a class="btn btn-ghost" href="{a["href"]}">Details</a></div></article>'))
+    return (f'<section class="sec-green" id="agents" aria-labelledby="ag-h"><div class="wrap"><div class="sec-head"><span class="label">{e(K["label"])}</span>'
+            f'<h2 id="ag-h">{e(K["h2"])}</h2><p>{e(K["sub"])}</p></div><div class="ag-grid">{cards}</div></div></section>')
+
+
+def layers_block() -> str:
+    K = X.LAYERS
+    items = "".join(f'<li><span class="ly-n">{i:02d} · {e(t)}</span><h3>{e(h)}</h3><p>{e(d)}</p></li>' for i, (t, h, d) in enumerate(K["items"], 1))
+    return (f'<section class="sec-green" aria-labelledby="ly-h"><div class="wrap"><div class="sec-head"><span class="label">{e(K["label"])}</span>'
+            f'<h2 id="ly-h">{e(K["h2"])}</h2><p>{e(K["sub"])}</p></div><ol class="layers">{items}</ol></div></section>')
+
+
+def one_number_block() -> str:
+    K = X.ONE_NUMBER
+    msgs = "".join((f'<p class="cb you small">{e(t)}</p>' if who == "you" else f'<p class="cb bot small"><span>{e(tag)}</span>{e(t)}</p>') for who, tag, t in K["chat"])
+    return (f'<section class="sec-green" aria-labelledby="on-h"><div class="wrap one-grid"><div><span class="label">{e(K["label"])}</span>'
+            f'<h2 id="on-h">{e(K["h2"])}</h2><p class="lead">{e(K["sub"])}</p><p class="cta-row">{btn_demo()}</p></div>'
+            f'<div class="chat-phone" role="img" aria-label="Example WhatsApp chat with AllyHive agents">{msgs}</div></div></section>')

@@ -222,3 +222,50 @@ GUIDES = [
                             "Review the weekly summary of calls, leads and hand-overs"]),
      ]},
 ]
+
+
+# Home page sections from the approved design concepts (Dec 2026)
+AGENT_CATALOGUE = {
+    "label": "Ready AI agents",
+    "h2": "AI agents, ready to start this week",
+    "sub": "Each agent does one job well. Start with one, add more when you are ready.",
+    "agents": [
+        {"icon": "W", "name": "WhatsApp Assistant", "status": "Ready", "quote": "Replies in seconds, day or night.",
+         "does": ["Answers from your price list", "Takes orders and bookings", "Hands tricky chats to your team"],
+         "chat": [("Customer", "Do you deliver to Peelamedu?"), ("Agent", "Yes, delivery in 45 minutes. Shall I place your order?")],
+         "href": "/services/ai-chatbots/"},
+        {"icon": "R", "name": "AI Receptionist", "status": "Ready", "quote": "Every call answered, in Tamil or English.",
+         "does": ["Answers and books appointments", "Sends a summary of every call", "Passes urgent calls to staff"],
+         "chat": [("Caller", "Can I book a check-up for tomorrow morning?"), ("Agent", "10:30 is free. May I have your name?")],
+         "href": "/services/ai-voice-agents/"},
+        {"icon": "₹", "name": "Payment Follow-up", "status": "Coming soon", "soon": True, "quote": "Dues collected without awkward calls.",
+         "does": ["Polite reminders on schedule", "UPI payment link in every message", "Daily list of who paid"],
+         "chat": [("Agent", "Hi, a gentle reminder: invoice 214 is due today. Pay here: UPI link"), ("Customer", "Paid, thanks.")],
+         "href": "/services/workflow-automation/"},
+    ],
+}
+
+LAYERS = {
+    "label": "How every solution works",
+    "h2": "An agent alone is not enough",
+    "sub": "Every AllyHive solution comes in three layers, so it fits the way your business already works.",
+    "items": [
+        ("Assist", "It talks to people", "Customers and staff ask on WhatsApp, phone or your website, in their own words."),
+        ("Agent", "It does the work", "Books, bills, reminds, updates and reports, following your rules."),
+        ("Application", "You see everything", "A simple dashboard shows every conversation, action and result."),
+    ],
+}
+
+ONE_NUMBER = {
+    "label": "One assistant for all your agents",
+    "h2": "One WhatsApp number runs your whole business",
+    "sub": "Ask for today's sales, chase a payment or check missed calls. Behind the scenes, the right agent does it.",
+    "chat": [
+        ("you", "", "How much did we sell today?"),
+        ("bot", "Reports agent", "Today's total from all bills, with the top-selling item."),
+        ("you", "", "Remind everyone with pending dues"),
+        ("bot", "Payments agent", "Done. Reminders sent with UPI links. I'll tell you who pays."),
+        ("you", "", "Any calls I missed?"),
+        ("bot", "Receptionist", "All calls answered. Bookings are in your calendar, and one caller asked you to call back after 4 pm."),
+    ],
+}

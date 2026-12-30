@@ -219,7 +219,8 @@ def home() -> None:
   <div><span class="label nocap">{e(H["eyebrow"])}</span>
   <h1 id="h1">{e(H["h1"])} <em>{e(H["h1_accent"])}</em></h1>
   <p class="lead">{e(H["lead"])}</p>
-  <div class="cta-row">{btn_demo()}{btn_book()}<a class="btn btn-line" href="/services/">Explore services</a></div>
+  <div class="cta-row">{btn_demo()}{btn_book()}<a class="btn btn-line" href="#agents">See ready agents</a></div>
+  <ul class="hero-chips">{"".join(f"<li>{e(c)}</li>" for c in H["chips"])}</ul>
   <p class="trust"><span>Free 30-minute demo</span><span>Set up and run by us</span><span>Tamil and English</span></p></div>
   <div class="hero-art">{A.hero_engine()}</div>
 </div></section>
@@ -229,7 +230,9 @@ def home() -> None:
   <p class="cta-row"><a class="btn btn-dark" href="/about/">More about us</a></p></div>
   <div class="pillars">{pillars}</div></div>
 </div></section>
+{XB.agent_catalogue()}
 {service_cards()}
+{XB.layers_block()}
 {ai_at_work()}
 <section id="before-after" style="padding-top:0" aria-labelledby="ba-h"><div class="wrap"><div class="sec-head"><span class="label">Before and after</span><h2 id="ba-h">The same Monday, with and without AllyHive</h2>
 <p>Most owners recognise the left side. The right side is what a few AllyHive AI agents do together.</p></div>
@@ -238,6 +241,7 @@ def home() -> None:
     <div class="arrow" aria-hidden="true"><span>→</span></div>
     <div class="side after"><div class="side-top"><h3>With {C.BRAND}</h3><span class="small">the same Monday</span></div><ul class="auto">{after}</ul></div>
   </div></div></section>
+{XB.one_number_block()}
 {XB.aiaas_teaser()}
 {XB.industry_paths()}
 <section id="how" style="padding-top:0" aria-labelledby="how-h"><div class="wrap"><div class="sec-head"><span class="label">Getting started</span><h2 id="how-h">From free demo to AI agents at work in weeks</h2>

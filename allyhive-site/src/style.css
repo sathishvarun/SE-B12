@@ -911,3 +911,46 @@ footer a:hover { color: #fff; }
 .social svg { width: 22px; height: 22px; flex: none; }
 .social li:nth-child(3) svg { background: #fff; border-radius: 50%; }
 .wk-plan .ticks { margin: 4px 0 0; } .wk-out { margin-top: auto !important; padding-top: 8px; color: var(--ink) !important; } .wk-out b { color: var(--peach); }
+
+/* Home sections from the approved design concepts */
+.hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 22px 0 0; }
+.hero-chips li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: var(--t-small); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+.hero-chips li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.sec-green { background: var(--green); color: var(--cream); }
+.sec-green h2, .sec-green h3 { color: var(--cream); }
+.sec-green .sec-head p, .sec-green p { color: #d9e3dc; }
+.sec-green .label { color: var(--peach); }
+.ag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.ag-card { background: var(--green-2); border: 1px solid rgba(244,239,230,.14); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s ease, box-shadow .25s ease; }
+.ag-card:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.55); }
+.ag-top { display: flex; align-items: center; gap: 12px; }
+.ag-top h3 { flex: 1; }
+.ag-ic { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,179,107,.16); color: var(--peach); display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; }
+.ag-status { font-size: .78rem; font-weight: 600; color: var(--mint); background: rgba(61,220,151,.12); border-radius: 999px; padding: 4px 10px; }
+.ag-quote { font-style: italic; margin: 0; }
+.ag-does { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: #e8efe9; }
+.ag-chat { background: rgba(0,0,0,.18); border: 1px solid rgba(244,239,230,.12); border-radius: 14px; padding: 12px 14px; font-size: var(--t-small); }
+.ag-chat p { margin: 0 0 4px; color: #e8efe9; }
+.ag-chat p:last-child { margin: 0; }
+.ag-chat b { color: var(--peach); font-weight: 600; }
+.ag-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.btn-ghost { border: 1.5px solid var(--peach); color: var(--peach); background: transparent; }
+.btn-ghost:hover { background: var(--peach); color: var(--green); }
+.layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.layers li { border-top: 2px solid var(--peach); padding-top: 18px; display: grid; gap: 8px; }
+.ly-n { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--peach); }
+.one-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.one-grid .lead { color: #d9e3dc; }
+.chat-phone { background: #13271b; border: 1px solid rgba(244,239,230,.14); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.cb { margin: 0; max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: var(--t-small); line-height: 1.45; }
+.cb.you { align-self: flex-end; background: var(--orange-btn); color: #fff; border-bottom-right-radius: 4px; }
+.cb.bot { align-self: flex-start; background: var(--green-2); color: #eef3ef; border-bottom-left-radius: 4px; }
+.cb.bot span { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--peach); margin-bottom: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-phone .cb { opacity: 0; animation: cb-in .5s ease forwards; }
+  .chat-phone .cb:nth-child(1) { animation-delay: .1s } .chat-phone .cb:nth-child(2) { animation-delay: .5s } .chat-phone .cb:nth-child(3) { animation-delay: .9s }
+  .chat-phone .cb:nth-child(4) { animation-delay: 1.3s } .chat-phone .cb:nth-child(5) { animation-delay: 1.7s } .chat-phone .cb:nth-child(6) { animation-delay: 2.1s }
+}
+@keyframes cb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .one-grid { grid-template-columns: 1fr; } }
+.ag-status.soon { color: var(--peach); background: rgba(255,179,107,.14); }
