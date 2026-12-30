@@ -1013,3 +1013,5 @@ button { min-height: 44px; }
 .card ul.chips li, .svc-row ul.chips li, ul.chips li { border: 1px solid rgba(255,179,107,.45); background: rgba(255,250,241,.06); color: #f4efe6; }
 .two > .card > h3 { margin-bottom: 12px; }
 .grid.g3 { row-gap: 20px; }
+.ag-status { background: #3ddc97; color: #10291b; }
+.ag-status.soon { background: #ffb36b; color: #1f3d2b; }
