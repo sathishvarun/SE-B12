@@ -88,13 +88,13 @@ def footer() -> str:
             f'<p>{e(C.AREA)}, {e(C.CITY)} {e(C.PIN)}, {e(C.STATE)}</p>{social_row()}</div>'
             f'<div><h2>Services</h2><ul>{svc}</ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="/about/">About us</a></li>'
-            f'<li><a href="/ai-as-a-service/">What is AI as a Service</a></li><li><a href="/solutions/">Solutions by industry</a></li><li><a href="/ai-course/">AI Course</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources and free guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
+            f'<li><a href="/ai-as-a-service/">What is AI as a Service</a></li><li><a href="/solutions/">Solutions by industry</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/roi-calculator/">ROI calculator</a></li><li><a href="/resources/">Resources and free guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact form</a></li><li><a href="/feedback/">Give feedback</a></li><li><a href="/security/">Security</a></li></ul></div>'
             f'<div><h2>Contact</h2><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {e(C.PHONE)}</a></li>'
             f'<li><a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a></li>'
-            f'<li><a href="/AllyHive-Company-Profile.pdf" download>Company profile (PDF)</a></li>'
+            f''
             f'<li><a href="tel:{C.PHONE_E164}">Call: {e(C.PHONE)}</a></li>'
             f'</ul></div></div>'
-            f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. All rights reserved. {C.BRAND}™ (trademark applied for). Official website: www.allyhive.in</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
+            f'<div class="legal"><span>© 2026 {C.LEGAL_NAME}. All rights reserved. {C.BRAND}™ (trademark applied for). Official website: www.allyhive.in</span><span><a href="/legal/">Legal &amp; company info</a> · <a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/cookie-policy/">Cookie policy</a> · <a href="/refund-policy/">Refund and cancellation</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/acceptable-use/">Acceptable use and AI</a> · <a href="/course-terms/">Course terms</a> · <a href="/terms/#trademark-and-brand-use">Trademark &amp; brand use</a> · <a href="/legal/#grievance-officer">Grievance officer</a> · <a href="/security/#responsible-disclosure">Responsible disclosure</a> · <a href="/accessibility/">Accessibility</a></span></div></div></footer>'
             f'<aside aria-label="Quick contact"><a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with {C.BRAND} on WhatsApp">'
             + WA_IC.replace('class="wa-ic"', 'class="wa-big" style="color:#fff"') + "</a></aside>")
 
@@ -408,8 +408,8 @@ def ai_course() -> None:
 <section class="tint" aria-labelledby="df-h"><div class="wrap"><div class="sec-head"><span class="label">Why this course</span><h2 id="df-h">{e(K["different_h"])}</h2>
 <p>Many companies teach AI. Here is what makes ours different.</p></div><div class="grid g3">{"".join(f'<div class="card"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in K["different"])}</div></div></section>
 <section style="padding-top:0" aria-labelledby="wh-h"><div class="wrap"><div class="two">
-<div class="card"><h2 id="wh-h">Who it is for</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["who"])}</ul></div>
-<div class="card"><h2>What is included</h2><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["includes"])}</ul></div></div></div></section>
+<div class="card"><h3 id="wh-h">Who it is for</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["who"])}</ul></div>
+<div class="card"><h3>What is included</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in K["includes"])}</ul></div></div></div></section>
 <section style="padding-top:0" aria-label="Course questions"><div class="wrap">{faq_block(K["faq"], heading="Questions about the course", sub="If yours isn't here, ask us on WhatsApp.", link=False)}</div></section>
 <section style="padding-top:0" aria-label="Course disclaimer"><div class="wrap"><p class="small course-disclaimer">{e(M.COURSE_DISCLAIMER)}</p></div></section>
 {final_cta("Ready to build with AI?", "Message us for the next batch dates, fees and course terms.")}'''
@@ -440,7 +440,7 @@ def contact() -> None:
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
-<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Company-Profile.pdf" download>Download our company profile (PDF)</a></p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
+<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
     page("/contact/", f"Contact {C.BRAND}: Book a Free AI Agent Demo in {C.CITY}",
          f"Book a free 30-minute AI agent demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
@@ -462,6 +462,9 @@ def feedback() -> None:
 
 
 LEADS = {
+    "/refund-policy/": "How cancellations, refunds and delivery work for our AI services, plans and the AI Course. Your signed agreement always comes first.",
+    "/disclaimer/": "What the information on this website covers, and what it does not.",
+    "/acceptable-use/": "How the systems we build may be used, and how we use AI responsibly.",
     "/privacy-policy/": "What personal data this website collects, why, and how you can see, correct or delete it.",
     "/terms/": "The rules for using this website and for working with us on a project.",
     "/cookie-policy/": "This website uses no cookies and no tracking. Here is exactly what your browser keeps, and why.",
@@ -516,7 +519,8 @@ def legal_info() -> None:
     rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in C.LEGAL_INFO)
     regs = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in C.REGISTRATIONS)
     pols = [("Privacy policy", "/privacy-policy/"), ("Terms of service", "/terms/"), ("Cookie policy", "/cookie-policy/"),
-            ("Trademark and brand use", "/terms/#trademark-and-brand-use"), ("Security and responsible disclosure", "/security/"), ("Accessibility statement", "/accessibility/")]
+            ("Trademark and brand use", "/terms/#trademark-and-brand-use"), ("Security and responsible disclosure", "/security/"), ("Accessibility statement", "/accessibility/"),
+            ("Refund and cancellation policy", "/refund-policy/"), ("Disclaimer", "/disclaimer/"), ("Acceptable use and AI policy", "/acceptable-use/"), ("AI Course terms", "/course-terms/")]
     pl = "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in pols)
     body = f'''
 <section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / Legal</p><span class="label">Legal</span><h1>Legal and company information</h1>
@@ -881,6 +885,9 @@ def build() -> None:
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and company details.", C.TERMS)
     legal("/cookie-policy/", "Cookie policy", f"Cookie Policy | {C.BRAND}", f"{C.BRAND} uses no cookies, no analytics and no tracking. What your browser stores and why.", C.COOKIES)
+    legal("/refund-policy/", "Refund and cancellation policy", f"Refund and Cancellation Policy | {C.BRAND}", f"How cancellations, refunds and delivery work for {C.BRAND} AI services, plans and the AI Course.", C.REFUNDS)
+    legal("/disclaimer/", "Disclaimer", f"Disclaimer | {C.BRAND}", f"What the information on the {C.BRAND} website covers, and what it does not.", C.DISCLAIMER)
+    legal("/acceptable-use/", "Acceptable use and AI policy", f"Acceptable Use and AI Policy | {C.BRAND}", f"How systems built by {C.BRAND} may be used, and how we use AI responsibly.", C.ACCEPTABLE_USE)
     legal("/accessibility/", "Accessibility statement", f"Accessibility Statement | {C.BRAND}", f"How the {C.BRAND} website supports screen readers, keyboards and larger text, and how to report a problem.", C.ACCESSIBILITY)
     legal_info()
     course_terms()

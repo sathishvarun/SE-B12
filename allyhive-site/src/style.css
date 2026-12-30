@@ -1003,3 +1003,13 @@ button { min-height: 44px; }
 @media (min-width: 900px) { .page-hero .lead { max-width: 600px; } .page-hero .cta-row { margin-top: 24px; } }
 .course-disclaimer { max-width: 900px; color: #b9cbbe; line-height: 1.6; border-top: 1px solid rgba(244,239,230,.18); padding-top: 18px; }
 .ct-link { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* QA 30 Dec evening: readable on the dark theme, even spacing */
+.skip, .btn-dark, .btn-line:hover, .after, .band, .final, .ask-head, .msg.me, .lf-pill:has(input:checked), .mission { color: #f4efe6; }
+.flow li { align-content: start; grid-template-rows: auto 1fr; }
+.flow b { background: #ffb36b; color: #1f3d2b; font-weight: 700; }
+.flow span { align-self: start; }
+.tint .card, section.tint .card { background: #2a5039; border: 1px solid rgba(244,239,230,.12); }
+.card ul.chips li, .svc-row ul.chips li, ul.chips li { border: 1px solid rgba(255,179,107,.45); background: rgba(255,250,241,.06); color: #f4efe6; }
+.two > .card > h3 { margin-bottom: 12px; }
+.grid.g3 { row-gap: 20px; }

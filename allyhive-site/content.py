@@ -662,3 +662,81 @@ LAUNCH = {
 
 # IndexNow (Bing, Yandex and others; Bing feeds ChatGPT search and Copilot): public key, served at /<key>.txt
 INDEXNOW_KEY = "2f12be5f296ec3d923e69b644c0f5dba"
+
+REFUNDS = [
+    ("About this policy", [
+        "This policy explains how cancellations and refunds work for AllyHive Technologies Private Limited services and for the AllyHive AI Course. Your signed agreement, quote or course terms always come first: if anything in them differs from this page, the signed document applies.",
+    ]),
+    ("Free demo", [
+        "The free demo is free and has no obligation, so there is nothing to cancel or refund.",
+    ]),
+    ("Projects and AI services", [
+        "Every project starts with a fixed written quote. The payment schedule and milestones are set out in your quote and signed agreement.",
+        "You can cancel before work starts by writing to info@allyhive.in. Any refund of an advance paid for work not yet started is made as set out in your signed agreement.",
+        "Once work has started, payments for milestones already delivered and work already done are not refundable. If you end the agreement with 30 days' written notice, we bill only for work done up to the end date and hand over your data, code and domain transfer code as our Terms of service describe.",
+    ]),
+    ("Monthly AI service plan and yearly care plan", [
+        "Plans renew for the period stated in your plan unless either side gives 30 days' notice before the renewal date. After notice, the plan runs until the end of the period already paid for.",
+        "Fees for a period that has already started are not refunded, because hosting, monitoring and support for that period have already been arranged for you.",
+    ]),
+    ("Usage-based and third-party charges", [
+        "AI model usage, the WhatsApp Business API, SMS, domains, email and hosting are charged by their providers. Charges already used or paid to a provider cannot be refunded by us, and the provider's own refund terms apply.",
+    ]),
+    ("AllyHive AI Course", [
+        "Course fees, batch dates and any cancellation or refund terms are shared with you in writing before you join, and are confirmed when you sign the course terms.",
+        "If we cancel or postpone a batch, we offer you a seat in the next batch or a refund of the fee for the classes not yet delivered.",
+    ]),
+    ("How to ask for a cancellation or refund", [
+        "Write to info@allyhive.in or message +91 76039 60020 on WhatsApp with your name, the service or course, and your invoice or payment reference. We reply on working days, Monday to Friday, 9 am to 6 pm IST.",
+        "When a refund is approved, it is paid to the original payment method, and we tell you the expected date in writing.",
+    ]),
+    ("Delivery of services", [
+        "Our services are digital and are delivered online or on-site in Coimbatore. Nothing is shipped. Delivery dates are set in your quote or agreement, and course classes follow the published batch schedule.",
+    ]),
+]
+
+DISCLAIMER = [
+    ("General information", [
+        "The content on this website, in our company profile and in our guides is for general information about our services. It is not legal, tax, financial or professional advice for your situation.",
+    ]),
+    ("Results from AI", [
+        "AI agents work from your data, your process and the tools you connect. Results differ from business to business. Examples, estimates and savings shown on this website, including the ROI calculator, are illustrations, not promises.",
+        "AI can make mistakes. We design every system to pass uncertain cases to a person, and you stay responsible for decisions made in your business.",
+    ]),
+    ("Scope and prices", [
+        "The scope, price and delivery of any service are agreed only in a written quote or signed agreement. Anything on this website that differs from your signed agreement does not apply to it.",
+    ]),
+    ("AI Course", [
+        "The AllyHive AI Course teaches practical skills and gives hands-on project work. It does not promise a job, placement, salary or business income. Results depend on each learner's effort and circumstances. Course topics, tools and schedule may change to keep the content current.",
+    ]),
+    ("Third-party names and services", [
+        "Names such as ChatGPT, Claude, Gemini, WhatsApp, Google and Microsoft belong to their owners. We use them only to describe the tools we work with, and we are not endorsed by them. Their services are covered by their own terms.",
+    ]),
+    ("Links to other websites", [
+        "Where we link to another website, we do so for your convenience. We do not control its content and are not responsible for it.",
+    ]),
+]
+
+ACCEPTABLE_USE = [
+    ("Why this policy exists", [
+        "We build and run AI agents that talk to your customers and handle your business data. This policy sets out how those systems may be used, so that they stay safe, legal and fair to the people they serve.",
+    ]),
+    ("Allowed use", [
+        "You may use the systems we build for lawful business purposes: answering customers, taking orders and bookings, sending reminders and updates people have agreed to receive, preparing reports, and running your internal work.",
+    ]),
+    ("Not allowed", [
+        "Sending spam, bulk messages to people who have not agreed to hear from you, or messages that break WhatsApp, email or telecom rules, including India's TRAI rules on commercial communication.",
+        "Collecting or using personal data without a lawful reason or without telling people, or in breach of the Digital Personal Data Protection Act, 2023.",
+        "Impersonating a person or company, misleading customers, or presenting AI replies as a named human when they are not.",
+        "Fraud, harassment, hate, unlawful content, or anything that breaks the law in India or where your customers are.",
+        "Trying to break, overload or get around the security of our systems or anyone else's.",
+    ]),
+    ("How we use AI responsibly", [
+        "AI writes wording and helps with decisions. Prices, amounts, scores and discounts follow rules you approve. Uncertain or sensitive cases go to a person.",
+        "We keep your data for your project only, do not use it to train public AI models, and follow our Privacy policy.",
+    ]),
+    ("If the rules are broken", [
+        "If a system is used against this policy, we may pause the affected feature, tell you what we found and work with you to fix it. Serious or repeated misuse can end the agreement under our Terms of service.",
+        "To report misuse of an AllyHive system, write to info@allyhive.in.",
+    ]),
+]
