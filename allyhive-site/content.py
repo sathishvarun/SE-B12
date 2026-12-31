@@ -376,12 +376,26 @@ PRIVACY = [
     ("Cookies", [
         "This website uses no cookies and no tracking. After you send the demo form, your browser remembers a simple yes or no for that browser tab (session storage), so the assistant does not ask you again. "
         "It holds no personal details and is cleared when you close the tab. There is no cookie banner because there is nothing to consent to."]),
+    ("Sign-in and accounts", [
+        "The public website has no sign-in today. Only our own staff sign in, to a private admin area that is not linked from the website. "
+        "Staff passwords are never stored as written: we keep only a salted, one-way hash, and staff sessions end after 30 minutes without use or 8 hours at most.",
+        "If we add a sign-in for clients or students, such as a client portal, course access or Sign in with Google, these rules apply to it from day one:",
+        "We collect only what an account needs: your name, email address, phone number if you choose to give it, and your password as a salted, one-way hash, never the password itself. "
+        "With Sign in with Google we receive only your name, email address and profile picture, and never your Google password.",
+        "We keep a short record of sign-ins (date, time, device type and IP address) for one year, as the DPDP Rules require, only to keep your account safe and to spot misuse. "
+        "We may send a one-time code to your email or phone to confirm it is you.",
+        "Signing in sets one essential cookie that keeps you signed in. It is set only for secure (HTTPS) connections, cannot be read by scripts, and ends when you sign out or after a period without use. "
+        "We never use it for tracking or advertising.",
+        "You can see and correct your account details at any time, and ask us to delete your account. We then delete it, except records the law requires us to keep, such as invoices, and we tell you which ones.",
+        "We will tell you before any sign-in starts collecting more than this, and update this policy first."]),
     ("Your customers' data in the software we build", [
         "When we build a chatbot, voice agent, CRM, ERP or workflow for your business, your customers' data belongs to you. Under the DPDP Act you are the Data Fiduciary for it and we act as your Data Processor. "
         "We process it only on your written instructions, under a written agreement, and never for our own purposes.",
         "Every system we build is designed to help you meet the DPDP Act and Rules from day one: clear notices and consent capture with an easy way to withdraw, "
         "tools to answer your customers' requests to see, correct or delete their data, access limited by role so each person sees only what their work needs, "
         "data encrypted in transit, regular backups, logs of who accessed what kept for one year, and automatic deletion when the agreed retention period ends.",
+        "Where a system has a login screen for your staff or your customers, we also set it up with its own privacy policy and terms for its users, passwords stored only as salted one-way hashes, "
+        "secure sign-in cookies, sign-in records kept for one year, protection against repeated wrong passwords, and a way for each user to see, correct or delete their account.",
         "If a breach ever affects your customers' data, we tell you at once with the details you need to inform them and to report to the Data Protection Board of India within 72 hours. "
         "When the work ends, we return the data to you or delete it, as you choose, and confirm in writing.",
         "Some projects use AI services, such as OpenAI or Anthropic, to read or write text. We use their business APIs, whose terms say API data is not used to train their models by default, "
@@ -512,13 +526,16 @@ TM_NOTICE = [
 ]
 
 COOKIES = [
-    ("Summary", ["This website does not use cookies. It has no advertising, no analytics service and no tracking scripts, so there is no cookie banner: there is nothing to accept or refuse."]),
+    ("Summary", ["The public website does not use cookies. It has no advertising, no analytics service and no tracking scripts, so there is no cookie banner: there is nothing to accept or refuse."]),
     ("What your browser stores", [
         "After you send the free demo form, your browser keeps one yes-or-no note for that tab (session storage), so the Ask AllyHive assistant does not ask you again. "
         "It holds no personal details and is deleted when you close the tab.",
         "Your browser may also keep ordinary copies of our pages, styles and fonts (its cache) so the site loads faster next time. This is standard browser behaviour and holds no personal data."]),
     ("Anonymous counts", ["Our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button. Each count holds only the action, the page and the day: "
                           "no cookie, no IP address and no device ID."]),
+    ("Signed-in areas", ["The public website has no sign-in, so it sets no cookies. If you sign in to an area such as a client portal, course access or our private staff area, "
+                         "one essential cookie keeps you signed in. It works only over HTTPS, cannot be read by scripts, is not shared with anyone, and ends when you sign out or after a period without use. "
+                         "Because it is strictly needed for the sign-in you asked for, it does not need a cookie banner. We never use cookies for tracking or advertising."]),
     ("Other websites we link to", ["When you press a WhatsApp button or open our Google booking page, you leave this website. WhatsApp (Meta) and Google may use their own cookies, "
                                    "under their own cookie and privacy policies."]),
     ("Changes", [f"If we ever add cookies, we will update this page and ask for your consent first where the law requires it. Questions: {PRIVACY_EMAIL}. Last updated: {UPDATED}."]),
