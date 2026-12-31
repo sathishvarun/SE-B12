@@ -461,13 +461,19 @@ def card() -> None:
     row = lambda href, label, val, ext=False: (f'<a class="vc-row" href="{href}"' + (' target="_blank" rel="noopener"' if ext else "")  # noqa: E731
                                               + f'><span class="vc-k">{label}</span><span class="vc-v">{e(val)}</span></a>')
     body = f'''
-<section class="page-hero vc-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/contact/">Contact</a> / Digital card</p>
-<div class="vc">
-<div class="vc-top"><img src="/logo-icon-512.png" alt="" width="72" height="72"><div><h1>{C.BRAND}</h1><p class="vc-tag">AI as a Service. AI agents that do the work.</p><p class="vc-legal small">{e(C.LEGAL_NAME)}</p></div></div>
+<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/contact/">Contact</a> / Digital card</p><span class="label">Digital visiting card</span>
+<h1>Save AllyHive to your phone</h1>
+<p class="lead">Tap the button or scan the code with your phone camera. Our phone, WhatsApp, email and address go straight into your contacts. No app needed.</p></div></section>
+<section class="vc-sec" aria-labelledby="vc-h"><div class="wrap"><div class="vc">
+<div class="vc-main">
+<div class="vc-top"><img src="/logo-icon-512.png" alt="" width="72" height="72"><div><h2 id="vc-h">{C.BRAND}</h2><p class="vc-tag">AI as a Service. AI agents that do the work.</p><p class="vc-legal small">{e(C.LEGAL_NAME)}</p></div></div>
 <a class="btn vc-save" href="/AllyHive.vcf">Save contact to my phone</a>
 <div class="vc-rows">{row(f"tel:{C.PHONE_E164}", "Call", C.PHONE)}{row(WA, "WhatsApp", C.PHONE, True)}{row(f"mailto:{C.EMAIL}", "Email", C.EMAIL)}{row(SITE + "/", "Website", "www.allyhive.in")}{row(maps, "Office", f"{C.AREA}, {C.CITY} {C.PIN}", True)}{row(C.COMPANY_LINKEDIN, "LinkedIn", "AllyHive", True)}</div>
-<div class="vc-scan">{svg}<p class="small">Scan with your phone camera to save our contact. No app needed.</p></div>
-<div class="cta-row vc-actions"><a class="btn btn-ghost" href="{share}" target="_blank" rel="noopener">Share this card on WhatsApp</a>{btn_book("Book a free demo")}</div>
+</div>
+<div class="vc-side">
+<div class="vc-scan">{svg}<p class="small">Scan with your phone camera to save our contact.</p></div>
+<div class="vc-actions"><a class="btn btn-ghost" href="{share}" target="_blank" rel="noopener">Share this card on WhatsApp</a>{btn_book("Book a free demo")}</div>
+</div>
 </div></div></section>'''
     page("/card/", f"{C.BRAND} Digital Visiting Card: Save Our Contact",
          f"Save {C.BRAND} to your phone contacts in one tap: phone and WhatsApp {C.PHONE}, email {C.EMAIL}, {C.AREA}, {C.CITY}.",
