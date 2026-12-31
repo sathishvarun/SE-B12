@@ -1015,3 +1015,27 @@ button { min-height: 44px; }
 .grid.g3 { row-gap: 20px; }
 .ag-status { background: #3ddc97; color: #10291b; }
 .ag-status.soon { background: #ffb36b; color: #1f3d2b; }
+
+/* Digital visiting card (/card/) */
+.vc-hero .wrap { display: grid; justify-items: center; }
+.vc-hero .crumbs { justify-self: start; }
+.vc { width: 100%; max-width: 520px; background: var(--paper); border: 1px solid var(--edge, var(--line)); border-radius: 26px; padding: clamp(22px, 5vw, 34px); box-shadow: var(--shadow); display: grid; gap: 20px; }
+.vc-top { display: flex; gap: 16px; align-items: center; }
+.vc-top img { width: 72px; height: 72px; border-radius: 18px; flex: none; background: #f4efe6; }
+.vc h1 { margin: 0; }
+.vc-tag { margin: 4px 0 0; font-size: var(--t-body); }
+.vc-legal { margin: 2px 0 0; font-size: var(--t-small); color: var(--muted); }
+.vc-save { width: 100%; justify-content: center; min-height: 52px; }
+.vc-rows { display: grid; border-top: 1px solid var(--line); }
+.vc-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; min-height: 52px; padding: 8px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.vc-row:hover .vc-v { color: var(--orange-ink); }
+.vc-k { font-size: var(--t-label); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); flex: none; }
+.vc-v { font-weight: 600; text-align: right; word-break: break-word; }
+.vc-scan { display: flex; gap: 18px; align-items: center; background: #fff; color: #1c231f; border-radius: 18px; padding: 14px; }
+.vc-qr { width: 132px; height: 132px; flex: none; }
+.vc-scan p { margin: 0; font-size: var(--t-small); color: #1c231f; }
+.vc-actions { margin: 0; }
+.vc-actions .btn { flex: 1 1 200px; justify-content: center; }
+@media (max-width: 420px) { .vc-scan { flex-direction: column; text-align: center; } .vc-qr { width: 180px; height: 180px; } }
+.vc .vc-save { background: var(--orange-btn); border-color: var(--orange-btn); color: var(--on-accent, #fff); font-weight: 700; }
+.vc .vc-save:hover { background: var(--orange-hi, var(--orange)); }

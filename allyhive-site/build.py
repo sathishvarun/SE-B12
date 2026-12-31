@@ -423,6 +423,57 @@ def ai_course() -> None:
           crumbs_ld([("Home", "/"), ("AI Course", "/ai-course/")])])
 
 
+def vcard_text(photo: bool = False) -> str:
+    """The contact a phone saves when someone scans our QR code or taps "Save contact".
+    The QR code holds the short version (no picture), so it stays easy to scan from a printed card."""
+    adr = f"ADR:;;{C.AREA};{C.CITY};{C.STATE};{C.PIN};India"
+    lines = ["BEGIN:VCARD", "VERSION:3.0", f"N:;{C.BRAND};;;", f"FN:{C.BRAND}", f"ORG:{C.LEGAL_NAME}",
+             f"TEL;TYPE=CELL:{C.PHONE_E164}", f"EMAIL:{C.EMAIL}", f"URL:{SITE}", adr]
+    if photo:
+        from io import BytesIO
+        from PIL import Image
+        im = Image.open(SRC / "assets" / "logo-icon-512.png").convert("RGB").resize((240, 240))
+        buf = BytesIO()
+        im.save(buf, "JPEG", quality=85)
+        b64 = __import__("base64").b64encode(buf.getvalue()).decode()
+        photo_line = "PHOTO;ENCODING=b;TYPE=JPEG:" + b64
+        folded = [photo_line[:75]] + [" " + photo_line[i:i + 74] for i in range(75, len(photo_line), 74)]
+        lines.insert(5, "TITLE:AI as a Service")
+        lines += [f"item1.URL:https://wa.me/{C.PHONE_E164.lstrip('+')}", "item1.X-ABLabel:WhatsApp",
+                  f"item2.URL:{C.COMPANY_LINKEDIN}", "item2.X-ABLabel:LinkedIn",
+                  f"NOTE:AI agents that do the work. WhatsApp and call {C.PHONE}. Free 30-minute demo.", *folded]
+    return "\r\n".join(lines + ["END:VCARD"]) + "\r\n"
+
+
+def card() -> None:
+    """Digital visiting card: scan the QR code (or tap Save contact) and our details go straight into the phone's contacts."""
+    import segno
+    (DIST / "AllyHive.vcf").write_text(vcard_text(photo=True), encoding="utf-8", newline="")
+    qr = segno.make(vcard_text(), error="m")
+    buf = __import__("io").BytesIO()
+    qr.save(buf, kind="svg", dark="#1F3D2B", light="#FFFFFF", border=2, xmldecl=False, svgns=True, nl=False,
+            title="QR code: scan to save AllyHive to your contacts", scale=1)
+    size = qr.symbol_size(scale=1, border=2)[0]
+    svg = re.sub(r'<svg [^>]*>', f'<svg class="vc-qr" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" shape-rendering="crispEdges">', buf.getvalue().decode(), count=1)
+    qr.save(str(DIST / "AllyHive-contact-QR.svg"), dark="#1F3D2B", light="#FFFFFF", border=2, scale=10)
+    share = f"https://wa.me/?text={quote('AllyHive contact: ' + SITE + '/card/')}"
+    maps = "https://www.google.com/maps/search/?api=1&query=" + quote(f"{C.AREA}, {C.CITY} {C.PIN}")
+    row = lambda href, label, val, ext=False: (f'<a class="vc-row" href="{href}"' + (' target="_blank" rel="noopener"' if ext else "")  # noqa: E731
+                                              + f'><span class="vc-k">{label}</span><span class="vc-v">{e(val)}</span></a>')
+    body = f'''
+<section class="page-hero vc-hero"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/contact/">Contact</a> / Digital card</p>
+<div class="vc">
+<div class="vc-top"><img src="/logo-icon-512.png" alt="" width="72" height="72"><div><h1>{C.BRAND}</h1><p class="vc-tag">AI as a Service. AI agents that do the work.</p><p class="vc-legal small">{e(C.LEGAL_NAME)}</p></div></div>
+<a class="btn vc-save" href="/AllyHive.vcf">Save contact to my phone</a>
+<div class="vc-rows">{row(f"tel:{C.PHONE_E164}", "Call", C.PHONE)}{row(WA, "WhatsApp", C.PHONE, True)}{row(f"mailto:{C.EMAIL}", "Email", C.EMAIL)}{row(SITE + "/", "Website", "www.allyhive.in")}{row(maps, "Office", f"{C.AREA}, {C.CITY} {C.PIN}", True)}{row(C.COMPANY_LINKEDIN, "LinkedIn", "AllyHive", True)}</div>
+<div class="vc-scan">{svg}<p class="small">Scan with your phone camera to save our contact. No app needed.</p></div>
+<div class="cta-row vc-actions"><a class="btn btn-ghost" href="{share}" target="_blank" rel="noopener">Share this card on WhatsApp</a>{btn_book("Book a free demo")}</div>
+</div></div></section>'''
+    page("/card/", f"{C.BRAND} Digital Visiting Card: Save Our Contact",
+         f"Save {C.BRAND} to your phone contacts in one tap: phone and WhatsApp {C.PHONE}, email {C.EMAIL}, {C.AREA}, {C.CITY}.",
+         body, [crumbs_ld([("Home", "/"), ("Contact", "/contact/"), ("Digital card", "/card/")])])
+
+
 def noscript_form() -> str:
     return (f'<noscript><p class="lead">This form needs JavaScript. You can reach us on <a href="{WA}">WhatsApp</a> '
             f'or at <a href="mailto:{C.EMAIL}">{e(C.EMAIL)}</a>.</p></noscript>')
@@ -442,7 +493,7 @@ def contact() -> None:
 <a class="card" href="{WA}" target="_blank" rel="noopener"><span class="label">WhatsApp</span><h3>{e(C.PHONE)}</h3><p>The quickest way to reach us. Send a voice note if typing is slow.</p></a>
 <a class="card" href="mailto:{C.EMAIL}?subject=Free%20demo%20request"><span class="label">Email</span><h3>{e(C.EMAIL)}</h3><p>For detailed requirements, files and quotes.</p></a>
 <a class="card" href="tel:{C.PHONE_E164}"><span class="label">Phone</span><h3>Call {e(C.PHONE)}</h3><p>If we miss your call, we call you back the same day.</p></a>
-<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
+<div class="card"><span class="label">Office</span><h3>{e(C.LEGAL_NAME)}</h3><p>{C.AREA}, {C.CITY} {C.PIN}, {C.STATE}</p><p>We work on-site in {C.CITY} and online everywhere else. Meetings by appointment.</p><p><a class="more" href="/card/">Save our contact to your phone (digital card)</a></p><p><a class="more" href="/AllyHive-Visiting-Card.pdf" download>Download our visiting card (PDF)</a></p></div>
 </div></div></section>'''
     page("/contact/", f"Contact {C.BRAND}: Book a Free AI Agent Demo in {C.CITY}",
          f"Book a free 30-minute AI agent demo with {C.BRAND}: send the contact form, WhatsApp {C.PHONE}, email or call. Based in {C.AREA}, {C.CITY}.",
@@ -882,7 +933,7 @@ def build() -> None:
     services_hub()
     for s in C.SERVICES:
         service(s)
-    faq(); about(); ai_course(); contact(); feedback()
+    faq(); about(); ai_course(); contact(); card(); feedback()
     import build_aiaas; build_aiaas.build_all()
     legal("/privacy-policy/", "Privacy policy", f"Privacy Policy | {C.BRAND}", f"How {C.BRAND} handles personal data, under India's DPDP Act 2023 and DPDP Rules 2025.", C.PRIVACY)
     legal("/terms/", "Terms of service", f"Terms of Service | {C.BRAND}", f"Terms for the {C.BRAND} website and projects, including copyright, trademark and brand use, official domains and company details.", C.TERMS)
