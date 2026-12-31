@@ -43,7 +43,7 @@ TERMS = json.loads(RAW)
 VERSION = TERMS["version"]
 DIGEST = hashlib.sha256(RAW.encode()).hexdigest()          # proves which exact text was signed
 MONTHS = 6
-KEEP_MONTHS = 12                                            # the terms promise: deleted 1 year after access ends
+KEEP_MONTHS = 6                                             # the terms promise: deleted at most 6 months after access ends
 COURSE_EMAIL = lambda: notify._env("COURSE_EMAIL", "info@allyhive.in")  # noqa: E731  every signed PDF goes here
 COURSE_FROM = lambda: f"AllyHive <{COURSE_EMAIL()}>"  # noqa: E731  students see info@, never a personal mailbox
 W, H = 600, 200                                             # the signature box
@@ -112,7 +112,7 @@ def read_students(text: str):
 
 
 def purge_old() -> int:
-    """Delete signed records 1 year after access ended (or after signing, if the course was never opened)."""
+    """Delete signed records 6 months after access ended (or after signing, if the course was never opened)."""
     from . import main as M
     limit = add_months(datetime.now(M.IST).date(), -KEEP_MONTHS).isoformat()
     with closing(M.db()) as con, con:

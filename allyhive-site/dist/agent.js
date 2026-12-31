@@ -184,7 +184,7 @@
   function consentBox(text) {
     const id = `lf-c-${++uid}`, wrap = $("div", { class: "lf-field wide lf-consent" });
     const lb = $("label", { for: id });
-    const words = $("span"); words.append(document.createTextNode(text + " See our "), $("a", { href: href("/privacy-policy/"), target: "_blank", rel: "noopener" }, "privacy policy"), document.createTextNode("."));
+    const words = $("span"); words.append(document.createTextNode(text + " You can withdraw this at any time by writing to info@allyhive.in. See our "), $("a", { href: href("/privacy-policy/"), target: "_blank", rel: "noopener" }, "privacy policy"), document.createTextNode(" for how we use your details and your rights."));
     lb.append($("input", { type: "checkbox", id, name: "consent" }), words);
     wrap.append(lb, $("p", { class: "lf-err", "aria-live": "polite" }));
     return wrap;

@@ -33,7 +33,7 @@ COMPANY_LINKEDIN = "https://www.linkedin.com/company/allyhive/"  # AllyHive comp
 COMPANY_INSTAGRAM = "https://www.instagram.com/allyhive.in/"
 COMPANY_FACEBOOK = "https://www.facebook.com/profile.php?id=61598044312881"
 EMAIL_FOUNDER = "info@allyhive.in"     # only info@ is shown on the site, never a person's name
-UPDATED = "17 December 2026"
+UPDATED = "31 December 2026"
 
 # ---------------------------------------------------------------- home
 HERO = {
@@ -344,7 +344,8 @@ PRIVACY = [
     ("Who we are", [
         f"{BRAND} is the brand of {LEGAL_NAME}, an AI as a Service company based in {AREA}, {CITY}, {STATE}, India. "
         "This policy explains what personal data this website collects and what we do with it, as required by India's "
-        "Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025."]),
+        "Digital Personal Data Protection Act, 2023 (the DPDP Act) and the Digital Personal Data Protection Rules, 2025. "
+        f"For the personal data described here, {LEGAL_NAME} is the Data Fiduciary: we decide why and how it is used, and we are responsible for it."]),
     ("What this website collects", [
         "Browsing this website does not ask for any personal data. It has no sign-up, no cookies and no third-party tracking or advertising scripts.",
         "To know which buttons and pages help visitors, our own server counts a few anonymous actions, such as a press of the WhatsApp or demo button, use of the ROI calculator, or a form being sent. Each count holds only the action, the page and the day: no name, no IP address, no device ID and no cookie, so it cannot identify you. We also count which kind of site sent a visitor here (for example Facebook, Instagram, LinkedIn or Google), from the link's source tag or the browser's referring site, and nothing more.",
@@ -356,10 +357,10 @@ PRIVACY = [
         "When you send a form, the details are saved on our own server in Mumbai, India, and sent to us by email and WhatsApp so we can reply quickly. Our hosting provider's weekly backups of that server are stored in Kuala Lumpur, Malaysia. We also send you one email to confirm we received it.",
         "Each form asks for your consent before it is sent. A form is never sent until you press the send button. We do not sell, rent or share these details for marketing, and we do not add you to any mailing list.",
         "Our web server is set not to keep visitor logs. The hosting layer in front of it may record basic technical details (IP address, browser type, page requested and time) "
-        "for security and troubleshooting. We use them only for that, keep them only briefly, and never use them to identify or profile visitors."]),
+        "for security and troubleshooting. We use them only for that, keep them only as long as security and the law require (at most one year), and never use them to identify or profile visitors."]),
     ("When you join our course", [
         "Students of the AllyHive AI Course sign the course terms on a separate page. There we collect the student's name, email address, phone number, batch name, signature, and the date and time of signing. We use them to open the course, to help during the course and to keep a record of the agreement. We compare the name, email address and batch name with the details the student gave us when registering. We may also record the live classes, so a student's voice, video or chat can be in a recording.",
-        "We keep the signed record while the student's access lasts and for a maximum of 1 year after it ends. Then it is deleted automatically. The course itself runs on Skool, which has its own privacy policy.",
+        "We keep the signed record while the student's access lasts and for a maximum of 6 months after it ends. Then it is deleted automatically. The course itself runs on Skool, which has its own privacy policy.",
     ]),
     ("When you contact us", [
         "If you message us on WhatsApp, call us or email us, we receive the details you choose to share, such as your name, phone number, email address and your message.",
@@ -375,21 +376,34 @@ PRIVACY = [
     ("Cookies", [
         "This website uses no cookies and no tracking. After you send the demo form, your browser remembers a simple yes or no for that browser tab (session storage), so the assistant does not ask you again. "
         "It holds no personal details and is cleared when you close the tab. There is no cookie banner because there is nothing to consent to."]),
-    ("Client data inside the apps we build", [
-        "When we build a chatbot, CRM or workflow for your business, your customers' data belongs to you. We process it only on your written instructions, "
-        "keep it on secured servers, give access only to people who need it, and return or delete it when the work ends.",
+    ("Your customers' data in the software we build", [
+        "When we build a chatbot, voice agent, CRM, ERP or workflow for your business, your customers' data belongs to you. Under the DPDP Act you are the Data Fiduciary for it and we act as your Data Processor. "
+        "We process it only on your written instructions, under a written agreement, and never for our own purposes.",
+        "Every system we build is designed to help you meet the DPDP Act and Rules from day one: clear notices and consent capture with an easy way to withdraw, "
+        "tools to answer your customers' requests to see, correct or delete their data, access limited by role so each person sees only what their work needs, "
+        "data encrypted in transit, regular backups, logs of who accessed what kept for one year, and automatic deletion when the agreed retention period ends.",
+        "If a breach ever affects your customers' data, we tell you at once with the details you need to inform them and to report to the Data Protection Board of India within 72 hours. "
+        "When the work ends, we return the data to you or delete it, as you choose, and confirm in writing.",
         "Some projects use AI services, such as OpenAI or Anthropic, to read or write text. We use their business APIs, whose terms say API data is not used to train their models by default, "
         "and we tell you in writing which providers each project uses before it goes live. Some providers process data outside India, which the DPDP Act allows except for countries the Government restricts."]),
     ("How long we keep your details", [
         "We keep enquiries and form details for up to 2 years so we can follow up and keep a record of quotes, then delete them. You can ask us to delete them sooner. Client project records are kept as long as the law requires for accounts and tax, then deleted."]),
-    ("Your rights", [
-        "You can ask us to show, correct or delete the personal data we hold about you, or withdraw your consent to us contacting you. "
-        "Write to the grievance contact below and we will reply within 7 days. If you are not satisfied, you may complain to the Data Protection Board of India."]),
+    ("Your rights under the DPDP Act", [
+        "You can ask us for a summary of the personal data we hold about you, what we do with it, and the names of any other companies we have shared it with. "
+        "You can ask us to correct, complete, update or delete it. When you ask us to delete it, we do so unless the law requires us to keep it, and we tell you if that applies.",
+        "You can withdraw your consent at any time, and it is as easy as giving it: reply to any of our messages saying stop, or write to info@allyhive.in. "
+        "Withdrawing does not affect what we did before, and we stop using your details for that purpose within a reasonable time.",
+        "You can nominate another person to use these rights for you if you die or become unable to act. Write to us with their name and contact details.",
+        "Once Consent Managers registered with the Data Protection Board of India are available, you may also give, review and withdraw consent through one of them.",
+        "To use any of these rights, write to the grievance contact below. "
+        "We confirm your request within 7 days and complete it well within the time the DPDP Rules allow. If you are not satisfied with our answer, you may complain to the Data Protection Board of India through its online platform."]),
     ("Security", [
         "The site is served only over HTTPS with modern security headers. Access to our systems is limited and protected by strong passwords and keys. "
-        "If a data breach ever affects you, we will tell you without delay and report it to the Data Protection Board of India as the law requires. Our full approach is on the Security page."]),
+        "If a personal data breach ever affects you, we will tell you without delay what happened, what it may mean for you, what we are doing about it and what you can do. We report it to the Data Protection Board of India at once, and in full within 72 hours, as the DPDP Rules require. We keep logs of access to personal data for one year, as the Rules require, only to detect and investigate misuse. Our full approach is on the Security page."]),
     ("Children", [
-        "Our services are for businesses. We do not knowingly collect personal data from anyone under 18."]),
+        "Our services are for businesses, and students of the AllyHive AI Course must be 18 or older. We do not knowingly collect personal data from anyone under 18. "
+        "If we ever need to, for example for a college batch, we will first get verifiable consent from the parent or lawful guardian, as the DPDP Rules require. "
+        "We never track children's behaviour or show them targeted advertising. If you believe a child has sent us their details, write to us and we will delete them."]),
     ("Grievance contact", [
         f"Grievance Officer, {BRAND}, {AREA}, {CITY} {PIN}, {STATE}, India. Email: {PRIVACY_EMAIL}. Phone and WhatsApp: {PHONE}."]),
     ("Changes to this policy", [

@@ -7,7 +7,7 @@ from test_api import env, sign_in, H  # noqa: F401
 
 SIG = [[50, 100, 120, 40, 200, 150, 300, 60, 420, 130]]
 OK = {"name": "Priya Raman", "email": "priya.raman@gmail.com", "phone": "94432 18765", "batch": "ah-ai-batch1", "typed": "priya raman", "strokes": SIG,
-      "agree": True, "privacy": True, "adult": True, "version": "1.1", "website": "", "elapsed_ms": 60000}
+      "agree": True, "privacy": True, "adult": True, "version": "1.2", "website": "", "elapsed_ms": 60000}
 
 
 @pytest.fixture(autouse=True)
@@ -42,7 +42,7 @@ def test_sign_saves_and_sends_copy(fresh):
     r = sign(c).json()
     assert r["ok"] and r["ref"] == "AH-CT-00001"
     row = rows(main)[0]
-    assert row["batch"] == "AH-AI-Batch1" and row["phone"] == "+919443218765" and json.loads(row["signature"]) == SIG and row["version"] == "1.1" and len(row["digest"]) == 64
+    assert row["batch"] == "AH-AI-Batch1" and row["phone"] == "+919443218765" and json.loads(row["signature"]) == SIG and row["version"] == "1.2" and len(row["digest"]) == 64
     student = [m for m in sent["mail"] if m[0] == OK["email"]][0]
     assert "Videos" in student[2] and "6 months" in student[2] and "/api/verify/course/1/" in student[2]
     assert any(m[0] == "info@allyhive.in" and "Priya Raman" in m[1] for m in sent["mail"])
@@ -158,12 +158,12 @@ def test_terms_say_nothing_about_fees_and_warn_about_adult_content():
     assert 'class="ct-warn"' in page and "All community chats are monitored" in page and "we remove your entire access at once" in page
 
 
-def test_records_are_deleted_one_year_after_access_ends(fresh):
+def test_records_are_deleted_six_months_after_access_ends(fresh):
     c, main, sent = fresh
     from api import course
     assert course.add_months(date(2027, 3, 31), -12) == date(2026, 3, 31)
     today = datetime.now(main.IST).date()
-    year = course.add_months(today, -12)
+    year = course.add_months(today, -6)
     old, new = year.isoformat(), (year + timedelta(days=1)).isoformat()
     cases = {"ended a year ago": (new, old, None), "ended a day later": (old, new, None), "removed early a year ago": (old, today.isoformat(), old),
              "never opened, old": (old, None, None), "never opened, newer": (new, None, None), "open now": (old, today.isoformat(), None)}
